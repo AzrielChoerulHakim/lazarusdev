@@ -1,0 +1,6 @@
+# SIGNATURE
+Baseline 4bd494c524051f2e46afa6277f653e2a74af264f. Hero restoration browser QA and Pages passed; inspected actual mobile hero at rest and during scroll, mobile catalogue and desktop pricing/configuration. Hero markup, story markup, WebGL implementation, and transaction script preserved. 
+- Exhibition replaces the passive progress bar with seven accessible native selection targets. Active direction, name and character synchronize through existing single scroll scheduler; no scroll capture, no new animation loop. 
+- Original authored thumbnail studies receive more layered architectural, cinematic, axonometric and sculptural detail; same markup used in configuration preview. CSS sculpture is illustrative, not a physical render.
+- Price hierarchy, comparison rules, control feedback, and configuration preview transitions refined. Reduced motion skips the short entrance animation. No artificial urgency, new prices, or feature claims.
+- Browser checks extended for desktop and touch direct selection. Physical-device and visual final signoff still required.
