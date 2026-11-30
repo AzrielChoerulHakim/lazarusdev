@@ -1,4 +1,4 @@
-/* IMMERSION II / Three.js r160, one event-driven renderer and continuous world. */
+/* IMMERSION rebuild / Three.js r160, one event-driven renderer and continuous world. */
 (()=>{'use strict';window.createAscension=function(points){
  const T=window.THREE;if(!T)return null;let renderer;try{renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power',failIfMajorPerformanceCaveat:false})}catch{return null}
  const node=renderer.domElement;node.className='ascension-render';node.setAttribute('aria-hidden','true');renderer.setClearColor(0x000000,0);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.27;
@@ -21,7 +21,7 @@
  g.fillStyle=ink+'55';for(let k=0;k<3;k++)g.fillRect(42,480+k*35,400-k*55,7);g.fillStyle=ink;g.font='18px sans-serif';g.fillText('LAZARUS / STUDIO',42,635);const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;return tx}
 
  // All six layout components move along deterministic paths; no replacement screenshot.
- const documents=[0,1,2].map(i=>{const g=new T.Group(),backing=new T.Mesh(new T.BoxGeometry(1.04,1.38,.045),new T.MeshStandardMaterial({color:[0xe2dcf7,0xa4d8c1,0xb3a5ee][i],roughness:.54,transparent:true})),front=new T.Mesh(new T.PlaneGeometry(1.04,1.38),new T.MeshBasicMaterial({map:documentTexture(i),transparent:true,side:T.DoubleSide,depthWrite:false}));front.position.z=.025;g.add(backing,front);narrative.add(g);return{g,backing,front}});
+ const documents=[0,1,2].map(i=>{const g=new T.Group(),backing=new T.Mesh(new T.BoxGeometry(1.04,1.38,.045),new T.MeshStandardMaterial({color:[0xe2dcf7,0xa4d8c1,0xb3a5ee][i],roughness:.54,transparent:true})),front=new T.Mesh(new T.PlaneGeometry(1.04,1.38),new T.MeshBasicMaterial({map:documentTexture(i),transparent:true,side:T.DoubleSide,depthWrite:false,toneMapped:false}));front.position.z=.025;g.add(backing,front);narrative.add(g);return{g,backing,front}});
  const tileSpecs=[
  {kind:'nav',w:3.06,h:.25,x:0,y:.91,ex:-.08,ey:1.13,col:'#252039'},
  {kind:'title',w:1.39,h:.54,x:-.75,y:.37,ex:-1.05,ey:.43,col:'#f3effb'},
@@ -37,7 +37,7 @@
  if(spec.kind==='action'){g.fillStyle='#fff';g.font='bold 23px sans-serif';g.fillText('Explore work +',16,h/2)}
  if(spec.kind==='work'){g.font='bold 21px sans-serif';g.fillText('SELECTED STUDIES',15,22);for(let i=0;i<3;i++){g.fillStyle=['#b7a78d','#b0c4ab','#b7acd8'][i];g.fillRect(15+i*(w/3),45,w/3-27,h-57);}}
  const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;return tx}
- const tiles=tileSpecs.map((spec,i)=>{const obj=new T.Group(),back=new T.Mesh(new T.BoxGeometry(spec.w,spec.h,.045),new T.MeshStandardMaterial({color:0xa89bc9,roughness:.5,transparent:true,depthWrite:false})),face=new T.Mesh(new T.PlaneGeometry(spec.w,spec.h),new T.MeshBasicMaterial({map:tileTexture(spec),transparent:true,depthWrite:false}));face.position.z=.026;obj.add(back,face);narrative.add(obj);return{spec,obj,back,face,i}});
+ const tiles=tileSpecs.map((spec,i)=>{const obj=new T.Group(),back=new T.Mesh(new T.BoxGeometry(spec.w,spec.h,.045),new T.MeshStandardMaterial({color:0xa89bc9,roughness:.5,transparent:true,depthWrite:false})),face=new T.Mesh(new T.PlaneGeometry(spec.w,spec.h),new T.MeshBasicMaterial({map:tileTexture(spec),transparent:true,depthWrite:false,toneMapped:false}));face.position.z=.026;obj.add(back,face);narrative.add(obj);return{spec,obj,back,face,i}});
  const board=new T.Mesh(new T.BoxGeometry(3.19,2.43,.075),new T.MeshStandardMaterial({color:0xeeeaf9,roughness:.6,transparent:true,depthWrite:false}));narrative.add(board);
  function narrativeFrame(t){const emerge=smooth(.08,.39,t),assemble=smooth(.48,1,t),docAlpha=1-smooth(.11,.38,t);narrative.visible=true;group.visible=false;
  documents.forEach(({g,backing,front},i)=>{const k=i-1;g.visible=docAlpha>.005;backing.material.opacity=front.material.opacity=docAlpha;g.position.set(k*(.47+.42*emerge),.06-Math.abs(k)*.13,.16-Math.abs(k)*.23);g.rotation.set(.08,-.14*k,-.15*k);g.scale.setScalar(1.35-.35*emerge)});
@@ -47,7 +47,7 @@
  let host=null,last='',lost=false;node.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;hide()});node.addEventListener('webglcontextrestored',()=>{lost=false;last='';window.dispatchEvent(new Event('resize'))});
  function hide(target){if(!host||target&&host!==target)return;host.classList.remove('webgl-ready');node.remove();host=null;last=''}
  function render(target,p,px,py,mode){if(lost||!target)return false;const w=target.clientWidth,h=target.clientHeight;if(!w||!h)return false;const key=[w,h,p.toFixed(3),px.toFixed(2),py.toFixed(2),mode].join(':');if(host===target&&last===key)return true;
- if(host!==target){hide();host=target;target.append(node)}last=key;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=mode==='story'?Math.max(5.6,5.5/camera.aspect):camera.aspect<1?6.8/camera.aspect:6.1;camera.updateProjectionMatrix();
+ if(host!==target){hide();host=target;target.append(node)}last=key;renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=mode==='story'?Math.max(5.1,5.3/camera.aspect):camera.aspect<1?6.8/camera.aspect:6.1;camera.position.x=mode==='story'?.17*Math.sin(p*Math.PI):0;camera.position.y=mode==='story'?.14*Math.sin(p*Math.PI):0;camera.lookAt(0,0,0);camera.updateProjectionMatrix();
  const t=Math.max(0,Math.min(1,p)),split=mode==='hero'?Math.sin(t*Math.PI*.85)*.38:Math.sin(t*Math.PI)*.20;group.rotation.set(.28+py*.19,-.39+px*.24+t*.58,.454-t*.26);group.scale.setScalar(mode==='hero'?1.32:1.13);narrative.visible=mode==='story';group.visible=true;group.position.set(0,0,0);for(const a of pieces){a.mesh.material.opacity=1;a.mesh.material.depthWrite=true;a.lamina.material.opacity=1;}
  for(const a of pieces){a.mesh.position.set(0,a.sign*(.035+split),-split*.18);a.mesh.rotation.y=a.sign*split*.75;a.lamina.visible=split>.045;a.lamina.position.set(a.sign*split*.25,a.sign*(.035+split*1.4),.22+split*.95);a.lamina.rotation.y=a.sign*split*1.1}
  if(mode==='story')narrativeFrame(t);
