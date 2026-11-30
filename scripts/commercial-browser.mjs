@@ -3,7 +3,7 @@ import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 const origin=process.env.SITE_ORIGIN||'http://127.0.0.1:4186/lazarusdev/';
 mkdirSync('artifacts/commercial',{recursive:true});
-const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 try {
  for(const [width,height] of [[320,720],[390,844],[640,900],[768,1024],[844,390],[1024,768],[1440,900]]){
   const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
@@ -37,7 +37,7 @@ try {
   assert.match(await page.locator('#dp').innerText(),/574[.]500/);
   await page.locator('.estimate [data-plan]').click();
   assert.match(await page.locator('#order-output').inputValue(),/Business \/ UMKM/);
-  assert.match(await page.locator('#order-output').inputValue(),/1[.]149[.]000/);
+  assert.match(await page.locator('#order-output').inputValue(),/1[.]149[.]000/);assert.match(await page.locator('#config-total').innerText(),/1[.]149[.]000/);
   const contact=new URL(await page.locator('#whatsapp-order').getAttribute('href'));
   assert.equal(contact.origin,'https://wa.me');
   assert.equal(contact.pathname,'/6285111507037');
@@ -55,7 +55,7 @@ try {
   await page.locator('#finder-style').selectOption('object');
   assert.equal(await page.locator('[data-choose-design]').count(),2);
   await page.locator('[data-choose-design="object-gallery"]').click();
-  assert.equal(await page.locator('#order-design').inputValue(),'object-gallery');
+  assert.equal(await page.locator('#order-design').inputValue(),'object-gallery');assert.equal(await page.locator('#configuration-stage').getAttribute('data-direction'),'object-gallery');
   assert.match(await page.locator('#order-output').inputValue(),/Object Gallery/);
   assert.match(await page.locator('#order-output').inputValue(),/1[.]149[.]000/);
   assert.match(new URL(await page.locator('#whatsapp-order').getAttribute('href')).searchParams.get('text'),/Object Gallery/);
@@ -97,9 +97,9 @@ try {
  await scroll.waitForFunction(()=>document.querySelector('#site-nav [aria-current="location"]')?.hash==='#alur');
  assert.equal(await scroll.locator('#process-evidence').isVisible(),true);
  await scroll.evaluate(()=>window.scrollTo(0,0));await scroll.waitForFunction(()=>document.querySelector('.hero-art').classList.contains('core-ready'));
- await scroll.screenshot({path:'artifacts/commercial/hero-motion.png'});
+ await scroll.waitForFunction(()=>document.querySelector('.rebirth-field').classList.contains('webgl-ready'),{},{timeout:20000});await scroll.screenshot({path:'artifacts/commercial/hero-motion.png'});
  for(const i of [0,1,2,1,0]){await scroll.evaluate(i=>{const h=document.querySelector('.mast').getBoundingClientRect().height,line=h+(innerHeight-h)*.42,el=document.querySelectorAll('[data-transform]')[i];window.scrollTo(0,scrollY+el.getBoundingClientRect().top-line+10)},i);await scroll.waitForFunction(i=>document.querySelectorAll('[data-transform]')[i].dataset.active==='true',i);await scroll.screenshot({path:'artifacts/commercial/transform-'+i+'.png'});}
- const visitStep=async index=>{
+ await scroll.locator('#desain').scrollIntoViewIfNeeded();await scroll.locator('#exhibit-next').click();await scroll.waitForFunction(()=>document.getElementById('exhibition-track').scrollLeft>20);await scroll.screenshot({path:'artifacts/commercial/exhibition-motion.png'});await scroll.locator('#exhibit-prev').click();await scroll.waitForFunction(()=>document.getElementById('exhibition-track').scrollLeft<3);const visitStep=async index=>{
    await scroll.evaluate(i=>{const h=document.querySelector('.mast').getBoundingClientRect().height,line=h+(innerHeight-h)*.42,step=document.querySelectorAll('#alur .steps li')[i];window.scrollTo(0,scrollY+step.getBoundingClientRect().top-line+10)},index);
    await scroll.waitForFunction(i=>document.querySelectorAll('#alur .steps li')[i].dataset.active==='true',index);
    assert.equal(await scroll.locator('#process-count').innerText(),'Tahap '+(index+1)+' dari 7');
@@ -166,7 +166,7 @@ try {
   await proof.setViewportSize({width:390,height:844});
   const style=await proof.addStyleTag({content:css});
   await proof.screenshot({path:`artifacts/commercial/${name}-before-assert.png`,fullPage:true});
-  const overflow=await proof.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>{const b=e.getBoundingClientRect();return b.width&&b.right>innerWidth+1}).map(e=>({tag:e.tagName,cls:e.className,text:e.textContent.slice(0,70),right:e.getBoundingClientRect().right})));
+  const overflow=await proof.evaluate(()=>[...document.querySelectorAll('body *')].filter(e=>{const b=e.getBoundingClientRect();return b.width&&b.right>innerWidth+1&&!e.closest('#exhibition-track')}).map(e=>({tag:e.tagName,cls:e.className,text:e.textContent.slice(0,70),right:e.getBoundingClientRect().right})));
   assert.ok(await proof.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),name+' horizontal overflow '+JSON.stringify(overflow));
   await proof.screenshot({path:`artifacts/commercial/${name}.png`,fullPage:true});
   await style.evaluate(el=>el.remove());

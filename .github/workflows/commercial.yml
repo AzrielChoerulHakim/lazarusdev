@@ -6,6 +6,8 @@ on:
       - 'index.html'
       - 'studio.css'
       - 'assets/brand/**'
+      - 'assets/vendor/**'
+      - 'assets/ascension.js'
       - 'assets/fonts/**'
       - 'desain/**'
       - 'vite.config.js'
@@ -51,7 +53,7 @@ jobs:
           import sharp from 'sharp';
           import {existsSync,writeFileSync} from 'node:fs';
           const dir='artifacts/commercial/';
-          const names=['1440-hero.png','390-hero.png','390-desain.png','1440-pricing.png','transform-0.png','transform-1.png','transform-2.png','preview-film-sequence-1440.png','preview-cartography-390.png','preview-public-index-1440.png','390-contact.png'];
+          const names=['1440-hero.png','390-hero.png','390-desain.png','1440-pricing.png','transform-0.png','transform-1.png','transform-2.png','preview-film-sequence-1440.png','preview-cartography-390.png','preview-public-index-1440.png','390-contact.png','hero-motion.png','exhibition-motion.png'];
           for(const name of names){
             if(!existsSync(dir+name))continue;
             const buf=await sharp(dir+name).resize({width:name.startsWith('390')?390:900,height:1000,fit:'inside',withoutEnlargement:true}).jpeg({quality:68}).toBuffer();

@@ -34,4 +34,4 @@ assert.ok(!/animation\s*:[^;}]*infinite/i.test(html+readFileSync('studio.css','u
 assert.ok(!/<style\b/.test(html),'no inherited inline stylesheet');
 assert.equal((html.match(/rel="stylesheet"/g)||[]).length,1,'one independent stylesheet');
 assert.ok(html.includes('href="./studio.css"'));assert.equal((html.match(/id="transform-core"/g)||[]).length,1);assert.equal((html.match(/class="rate-row"/g)||[]).length,12);assert.equal((html.match(/id="rebirth-core"/g)||[]).length,1);
-console.log('Commercial catalogue static content and script syntax checks passed');
+assert.ok(existsSync('assets/vendor/three.min.js'));assert.ok(existsSync('assets/vendor/THREE-LICENSE.txt'));new vm.Script(readFileSync('assets/ascension.js','utf8'));assert.ok(html.includes('id="exhibition-track"'));assert.ok(html.includes('id="configuration-visual"'));console.log('Commercial catalogue static content and script syntax checks passed');

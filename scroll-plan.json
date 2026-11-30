@@ -8,7 +8,7 @@
       "navigate-longform",
       "scan-chapters"
     ],
-    "constraints": "Native scrolling, one scheduler, no inline SVG or runtime dependencies; original brand vector and locally hosted OFL font; reduced motion, no mobile overlap, all commercial content accessible.",
+    "constraints": "Native vertical scrolling, native horizontal exhibition with buttons, one scheduler, optional locally hosted Three.js r160 with 2D fallback, reduced motion and no scroll capture.",
     "baseline": "semantic-document"
   },
   "evidence": [
@@ -39,7 +39,7 @@
       "systemId": "sticky-evidence-exchange",
       "why": "Seven real service stages each have a distinct input or output; the reader benefits from a compact persistent summary of the stage being read.",
       "readerBenefit": "Understand which material, payment or deliverable is relevant without losing the full ordered SOP.",
-      "implementation": "Desktop sticky typographic evidence panel; same event-coalesced reading position selects the real SOP step on desktop and mobile. Mobile only marks the inline active step; all text stays visible. The transformation introduction reuses the same viewport reading line and sticky exchange to explain three actual studio steps, with procedural illustration rather than client screenshots.",
+      "implementation": "Desktop sticky typographic evidence panel; same event-coalesced reading position selects the real SOP step on desktop and mobile. Mobile only marks the inline active step; all text stays visible. The transformation introduction reuses the same viewport reading line and sticky exchange to explain three actual studio steps, with procedural illustration rather than client screenshots. A single WebGL renderer follows the hero and final transform stage, with local Canvas fallback.",
       "stateSource": "The ordered #alur .steps li elements and the viewport reading line; concise evidence labels sourced from each step. Three semantic #transformasi steps drive a separate canvas state.",
       "sourceBasis": "docs-reviewed",
       "sourceDescription": "Design OS 39c41d6528bfdf2005e3a29d2d37e8d0a71a493a Scroll Director registry and implementation recipes",

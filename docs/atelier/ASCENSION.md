@@ -1,0 +1,7 @@
+# ASCENSION
+Baseline 9c2837743a08bc3b353830a59a858fa502b66d50. Identity, Manrope, brand colors and commercial substance preserved.
+- Locally vendored Three.js r160 (upstream blob 0c2f4ba351000d47f413873d8bb9c1a2f18cb37a, MIT license). Extruded same two-piece brand geometry, beveled edges, layered separation, MeshPhysicalMaterial with metallic reflections, procedural PMREM studio light panels, one renderer transferred between hero and final narrative state. Event-driven only; reduced-motion uses existing static Canvas and no-JS uses CSS. No external CDN. No claim of real optical refraction or photorealism.
+- Native horizontal exhibition with snap, keyboard focus, previous/next and visible progress. Touch swipe on mobile; all seven actual demo links remain. No vertical-scroll interception.
+- Existing order controls remain source of truth; live concept preview and package/feature/total summary update from transaction function. No duplicate pricing model. Existing contact links retained.
+- Kinetic hero text and restrained magnetic primary controls; no custom cursor because native pointer remains clear. Gradient chapter bridges and consistent lighting.
+- QA extends original regression tests for WebGL software-rendered path, catalogue navigation, configuration state, zoom/reduced motion and screenshots. Human visual review required after CI. Device performance and GPU fidelity not claimed.
