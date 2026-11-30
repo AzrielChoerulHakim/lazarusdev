@@ -1,0 +1,8 @@
+# CONTINUUM
+Baseline 360855b2165af9c33c4ee6dcb80d6fe8bbb01cd3, ASCENSION. Do not replace THRESHOLD identity or commerce.
+- Shared Three.js scene now renders all three narrative phases, rather than switching from a 2D document scene to a 3D logo at the last stage. Procedural document textures use illustrative profile, image and project inputs; layout is an example, not client work. Continuous interpolation separates, reconstructs and dissolves into the signature form. Native reversible scroll, no scroll capture.
+- Broader reflection panels, reduced metalness, softer clearcoat, six bevel segments and slightly warmer pale brand colors. Physical material simulation, not a photorealism claim.
+- Narrative progress meter, active copy, exhibition accent synchronized to current design, compact mobile scene refinements.
+- Film Sequence adds three layered landscapes and previous/next controls, preserving native radio navigation and reduced motion.
+- No new runtime dependencies; existing Three.js, original order script and seven design choices retained. Renderer hides outside its active sections. Browser QA now verifies exactly one WebGL canvas in all three scroll chapters and film transport.
+- Mobile uses inline illustrative scenes rather than sticky WebGL storytelling. Remaining design demos unchanged in this pass. Need actual screenshots and physical-device testing before aesthetic/performance signoff.
