@@ -14,6 +14,8 @@ try {
   assert.equal(await page.locator('.steps li').count(),7);
   assert.equal(await page.locator('.terms details').count(),12);
   await page.locator('.hero-art picture img').evaluate(img=>img.decode());
+  assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
+  assert.equal(await page.locator('style').count(),0);
   assert.ok(await page.locator('.hero-art picture img').evaluate(i=>i.naturalWidth>0));
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow '+width);
   const nav=page.locator('#site-nav'), toggle=page.locator('#menu-toggle');
@@ -152,6 +154,7 @@ try {
  for(const [width,height] of [[320,720],[390,844],[640,900],[768,1024],[1024,768],[1440,900],[844,390]]){
   await proof.setViewportSize({width,height});
   await proof.evaluate(()=>window.scrollTo(0,0));
+  await proof.locator('.design-image').evaluateAll(async imgs=>{for(const img of imgs){img.loading='eager';await img.decode()}});
   await proof.screenshot({path:`artifacts/commercial/full-${width}.png`,fullPage:true});
  }
  for(const width of [320,390]){

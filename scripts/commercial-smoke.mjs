@@ -29,5 +29,8 @@ const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).j
 assert.ok(gzipSync(scripts).length<15000,'JS budget');
 assert.equal((html.match(/id="order-design"/g)||[]).length,1);
 assert.equal((html.match(/id="order-plan"/g)||[]).length,1);
-assert.ok(!/animation\s*:[^;}]*infinite/i.test(html),'no permanent animation');
+assert.ok(!/animation\s*:[^;}]*infinite/i.test(html+readFileSync('studio.css','utf8')),'no permanent animation');
+assert.ok(!/<style\b/.test(html),'no inherited inline stylesheet');
+assert.equal((html.match(/rel="stylesheet"/g)||[]).length,1,'one independent stylesheet');
+assert.ok(html.includes('href="./studio.css"'));
 console.log('Commercial catalogue static content and script syntax checks passed');
