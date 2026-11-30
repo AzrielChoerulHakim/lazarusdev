@@ -32,5 +32,5 @@ assert.equal((html.match(/id="order-plan"/g)||[]).length,1);
 assert.ok(!/animation\s*:[^;}]*infinite/i.test(html+readFileSync('studio.css','utf8')),'no permanent animation');
 assert.ok(!/<style\b/.test(html),'no inherited inline stylesheet');
 assert.equal((html.match(/rel="stylesheet"/g)||[]).length,1,'one independent stylesheet');
-assert.ok(html.includes('href="./studio.css"'));
+assert.ok(html.includes('href="./studio.css"'));assert.equal((html.match(/id="rebirth-core"/g)||[]).length,1);
 console.log('Commercial catalogue static content and script syntax checks passed');

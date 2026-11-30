@@ -13,10 +13,10 @@ try {
   assert.equal(await page.locator('[data-addon]').count(),10);
   assert.equal(await page.locator('.steps li').count(),7);
   assert.equal(await page.locator('.terms details').count(),12);
-  await page.locator('.hero-art picture img').evaluate(img=>img.decode());
+  await page.locator("#rebirth-core").waitFor();
   assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
   assert.equal(await page.locator('style').count(),0);
-  assert.ok(await page.locator('.hero-art picture img').evaluate(i=>i.naturalWidth>0));
+  await page.waitForFunction(()=>document.querySelector(".hero-art").classList.contains("core-ready"));assert.ok(await page.locator("#rebirth-core").evaluate(c=>c.width>0&&c.height>0));
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow '+width);
   const nav=page.locator('#site-nav'), toggle=page.locator('#menu-toggle');
   assert.equal(await page.locator('nav').count(),1);
