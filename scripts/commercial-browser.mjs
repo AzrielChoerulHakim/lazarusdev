@@ -74,7 +74,7 @@ try {
   assert.equal(await page.locator('#order-note').inputValue(),'');
   assert.ok(await page.evaluate(()=>!new URL(location.href).searchParams.has('design')));
   await page.locator('#kontak').scrollIntoViewIfNeeded();
-  await page.screenshot({path:'artifacts/commercial/'+width+'-contact.png'});
+  await page.screenshot({path:'artifacts/commercial/'+width+'-contact.png'});if(width===390||width===1440){await page.locator('#configuration-visual').screenshot({path:'artifacts/commercial/'+width+'-config.png'});}
   await page.locator('#ketentuan details').last().locator('summary').click();
   assert.equal(await page.locator('#ketentuan details').last().getAttribute('open'),'');
   await page.locator('#personal').scrollIntoViewIfNeeded();
@@ -99,7 +99,7 @@ try {
  await scroll.evaluate(()=>window.scrollTo(0,0));await scroll.waitForFunction(()=>document.querySelector('.hero-art').classList.contains('core-ready'));
  await scroll.waitForFunction(()=>document.querySelector('.rebirth-field').classList.contains('webgl-ready'),{},{timeout:20000});await scroll.screenshot({path:'artifacts/commercial/hero-motion.png'});
  for(const i of [0,1,2,1,0]){await scroll.evaluate(i=>{const h=document.querySelector('.mast').getBoundingClientRect().height,line=h+(innerHeight-h)*.42,el=document.querySelectorAll('[data-transform]')[i];window.scrollTo(0,scrollY+el.getBoundingClientRect().top-line+10)},i);await scroll.waitForFunction(i=>document.querySelectorAll('[data-transform]')[i].dataset.active==='true',i);await scroll.screenshot({path:'artifacts/commercial/transform-'+i+'.png'});}
- await scroll.locator('#desain').scrollIntoViewIfNeeded();await scroll.locator('#exhibit-next').click();await scroll.waitForFunction(()=>document.getElementById('exhibition-track').scrollLeft>20);await scroll.screenshot({path:'artifacts/commercial/exhibition-motion.png'});await scroll.locator('#exhibit-prev').click();await scroll.waitForFunction(()=>document.getElementById('exhibition-track').scrollLeft<3);const visitStep=async index=>{
+ await scroll.locator('#desain').scrollIntoViewIfNeeded();await scroll.locator('#exhibit-next').click();await scroll.waitForFunction(()=>document.getElementById('exhibit-number').textContent==='02 / 07');await scroll.waitForFunction(()=>{const t=document.getElementById('exhibition-track'),a=t.children[1];return Math.abs(t.scrollLeft-a.offsetLeft)<5});await scroll.screenshot({path:'artifacts/commercial/exhibition-motion.png'});await scroll.locator('#exhibit-prev').click();await scroll.waitForFunction(()=>document.getElementById('exhibition-track').scrollLeft<3);const visitStep=async index=>{
    await scroll.evaluate(i=>{const h=document.querySelector('.mast').getBoundingClientRect().height,line=h+(innerHeight-h)*.42,step=document.querySelectorAll('#alur .steps li')[i];window.scrollTo(0,scrollY+step.getBoundingClientRect().top-line+10)},index);
    await scroll.waitForFunction(i=>document.querySelectorAll('#alur .steps li')[i].dataset.active==='true',index);
    assert.equal(await scroll.locator('#process-count').innerText(),'Tahap '+(index+1)+' dari 7');
