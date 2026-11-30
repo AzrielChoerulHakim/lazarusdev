@@ -12,7 +12,7 @@ const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(new Set(ids).size,ids.length,'duplicate ID');
 for(const m of html.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(m[1]),'broken anchor '+m[1]);
 assert.equal((html.match(/<nav\b/g)||[]).length,1,'single main navigation');
-assert.ok(!html.includes('href="./storybook/"'),'no public legacy navigation branch');
+assert.equal((html.match(/href="\.\/storybook\/"/g)||[]).length,1,'one clearly labeled storybook link');
 assert.ok(!/<svg\b/i.test(html),'no inline SVG in commercial root');
 assert.ok(!/[↗↓↑→]/.test(html),'no ornamental arrows');
 assert.ok(!/Plate 01|Chapter [IVX]+ \/|Ruang digital untuk cerita Anda|Lebih dari<br>/.test(html),'no retired generic copy');
@@ -23,7 +23,7 @@ for(const m of html.matchAll(/href="\.\/(desain\/[^"]+\.html)"/g))assert.ok(exis
 const pictures=[...html.matchAll(/class="design-image" src="\.\/(desain\/assets\/[^"]+\.webp)"/g)];
 assert.equal(pictures.length,7);
 for(const m of pictures){const bytes=readFileSync(m[1]);assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');assert.ok(bytes.length<125000);}
-for(const m of html.matchAll(/href="\.\/(desain\/[^"]+\.html)"/g)){const preview=readFileSync(m[1],'utf8');assert.ok(!/<svg\b|<script\b|<iframe\b/i.test(preview));assert.ok(preview.includes('href="../#desain"'));}
+for(const m of html.matchAll(/href="\.\/(desain\/[^"]+\.html)"/g)){const preview=readFileSync(m[1],'utf8');assert.ok(!/<svg\b|<script\b|<iframe\b/i.test(preview));assert.ok(preview.includes('class="specimen"'));assert.ok(/<details\b|type="radio"/.test(preview),'native interactive specimen');assert.ok(preview.includes('href="../#desain"'));}
 assert.ok(!html.includes('class="mini mini-'));
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n');
 assert.ok(gzipSync(scripts).length<15000,'JS budget');

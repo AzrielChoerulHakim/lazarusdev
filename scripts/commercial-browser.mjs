@@ -131,6 +131,10 @@ try {
    await p.locator('main figure img').evaluate(img=>img.decode());
    assert.ok(await p.locator('main figure img').evaluate(img=>img.naturalWidth===959&&img.naturalHeight===600));
    assert.equal(await p.locator('svg, iframe, script').count(),0);
+   assert.equal(await p.locator('.specimen').count(),1);
+   if(slug==='film-sequence'){await p.locator('#scene-b').check();assert.equal(await p.locator('.scene-b').isVisible(),true);assert.equal(await p.locator('.scene-a').isVisible(),false);await p.locator('#scene-c').check();assert.equal(await p.locator('.scene-c').isVisible(),true);}
+   else {const detail=p.locator('.specimen details').last();const before=await detail.getAttribute('open');await detail.locator('summary').click();assert.notEqual(await detail.getAttribute('open'),before);}
+
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'preview overflow '+slug+' '+width);
    assert.equal(await p.locator('main figure img').getAttribute('src'),'./assets/'+slug+'.webp');
    await p.screenshot({path:'artifacts/commercial/preview-'+slug+'-'+width+'.png',fullPage:true});
