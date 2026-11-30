@@ -123,7 +123,16 @@ try {
  const touch=await browser.newPage({viewport:{width:390,height:844},hasTouch:true,isMobile:true,reducedMotion:'no-preference'});
 
  const mobileRequests=[];touch.on('request',req=>mobileRequests.push(req.url()));await touch.goto(origin+'#transformasi');await touch.evaluate(()=>document.fonts.ready);
- assert.equal(await touch.locator('.story-stage').isVisible(),false);assert.equal(await touch.locator('.story-visual:visible').count(),3);assert.ok(!mobileRequests.some(u=>u.includes('three.min.js')),'mobile must not download Three.js');
+ assert.equal(await touch.locator('.story-stage').isVisible(),false);assert.equal(await touch.locator('.story-visual:visible').count(),3);assert.ok(!mobileRequests.some(u=>u.includes('three.min.js')),'deep linked mobile story must not download Three.js');
+ await touch.evaluate(()=>window.scrollTo(0,0));await touch.waitForFunction(()=>document.querySelector('.rebirth-field').classList.contains('webgl-ready'),{},{timeout:20000});
+ const heroPose=()=>touch.locator('.rebirth-field .ascension-render').getAttribute('data-progress');
+ const initial=Number(await heroPose());await touch.screenshot({path:'artifacts/commercial/390-hero-webgl.png'});
+ await touch.evaluate(()=>window.scrollTo(0,120));await touch.waitForFunction(p=>Number(document.querySelector('.rebirth-field .ascension-render')?.dataset.progress)>p+.05,initial);
+ await touch.screenshot({path:'artifacts/commercial/390-hero-scroll.png'});
+ await touch.evaluate(()=>window.scrollTo(0,0));await touch.waitForFunction(p=>Math.abs(Number(document.querySelector('.rebirth-field .ascension-render')?.dataset.progress)-p)<.02,initial);
+ await touch.emulateMedia({reducedMotion:'reduce'});await touch.waitForFunction(()=>!document.querySelector('.rebirth-field').classList.contains('webgl-ready'));assert.equal(await touch.locator('#rebirth-core').isVisible(),true);
+ await touch.emulateMedia({reducedMotion:'no-preference'});await touch.waitForFunction(()=>document.querySelector('.rebirth-field').classList.contains('webgl-ready'));
+ await touch.locator('#transformasi').scrollIntoViewIfNeeded();await touch.waitForFunction(()=>document.querySelectorAll('.ascension-render').length===0);assert.equal(await touch.locator('.story-stage').isVisible(),false);
  for(const [w,height] of [[320,720],[390,844],[390,680],[430,932]]){
   await touch.setViewportSize({width:w,height});await touch.locator('#transformasi').scrollIntoViewIfNeeded();
   const sample=await touch.evaluate(async()=>{const el=document.getElementById('transformasi'),start=scrollY+el.getBoundingClientRect().top,end=start+el.offsetHeight-innerHeight*.55,seen=new Set(),gaps=[];let last=performance.now();const sample=async y=>{window.scrollTo(0,y);await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);const now=performance.now();gaps.push(now-last);last=now;const active=document.querySelector('[data-transform][data-active=true]');if(active)seen.add(active.dataset.transform);};for(let y=start;y<=end;y+=64)await sample(y);for(let y=end;y>=start;y-=96)await sample(y);return {seen:[...seen],maxGap:Math.round(Math.max(...gaps)),height:el.offsetHeight,overlap:[...el.querySelectorAll('.story-beat')].some(row=>{const a=row.querySelector('.beat-copy').getBoundingClientRect(),b=row.querySelector('.story-visual').getBoundingClientRect();return a.bottom>b.top+1}),overflow:document.documentElement.scrollWidth>innerWidth+1};});
