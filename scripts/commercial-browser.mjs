@@ -13,7 +13,7 @@ try {
   assert.equal(await page.locator('[data-addon]').count(),10);
   assert.equal(await page.locator('.steps li').count(),7);
   assert.equal(await page.locator('.terms details').count(),12);
-  await page.locator("#rebirth-core").waitFor();
+  await page.locator("#rebirth-core").waitFor();await page.evaluate(()=>document.fonts.ready);
   assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
   assert.equal(await page.locator('style').count(),0);
   await page.waitForFunction(()=>document.querySelector(".hero-art").classList.contains("core-ready"));assert.ok(await page.locator("#rebirth-core").evaluate(c=>c.width>0&&c.height>0));
@@ -67,7 +67,7 @@ try {
   assert.equal(await page.locator('#edit-addons').isVisible(),true);
   await page.locator('#order-note').fill('catatan sementara');
   await page.locator('.design-preview[href="./desain/monograph.html"]').click();
-  await page.locator('.choose').click();
+  await page.locator('.choose').first().click();
   assert.equal(await page.locator('#order-plan').inputValue(),'Business / UMKM');
   assert.equal(await page.locator('#order-design').inputValue(),'monograph');
   assert.match(await page.locator('#order-output').inputValue(),/1[.]149[.]000/);
@@ -96,6 +96,9 @@ try {
  await scroll.goto(origin+'#alur');
  await scroll.waitForFunction(()=>document.querySelector('#site-nav [aria-current="location"]')?.hash==='#alur');
  assert.equal(await scroll.locator('#process-evidence').isVisible(),true);
+ await scroll.evaluate(()=>window.scrollTo(0,0));await scroll.waitForFunction(()=>document.querySelector('.hero-art').classList.contains('core-ready'));
+ await scroll.screenshot({path:'artifacts/commercial/hero-motion.png'});
+ for(const i of [0,1,2,1,0]){await scroll.evaluate(i=>{const h=document.querySelector('.mast').getBoundingClientRect().height,line=h+(innerHeight-h)*.42,el=document.querySelectorAll('[data-transform]')[i];window.scrollTo(0,scrollY+el.getBoundingClientRect().top-line+10)},i);await scroll.waitForFunction(i=>document.querySelectorAll('[data-transform]')[i].dataset.active==='true',i);await scroll.screenshot({path:'artifacts/commercial/transform-'+i+'.png'});}
  const visitStep=async index=>{
    await scroll.evaluate(i=>{const h=document.querySelector('.mast').getBoundingClientRect().height,line=h+(innerHeight-h)*.42,step=document.querySelectorAll('#alur .steps li')[i];window.scrollTo(0,scrollY+step.getBoundingClientRect().top-line+10)},index);
    await scroll.waitForFunction(i=>document.querySelectorAll('#alur .steps li')[i].dataset.active==='true',index);
@@ -125,24 +128,22 @@ try {
   await p.goto(origin+'#desain');assert.equal(await p.locator('.design-preview').count(),7);
   for(const slug of designs){
    const tile=p.locator('.design-preview[href="./desain/'+slug+'.html"]');
-   await tile.scrollIntoViewIfNeeded();await tile.locator('img').evaluate(img=>img.decode());
-   assert.ok(await tile.locator('img').evaluate(img=>img.naturalWidth===959));
+   await tile.scrollIntoViewIfNeeded();assert.equal(await tile.locator('.live-thumb').count(),1);
    const link=await tile.getAttribute('href');
    const response=await p.goto(new URL(link,origin).href);assert.equal(response.status(),200);
-   assert.equal(await p.locator('main figure img').count(),1);
-   await p.locator('main figure img').evaluate(img=>img.decode());
-   assert.ok(await p.locator('main figure img').evaluate(img=>img.naturalWidth===959&&img.naturalHeight===600));
-   assert.equal(await p.locator('svg, iframe, script').count(),0);
-   assert.equal(await p.locator('.specimen').count(),1);
+   await p.evaluate(()=>document.fonts.ready);assert.equal(await p.locator('.specimen').count(),1);
+   if(slug==='monograph'){await p.locator('[data-view="essay"]').click();assert.equal(await p.locator('.mono-demo').getAttribute('data-mode'),'essay');}
+   if(slug==='cartography'){await p.locator('[data-place="2"]').click();assert.equal(await p.locator('#place-name').innerText(),'Perbukitan');}
    if(slug==='film-sequence'){await p.locator('#scene-b').check();assert.equal(await p.locator('.scene-b').isVisible(),true);assert.equal(await p.locator('.scene-a').isVisible(),false);await p.locator('#scene-c').check();assert.equal(await p.locator('.scene-c').isVisible(),true);}
-   else {const detail=p.locator('.specimen details').last();const before=await detail.getAttribute('open');await detail.locator('summary').click();assert.notEqual(await detail.getAttribute('open'),before);}
-
+   if(slug==='blueprint'){await p.locator('[data-layer="b"]').uncheck();assert.equal(await p.locator('.layer-b').isVisible(),false);assert.equal(await p.locator('#layer-status').innerText(),'2 lapisan aktif');}
+   if(slug==='public-index'){await p.locator('[data-filter="design"]').click();assert.equal(await p.locator('.work-list li:visible').count(),2);await p.locator('#index-search').fill('poster');assert.equal(await p.locator('.work-list li:visible').count(),1);}
+   if(slug==='object-gallery'){await p.locator('#object-material').selectOption('metal');assert.equal(await p.locator('#object-stage').getAttribute('data-material'),'metal');await p.locator('#object-angle').fill('30');assert.equal(await p.locator('#angle-value').innerText(),'30°');}
+   if(slug==='material-journal'){await p.locator('button[data-tone="sage"]').click();await p.locator('#texture-select').selectOption('grid');assert.equal(await p.locator('#matter-stage').getAttribute('data-tone'),'sage');assert.equal(await p.locator('#matter-stage').getAttribute('data-texture'),'grid');}
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'preview overflow '+slug+' '+width);
-   assert.equal(await p.locator('main figure img').getAttribute('src'),'./assets/'+slug+'.webp');
    await p.screenshot({path:'artifacts/commercial/preview-'+slug+'-'+width+'.png',fullPage:true});
    await p.locator('.preview-top a[href="../#desain"]').click();await p.locator('#desain').waitFor();
    await p.goto(new URL(link,origin).href);
-   await p.locator('.choose').click();await p.locator('#order-design').waitFor();assert.equal(await p.locator('#order-design').inputValue(),slug);
+   await p.locator('.choose').first().click();await p.locator('#order-design').waitFor();assert.equal(await p.locator('#order-design').inputValue(),slug);
    assert.equal(await p.locator('#pesan').count(),1);
    await p.goto(origin+'#desain');await p.locator('#desain').waitFor();
   }
@@ -154,12 +155,12 @@ try {
  for(const [width,height] of [[320,720],[390,844],[640,900],[768,1024],[1024,768],[1440,900],[844,390]]){
   await proof.setViewportSize({width,height});
   await proof.evaluate(()=>window.scrollTo(0,0));
-  await proof.locator('.design-image').evaluateAll(async imgs=>{for(const img of imgs){img.loading='eager';await img.decode()}});
+  await proof.evaluate(()=>document.fonts.ready);
   await proof.screenshot({path:`artifacts/commercial/full-${width}.png`,fullPage:true});
  }
  for(const width of [320,390]){
   await proof.setViewportSize({width,height:844});
-  for(const section of ['hero','desain','personal','business','alur','ketentuan','kontak'])await proof.locator('#'+section).screenshot({path:`artifacts/commercial/atelier-${width}-${section}.png`});
+  for(const section of ['hero','transformasi','desain','personal','business','alur','ketentuan','kontak'])await proof.locator('#'+section).screenshot({path:`artifacts/commercial/atelier-${width}-${section}.png`});
  }
  for(const [name,css] of [['text-200','html{font-size:200%}'],['spacing','*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}']]){
   await proof.setViewportSize({width:390,height:844});

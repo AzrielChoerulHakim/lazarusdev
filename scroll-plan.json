@@ -8,7 +8,7 @@
       "navigate-longform",
       "scan-chapters"
     ],
-    "constraints": "Native scrolling, no SVG, no new libraries or assets, no mobile overlap; prices, SOP, contacts and legal clauses remain accessible.",
+    "constraints": "Native scrolling, one scheduler, no inline SVG or runtime dependencies; original brand vector and locally hosted OFL font; reduced motion, no mobile overlap, all commercial content accessible.",
     "baseline": "semantic-document"
   },
   "evidence": [
@@ -39,8 +39,8 @@
       "systemId": "sticky-evidence-exchange",
       "why": "Seven real service stages each have a distinct input or output; the reader benefits from a compact persistent summary of the stage being read.",
       "readerBenefit": "Understand which material, payment or deliverable is relevant without losing the full ordered SOP.",
-      "implementation": "Desktop sticky typographic evidence panel; same event-coalesced reading position selects the real SOP step on desktop and mobile. Mobile only marks the inline active step; all text stays visible.",
-      "stateSource": "The ordered #alur .steps li elements and the viewport reading line; concise evidence labels sourced from each step.",
+      "implementation": "Desktop sticky typographic evidence panel; same event-coalesced reading position selects the real SOP step on desktop and mobile. Mobile only marks the inline active step; all text stays visible. The transformation introduction reuses the same viewport reading line and sticky exchange to explain three actual studio steps, with procedural illustration rather than client screenshots.",
+      "stateSource": "The ordered #alur .steps li elements and the viewport reading line; concise evidence labels sourced from each step. Three semantic #transformasi steps drive a separate canvas state.",
       "sourceBasis": "docs-reviewed",
       "sourceDescription": "Design OS 39c41d6528bfdf2005e3a29d2d37e8d0a71a493a Scroll Director registry and implementation recipes",
       "evidenceIds": [
@@ -54,7 +54,7 @@
       "fallback": {
         "noJs": "Complete ordered SOP in normal flow; the supplemental sticky summary is hidden.",
         "reducedMotion": "Complete static SOP; active marker has no visual highlight and no sticky panel.",
-        "mobile": "Complete inline numbered list with a discrete active step, without persistent panel or overlay."
+        "mobile": "Complete inline numbered list with a discrete active step, without persistent panel or overlay. Transformation illustration remains in-flow on mobile."
       }
     },
     {

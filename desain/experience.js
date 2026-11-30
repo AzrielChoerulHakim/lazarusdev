@@ -1,0 +1,10 @@
+(()=>{'use strict';const $=s=>document.querySelector(s),all=s=>[...document.querySelectorAll(s)];function press(button,group){all(group).forEach(b=>b.setAttribute('aria-pressed',String(b===button)))}
+all('[data-view]').forEach(b=>b.addEventListener('click',()=>{press(b,'[data-view]');$('.mono-demo').dataset.mode=b.dataset.view}));
+const places=[['Pesisir','Catatan tentang garis pantai, cahaya pagi, dan ruang terbuka.'],['Kota','Studi jalan, fasad bangunan, dan pertemuan berbagai aktivitas.'],['Perbukitan','Arsip lanskap, perubahan elevasi, dan jarak pandang.']];
+all('[data-place]').forEach(b=>b.addEventListener('click',()=>{press(b,'[data-place]');const i=Number(b.dataset.place);$('#place-index').textContent='0'+(i+1)+' / 03';$('#place-name').textContent=places[i][0];$('#place-note').textContent=places[i][1]}));
+all('[data-layer]').forEach(b=>b.addEventListener('change',()=>{$('.layer-'+b.dataset.layer).hidden=!b.checked;$('#layer-status').textContent=all('[data-layer]:checked').length+' lapisan aktif'}));
+let filter='all';function filterIndex(){const search=$('#index-search').value.toLowerCase().trim();let n=0;all('.work-list li').forEach(el=>{const show=(filter==='all'||el.dataset.cat===filter)&&el.textContent.toLowerCase().includes(search);el.hidden=!show;if(show)n++});$('#index-count').textContent=n+' karya'}
+all('[data-filter]').forEach(b=>b.addEventListener('click',()=>{filter=b.dataset.filter;press(b,'[data-filter]');filterIndex()}));$('#index-search')?.addEventListener('input',filterIndex);
+$('#object-angle')?.addEventListener('input',e=>{$('#object-stage').style.setProperty('--angle',e.target.value+'deg');$('#angle-value').value=e.target.value+'°'});$('#object-material')?.addEventListener('change',e=>$('#object-stage').dataset.material=e.target.value);
+all('button[data-tone]').forEach(b=>b.addEventListener('click',()=>{press(b,'button[data-tone]');$('#matter-stage').dataset.tone=b.dataset.tone}));$('#texture-select')?.addEventListener('change',e=>$('#matter-stage').dataset.texture=e.target.value);$('#light-range')?.addEventListener('input',e=>$('#matter-stage').style.setProperty('--light',e.target.value+'%'));
+})();

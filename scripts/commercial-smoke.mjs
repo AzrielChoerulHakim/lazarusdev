@@ -20,10 +20,11 @@ assert.ok(html.includes('id="process-evidence" hidden'),'static baseline');
 assert.ok(html.includes('aria-current'));
 assert.equal((html.match(/class="design-preview"/g)||[]).length,7);
 for(const m of html.matchAll(/href="\.\/(desain\/[^"]+\.html)"/g))assert.ok(existsSync(m[1]),m[1]);
-const pictures=[...html.matchAll(/class="design-image" src="\.\/(desain\/assets\/[^"]+\.webp)"/g)];
-assert.equal(pictures.length,7);
-for(const m of pictures){const bytes=readFileSync(m[1]);assert.equal(bytes.toString('ascii',0,4),'RIFF');assert.equal(bytes.toString('ascii',8,12),'WEBP');assert.ok(bytes.length<125000);}
-for(const m of html.matchAll(/href="\.\/(desain\/[^"]+\.html)"/g)){const preview=readFileSync(m[1],'utf8');assert.ok(!/<svg\b|<script\b|<iframe\b/i.test(preview));assert.ok(preview.includes('class="specimen"'));assert.ok(/<details\b|type="radio"/.test(preview),'native interactive specimen');assert.ok(preview.includes('href="../#desain"'));}
+assert.equal((html.match(/class="design-frame live-thumb"/g)||[]).length,7,'seven real layout previews');
+assert.ok(!html.includes('class="design-image"'),'no physical mockup gallery');
+assert.ok(existsSync('assets/fonts/Manrope.ttf'));assert.ok(existsSync('assets/fonts/OFL-Manrope.txt'));assert.ok(existsSync('assets/brand/threshold.svg'));
+new vm.Script(readFileSync('desain/experience.js','utf8'));
+for(const m of html.matchAll(/href="\.\/(desain\/[^"]+\.html)"/g)){const preview=readFileSync(m[1],'utf8');assert.ok(!/<iframe\b/i.test(preview));assert.ok(preview.includes('class="specimen"'));assert.ok(preview.includes('src="./experience.js"'));assert.ok(preview.includes('href="../#desain"'));assert.ok(!preview.includes('./assets/'));}
 assert.ok(!html.includes('class="mini mini-'));
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n');
 assert.ok(gzipSync(scripts).length<15000,'JS budget');
@@ -32,5 +33,5 @@ assert.equal((html.match(/id="order-plan"/g)||[]).length,1);
 assert.ok(!/animation\s*:[^;}]*infinite/i.test(html+readFileSync('studio.css','utf8')),'no permanent animation');
 assert.ok(!/<style\b/.test(html),'no inherited inline stylesheet');
 assert.equal((html.match(/rel="stylesheet"/g)||[]).length,1,'one independent stylesheet');
-assert.ok(html.includes('href="./studio.css"'));assert.equal((html.match(/id="rebirth-core"/g)||[]).length,1);
+assert.ok(html.includes('href="./studio.css"'));assert.equal((html.match(/id="transform-core"/g)||[]).length,1);assert.equal((html.match(/class="rate-row"/g)||[]).length,12);assert.equal((html.match(/id="rebirth-core"/g)||[]).length,1);
 console.log('Commercial catalogue static content and script syntax checks passed');
