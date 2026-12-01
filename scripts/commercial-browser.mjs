@@ -69,7 +69,7 @@ try {
   assert.equal(await page.locator('#order-plan').inputValue(),'Business / UMKM');
   assert.equal(await page.locator('#order-design').inputValue(),'foreshore');
   assert.match(await page.locator('#order-output').inputValue(),/1[.]149[.]000/);
-  assert.equal(await page.locator('#order-note').inputValue(),'');
+  assert.equal(await page.locator('#order-note').inputValue(),'catatan sementara','draft survives design navigation');assert.match(await page.locator('#order-output').inputValue(),/catatan sementara/);
   assert.ok(await page.evaluate(()=>!new URL(location.href).searchParams.has('design')));
   await page.locator('#kontak').scrollIntoViewIfNeeded();
   await page.screenshot({path:'artifacts/commercial/'+width+'-contact.png'});if(width===390||width===1440){await page.locator('#configuration-visual').screenshot({path:'artifacts/commercial/'+width+'-config.png'});}
@@ -137,12 +137,12 @@ try {
  await touch.evaluate(()=>window.scrollTo(0,0));await touch.waitForFunction(()=>document.querySelector('.rebirth-field').classList.contains('webgl-ready'),{},{timeout:20000});
  const heroPose=()=>touch.locator('.rebirth-field .ascension-render').getAttribute('data-progress');
  const initial=Number(await heroPose());await touch.screenshot({path:'artifacts/commercial/390-hero-webgl.png'});
- await touch.evaluate(()=>window.scrollTo(0,120));await touch.waitForFunction(p=>Number(document.querySelector('.rebirth-field .ascension-render')?.dataset.progress)>p+.05,initial);
+ await touch.evaluate(()=>window.scrollTo({top:120,behavior:'instant'}));await touch.waitForFunction(p=>Number(document.querySelector('.rebirth-field .ascension-render')?.dataset.progress)>p+.05,initial);
  await touch.screenshot({path:'artifacts/commercial/390-hero-scroll.png'});
- await touch.evaluate(()=>window.scrollTo(0,0));await touch.waitForFunction(p=>Math.abs(Number(document.querySelector('.rebirth-field .ascension-render')?.dataset.progress)-p)<.02,initial);
+ await touch.evaluate(()=>window.scrollTo({top:0,behavior:'instant'}));await touch.waitForFunction(p=>Math.abs(Number(document.querySelector('.rebirth-field .ascension-render')?.dataset.progress)-p)<.02,initial);
  await touch.emulateMedia({reducedMotion:'reduce'});await touch.waitForFunction(()=>!document.querySelector('.rebirth-field').classList.contains('webgl-ready'));assert.equal(await touch.locator('#rebirth-core').isVisible(),true);
  await touch.emulateMedia({reducedMotion:'no-preference'});await touch.waitForFunction(()=>document.querySelector('.rebirth-field').classList.contains('webgl-ready'));
- await touch.locator('#transformasi').scrollIntoViewIfNeeded();await touch.waitForFunction(()=>document.querySelectorAll('.ascension-render').length===0);assert.equal(await touch.locator('.story-stage').isVisible(),false);
+ await touch.locator('#transformasi').evaluate(el=>el.scrollIntoView({block:'start',behavior:'instant'}));await touch.waitForFunction(()=>document.querySelector('.rebirth-field').getBoundingClientRect().bottom<=1&&document.querySelectorAll('.ascension-render').length===0);assert.equal(await touch.locator('.story-stage').isVisible(),false);console.log('MOBILE HERO EXIT PASS');
  for(const [w,height] of [[320,720],[390,844],[390,680],[430,932]]){
   await touch.setViewportSize({width:w,height});await touch.locator('#transformasi').scrollIntoViewIfNeeded();
   const sample=await touch.evaluate(async()=>{const el=document.getElementById('transformasi'),start=scrollY+el.getBoundingClientRect().top,end=start+el.offsetHeight-innerHeight*.55,seen=new Set(),gaps=[];let last=performance.now();const sample=async y=>{window.scrollTo(0,y);await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);const now=performance.now();gaps.push(now-last);last=now;const active=document.querySelector('[data-transform][data-active=true]');if(active)seen.add(active.dataset.transform);};for(let y=start;y<=end;y+=64)await sample(y);for(let y=end;y>=start;y-=96)await sample(y);return {seen:[...seen],maxGap:Math.round(Math.max(...gaps)),height:el.offsetHeight,overlap:[...el.querySelectorAll('.story-beat')].some(row=>{const a=row.querySelector('.beat-copy').getBoundingClientRect(),b=row.querySelector('.story-visual').getBoundingClientRect();return a.bottom>b.top+1}),overflow:document.documentElement.scrollWidth>innerWidth+1};});

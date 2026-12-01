@@ -47,3 +47,5 @@ assert.ok(!html.includes("document.readyState==='complete'"),'renderer must not 
 assert.ok(!html.includes('threshold-relay')&&!continuityCss.includes('threshold-relay'),'retired story exit mark');assert.ok(!html.includes('Struktur yang sama. Karakter yang berbeda.'));assert.ok(html.includes('innerHeight*.88')&&continuityCss.includes('[data-engine=pending] #rebirth-core{visibility:hidden}'));
 
 for(const id of ['personal','business','addons','alur','ketentuan','kontak','pesan','design-finder'])assert.ok(!html.includes('id="'+id+'"'),'service content leaked '+id);for(const id of ['hero','transformasi','desain','closing'])assert.ok(!service.includes('id="'+id+'"'),'visual content leaked '+id);assert.equal((service.match(/<template id="sample-/g)||[]).length,7);assert.ok(!service.includes('three.min.js'));assert.ok(html.includes('./layanan.html#pesan'));assert.ok(service.includes('href="./#desain"'));
+
+assert.ok(service.includes('note:note.value.slice(0,2000)'),'draft survives cross-route selection');assert.ok(html.includes('ar=canvas.parentElement.getBoundingClientRect()'),'measure artwork instead of caption');
