@@ -39,7 +39,7 @@
       "systemId": "sticky-evidence-exchange",
       "why": "Seven real service stages each have a distinct input or output; the reader benefits from a compact persistent summary of the stage being read.",
       "readerBenefit": "Understand which material, payment or deliverable is relevant without losing the full ordered SOP.",
-      "implementation": "Desktop sticky evidence panel for real SOP; native scroll synchronizes the selected stage. The rebuilt transformation sequence has three semantic chapters and a bounded desktop WebGL stage, moving layout components from input to assembled example. Mobile and reduced motion use compact in-flow editorial compositions; no mobile sticky or mobile narrative GPU initialization. Scroll progress affects only local transforms. No forced scroll distance.",
+      "implementation": "Desktop sticky evidence panel for real SOP; native scroll synchronizes the selected stage. The rebuilt transformation sequence has three semantic chapters and a bounded desktop WebGL stage, moving layout components from input to assembled example. Mobile and reduced motion use compact in-flow editorial compositions; no mobile sticky or mobile narrative GPU initialization. Scroll progress affects only local transforms. No forced scroll distance. Mobile uses three compact Canvas 2D windows into one deterministic material timeline (Threshold to source documents, documents to components, components to finished layout); only visible canvases redraw on the existing scheduler.",
       "stateSource": "The ordered #alur .steps li elements and the viewport reading line; concise evidence labels sourced from each step. Three semantic #transformasi steps drive a separate canvas state.",
       "sourceBasis": "docs-reviewed",
       "sourceDescription": "Design OS 39c41d6528bfdf2005e3a29d2d37e8d0a71a493a Scroll Director registry and implementation recipes",
@@ -54,7 +54,7 @@
       "fallback": {
         "noJs": "Complete ordered SOP and all three story illustrations in normal flow.",
         "reducedMotion": "Static inline chapter illustrations and complete SOP; no sticky stage or scroll-linked transform.",
-        "mobile": "Three compact in-flow compositions, no pinned artwork or WebGL narrative dependency; visible text and art without JS. Hero alone may load the original WebGL sculpture when visible; falls back to Canvas. Direct links to the story do not load Three.js."
+        "mobile": "Three compact in-flow compositions, no pinned artwork or WebGL narrative dependency; visible text and art without JS. Hero alone may load the original WebGL sculpture when visible; falls back to Canvas. Direct links to the story do not load Three.js. Static HTML illustrations stay visible until each canvas is painted; reduced motion and no-JS retain the static compositions. No added sticky stage or scroll distance."
       }
     },
     {

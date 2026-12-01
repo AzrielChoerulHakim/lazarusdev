@@ -143,3 +143,21 @@
 .studio-workbench{border-top-color:#bcb0f638}
 @media(max-width:640px){.design-gallery{background:linear-gradient(180deg,#26203e 0,#eeecf5 35px,var(--paper) 120px)}.exhibition-index{gap:8px}.exhibition-material{width:20px;height:20px;flex-basis:20px}.exhibition-index .exhibit-character{padding-left:8px}.closing-grid{padding-top:20px}}
 @media(prefers-reduced-motion:reduce){.exhibition-index span,.exhibition-material,.configuration-visual,.closing-art{transition:none!important}}
+
+/* CONTINUITY / Mobile-native material choreography. Static HTML compositions
+   remain the readable baseline; only painted canvases replace decorative art. */
+.mobile-material{display:none}
+@media(max-width:640px) and (prefers-reduced-motion:no-preference){
+ .story-visual .mobile-material{display:block;position:absolute;inset:0;width:100%;height:100%;opacity:0;pointer-events:none}
+ .story-visual.material-painted .mobile-material{opacity:1}
+ .story-visual.material-painted>:not(.mobile-material){visibility:hidden}
+ .story-visual{background:radial-gradient(ellipse at 50% 45%,#6b589c45,transparent 75%);border-bottom:1px solid #bcb0f62e}
+ .story-beat[data-active=true]{border-top-color:#c8f6e18a}
+ .story-exit .threshold-relay{width:76px;height:54px}
+ .story-exit .threshold-relay i{transform:translateY(calc((var(--join) - 1)*28px)) rotate(calc(-22deg - (1 - var(--join))*28deg))}
+ .story-exit .threshold-relay i+i{transform:translateY(calc((1 - var(--join))*28px)) rotate(calc(158deg + (1 - var(--join))*28deg))}
+ .exhibition-material{width:32px;height:32px;flex-basis:32px}
+ .configuration-visual{border-top-width:3px}
+ .closing-field{aspect-ratio:1.5}
+}
+@media(prefers-reduced-motion:reduce){.mobile-material{display:none!important}.story-visual.material-painted>:not(.mobile-material){visibility:visible}}
