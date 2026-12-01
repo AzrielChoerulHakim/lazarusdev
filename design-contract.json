@@ -4,13 +4,13 @@
     "name": "Lazarus Dev atelier enhancement",
     "audience": "Indonesian personal portfolio and small business buyers",
     "primaryTask": "Choose a visual direction and prepare a correctly priced inquiry",
-    "thesis": "A surrealist atelier exhibits seven genuine concept illustrations before the service ledger because visual taste is the studio product."
+    "thesis": "Threshold's material transformation leads into seven independent interactive design studies and the service ledger."
   },
   "facts": [
     {
       "id": "F1",
-      "claim": "Seven illustrated design directions and existing forest artwork",
-      "source": "index.html and desain/assets at bc3e073",
+      "claim": "Seven interactive Atlas design studies",
+      "source": "index.html and desain/atlas.js at 47844e24f1aeea9e3847816554629551105528bc",
       "status": "verified"
     },
     {
@@ -40,7 +40,7 @@
         "order"
       ],
       "readingGrammar": "Large editorial invitation, image-led exhibition, quiet aligned pricing",
-      "media": "Existing forest framed as a gateway; seven existing concept illustrations",
+      "media": "Procedural Threshold and seven interactive demonstrations",
       "interaction": "Native gallery links and existing process exchange",
       "tradeoff": "Longer gallery before detailed prices; direct price anchors remain",
       "evidenceIds": [
@@ -169,13 +169,13 @@
     "reason": "Balances studio visual authorship with immediately accessible prices and an existing working order state."
   },
   "signature": {
-    "description": "Forest gateway invitation followed by an asymmetric exhibition of the actual seven design concepts",
+    "description": "Threshold material choreography followed by seven interactive Atlas demonstrations",
     "evidenceIds": [
       "F1",
       "F3"
     ],
     "benefit": "Visitors see what they can commission before comparing service details",
-    "fallback": "Ordinary image links and complete price tables without scripts"
+    "fallback": "Static Threshold composition, native demo links and complete price tables without scripts"
   },
   "decisions": [
     {
@@ -217,7 +217,7 @@
   ],
   "comparison": {
     "projects": [],
-    "note": "Compared with current commercial root and retained forest documentation; atelier changes reading order and media scale. No external client site comparison or independent review claimed."
+    "note": "Earlier concepts are historical alternatives; Forest and retired demo files are archived in Git history."
   },
   "typography": {
     "spec": "TYPE_SPEC.md",

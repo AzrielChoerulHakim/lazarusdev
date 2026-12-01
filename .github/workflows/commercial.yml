@@ -11,10 +11,11 @@ on:
       - 'assets/fonts/**'
       - 'desain/**'
       - 'vite.config.js'
+      - 'package.json'
+      - 'scripts/build-static.mjs'
+      - 'sitemap.xml'
       - 'scroll-plan.json'
       - 'scripts/commercial-*.mjs'
-      - 'storybook/assets/entrance/**'
-      - 'storybook/assets/characters/paperkeeper.front.webp'
       - '.github/workflows/commercial.yml'
   workflow_dispatch:
 permissions:
@@ -34,6 +35,8 @@ jobs:
           git -C /tmp/lazarus-design-os checkout --quiet 39c41d6528bfdf2005e3a29d2d37e8d0a71a493a
           node /tmp/lazarus-design-os/scripts/scroll-director.mjs check "$GITHUB_WORKSPACE/scroll-plan.json" --stage decision
       - run: node scripts/commercial-smoke.mjs
+      - name: Verify production-only static build
+        run: node scripts/build-static.mjs
       - name: Install isolated browser QA dependencies
         run: |
           mkdir -p /tmp/lazarus-qa
@@ -57,7 +60,7 @@ jobs:
           import sharp from 'sharp';
           import {existsSync,writeFileSync} from 'node:fs';
           const dir='artifacts/commercial/';
-          const names=['1440-hero.png','390-hero.png','390-desain.png','1440-pricing.png','transform-0.png','transform-1.png','transform-2.png','preview-film-sequence-1440.png','preview-cartography-390.png','preview-public-index-1440.png','390-contact.png','hero-motion.png','exhibition-motion.png','390-config.png','1440-config.png','preview-monograph-1440.png','preview-blueprint-1440.png','preview-object-gallery-1440.png','preview-material-journal-390.png','390-story-0.png','390-story-1.png','390-story-2.png','390-story-full.png','390-material-end-0.png','390-material-end-1.png','390-material-end-2.png','390-hero-webgl.png','390-hero-scroll.png','signature-exhibition.png','390-signature.png','lab-desktop.png','390-lab.png','preview-foreshore-1440.png','preview-halfmile-390.png','preview-ninth-meridian-1440.png','preview-cullet-1440.png','preview-mode-390.png','preview-pencil-sketch-1440.png','preview-orbit-timeline-390.png','closing-desktop.png','material-desktop.png','material-jade.png','390-material.png','390-prism.png'];
+          const names=['1440-hero.png','390-hero.png','390-desain.png','1440-pricing.png','transform-0.png','transform-1.png','transform-2.png','390-contact.png','hero-motion.png','exhibition-motion.png','390-config.png','1440-config.png','390-story-0.png','390-story-1.png','390-story-2.png','390-story-full.png','390-material-end-0.png','390-material-end-1.png','390-material-end-2.png','390-hero-webgl.png','390-hero-scroll.png','signature-exhibition.png','390-signature.png','lab-desktop.png','390-lab.png','preview-foreshore-1440.png','preview-halfmile-390.png','preview-ninth-meridian-1440.png','preview-cullet-1440.png','preview-mode-390.png','preview-pencil-sketch-1440.png','preview-orbit-timeline-390.png','closing-desktop.png','material-desktop.png','material-jade.png','390-material.png','390-prism.png'];
           for(const width of [320,390]){for(const slug of ['foreshore','halfmile','ninth-meridian','cullet','mode','pencil-sketch','orbit-timeline']){const n='preview-'+slug+'-'+width+'.png';if(!names.includes(n))names.push(n)}for(const section of ['hero','transformasi','desain','personal','business','alur','ketentuan','kontak','closing'])names.push('atelier-'+width+'-'+section+'.png')}
           for(const name of names){
             if(!existsSync(dir+name))continue;
