@@ -10,6 +10,7 @@ on:
       - 'assets/vendor/**'
       - 'assets/ascension.js'
       - 'assets/fonts/**'
+      - 'playground/**'
       - 'desain/**'
       - 'vite.config.js'
       - 'package.json'
@@ -44,6 +45,7 @@ jobs:
           npm install --prefix /tmp/lazarus-qa --no-audit --no-fund playwright@1.56.1 sharp@0.34.3
           ln -s /tmp/lazarus-qa/node_modules "$GITHUB_WORKSPACE/node_modules"
       - name: Serve actual GitHub Pages source
+        id: serve
         run: |
           mkdir -p /tmp/lazarus-commercial
           ln -s "$GITHUB_WORKSPACE" /tmp/lazarus-commercial/lazarusdev
@@ -55,7 +57,9 @@ jobs:
           exit 1
       - name: Cold-start hero before window load (no scroll)
         run: node scripts/commercial-hero-startup.mjs
-      - run: node scripts/commercial-browser.mjs
+      - name: Full responsive and cross-route regression
+        if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
+        run: node scripts/commercial-browser.mjs
       - name: Produce inspectable rendered proof
         if: always() && hashFiles('node_modules/sharp/package.json') != ''
         run: |
