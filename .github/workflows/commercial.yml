@@ -57,7 +57,7 @@ jobs:
         run: node scripts/commercial-hero-startup.mjs
       - run: node scripts/commercial-browser.mjs
       - name: Produce inspectable rendered proof
-        if: always()
+        if: always() && hashFiles('node_modules/sharp/package.json') != ''
         run: |
           node --input-type=module <<'NODE'
           import sharp from 'sharp';
