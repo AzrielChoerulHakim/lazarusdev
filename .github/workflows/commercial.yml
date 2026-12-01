@@ -52,6 +52,8 @@ jobs:
             sleep 1
           done
           exit 1
+      - name: Cold-start hero before window load (no scroll)
+        run: node scripts/commercial-hero-startup.mjs
       - run: node scripts/commercial-browser.mjs
       - name: Produce inspectable rendered proof
         if: always()

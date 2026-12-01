@@ -41,3 +41,5 @@ assert.equal((html.match(/class="mobile-material" data-mobile-material=/g)||[]).
 
 for(const slug of ["monograph","cartography","film-sequence","blueprint","public-index","object-gallery","material-journal"])assert.ok(!existsSync('desain/'+slug+'.html'),'retired demo '+slug);
 for(const path of ['desain/assets','desain/experience.js','desain/studies.js','desain/styles.css','vite.storybook.config.js'])assert.ok(!existsSync(path),'retired asset '+path);
+
+assert.ok(!html.includes("document.readyState==='complete'"),'renderer must not wait for window load');assert.ok(html.includes('heroNear')&&html.includes('if(!initialTarget&&motion.matches)loadRenderer()'),'cold start prewarms hero');
