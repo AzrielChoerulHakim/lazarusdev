@@ -30,7 +30,7 @@
 @media(prefers-reduced-motion:no-preference){.type-line>span{animation:ascend .75s cubic-bezier(.18,.75,.25,1) both}.type-line:nth-child(2)>span{animation-delay:.11s}@keyframes ascend{from{transform:translateY(105%);opacity:.25}to{transform:none;opacity:1}}.hero-actions .btn,.nav-contact{transform:translate(var(--mag-x,0),var(--mag-y,0));transition:transform .18s ease,background .18s ease}.btn:active{scale:.98}.design-preview:active .design-frame{transform:scale(.99)}}
 @media(max-width:640px){.exhibition-index{gap:6px 12px}.exhibition-index strong{font-size:.88rem}.exhibition-buttons button{width:44px;height:44px}.design-frame{border-radius:12px}.configuration-visual{gap:12px}.configuration-stage{aspect-ratio:1.55}}.order-form .configuration-visual{color:#f7f7fb;margin:7px 0 12px}.order-form .configuration-stage{aspect-ratio:1.85}.order-form .configuration-readout strong{color:#f7f7fb}.order-form .configuration-readout>div:last-child strong{color:var(--mint)}.order-form .configuration-head{font-size:.84rem}.order-form .configuration-stage .live-thumb{aspect-ratio:1.85}
 @media(max-width:640px){.configuration-stage{min-height:0}}
-.exhibition-controls{--exhibition-tone:#5545ad}.design-gallery:has([data-exhibit=monograph]) .exhibition-controls{--exhibition-tone:#80684c}.design-gallery:has([data-exhibit=cartography]) .exhibition-controls{--exhibition-tone:#436a53}.design-gallery:has([data-exhibit=film-sequence]) .exhibition-controls{--exhibition-tone:#884c50}.design-gallery:has([data-exhibit=blueprint]) .exhibition-controls{--exhibition-tone:#235987}.design-gallery:has([data-exhibit=public-index]) .exhibition-controls{--exhibition-tone:#785d00}.design-gallery:has([data-exhibit=object-gallery]) .exhibition-controls{--exhibition-tone:#766044}.design-gallery:has([data-exhibit=material-journal]) .exhibition-controls{--exhibition-tone:#87543a}.exhibition-index span{color:var(--exhibition-tone);transition:color .25s ease}.exhibition-index .exhibit-character{font-size:.74rem;font-weight:550;color:var(--muted);padding-left:12px;border-left:1px solid var(--line)}
+.exhibition-controls{--exhibition-tone:#5545ad}.exhibition-index span{color:var(--exhibition-tone);transition:color .25s ease}.exhibition-index .exhibit-character{font-size:.74rem;font-weight:550;color:var(--muted);padding-left:12px;border-left:1px solid var(--line)}
 
 
 
@@ -38,7 +38,7 @@
 .immersion-world{position:relative;isolation:isolate;background:#151329;color:#f9f8ff;overflow:clip}
 .immersion-world::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse 55% 28% at 78% 15%,#4d406e85,transparent 75%),radial-gradient(ellipse 62% 40% at 27% 63%,#3d345b82,transparent 78%),linear-gradient(160deg,#211d36 0%,#151329 43%,#211a37 79%,#26203e 100%)}
 .design-gallery{--gallery-tint:#f4f1f8;background:linear-gradient(180deg,#26203e 0,var(--gallery-tint) 65px,var(--paper) 350px);padding-top:clamp(88px,9vw,132px)}
-.design-gallery:has([data-exhibit=monograph]){--gallery-tint:#f1ebdf}.design-gallery:has([data-exhibit=cartography]){--gallery-tint:#e9eee0}.design-gallery:has([data-exhibit=film-sequence]){--gallery-tint:#f1e8ed}.design-gallery:has([data-exhibit=blueprint]){--gallery-tint:#e3ebf6}.design-gallery:has([data-exhibit=public-index]){--gallery-tint:#f6efd4}.design-gallery:has([data-exhibit=object-gallery]){--gallery-tint:#eeebe4}.design-gallery:has([data-exhibit=material-journal]){--gallery-tint:#f2e7d9}
+
 
 
 @media(max-width:640px){.design-gallery{padding-top:75px;background:linear-gradient(180deg,#26203e 0,var(--gallery-tint) 45px,var(--paper) 280px)}}
@@ -99,3 +99,47 @@
 /* Narrow-screen numerical clarity and predictable keyboard focus. */
 @media(max-width:380px){.configuration-readout{grid-template-columns:minmax(0,1fr)}.configuration-readout>div{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:8px;align-items:start}.configuration-readout strong{overflow-wrap:anywhere;font-size:.88rem}.configuration-readout span{line-height:1.45}.configuration-head{flex-wrap:wrap;gap:6px}.hero-rates strong{font-variant-numeric:tabular-nums}}
 .configuration-readout strong,.rate-head .price,.order-amount{font-variant-numeric:tabular-nums}
+
+/* CONTINUUM / a single authored material vocabulary. The specimen retains its
+   own visual language; these pigments belong only to the studio's outer frame. */
+:root{--specimen-light:#c8f6e1;--specimen-mid:#568c91;--specimen-dark:#24554f;--specimen-paper:#f1f3f8;--specimen-ink:#5545ad;--continuum-rule:#bcb0f6}
+:where([data-material-direction=foreshore],[data-exhibit=foreshore]){--specimen-light:#b7e9df;--specimen-mid:#467f88;--specimen-dark:#254d58;--specimen-paper:#e9f2f2;--specimen-ink:#245c65}
+:where([data-material-direction=halfmile],[data-exhibit=halfmile]){--specimen-light:#ffb8a3;--specimen-mid:#b65345;--specimen-dark:#742d28;--specimen-paper:#f7eee9;--specimen-ink:#903c32}
+:where([data-material-direction=ninth-meridian],[data-exhibit=ninth-meridian]){--specimen-light:#f1d7a8;--specimen-mid:#af805d;--specimen-dark:#6a4d41;--specimen-paper:#f4eee5;--specimen-ink:#795034}
+:where([data-material-direction=cullet],[data-exhibit=cullet]){--specimen-light:#f6d296;--specimen-mid:#a16f4b;--specimen-dark:#593e30;--specimen-paper:#f5eee4;--specimen-ink:#795235}
+:where([data-material-direction=mode],[data-exhibit=mode]){--specimen-light:#e9d6bc;--specimen-mid:#96816c;--specimen-dark:#56473e;--specimen-paper:#f2eee9;--specimen-ink:#6c5343}
+:where([data-material-direction=pencil-sketch],[data-exhibit=pencil-sketch]){--specimen-light:#dedee8;--specimen-mid:#77758c;--specimen-dark:#484458;--specimen-paper:#f1f0f4;--specimen-ink:#59546b}
+:where([data-material-direction=orbit-timeline],[data-exhibit=orbit-timeline]){--specimen-light:#c9bfff;--specimen-mid:#8270c9;--specimen-dark:#493b82;--specimen-paper:#eeebf8;--specimen-ink:#5545ad}
+/* Uninterrupted dark world resolves into the paper catalogue, then returns
+   to the same dark material field at the order/closing seam. */
+.immersion-world::before{background:radial-gradient(ellipse 55% 28% at 78% 15%,#4d406e85,transparent 75%),radial-gradient(ellipse 62% 40% at 27% 63%,#3d345b82,transparent 78%),linear-gradient(160deg,#211d36 0%,#151329 43%,#211a37 79%,#26203e 100%)}
+.story-exit{border-top-color:#bcb0f64d;padding-bottom:8px}
+.design-gallery{background:linear-gradient(180deg,#26203e 0,#eeecf5 52px,var(--paper) 180px);border-bottom-color:#d8d3e7}
+.design-gallery>.wrap{background:radial-gradient(ellipse at 55% 12%,#e3dcf55e,transparent 54%)}
+.exhibition-controls{--exhibition-tone:var(--specimen-ink);border-top:1px solid #d4cfe4;padding-top:12px}
+.exhibition-index{align-items:center;gap:12px}
+.exhibition-material{display:block;width:24px;height:24px;flex:0 0 24px;background:linear-gradient(145deg,#bcb0f6 0 47%,var(--specimen-mid) 53% 100%);mask:url('./assets/brand/threshold.svg') center/contain no-repeat}
+.exhibition-index #exhibit-number{color:var(--specimen-ink)}
+.exhibition-meter button[aria-pressed=true]::before{background:linear-gradient(90deg,#8270c9,var(--specimen-mid))}
+.design-collection{scrollbar-color:var(--specimen-mid) #eeecf8}
+.design-entry .design-frame{border:1px solid #211e361a}
+.design-collection .design-entry:focus-within .design-frame{outline:2px solid var(--specimen-ink);outline-offset:-2px}
+.lab-shell{border-top:3px solid var(--specimen-mid)}
+.configuration-visual{border-top:2px solid var(--specimen-mid)}
+.continuity-label{display:inline-flex;align-items:center;gap:8px;min-width:0}
+.continuity-label::before{content:"";display:block;flex:0 0 20px;width:20px;height:20px;background:linear-gradient(145deg,#bcb0f6 0 47%,var(--specimen-light) 53% 100%);mask:url('./assets/brand/threshold.svg') center/contain no-repeat}
+.configuration-stage{background:radial-gradient(ellipse at 52% 45%,#51466b,#27213e 75%)}
+.config-placeholder .brand-symbol{background:linear-gradient(145deg,#e9e1ff,#a69ae7 47%,var(--specimen-light) 60%,var(--specimen-mid))}
+.order{background:radial-gradient(ellipse at 18% 30%,#33284d,transparent 58%),linear-gradient(180deg,#211b34,var(--midnight) 220px)}
+.order.section{border-bottom:0}
+.closing{border-top:0;background:radial-gradient(ellipse at 73% 24%,#302649 0%,transparent 55%),var(--midnight)}
+.closing-grid{border-top:1px solid #bcb0f638;padding-top:clamp(20px,3vw,44px)}
+.closing-field{background:radial-gradient(ellipse at 50% 50%,#302649 0%,#15132900 72%)}
+.closing-static i+i{background:linear-gradient(135deg,var(--specimen-mid),var(--specimen-light))}
+.closing-orbit{border-color:color-mix(in srgb,var(--specimen-light) 24%,transparent)}
+.closing-orbit::after{border-color:color-mix(in srgb,var(--specimen-light) 19%,transparent)}
+.closing-art figcaption{border-top:1px solid #bcb0f638;padding-top:12px;gap:8px;flex-wrap:wrap}
+.closing-art figcaption #closing-specimen{color:var(--specimen-light);overflow-wrap:anywhere}
+.studio-workbench{border-top-color:#bcb0f638}
+@media(max-width:640px){.design-gallery{background:linear-gradient(180deg,#26203e 0,#eeecf5 35px,var(--paper) 120px)}.exhibition-index{gap:8px}.exhibition-material{width:20px;height:20px;flex-basis:20px}.exhibition-index .exhibit-character{padding-left:8px}.closing-grid{padding-top:20px}}
+@media(prefers-reduced-motion:reduce){.exhibition-index span,.exhibition-material,.configuration-visual,.closing-art{transition:none!important}}

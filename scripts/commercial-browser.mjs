@@ -170,6 +170,35 @@ try {
   }
   assert.deepEqual(errs,[]);await p.close();
  }
+ // CONTINUUM: selected material survives gallery browsing, reset and deep-link entry.
+ const continuity=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+ await continuity.goto(origin+'#pesan');
+ const design=continuity.locator('#order-design'),closing=continuity.locator('#closing'),config=continuity.locator('#configuration-visual');
+ await design.selectOption('halfmile');
+ assert.equal(await closing.getAttribute('data-material-direction'),'halfmile');
+ assert.equal(await config.getAttribute('data-material-direction'),'halfmile');
+ assert.equal(await continuity.locator('#closing-specimen').textContent(),'Halfmile');
+ const pigment=await closing.evaluate(e=>getComputedStyle(e).getPropertyValue('--specimen-mid').trim());
+ assert.equal(pigment,'#b65345');
+ await continuity.locator('#closing-core').scrollIntoViewIfNeeded();
+ await continuity.waitForFunction(()=>document.querySelector('.closing-art').classList.contains('core-ready'));
+ const before=await continuity.locator('#closing-core').evaluate(e=>e.toDataURL());
+ await design.selectOption('cullet');
+ await continuity.locator('#closing-core').scrollIntoViewIfNeeded();
+ await continuity.waitForFunction(before=>document.querySelector('#closing-core').toDataURL()!==before,before);
+ assert.equal(await config.getAttribute('data-material-direction'),'cullet');
+ await continuity.locator('#desain').scrollIntoViewIfNeeded();
+ await continuity.locator('[data-exhibit-index="4"]').click();
+ await continuity.waitForFunction(()=>document.getElementById('exhibit-number').textContent==='05 / 07');
+ assert.equal(await closing.getAttribute('data-material-direction'),'cullet','browsing must not change the order');
+ await design.selectOption('');
+ assert.equal(await closing.getAttribute('data-material-direction'),'none');
+ assert.equal(await continuity.locator('#closing-specimen').textContent(),'Threshold');
+ await continuity.goto(origin+'?design=orbit-timeline#pesan');
+ assert.equal(await design.inputValue(),'orbit-timeline');
+ assert.equal(await closing.getAttribute('data-material-direction'),'orbit-timeline');
+ assert.ok(await continuity.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ await continuity.close();
  // Closing scene and on-demand material instrument; no extra GPU context on homepage.
  const labProof=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});const labErrors=[];labProof.on('pageerror',e=>labErrors.push(e.message));await labProof.goto(origin+'#closing');await labProof.locator('#closing-core').scrollIntoViewIfNeeded();await labProof.waitForFunction(()=>document.querySelector('.closing-art').classList.contains('core-ready'));await labProof.screenshot({path:'artifacts/commercial/closing-desktop.png'});await labProof.locator('.workbench-link').click();await labProof.waitForFunction(()=>document.getElementById('material-stage').dataset.engine==='webgl');await labProof.screenshot({path:'artifacts/commercial/material-desktop.png'});await labProof.locator('[data-material="1"]').click();await labProof.locator('#separation').fill('80');await labProof.locator('#rotation').fill('45');await labProof.waitForFunction(()=>document.getElementById('material-stage').dataset.pose.startsWith('80:45:'));assert.equal(await labProof.locator('#material-stage').getAttribute('data-material'),'1');await labProof.screenshot({path:'artifacts/commercial/material-jade.png'});await labProof.setViewportSize({width:390,height:844});await labProof.locator('[data-material="2"]').click();await labProof.waitForFunction(()=>document.getElementById('material-stage').dataset.material==='2');assert.ok(await labProof.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await labProof.screenshot({path:'artifacts/commercial/390-material.png',fullPage:true});await labProof.locator('[data-material="3"]').click();await labProof.waitForFunction(()=>document.getElementById('material-stage').dataset.material==='3'&&document.getElementById('material-stage').dataset.engine==='webgl');await labProof.screenshot({path:'artifacts/commercial/390-prism.png',fullPage:true});await labProof.locator('#material-reset').click();await labProof.waitForFunction(()=>document.getElementById('material-stage').dataset.pose==='28:-18:32:-35');assert.deepEqual(labErrors,[]);await labProof.close();
  // Typography robustness and complete evidence for the atelier release.

@@ -194,6 +194,15 @@
       "evidenceIds": [
         "F3"
       ]
+    },
+    {
+      "choice": "One Threshold material vocabulary across the catalogue frame, Design Lab, order preview and closing; distinct study interiors stay independent.",
+      "benefit": "Browsing has immediate material feedback while only committed order selection changes the closing specimen.",
+      "tradeoff": "No new scrolling mechanism or physical optical simulation; preserve existing native reading flow.",
+      "evidenceIds": [
+        "F1",
+        "F3"
+      ]
     }
   ],
   "avoid": [
