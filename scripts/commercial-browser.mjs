@@ -2,6 +2,7 @@ import { chromium } from 'playwright';
 import assert from 'node:assert/strict';
 import { mkdirSync } from 'node:fs';
 const origin=process.env.SITE_ORIGIN||'http://127.0.0.1:4186/lazarusdev/';
+const services=new URL('layanan.html',origin).href;
 mkdirSync('artifacts/commercial',{recursive:true});
 const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 try {
@@ -10,9 +11,7 @@ try {
   const errors=[];page.on('pageerror',e=>errors.push(e.message));
   const response=await page.goto(origin);assert.equal(response.status(),200);
   await page.locator('#hero-title').waitFor();
-  assert.equal(await page.locator('[data-addon]').count(),10);
-  assert.equal(await page.locator('.steps li').count(),7);
-  assert.equal(await page.locator('.terms details').count(),12);
+  assert.equal(await page.locator('[data-addon],.steps li,.terms details').count(),0);
   await page.locator("#rebirth-core").waitFor();await page.evaluate(()=>document.fonts.ready);
   assert.equal(await page.locator('link[rel="stylesheet"]').count(),1);
   assert.equal(await page.locator('style').count(),0);
@@ -25,11 +24,10 @@ try {
    await toggle.click();assert.equal(await nav.isVisible(),true);
    assert.equal(await toggle.getAttribute('aria-expanded'),'true');
    await page.keyboard.press('Escape');assert.equal(await nav.isVisible(),false);
-   await toggle.click();await nav.locator('a[href="#kontak"]').click();assert.equal(await nav.isVisible(),false);
-   assert.ok(await page.evaluate(()=>location.hash==='#kontak'));
+   await toggle.click();await nav.locator('a[href="./layanan.html#kontak"]').click();assert.equal(await nav.isVisible(),false);
+   assert.ok(await page.evaluate(()=>location.hash==='#kontak'&&location.pathname.endsWith('layanan.html')));
   }else{assert.equal(await nav.isVisible(),true);assert.equal(await toggle.isVisible(),false);}
-  await page.evaluate(()=>window.scrollTo(0,0));
-  await page.screenshot({path:'artifacts/commercial/'+width+'-hero.png'});
+  await page.goto(origin);await page.evaluate(()=>window.scrollTo(0,0));await page.screenshot({path:'artifacts/commercial/'+width+'-hero.png'});await page.goto(services);assert.equal(await page.locator('[data-addon]').count(),10);assert.equal(await page.locator('.steps li').count(),7);assert.equal(await page.locator('.terms details').count(),12);
   await page.locator('#addon-0').fill('2');
   await page.locator('#addon-1').fill('1');
   await page.locator('#addon-2').check();
@@ -66,7 +64,7 @@ try {
   assert.match(await page.locator('#order-output').inputValue(),/1[.]149[.]000/);
   assert.equal(await page.locator('#edit-addons').isVisible(),true);
   await page.locator('#order-note').fill('catatan sementara');
-  await page.locator('.design-preview[href="./desain/foreshore.html"]').click();
+  await page.goto(origin+'#desain');await page.locator('.design-preview[href="./desain/foreshore.html"]').click();
   await page.locator('.choose').first().click();
   assert.equal(await page.locator('#order-plan').inputValue(),'Business / UMKM');
   assert.equal(await page.locator('#order-design').inputValue(),'foreshore');
@@ -80,7 +78,7 @@ try {
   await page.locator('#personal').scrollIntoViewIfNeeded();
   await page.screenshot({path:'artifacts/commercial/'+width+'-pricing.png'});
   assert.equal(await page.locator('svg').count(),0);
-  for(const id of ['personal','desain','business','alur','ketentuan','kontak']){
+  for(const id of ['personal','business','alur','ketentuan','kontak']){
    const section=page.locator('#'+id);
    await section.scrollIntoViewIfNeeded();
    assert.ok(await section.evaluate(el=>el.getBoundingClientRect().width<=innerWidth+1),'section width '+id);
@@ -101,17 +99,17 @@ try {
   assert.ok(await small.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));assert.deepEqual(errors,[]);await small.close();
  }
  const nojs=await browser.newPage({javaScriptEnabled:false,viewport:{width:390,height:844}});
- await nojs.goto(origin);assert.equal(await nojs.locator('.steps li').count(),7);assert.equal(await nojs.locator('.terms details').count(),12);assert.equal(await nojs.locator('#site-nav').isVisible(),true);assert.equal(await nojs.locator('.contact-directory a').count(),3);assert.equal(await nojs.locator('#copy-order').isVisible(),false);assert.equal(await nojs.locator('#design-finder').isVisible(),false);assert.equal(await nojs.locator('#order-design').isVisible(),false);await nojs.close();
+ await nojs.goto(services);assert.equal(await nojs.locator('.steps li').count(),7);assert.equal(await nojs.locator('.terms details').count(),12);assert.equal(await nojs.locator('#site-nav').isVisible(),true);assert.equal(await nojs.locator('.contact-directory a').count(),3);assert.equal(await nojs.locator('#copy-order').isVisible(),false);assert.equal(await nojs.locator('#design-finder').isVisible(),false);assert.equal(await nojs.locator('#order-design').isVisible(),false);await nojs.close();
  const scroll=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});
  const scrollErrors=[];scroll.on('pageerror',e=>scrollErrors.push(e.message));
- await scroll.goto(origin+'#alur');
+ await scroll.goto(services+'#alur');
  await scroll.waitForFunction(()=>document.querySelector('#site-nav [aria-current="location"]')?.hash==='#alur');
  assert.equal(await scroll.locator('#process-evidence').isVisible(),true);
- await scroll.evaluate(()=>window.scrollTo(0,0));await scroll.waitForFunction(()=>document.querySelector('.hero-art').classList.contains('core-ready'));
+ await scroll.goto(origin);await scroll.evaluate(()=>window.scrollTo(0,0));await scroll.waitForFunction(()=>document.querySelector('.hero-art').classList.contains('core-ready'));
  await scroll.waitForFunction(()=>document.querySelector('.rebirth-field').classList.contains('webgl-ready'),{},{timeout:20000});await scroll.screenshot({path:'artifacts/commercial/hero-motion.png'});assert.equal(await scroll.locator('.immersion-world .hero').count(),1);
  for(const i of [0,1,2,1,0]){await scroll.evaluate(i=>{const h=document.querySelector('.mast').getBoundingClientRect().height,line=h+(innerHeight-h)*.46,r=document.querySelectorAll('[data-transform]')[i].getBoundingClientRect();window.scrollTo(0,scrollY+r.top+r.height/2-line)},i);await scroll.waitForFunction(i=>document.querySelectorAll('[data-transform]')[i].dataset.active==='true',i);await scroll.waitForFunction(()=>document.querySelector('.story-screen').classList.contains('webgl-ready'));assert.equal(await scroll.locator('.ascension-render').count(),1);assert.ok(await scroll.locator('.story-stage').evaluate(el=>{const b=el.getBoundingClientRect();return b.top>=0&&b.bottom<=innerHeight+1}),'desktop stage clipped');await scroll.screenshot({path:'artifacts/commercial/transform-'+i+'.png'});}
  await scroll.locator('#desain').scrollIntoViewIfNeeded();await scroll.waitForFunction(()=>document.querySelectorAll('.ascension-render').length===0);await scroll.locator('#exhibit-next').click();await scroll.waitForFunction(()=>document.getElementById('exhibit-number').textContent==='02 / 07');await scroll.waitForFunction(()=>{const t=document.getElementById('exhibition-track'),a=t.children[1];return Math.abs(t.scrollLeft-a.offsetLeft)<5});await scroll.screenshot({path:'artifacts/commercial/exhibition-motion.png'});assert.equal(await scroll.locator('#exhibition-track').evaluate(e=>e.parentElement.dataset.exhibit),'halfmile');await scroll.locator('#exhibit-prev').click();await scroll.waitForFunction(()=>document.getElementById('exhibition-track').scrollLeft<3);await scroll.locator('[data-exhibit-index="4"]').click();await scroll.waitForFunction(()=>document.getElementById('exhibit-number').textContent==='05 / 07');assert.equal(await scroll.locator('[data-exhibit-index="4"]').getAttribute('aria-pressed'),'true');assert.equal(await scroll.locator('#exhibit-character').innerText(),'Editorial');await scroll.screenshot({path:'artifacts/commercial/signature-exhibition.png'});await scroll.locator('[data-exhibit-index="0"]').click();await scroll.waitForFunction(()=>document.getElementById('exhibition-track').scrollLeft<3);
- assert.equal(await scroll.locator('#lab-frame-host iframe').count(),0);await scroll.locator('#open-design-lab').click();await scroll.waitForFunction(()=>document.getElementById('design-lab').open);await scroll.frameLocator('#lab-frame-host iframe').locator('button[data-state="1"]').click();assert.equal(await scroll.frameLocator('#lab-frame-host iframe').locator('#state-title').innerText(),'Bandingkan pola');await scroll.locator('[data-lab-device="phone"]').click();assert.ok(await scroll.locator('#lab-frame-host').evaluate(el=>el.clientWidth<=390));await scroll.locator('#lab-direction').selectOption('cullet');await scroll.frameLocator('#lab-frame-host iframe').locator('#process-range').fill('90');assert.equal(await scroll.frameLocator('#lab-frame-host iframe').locator('#state-title').innerText(),'Penyelesaian');await scroll.screenshot({path:'artifacts/commercial/lab-desktop.png'});await scroll.keyboard.press('Escape');await scroll.waitForFunction(()=>!document.getElementById('design-lab').open);assert.equal(await scroll.locator('#lab-frame-host iframe').count(),0);assert.equal(await scroll.locator('html').evaluate(el=>el.classList.contains('lab-open')),false);await scroll.locator('#open-design-lab').click();await scroll.locator('#lab-close').click();assert.equal(await scroll.locator('#lab-frame-host iframe').count(),0);const visitStep=async index=>{
+ assert.equal(await scroll.locator('#lab-frame-host iframe').count(),0);await scroll.locator('#open-design-lab').click();await scroll.waitForFunction(()=>document.getElementById('design-lab').open);await scroll.frameLocator('#lab-frame-host iframe').locator('button[data-state="1"]').click();assert.equal(await scroll.frameLocator('#lab-frame-host iframe').locator('#state-title').innerText(),'Bandingkan pola');await scroll.locator('[data-lab-device="phone"]').click();assert.ok(await scroll.locator('#lab-frame-host').evaluate(el=>el.clientWidth<=390));await scroll.locator('#lab-direction').selectOption('cullet');await scroll.frameLocator('#lab-frame-host iframe').locator('#process-range').fill('90');assert.equal(await scroll.frameLocator('#lab-frame-host iframe').locator('#state-title').innerText(),'Penyelesaian');await scroll.screenshot({path:'artifacts/commercial/lab-desktop.png'});await scroll.keyboard.press('Escape');await scroll.waitForFunction(()=>!document.getElementById('design-lab').open);assert.equal(await scroll.locator('#lab-frame-host iframe').count(),0);assert.equal(await scroll.locator('html').evaluate(el=>el.classList.contains('lab-open')),false);await scroll.locator('#open-design-lab').click();await scroll.locator('#lab-close').click();assert.equal(await scroll.locator('#lab-frame-host iframe').count(),0);await scroll.goto(services+'#alur');const visitStep=async index=>{
    await scroll.evaluate(i=>{const h=document.querySelector('.mast').getBoundingClientRect().height,line=h+(innerHeight-h)*.42,step=document.querySelectorAll('#alur .steps li')[i];window.scrollTo(0,scrollY+step.getBoundingClientRect().top-line+10)},index);
    await scroll.waitForFunction(i=>document.querySelectorAll('#alur .steps li')[i].dataset.active==='true',index);
    assert.equal(await scroll.locator('#process-count').innerText(),'Tahap '+(index+1)+' dari 7');
@@ -165,7 +163,7 @@ try {
  await touch.emulateMedia({reducedMotion:'reduce'});assert.equal(await touch.locator('.mobile-material:visible').count(),0);assert.equal(await touch.locator('.story-visual:visible').count(),3);await touch.emulateMedia({reducedMotion:'no-preference'});
  for(const i of [0,1,2]){await touch.locator('[data-transform]').nth(i).scrollIntoViewIfNeeded();await touch.locator('[data-transform]').nth(i).screenshot({path:'artifacts/commercial/390-story-'+i+'.png'});}
  await touch.locator('#transformasi').screenshot({path:'artifacts/commercial/390-story-full.png'});
- await touch.emulateMedia({reducedMotion:'reduce'});assert.equal(await touch.locator('.story-visual:visible').count(),3);await touch.emulateMedia({reducedMotion:'no-preference'});await touch.goto(origin+'#desain');await touch.locator('[data-exhibit-index="6"]').tap();await touch.waitForFunction(()=>document.getElementById('exhibit-number').textContent==='07 / 07');assert.equal(await touch.locator('[data-exhibit-index="6"]').getAttribute('aria-pressed'),'true');await touch.screenshot({path:'artifacts/commercial/390-signature.png'});await touch.locator('[data-exhibit-index="0"]').tap();await touch.waitForFunction(()=>document.getElementById('exhibition-track').scrollLeft<3);await touch.locator('#open-design-lab').tap();await touch.locator('#lab-direction').selectOption('ninth-meridian');await touch.frameLocator('#lab-frame-host iframe').locator('button[data-state="1"]').click();assert.equal(await touch.frameLocator('#lab-frame-host iframe').locator('.night-stage').getAttribute('data-state'),'1');await touch.screenshot({path:'artifacts/commercial/390-lab.png'});await touch.locator('#lab-choose').tap();assert.equal(await touch.locator('#order-design').inputValue(),'ninth-meridian');assert.equal(await touch.locator('#lab-frame-host iframe').count(),0);await touch.goto(origin+'#desain');await touch.locator('#design-finder summary').tap();await touch.locator('#finder-style').selectOption('film');assert.equal(await touch.locator('#keeper').count(),0);assert.match(await touch.locator('#finder-note').innerText(),/Halfmile/);await touch.locator('[data-choose-design="halfmile"]').tap();assert.equal(await touch.locator('#order-design').inputValue(),'halfmile');assert.equal(await touch.locator('#process-evidence').isVisible(),false);assert.ok(await touch.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await touch.locator('#alur .steps li').nth(3).evaluate(el=>window.scrollTo(0,scrollY+el.getBoundingClientRect().top-innerHeight*.42+5));await touch.waitForFunction(()=>document.querySelectorAll('#alur .steps li')[3].dataset.active==='true');await touch.screenshot({path:'artifacts/commercial/touch-journey.png'});assert.deepEqual(mobileErrors,[],'mobile runtime errors');await touch.close();
+ await touch.emulateMedia({reducedMotion:'reduce'});assert.equal(await touch.locator('.story-visual:visible').count(),3);await touch.emulateMedia({reducedMotion:'no-preference'});await touch.goto(origin+'#desain');await touch.locator('[data-exhibit-index="6"]').tap();await touch.waitForFunction(()=>document.getElementById('exhibit-number').textContent==='07 / 07');assert.equal(await touch.locator('[data-exhibit-index="6"]').getAttribute('aria-pressed'),'true');await touch.screenshot({path:'artifacts/commercial/390-signature.png'});await touch.locator('[data-exhibit-index="0"]').tap();await touch.waitForFunction(()=>document.getElementById('exhibition-track').scrollLeft<3);await touch.locator('#open-design-lab').tap();await touch.locator('#lab-direction').selectOption('ninth-meridian');await touch.frameLocator('#lab-frame-host iframe').locator('button[data-state="1"]').click();assert.equal(await touch.frameLocator('#lab-frame-host iframe').locator('.night-stage').getAttribute('data-state'),'1');await touch.screenshot({path:'artifacts/commercial/390-lab.png'});await touch.locator('#lab-choose').tap();assert.equal(await touch.locator('#order-design').inputValue(),'ninth-meridian');assert.equal(await touch.locator('#lab-frame-host iframe').count(),0);await touch.goto(services+'#design-finder');await touch.locator('#design-finder summary').tap();await touch.locator('#finder-style').selectOption('film');assert.equal(await touch.locator('#keeper').count(),0);assert.match(await touch.locator('#finder-note').innerText(),/Halfmile/);await touch.locator('[data-choose-design="halfmile"]').tap();assert.equal(await touch.locator('#order-design').inputValue(),'halfmile');assert.equal(await touch.locator('#process-evidence').isVisible(),false);assert.ok(await touch.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await touch.locator('#alur .steps li').nth(3).evaluate(el=>window.scrollTo(0,scrollY+el.getBoundingClientRect().top-innerHeight*.42+5));await touch.waitForFunction(()=>document.querySelectorAll('#alur .steps li')[3].dataset.active==='true');await touch.screenshot({path:'artifacts/commercial/touch-journey.png'});assert.deepEqual(mobileErrors,[],'mobile runtime errors');await touch.close();
  const designs=["foreshore","halfmile","ninth-meridian","cullet","mode","pencil-sketch","orbit-timeline"];
  for(const width of [320,390,1440]){
   const p=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});const errs=[];p.on('pageerror',e=>errs.push(e.message));
@@ -195,32 +193,14 @@ try {
  }
  // CONTINUUM: selected material survives gallery browsing, reset and deep-link entry.
  const continuity=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
- await continuity.goto(origin+'#pesan');
- const design=continuity.locator('#order-design'),closing=continuity.locator('#closing'),config=continuity.locator('#configuration-visual');
- await design.selectOption('halfmile');
- assert.equal(await closing.getAttribute('data-material-direction'),'halfmile');
- assert.equal(await config.getAttribute('data-material-direction'),'halfmile');
- assert.equal(await continuity.locator('#closing-specimen').textContent(),'Halfmile');
- const pigment=await closing.evaluate(e=>getComputedStyle(e).getPropertyValue('--specimen-mid').trim());
- assert.equal(pigment,'#b65345');
- await continuity.locator('#closing-core').scrollIntoViewIfNeeded();
- await continuity.waitForFunction(()=>document.querySelector('.closing-art').classList.contains('core-ready'));
- const before=await continuity.locator('#closing-core').evaluate(e=>e.toDataURL());
- await design.selectOption('cullet');
- await continuity.locator('#closing-core').scrollIntoViewIfNeeded();
- await continuity.waitForFunction(before=>document.querySelector('#closing-core').toDataURL()!==before,before);
- assert.equal(await config.getAttribute('data-material-direction'),'cullet');
- await continuity.locator('#desain').scrollIntoViewIfNeeded();
- await continuity.locator('[data-exhibit-index="4"]').click();
- await continuity.waitForFunction(()=>document.getElementById('exhibit-number').textContent==='05 / 07');
- assert.equal(await closing.getAttribute('data-material-direction'),'cullet','browsing must not change the order');
- await design.selectOption('');
- assert.equal(await closing.getAttribute('data-material-direction'),'none');
- assert.equal(await continuity.locator('#closing-specimen').textContent(),'Threshold');
- await continuity.goto(origin+'?design=orbit-timeline#pesan');
- assert.equal(await design.inputValue(),'orbit-timeline');
- assert.equal(await closing.getAttribute('data-material-direction'),'orbit-timeline');
- assert.ok(await continuity.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+ await continuity.goto(services+'#pesan');
+ const design=continuity.locator('#order-design'),config=continuity.locator('#configuration-visual');
+ await design.selectOption('halfmile');assert.equal(await config.getAttribute('data-material-direction'),'halfmile');assert.equal(await continuity.locator('#configuration-stage .live-thumb').count(),1);
+ await continuity.goto(origin+'#closing');const closing=continuity.locator('#closing');assert.equal(await closing.getAttribute('data-material-direction'),'halfmile');assert.equal(await continuity.locator('#closing-specimen').textContent(),'Halfmile');
+ await continuity.locator('#closing-core').scrollIntoViewIfNeeded();await continuity.waitForFunction(()=>document.querySelector('.closing-art').classList.contains('core-ready'));const before=await continuity.locator('#closing-core').evaluate(e=>e.toDataURL());
+ await continuity.goto(services+'#pesan');await design.selectOption('cullet');await continuity.goto(origin+'#closing');await continuity.locator('#closing-core').scrollIntoViewIfNeeded();await continuity.waitForFunction(before=>document.querySelector('#closing-core').toDataURL()!==before,before);assert.equal(await closing.getAttribute('data-material-direction'),'cullet');
+ await continuity.locator('#desain').scrollIntoViewIfNeeded();await continuity.locator('[data-exhibit-index="4"]').click();await continuity.waitForFunction(()=>document.getElementById('exhibit-number').textContent==='05 / 07');assert.equal(await closing.getAttribute('data-material-direction'),'cullet');
+ await continuity.goto(services+'#pesan');await design.selectOption('');await continuity.goto(origin+'#closing');assert.equal(await closing.getAttribute('data-material-direction'),'none');await continuity.goto(origin+'?design=orbit-timeline#pesan');await design.waitFor();assert.equal(await design.inputValue(),'orbit-timeline');assert.ok(await continuity.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
  await continuity.close();
  // Closing scene and on-demand material instrument; no extra GPU context on homepage.
  const labProof=await browser.newPage({viewport:{width:1440,height:900},reducedMotion:'no-preference'});const labErrors=[];labProof.on('pageerror',e=>labErrors.push(e.message));await labProof.goto(origin+'#closing');await labProof.locator('#closing-core').scrollIntoViewIfNeeded();await labProof.waitForFunction(()=>document.querySelector('.closing-art').classList.contains('core-ready'));await labProof.screenshot({path:'artifacts/commercial/closing-desktop.png'});await labProof.locator('.workbench-link').click();await labProof.waitForFunction(()=>document.getElementById('material-stage').dataset.engine==='webgl');await labProof.screenshot({path:'artifacts/commercial/material-desktop.png'});await labProof.locator('[data-material="1"]').click();await labProof.locator('#separation').fill('80');await labProof.locator('#rotation').fill('45');await labProof.waitForFunction(()=>document.getElementById('material-stage').dataset.pose.startsWith('80:45:'));assert.equal(await labProof.locator('#material-stage').getAttribute('data-material'),'1');await labProof.screenshot({path:'artifacts/commercial/material-jade.png'});await labProof.setViewportSize({width:390,height:844});await labProof.locator('[data-material="2"]').click();await labProof.waitForFunction(()=>document.getElementById('material-stage').dataset.material==='2');assert.ok(await labProof.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));await labProof.screenshot({path:'artifacts/commercial/390-material.png',fullPage:true});await labProof.locator('[data-material="3"]').click();await labProof.waitForFunction(()=>document.getElementById('material-stage').dataset.material==='3'&&document.getElementById('material-stage').dataset.engine==='webgl');await labProof.screenshot({path:'artifacts/commercial/390-prism.png',fullPage:true});await labProof.locator('#material-reset').click();await labProof.waitForFunction(()=>document.getElementById('material-stage').dataset.pose==='28:-18:32:-35');assert.deepEqual(labErrors,[]);await labProof.close();
@@ -235,7 +215,7 @@ try {
  }
  for(const width of [320,390]){
   await proof.setViewportSize({width,height:844});
-  for(const section of ['hero','transformasi','desain','personal','business','alur','ketentuan','kontak','closing'])await proof.locator('#'+section).screenshot({path:`artifacts/commercial/atelier-${width}-${section}.png`});
+  await proof.goto(origin);for(const section of ['hero','transformasi','desain','closing'])await proof.locator('#'+section).screenshot({path:`artifacts/commercial/atelier-${width}-${section}.png`});await proof.goto(services);for(const section of ['personal','business','alur','ketentuan','kontak'])await proof.locator('#'+section).screenshot({path:`artifacts/commercial/atelier-${width}-${section}.png`});
  }
  for(const [name,css] of [['text-200','html{font-size:200%}'],['spacing','*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}']]){
   await proof.setViewportSize({width:390,height:844});

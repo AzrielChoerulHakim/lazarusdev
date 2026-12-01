@@ -1,21 +1,21 @@
 import assert from 'node:assert/strict';import {readFileSync,existsSync} from 'node:fs';import vm from 'node:vm';import {gzipSync} from 'node:zlib';
-const html=readFileSync('index.html','utf8');
-for(const id of ['personal','desain','business','addons','alur','ketentuan','kontak','pesan','site-nav','menu-toggle','total','dp','balance','order-output','order-design','design-finder','finder-results','order-amount','order-payment'])assert.ok(html.includes('id="'+id+'"'),id);
-assert.equal((html.match(/data-addon data-price=/g)||[]).length,10);
-assert.equal((html.match(/<li data-stage-title=/g)||[]).length,7);
-assert.equal((html.match(/<details(?: open)?>/g)||[]).length,12);
-for(const p of ['179.000','249.000','899.000','449.500'])assert.ok(html.includes(p));
+const html=readFileSync('index.html','utf8'),service=readFileSync('layanan.html','utf8');
+for(const id of ['personal','desain','business','addons','alur','ketentuan','kontak','pesan','site-nav','menu-toggle','total','dp','balance','order-output','order-design','design-finder','finder-results','order-amount','order-payment'])assert.ok((id==='desain'||id==='site-nav'||id==='menu-toggle'?html:service).includes('id="'+id+'"'),id);
+assert.equal((service.match(/data-addon data-price=/g)||[]).length,10);
+assert.equal((service.match(/<li data-stage-title=/g)||[]).length,7);
+assert.equal((service.match(/<details(?: open)?>/g)||[]).length,12);
+for(const p of ['179.000','249.000','899.000','449.500'])assert.ok(service.includes(p));
 assert.ok(!html.includes('src/storybook/'));assert.equal((html.match(/requestAnimationFrame\(/g)||[]).length,1,'one event-coalesced scroll scheduler');
-for(const m of html.matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(m[1]);
-const ids=[...html.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
+for(const m of (html+service).matchAll(/<script>([\s\S]*?)<\/script>/g))new vm.Script(m[1]);
+for(const doc of [html,service]){const ids=[...doc.matchAll(/\bid="([^"]+)"/g)].map(m=>m[1]);
 assert.equal(new Set(ids).size,ids.length,'duplicate ID');
-for(const m of html.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(m[1]),'broken anchor '+m[1]);
+for(const m of doc.matchAll(/href="#([^"]+)"/g))assert.ok(ids.includes(m[1]),'broken anchor '+m[1]);}
 assert.equal((html.match(/<nav\b/g)||[]).length,1,'single main navigation');
 assert.ok(!html.includes('./storybook/'),'retired public route removed');assert.ok(!existsSync('storybook')&&!existsSync('src/storybook')&&!existsSync('docs/forest'),'retired Forest tree absent');
 assert.ok(!/<svg\b/i.test(html),'no inline SVG in commercial root');
 assert.ok(!/[↗↓↑→]/.test(html),'no ornamental arrows');
 assert.ok(!/Plate 01|Chapter [IVX]+ \/|Ruang digital untuk cerita Anda|Lebih dari<br>/.test(html),'no retired generic copy');
-assert.ok(html.includes('id="process-evidence" hidden'),'static baseline');
+assert.ok(service.includes('id="process-evidence" hidden'),'static baseline');
 assert.ok(html.includes('aria-current'));
 assert.equal((html.match(/class="design-preview"/g)||[]).length,7);
 for(const m of html.matchAll(/href="\.\/(desain\/[^"]+\.html)"/g))assert.ok(existsSync(m[1]),m[1]);
@@ -27,13 +27,13 @@ for(const m of html.matchAll(/href="\.\/(desain\/[^"]+\.html)"/g)){const preview
 assert.ok(!html.includes('class="mini mini-'));
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n');
 assert.ok(gzipSync(scripts).length<15000,'JS budget');
-assert.equal((html.match(/id="order-design"/g)||[]).length,1);
-assert.equal((html.match(/id="order-plan"/g)||[]).length,1);
+assert.equal((service.match(/id="order-design"/g)||[]).length,1);
+assert.equal((service.match(/id="order-plan"/g)||[]).length,1);
 assert.ok(!/animation\s*:[^;}]*infinite/i.test(html+readFileSync('studio.css','utf8')),'no permanent animation');
 assert.ok(!/<style\b/.test(html),'no inherited inline stylesheet');
 assert.equal((html.match(/rel="stylesheet"/g)||[]).length,1,'one independent stylesheet');
-assert.ok(html.includes('href="./studio.css?v=hero-composite-2"'));assert.equal((html.match(/id="transform-core"/g)||[]).length,1);assert.equal((html.match(/class="rate-row"/g)||[]).length,12);assert.equal((html.match(/id="rebirth-core"/g)||[]).length,1);
-assert.ok(existsSync('assets/vendor/three.min.js'));assert.ok(existsSync('assets/vendor/THREE-LICENSE.txt'));new vm.Script(readFileSync('assets/ascension.js','utf8'));assert.ok(html.includes('id="exhibition-track"'));assert.ok(html.includes('id="configuration-visual"'));assert.ok(html.includes('class="immersion-world"'));assert.ok(html.includes('class="story-exit"'));assert.equal((html.match(/class="story-visual /g)||[]).length,3);assert.ok(!html.includes('mobile-story'));assert.ok(!readFileSync('studio.css','utf8').includes('.mobile-story'));assert.equal((html.match(/data-exhibit-index="[0-6]"/g)||[]).length,7);assert.ok(html.includes('id="design-lab"'));assert.ok(html.includes('id="lab-frame-host"'));assert.ok(!/<iframe\b/i.test(html),'no initial embedded frame');new vm.Script(readFileSync('desain/atlas.js','utf8'));new vm.Script(readFileSync('desain/atlas-art.js','utf8'));assert.ok(html.includes('id="closing-core"'));assert.ok(existsSync('playground/index.html'));new vm.Script(readFileSync('playground/material.js','utf8'));assert.ok(!html.includes('matter-chamber'),'one closing scene, no redundant material study');assert.ok(html.includes('function closeLab('));assert.ok(readFileSync('playground/index.html','utf8').includes('data-material="3"'));assert.ok(!/id="keeper"|class="closing-orbit"|class="wrap studio-workbench"/.test(html),'retired visual clutter');assert.ok(!html.includes('storybook/assets/characters/paperkeeper.'),'no legacy sprite on commercial root');assert.ok(html.includes('class="workbench-link" href="./playground/"'));console.log('Commercial catalogue static content and script syntax checks passed');
+assert.ok(html.includes('href="./studio.css?v=hero-composite-2"'));assert.equal((html.match(/id="transform-core"/g)||[]).length,1);assert.equal((service.match(/class="rate-row"/g)||[]).length,12);assert.equal((html.match(/id="rebirth-core"/g)||[]).length,1);
+assert.ok(existsSync('assets/vendor/three.min.js'));assert.ok(existsSync('assets/vendor/THREE-LICENSE.txt'));new vm.Script(readFileSync('assets/ascension.js','utf8'));assert.ok(html.includes('id="exhibition-track"'));assert.ok(service.includes('id="configuration-visual"'));assert.ok(html.includes('class="immersion-world"'));assert.ok(html.includes('class="story-exit"'));assert.equal((html.match(/class="story-visual /g)||[]).length,3);assert.ok(!html.includes('mobile-story'));assert.ok(!readFileSync('studio.css','utf8').includes('.mobile-story'));assert.equal((html.match(/data-exhibit-index="[0-6]"/g)||[]).length,7);assert.ok(html.includes('id="design-lab"'));assert.ok(html.includes('id="lab-frame-host"'));assert.ok(!/<iframe\b/i.test(html),'no initial embedded frame');new vm.Script(readFileSync('desain/atlas.js','utf8'));new vm.Script(readFileSync('desain/atlas-art.js','utf8'));assert.ok(html.includes('id="closing-core"'));assert.ok(existsSync('playground/index.html'));new vm.Script(readFileSync('playground/material.js','utf8'));assert.ok(!html.includes('matter-chamber'),'one closing scene, no redundant material study');assert.ok(html.includes('function closeLab('));assert.ok(readFileSync('playground/index.html','utf8').includes('data-material="3"'));assert.ok(!/id="keeper"|class="closing-orbit"|class="wrap studio-workbench"/.test(html),'retired visual clutter');assert.ok(!html.includes('storybook/assets/characters/paperkeeper.'),'no legacy sprite on commercial root');assert.ok(html.includes('class="workbench-link" href="./playground/"'));console.log('Commercial catalogue static content and script syntax checks passed');
 
 const continuityCss=readFileSync('studio.css','utf8');for(const slug of ['foreshore','halfmile','ninth-meridian','cullet','mode','pencil-sketch','orbit-timeline']){assert.ok(continuityCss.includes('[data-material-direction='+slug+']'));assert.ok(continuityCss.includes('[data-exhibit='+slug+']'));}assert.ok(html.includes('id="closing-specimen"'));assert.ok(html.includes("drawGate(closingCanvas,q,'closing')"));assert.ok(!/data-exhibit=(?:monograph|cartography|film-sequence|blueprint|public-index|object-gallery|material-journal)/.test(continuityCss));
 
@@ -45,3 +45,5 @@ for(const path of ['desain/assets','desain/experience.js','desain/studies.js','d
 assert.ok(!html.includes("document.readyState==='complete'"),'renderer must not wait for window load');assert.ok(html.includes('heroNear')&&html.includes('if(!initialTarget&&motion.matches)loadRenderer()'),'cold start prewarms hero');
 
 assert.ok(!html.includes('threshold-relay')&&!continuityCss.includes('threshold-relay'),'retired story exit mark');assert.ok(!html.includes('Struktur yang sama. Karakter yang berbeda.'));assert.ok(html.includes('innerHeight*.88')&&continuityCss.includes('[data-engine=pending] #rebirth-core{visibility:hidden}'));
+
+for(const id of ['personal','business','addons','alur','ketentuan','kontak','pesan','design-finder'])assert.ok(!html.includes('id="'+id+'"'),'service content leaked '+id);for(const id of ['hero','transformasi','desain','closing'])assert.ok(!service.includes('id="'+id+'"'),'visual content leaked '+id);assert.equal((service.match(/<template id="sample-/g)||[]).length,7);assert.ok(!service.includes('three.min.js'));assert.ok(html.includes('./layanan.html#pesan'));assert.ok(service.includes('href="./#desain"'));

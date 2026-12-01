@@ -15,7 +15,7 @@
     {
       "id": "sop-v2",
       "claim": "Seven approved ordering stages with distinct actual inputs and deliverables, from package choice through live URL.",
-      "source": "Lazarus_Dev_Konten_Website_Harga_SOP_ToS-v2.docx, pages 4–5; index.html #alur",
+      "source": "Lazarus_Dev_Konten_Website_Harga_SOP_ToS-v2.docx, pages 4–5; layanan.html #alur",
       "status": "verified",
       "tags": [
         "verified-evidence",
@@ -26,7 +26,7 @@
     },
     {
       "id": "catalogue-sections",
-      "claim": "Six named sections: personal, design previews, business, order process, terms, contact.",
+      "claim": "Two routes: visual showcase and five service sections for personal, business, order process, terms and contact.",
       "source": "Existing index.html plus this commercial gallery integration",
       "status": "verified",
       "tags": [
@@ -59,7 +59,7 @@
     },
     {
       "systemId": "chapter-index-sync",
-      "why": "Six substantive catalogue sections are long enough that desktop readers need a clear indication of their current section.",
+      "why": "Five service sections are long enough that desktop readers need a clear indication of their current section.",
       "readerBenefit": "Find pricing, procedure, legal terms and contact without creating a second navigation branch.",
       "implementation": "Existing single navigation receives aria-current=location from one active section; desktop sticky header only when sufficient width and height.",
       "stateSource": "Ordered main section IDs and the same coalesced scroll snapshot; anchors remain native, no hash rewriting.",

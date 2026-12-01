@@ -3,7 +3,8 @@
 Indonesian independent website studio. [Live catalogue](https://azrielchoerulhakim.github.io/lazarusdev/).
 
 ## Active site
-- Root: Threshold identity, three-stage material storytelling, seven Atlas demonstrations, portfolio and business pricing, add-on estimator, terms, and WhatsApp order draft.
+- Root: visual showcase — Threshold identity, three-stage material storytelling, seven Atlas demonstrations and closing scene.
+- `layanan.html`: portfolio and business pricing, add-on estimator, ordering process, terms, contact, design finder and WhatsApp order draft. Old root section fragments redirect here with JavaScript; normal navigation works without it.
 - `desain/`: foreshore, halfmile, ninth-meridian, cullet, mode, pencil-sketch, orbit-timeline. Each uses native standalone HTML with shared Atlas scripts and styling.
 - `playground/`: optional material experiment. `assets/`: brand, Manrope font, on-demand Three.js and renderer. No legacy forest assets are shipped.
 
