@@ -2,6 +2,10 @@
 
 Root: https://azrielchoerulhakim.github.io/lazarusdev/ — Indonesian service catalogue. Legacy forest experience: /storybook/. See [commercial reconstruction](docs/COMMERCIAL-RECONSTRUCTION.md). Run `node scripts/commercial-smoke.mjs` for the new static gate. The following earlier documentation is historical and describes the retained storybook, not the new root.
 
+## Current commercial scope
+
+The root uses Threshold, three material transformations, seven interactive Atlas studies, package comparison, ordering and contact. The recommendation tool is text-first; Paperkeeper is reserved for the archived storybook. The material Playground is accessible from the footer rather than a separate promotional chapter. See [visual cleanup and mobile regression](docs/atelier/PRUNE-MOBILE.md). Run `node scripts/commercial-smoke.mjs` and the commercial browser workflow; historical forest instructions below do not describe the root.
+
 ---
 
 # LAZARUS DEV — The Forest Between Pages
