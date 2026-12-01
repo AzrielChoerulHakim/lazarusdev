@@ -154,12 +154,12 @@ try {
  // The mobile sequence must change actual artwork, not merely the chapter index.
  for(const i of [0,1,2]){
   const art=touch.locator('.mobile-material').nth(i);
-  const seek=async fraction=>{await art.evaluate((el,f)=>{const r=el.parentElement.getBoundingClientRect();window.scrollTo({top:scrollY+r.top-innerHeight*f,behavior:'instant'})},fraction);await touch.waitForFunction(({i,f})=>{const el=document.querySelectorAll('.mobile-material')[i],p=Number(el.dataset.materialProgress);return Number.isFinite(p)&&Math.abs(p-(i+Math.max(0,Math.min(1,(.92-f)/.48))))<.08},{i,f:fraction});};
-  await seek(.96);const first=await art.evaluate(c=>c.toDataURL());const start=Number(await art.getAttribute('data-material-progress'));assert.ok(Math.abs(start-i)<.08);
-  await seek(.40);const last=await art.evaluate(c=>c.toDataURL());const end=Number(await art.getAttribute('data-material-progress'));assert.ok(Math.abs(end-(i+1))<.02,'scene must finish near reading center '+i);assert.notEqual(first,last,'mobile artwork must visibly change '+i);
+  const seek=async fraction=>{await art.evaluate((el,f)=>{const r=el.parentElement.getBoundingClientRect();window.scrollTo({top:scrollY+r.top-innerHeight*f,behavior:'instant'})},fraction);await touch.waitForFunction(({i,f})=>{const el=document.querySelectorAll('.mobile-material')[i],p=Number(el.dataset.materialProgress);return Number.isFinite(p)&&Math.abs(p-(i+Math.max(0,Math.min(1,(.96-f)/.88))))<.08},{i,f:fraction});};
+  await seek(.99);const first=await art.evaluate(c=>c.toDataURL());const start=Number(await art.getAttribute('data-material-progress'));assert.ok(Math.abs(start-i)<.08);
+  await seek(.52);const mid=Number(await art.getAttribute('data-material-progress'));assert.ok(mid>i+.40&&mid<i+.60,'slower timeline midpoint '+i);const middle=await art.evaluate(c=>c.toDataURL());assert.notEqual(first,middle);await seek(.04);const last=await art.evaluate(c=>c.toDataURL());const end=Number(await art.getAttribute('data-material-progress'));assert.ok(Math.abs(end-(i+1))<.02,'scene must finish near the top of the reading viewport '+i);assert.notEqual(first,last,'mobile artwork must visibly change '+i);assert.notEqual(middle,last,'midpoint must differ from final pose '+i);
   await art.locator('..').screenshot({path:'artifacts/commercial/390-material-end-'+i+'.png'});
-  await seek(.96);assert.ok(Math.abs(Number(await art.getAttribute('data-material-progress'))-start)<.08,'reverse continuity '+i);
-  await seek(.40);assert.equal(await art.evaluate(c=>c.toDataURL()),last,'deterministic endpoint '+i);
+  await seek(.99);assert.ok(Math.abs(Number(await art.getAttribute('data-material-progress'))-start)<.08,'reverse continuity '+i);
+  await seek(.04);assert.equal(await art.evaluate(c=>c.toDataURL()),last,'deterministic endpoint '+i);
  }
  const lastMaterial=touch.locator('.mobile-material').nth(2);await lastMaterial.evaluate(c=>c.dispatchEvent(new Event('contextlost')));assert.equal(await lastMaterial.locator('..').evaluate(e=>e.classList.contains('material-painted')),false,'context loss must show static baseline');await lastMaterial.evaluate(c=>c.dispatchEvent(new Event('contextrestored')));await touch.waitForFunction(()=>document.querySelectorAll('.mobile-material')[2].parentElement.classList.contains('material-painted'));
  await touch.emulateMedia({reducedMotion:'reduce'});assert.equal(await touch.locator('.mobile-material:visible').count(),0);assert.equal(await touch.locator('.story-visual:visible').count(),3);await touch.emulateMedia({reducedMotion:'no-preference'});
