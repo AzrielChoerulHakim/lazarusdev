@@ -152,12 +152,12 @@ try {
    await tile.scrollIntoViewIfNeeded();assert.equal(await tile.locator('.live-thumb').count(),1);
    const link=await tile.getAttribute('href');
    const response=await p.goto(new URL(link,origin).href);assert.equal(response.status(),200);
-   await p.evaluate(()=>document.fonts.ready);assert.equal(await p.locator('.specimen').count(),1);
+   await p.evaluate(()=>document.fonts.ready);assert.equal(await p.locator('.specimen').count(),1);if(['foreshore','ninth-meridian','cullet','mode'].includes(slug)){await p.waitForFunction(()=>[...document.querySelectorAll('canvas[data-art],#field')].filter(c=>c.getBoundingClientRect().width>0).every(c=>c.dataset.artReady==='true'));assert.ok(await p.locator('canvas[data-art-ready="true"]').count()>0);}
    if(slug==='foreshore'){await p.locator('button[data-state="1"]').click();assert.equal(await p.locator('#state-title').innerText(),'Bandingkan pola');}
    if(slug==='halfmile'){assert.equal(await p.locator('#route-path').count(),1);assert.equal(await p.locator('.route-steps li').count(),3);}
    if(slug==='ninth-meridian'){await p.locator('button[data-state="2"]').click();assert.equal(await p.locator('.night-stage').getAttribute('data-state'),'2');}
-   if(slug==='cullet'){await p.locator('#process-range').fill('90');assert.equal(await p.locator('#state-title').innerText(),'Penyelesaian');}
-   if(slug==='mode'){await p.locator('[data-collection="1"]').click();assert.equal(await p.locator('#collection-title').innerText(),'Shape');await p.locator('#collection-close').click();}
+   if(slug==='cullet'){await p.locator('#process-range').fill('90');assert.equal(await p.locator('#state-title').innerText(),'Penyelesaian');assert.ok(await p.evaluate(()=>{const p=document.querySelector('#heat-curve'),d=document.querySelector('#heat-dot'),q=p.getPointAtLength(p.getTotalLength()*.9);return Math.hypot(q.x-Number(d.getAttribute('cx')),q.y-Number(d.getAttribute('cy')))<.01}));}
+   if(slug==='mode'){await p.locator('[data-collection="1"]').click();assert.equal(await p.locator('#collection-title').innerText(),'Shape');await p.waitForFunction(()=>document.querySelector('#collection-art canvas').dataset.artReady==='true');await p.locator('#collection-close').click();}
    if(slug==='pencil-sketch'){await p.locator('#draw-again').click();assert.equal(await p.locator('#drawing rect').count(),6);}
    if(slug==='orbit-timeline'){await p.locator('button[data-state="2"]').click();assert.equal(await p.locator('#state-title').innerText(),'Result');}
    assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'preview overflow '+slug+' '+width);
@@ -183,7 +183,7 @@ try {
  }
  for(const width of [320,390]){
   await proof.setViewportSize({width,height:844});
-  for(const section of ['hero','transformasi','desain','personal','business','alur','ketentuan','kontak'])await proof.locator('#'+section).screenshot({path:`artifacts/commercial/atelier-${width}-${section}.png`});
+  for(const section of ['hero','transformasi','desain','personal','business','alur','ketentuan','kontak','closing'])await proof.locator('#'+section).screenshot({path:`artifacts/commercial/atelier-${width}-${section}.png`});
  }
  for(const [name,css] of [['text-200','html{font-size:200%}'],['spacing','*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}']]){
   await proof.setViewportSize({width:390,height:844});
