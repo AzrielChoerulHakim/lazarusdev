@@ -58,7 +58,7 @@ function drawStory(p){const a=surface(story);if(!a)return;const {ctx,w,h}=a,key=
 const mobileStory=matchMedia('(max-width:640px) and (prefers-reduced-motion:no-preference)'),mobileMaterials=[...document.querySelectorAll('.mobile-material')];
 function drawMobileMaterial(canvas,time){
  const a=surface(canvas);if(!a)return;const{ctx,w,h}=a,p=Math.round(clamp(time,0,3)*120)/120,key='mobile:'+w+':'+h+':'+p;
- if(cache.get(canvas)===key)return;cache.set(canvas,key);
+ if(cache.get(canvas)===key){canvas.parentElement.classList.add('material-painted');return;}cache.set(canvas,key);
  ctx.clearRect(0,0,w,h);ctx.save();const unit=Math.min(w/360,h/166);ctx.translate(w/2,h/2);ctx.scale(unit,unit);
  const blend=(a,b,t)=>a+(b-a)*t,transition=(a,b)=>ease(clamp((p-a)/(b-a))),origin=transition(0,.82),split=transition(1,1.84),assemble=transition(2,2.94);
  const ink='#28213d',paper='#f1ebde',mint='#c8f6e1',lilac='#c7baf3',muted='#9988c3';
