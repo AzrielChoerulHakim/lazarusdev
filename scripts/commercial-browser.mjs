@@ -194,6 +194,6 @@ try {
   await proof.screenshot({path:`artifacts/commercial/${name}.png`,fullPage:true});
   await style.evaluate(el=>el.remove());
  }
- await proof.close();
+ await proof.setViewportSize({width:390,height:844});await proof.locator('#matter-stage').scrollIntoViewIfNeeded();await proof.waitForFunction(()=>document.getElementById('matter-stage').hasAttribute('data-ready'));await proof.locator('[data-matter="alloy"]').click();assert.equal(await proof.locator('#matter-stage').getAttribute('data-material'),'alloy');await proof.locator('#matter-light').fill('120');assert.equal(await proof.locator('#matter-value').innerText(),'120°');await proof.screenshot({path:'artifacts/commercial/matter-mobile.png'});await proof.close();
  console.log('Commercial browser QA passed');
 }finally{await browser.close();}
