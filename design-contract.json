@@ -256,37 +256,38 @@
     "tone": "professional-conversational",
     "audience": "Personal portfolio and UMKM customers",
     "pronouns": "kami / kamu; legal terms retain original formal wording",
-    "rationale": "Plain Indonesian for real reader tasks; no interchangeable slogans.",
-    "source": "Active index.html and layanan.html, owner brief 2026-12-02",
+    "rationale": "Direct conversational Indonesian, concrete situations and visible actions; preserve facts and legal language.",
+    "source": "Owner refinement brief and commercial site at 2f1beaa6378778c6d52eb76f0c84242ffaa6ffc0",
     "evidenceIds": [
       "F1",
       "F2",
       "F4"
     ],
     "preferred": [
-      "pilih paket",
-      "pindai QR",
-      "lihat karya",
-      "siapkan pesanan"
+      "CV jadi web",
+      "coba desainnya",
+      "kirim bahannya",
+      "lihat karya"
     ],
     "avoid": [
-      "Ideas come to life",
-      "The next form is yours",
-      "decorative serials"
+      "Space in between",
+      "Explore work +",
+      "FORM / STUDIO",
+      "generic inspirational slogans"
     ],
     "approval": "editorial-draft",
     "samples": [
       {
         "id": "opening",
-        "copy": "Website dari ceritamu."
+        "copy": "CV jadi web. Usaha juga."
       },
       {
         "id": "evidence",
-        "copy": "Perekrut dapat melihat karya dan pengalaman lengkapmu melalui QR di pojok kiri CV."
+        "copy": "Taruh QR di pojok CV. Perekrut bisa melihat karya yang tidak muat di halaman cetak."
       },
       {
         "id": "action",
-        "copy": "Siapkan pesanan."
+        "copy": "Coba desainnya."
       }
     ]
   },
@@ -318,7 +319,7 @@
   },
   "qa": {
     "commit": "",
-    "environment": "Source inspection only; browser screenshots and physical-device testing pending.",
+    "environment": "Source inspection and deterministic motion model checks; browser/device QA pending.",
     "screenshots": [],
     "mobileInspections": [],
     "checks": [],

@@ -17,9 +17,9 @@
  function initNarrative(){if(narrative)return;narrative=new T.Group();scene.add(narrative);narrative.visible=false;
  const smooth=(a,b,x)=>{const t=Math.max(0,Math.min(1,(x-a)/(b-a)));return t*t*(3-2*t)};
  const blend=(a,b,t)=>a+(b-a)*t;
- function documentTexture(i){const c=document.createElement('canvas');c.width=512;c.height=680;const g=c.getContext('2d');const palettes=[['#f5f2ff','#31284c'],['#c8f6e1','#275b53'],['#c6baf5','#3b2d63']];const [bg,ink]=palettes[i];g.fillStyle=bg;g.fillRect(0,0,512,680);g.fillStyle=ink;g.font='600 32px sans-serif';g.fillText(['PROFILE','IMAGE','PROJECT'][i],42,74);g.font='20px sans-serif';g.fillText('0'+(i+1)+' / INPUT',42,110);g.fillStyle=ink+'30';g.fillRect(42,135,428,2);
+ function documentTexture(i){const c=document.createElement('canvas');c.width=512;c.height=680;const g=c.getContext('2d');const palettes=[['#f5f2ff','#31284c'],['#c8f6e1','#275b53'],['#c6baf5','#3b2d63']];const [bg,ink]=palettes[i];g.fillStyle=bg;g.fillRect(0,0,512,680);g.fillStyle=ink;g.font='600 32px sans-serif';g.fillText(['PROFIL','FOTO','KARYA'][i],42,74);g.font='20px sans-serif';g.fillStyle=ink+'30';g.fillRect(42,135,428,2);
  if(i===1){const gr=g.createLinearGradient(42,160,470,410);gr.addColorStop(0,'#537c77');gr.addColorStop(1,'#a3c6a7');g.fillStyle=gr;g.fillRect(42,160,428,250);g.fillStyle='#d9f2c1';g.beginPath();g.arc(350,220,49,0,Math.PI*2);g.fill();g.fillStyle='#365954';g.beginPath();g.moveTo(42,410);g.lineTo(220,245);g.lineTo(470,410);g.fill()}else{g.fillStyle=ink;g.fillRect(42,166,300,19);g.fillRect(42,202,390,7);g.fillStyle=ink+'45';for(let k=0;k<5;k++)g.fillRect(42,255+k*33,360-k%2*75,8)}
- g.fillStyle=ink+'55';for(let k=0;k<3;k++)g.fillRect(42,480+k*35,400-k*55,7);g.fillStyle=ink;g.font='18px sans-serif';g.fillText('LAZARUS / STUDIO',42,635);const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;return tx}
+ g.fillStyle=ink+'55';for(let k=0;k<3;k++)g.fillRect(42,480+k*35,400-k*55,7);g.fillStyle=ink;g.font='18px sans-serif';const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;return tx}
 
  // All six layout components move along deterministic paths; no replacement screenshot.
  const documents=[0,1,2].map(i=>{const g=new T.Group(),backing=new T.Mesh(new T.BoxGeometry(1.04,1.38,.045),new T.MeshStandardMaterial({color:[0xe2dcf7,0xa4d8c1,0xb3a5ee][i],roughness:.54,transparent:true})),front=new T.Mesh(new T.PlaneGeometry(1.04,1.38),new T.MeshBasicMaterial({map:documentTexture(i),transparent:true,side:T.DoubleSide,depthWrite:false,toneMapped:false}));front.position.z=.025;g.add(backing,front);narrative.add(g);return{g,backing,front}});
@@ -31,12 +31,12 @@
  {kind:'action',w:.83,h:.27,x:-1.03,y:-.50,ex:.05,ey:-.36,col:'#514388'},
  {kind:'work',w:3.06,h:.48,x:0,y:-.93,ex:0,ey:-1.19,col:'#e5dff4'}];
  function tileTexture(spec){const c=document.createElement('canvas');c.width=Math.round(spec.w*300);c.height=Math.round(spec.h*300);const g=c.getContext('2d'),w=c.width,h=c.height;g.fillStyle=spec.col;g.fillRect(0,0,w,h);g.fillStyle='#241e3c';g.textBaseline='middle';
- if(spec.kind==='nav'){g.fillStyle='#c8f6e1';g.font='bold 26px sans-serif';g.fillText('FORM / STUDIO',24,h/2);g.fillStyle='#eeeaf9';g.font='20px sans-serif';g.textAlign='right';g.fillText('WORK     ABOUT     CONTACT',w-24,h/2)}
- if(spec.kind==='title'){g.font='bold 48px sans-serif';g.fillText('Space in',15,h*.31);g.fillText('between.',15,h*.69)}
+ if(spec.kind==='nav'){g.fillStyle='#c8f6e1';g.font='bold 26px sans-serif';g.fillText('SELA STUDIO',24,h/2);g.fillStyle='#eeeaf9';g.font='20px sans-serif';g.textAlign='right';g.fillText('KARYA     PROFIL     KONTAK',w-24,h/2)}
+ if(spec.kind==='title'){g.font='bold 48px sans-serif';g.fillText('Ruang',15,h*.31);g.fillText('pilihan.',15,h*.69)}
  if(spec.kind==='image'){const gr=g.createLinearGradient(0,0,w,h);gr.addColorStop(0,'#eee6d1');gr.addColorStop(1,'#9a876b');g.fillStyle=gr;g.fillRect(0,0,w,h);g.strokeStyle='#f3e6cd';g.lineWidth=30;g.beginPath();g.moveTo(w*.22,h);g.lineTo(w*.22,h*.46);g.ellipse(w*.5,h*.46,w*.28,h*.31,0,Math.PI,0);g.lineTo(w*.78,h);g.stroke();g.strokeStyle='#7c6955';g.lineWidth=16;g.beginPath();g.moveTo(w*.43,h);g.lineTo(w*.43,h*.61);g.ellipse(w*.59,h*.61,w*.16,h*.2,0,Math.PI,0);g.lineTo(w*.75,h);g.stroke()}
- if(spec.kind==='copy'){g.font='20px sans-serif';g.fillText('Studies in architecture,',15,h*.24);g.fillText('material and light.',15,h*.61)}
- if(spec.kind==='action'){g.fillStyle='#fff';g.font='bold 23px sans-serif';g.fillText('Explore work +',16,h/2)}
- if(spec.kind==='work'){g.font='bold 21px sans-serif';g.fillText('SELECTED STUDIES',15,22);for(let i=0;i<3;i++){g.fillStyle=['#b7a78d','#b0c4ab','#b7acd8'][i];g.fillRect(15+i*(w/3),45,w/3-27,h-57);}}
+ if(spec.kind==='copy'){g.font='20px sans-serif';g.fillText('Studi arsitektur,',15,h*.24);g.fillText('bahan dan cahaya.',15,h*.61)}
+ if(spec.kind==='action'){g.fillStyle='#fff';g.font='bold 23px sans-serif';g.fillText('Lihat karya',16,h/2)}
+ if(spec.kind==='work'){g.font='bold 21px sans-serif';g.fillText('KARYA PILIHAN',15,22);for(let i=0;i<3;i++){g.fillStyle=['#b7a78d','#b0c4ab','#b7acd8'][i];g.fillRect(15+i*(w/3),45,w/3-27,h-57);}}
  const tx=new T.CanvasTexture(c);tx.colorSpace=T.SRGBColorSpace;return tx}
  const tiles=tileSpecs.map((spec,i)=>{const obj=new T.Group(),back=new T.Mesh(new T.BoxGeometry(spec.w,spec.h,.045),new T.MeshStandardMaterial({color:0xa89bc9,roughness:.5,transparent:true,depthWrite:false})),face=new T.Mesh(new T.PlaneGeometry(spec.w,spec.h),new T.MeshBasicMaterial({map:tileTexture(spec),transparent:true,depthWrite:false,toneMapped:false}));face.position.z=.026;obj.add(back,face);narrative.add(obj);return{spec,obj,back,face,i}});
  const board=new T.Mesh(new T.BoxGeometry(3.19,2.43,.075),new T.MeshStandardMaterial({color:0xeeeaf9,roughness:.6,transparent:true,depthWrite:false}));narrative.add(board);

@@ -1,11 +1,9 @@
-# Tone of voice — Lazarus Dev
+# Voice — Lazarus Dev
 
-Editorial proposal, 2 December 2026. Indonesian professional-conversational, kami/kamu. Concrete reader jobs: portfolio, business profile, catalogue, QR destinations, package choice. English retained for named studies and necessary technical terms. Formal legal terms unchanged. No fictional endorsements, awards or metrics.
+Editorial draft, 2 December 2026. Indonesian studio voice: direct, conversational kami/kamu; short concrete observations, no interchangeable aspirational taglines. Address the person with a CV, a collection of work, or a shop, not an abstract "brand". State what the visitor gets and how to try it. Use verbs that match the action. Avoid vague identity/experience rhetoric, forced antithesis, repeated three-part slogans, technique names with no user benefit, fake status and invented client credentials. Fictional specimens are clearly identified. Formal terms, package facts and pricing unchanged.
 
-Opening: Website dari ceritamu.
+Opening: CV jadi web. Usaha juga.
+Evidence: Taruh QR di pojok CV. Perekrut bisa melihat karya yang tidak muat di halaman cetak.
+Action: Coba desainnya.
 
-Evidence: Perekrut dapat melihat karya dan pengalaman lengkapmu melalui QR di pojok kiri CV.
-
-Action: Siapkan pesanan.
-
-Avoid interchangeable poetic slogans, duplicate serials, decorative plus marks, unexplained jargon and captions that only name a rendering technique. Preserve actual controls, selected-state readouts and fictional disclosures. Specific copy is an editorial draft pending owner review.
+Keep the named seven studies. Demonstration copy reflects the specimen: fabric patterns, a fictional walk to a gallery, architecture projects, images and making. These are illustrations, not delivered client work or live data. Text in desktop WebGL, mobile canvas and HTML specimens uses the same register. Specific copy awaits owner review.
