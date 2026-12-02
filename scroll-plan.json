@@ -8,7 +8,7 @@
       "navigate-longform",
       "scan-chapters"
     ],
-    "constraints": "Native scrolling, one scheduler, optional visible-hero WebGL on all sizes with bounded resolution and fallback, desktop-only WebGL narrative, no mobile sticky storytelling, reduced motion and no scroll capture.",
+    "constraints": "Native scrolling, one scheduler, optional visible-hero WebGL on all sizes with bounded resolution and fallback, desktop-only WebGL narrative, no mobile sticky storytelling, reduced motion and no scroll capture. Print chapter uses a scoped S14 spatial transit on sufficiently tall screens; see docs/atelier/PRINT_TRANSIT.md for the route-specific exception and fallback.",
     "baseline": "semantic-document"
   },
   "evidence": [
@@ -101,7 +101,7 @@
   ],
   "qa": {
     "reviewedCommit": "",
-    "environment": "Pending GitHub Actions Chromium and independent visual/physical-phone review",
+    "environment": "Pending browser and physical-phone review, including new print transit; see docs/atelier/PRINT_TRANSIT.md.",
     "checks": [
       {
         "id": "no-js-content",
