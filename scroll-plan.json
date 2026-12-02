@@ -8,7 +8,7 @@
       "navigate-longform",
       "scan-chapters"
     ],
-    "constraints": "Native scrolling, one scheduler, optional visible-hero WebGL on all sizes with bounded resolution and fallback, desktop-only WebGL narrative, no mobile sticky storytelling, reduced motion and no scroll capture. Print chapter uses a scoped S14 spatial transit on sufficiently tall screens; see docs/atelier/PRINT_TRANSIT.md for the route-specific exception and fallback.",
+    "constraints": "Native scroll, one scheduler, WebGL-only hero, desktop WebGL narrative, reduced motion and no input capture. QR S14 scoped to its three specimens: full shot sticky when it fits, otherwise visual-only sticky when it fits, native flow when it does not. Halfmile uses a separate demo-local timeline and conditional route pin.",
     "baseline": "semantic-document"
   },
   "evidence": [
@@ -101,7 +101,7 @@
   ],
   "qa": {
     "reviewedCommit": "",
-    "environment": "Pending browser and physical-phone review, including new print transit; see docs/atelier/PRINT_TRANSIT.md.",
+    "environment": "Source and deterministic pacing model review only; production browser/device QA pending. See docs/atelier/SCROLL_PACING_2026-12-02.md.",
     "checks": [
       {
         "id": "no-js-content",
