@@ -24,6 +24,12 @@
       "claim": "Owner requests stronger visuals and animation guided by Design OS",
       "source": "User instruction 2026-11-28",
       "status": "verified"
+    },
+    {
+      "id": "F4",
+      "claim": "Three linked fictional QR examples; owner requests retirement of material playground and preservation of other animations",
+      "source": "index.html #dari-cetak and owner brief 2026-12-02",
+      "status": "verified"
     }
   ],
   "concepts": [
@@ -250,39 +256,43 @@
     "tone": "professional-conversational",
     "audience": "Personal portfolio and UMKM customers",
     "pronouns": "kami / kamu; legal terms retain original formal wording",
-    "rationale": "Existing clear Indonesian commercial copy is retained",
-    "source": "index.html at bc3e073",
+    "rationale": "Plain Indonesian for real reader tasks; no interchangeable slogans.",
+    "source": "Active index.html and layanan.html, owner brief 2026-12-02",
     "evidenceIds": [
-      "F2"
+      "F1",
+      "F2",
+      "F4"
     ],
     "preferred": [
-      "pilih",
-      "paket",
-      "desain"
+      "pilih paket",
+      "pindai QR",
+      "lihat karya",
+      "siapkan pesanan"
     ],
     "avoid": [
-      "revolusioner",
-      "terbaik di dunia"
+      "Ideas come to life",
+      "The next form is yours",
+      "decorative serials"
     ],
     "approval": "editorial-draft",
     "samples": [
       {
         "id": "opening",
-        "copy": "Website untuk portofolio dan usaha kecil."
+        "copy": "Website dari ceritamu."
       },
       {
         "id": "evidence",
-        "copy": "Mulai Rp179.000"
+        "copy": "Perekrut dapat melihat karya dan pengalaman lengkapmu melalui QR di pojok kiri CV."
       },
       {
         "id": "action",
-        "copy": "Lihat arah desain"
+        "copy": "Siapkan pesanan."
       }
     ]
   },
   "mobile": {
     "spec": "docs/atelier/MOBILE.md",
-    "readingOrder": "Invitation, illustration, gallery, package tables, business configuration, process, terms, inquiry",
+    "readingOrder": "Hero, transformation, seven designs, QR examples, closing; service route: portfolio, business, features, process, terms, contact, inquiry.",
     "sections": [
       "hero",
       "desain",
@@ -290,7 +300,12 @@
       "business",
       "alur",
       "ketentuan",
-      "kontak"
+      "kontak",
+      "transformasi",
+      "dari-cetak",
+      "closing",
+      "addons",
+      "pesan"
     ],
     "riskAreas": [
       "Hero heading with large art",
@@ -303,7 +318,7 @@
   },
   "qa": {
     "commit": "",
-    "environment": "",
+    "environment": "Source inspection only; browser screenshots and physical-device testing pending.",
     "screenshots": [],
     "mobileInspections": [],
     "checks": [],
