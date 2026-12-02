@@ -1,4 +1,4 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#151329"><meta name="description" content="Lazarus Dev — studio pembuatan website portofolio dan usaha kecil. Portofolio mulai Rp179.000, bisnis mulai Rp899.000."><link rel="canonical" href="https://azrielchoerulhakim.github.io/lazarusdev/"><meta property="og:title" content="Lazarus Dev — Studio website independen"><meta property="og:description" content="Portofolio mulai Rp179.000. Website bisnis mulai Rp899.000."><meta property="og:type" content="website"><meta property="og:url" content="https://azrielchoerulhakim.github.io/lazarusdev/"><meta property="og:image" content="https://azrielchoerulhakim.github.io/lazarusdev/assets/brand/favicon.svg"><title>Lazarus Dev — Studio website independen</title><link rel="icon" type="image/svg+xml" href="./assets/brand/favicon.svg"><link rel="preload" href="./assets/fonts/Manrope.ttf" as="font" type="font/ttf" crossorigin><script>const oldAnchor=["#personal","#business","#addons","#alur","#ketentuan","#kontak","#pesan","#design-finder"];const redirect=oldAnchor.includes(location.hash)||new URLSearchParams(location.search).has("design");if(redirect)location.replace("./layanan.html"+location.search+(oldAnchor.includes(location.hash)?location.hash:"#pesan"));document.documentElement.classList.add("js");if(!redirect&&(!location.hash||["#top","#hero","#main"].includes(location.hash))){for(const href of ["./assets/vendor/three.min.js","./assets/ascension.js?v=hero-retained-5"]){const link=document.createElement("link");link.rel="preload";link.as="script";link.href=href;document.head.append(link)}}</script><link rel="stylesheet" href="./studio.css?v=routes-11"></head>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#151329"><meta name="description" content="Lazarus Dev — studio pembuatan website portofolio dan usaha kecil. Portofolio mulai Rp179.000, bisnis mulai Rp899.000."><link rel="canonical" href="https://azrielchoerulhakim.github.io/lazarusdev/"><meta property="og:title" content="Lazarus Dev — Studio website independen"><meta property="og:description" content="Portofolio mulai Rp179.000. Website bisnis mulai Rp899.000."><meta property="og:type" content="website"><meta property="og:url" content="https://azrielchoerulhakim.github.io/lazarusdev/"><meta property="og:image" content="https://azrielchoerulhakim.github.io/lazarusdev/assets/brand/favicon.svg"><title>Lazarus Dev — Studio website independen</title><link rel="icon" type="image/svg+xml" href="./assets/brand/favicon.svg"><link rel="preload" href="./assets/fonts/Manrope.ttf" as="font" type="font/ttf" crossorigin><script>const oldAnchor=["#personal","#business","#addons","#alur","#ketentuan","#kontak","#pesan","#design-finder"];const redirect=oldAnchor.includes(location.hash)||new URLSearchParams(location.search).has("design");if(redirect)location.replace("./layanan.html"+location.search+(oldAnchor.includes(location.hash)?location.hash:"#pesan"));document.documentElement.classList.add("js");if(!redirect&&(!location.hash||["#top","#hero","#main"].includes(location.hash))){for(const href of ["./assets/vendor/three.min.js","./assets/ascension.js?v=hero-framing-6"]){const link=document.createElement("link");link.rel="preload";link.as="script";link.href=href;document.head.append(link)}}</script><link rel="stylesheet" href="./studio.css?v=routes-12"></head>
 <body><a class="skip" href="#main">Lewati ke konten</a>
 <header class="mast" id="top"><div class="mast-inner"><a class="wordmark" href="#top" aria-label="Lazarus Dev"><span class="brand-symbol" aria-hidden="true"></span><span class="brand-name">lazarus<span>dev</span></span></a><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav id="site-nav" class="nav" aria-label="Navigasi utama"><a href="#desain">Desain</a><a href="#dari-cetak">Contoh penggunaan</a><a href="./layanan.html#personal">Paket &amp; harga</a><a href="./layanan.html#alur">Cara pesan</a><a class="nav-contact" href="./layanan.html#kontak">Mulai proyek</a></nav></div></header>
 <main id="main">
@@ -92,16 +92,17 @@ function drawMobileMaterial(canvas,time){
 /* S14: each real printed QR is the measured camera target. Native scroll is the clock. */
 const printCases=[...document.querySelectorAll('[data-print-case]')].map(el=>({
  el,shot:el.querySelector('.print-shot'),scene:el.querySelector('.print-scene'),
- physical:el.querySelector('.print-physical'),qr:el.querySelector('.print-qr'),
+ physical:el.querySelector('.print-physical'),paper:el.querySelector('.print-physical').firstElementChild,qr:el.querySelector('.print-qr'),
  phone:el.querySelector('.print-phone'),cue:el.querySelector('.print-cue-state'),geometry:null,phase:-1
 }));
 const printMedia=matchMedia('(min-width:320px) and (min-height:300px) and (prefers-reduced-motion:no-preference)');
 function resetPrint(c){
  delete c.el.dataset.printMotion;delete c.el.dataset.printPhase;delete c.el.dataset.printFlow;
  c.geometry=null;c.phase=-1;c.qr.removeAttribute('tabindex');c.phone.removeAttribute('tabindex');
- for(const key of ['--print-top','--print-shot-h','--camera-x','--camera-y','--camera-scale','--portal-radius','--print-progress'])c.el.style.removeProperty(key);
+ for(const key of ['--print-top','--print-shot-h','--camera-x','--camera-y','--camera-scale','--portal-radius','--print-progress','--paper-fit'])c.el.style.removeProperty(key);
  c.cue.textContent='Dari kertas';
 }
+function fitPrintPaper(width,height,paperWidth,paperHeight){return Math.min(1,Math.max(1,width-24)/Math.max(1,paperWidth),Math.max(1,height-24)/Math.max(1,paperHeight));}
 function configurePrint(){
  const enabled=printMedia.matches&&parseFloat(getComputedStyle(root).fontSize)<=22;
  for(const c of printCases){
@@ -110,11 +111,16 @@ function configurePrint(){
   const shotH=c.shot.offsetHeight;
   if(shotH<=0){resetPrint(c);continue;}
   if(shotH+top+12>innerHeight)c.el.dataset.printFlow='on';
-  c.el.style.setProperty('--print-shot-h',shotH+'px');
-  const s=c.scene.getBoundingClientRect(),q=c.qr.getBoundingClientRect();
-  if(!s.width||!s.height||!q.width){resetPrint(c);continue;}
+  c.el.style.setProperty('--print-shot-h',c.shot.offsetHeight+'px');
+  // Fit the resting specimen before measuring the actual QR target.
+  const s=c.scene.getBoundingClientRect(),paper=c.paper.getBoundingClientRect();
+  if(!s.width||!s.height||!paper.width||!paper.height){resetPrint(c);continue;}
+  const fit=fitPrintPaper(s.width,s.height,paper.width,paper.height);
+  c.el.style.setProperty('--paper-fit',fit.toFixed(5));
+  const q=c.qr.getBoundingClientRect();
+  if(!q.width){resetPrint(c);continue;}
   const mobile=s.width<490,target=Math.min(s.width,s.height)*(mobile?.69:.63);
-  c.geometry={x:s.left+s.width/2-(q.left+q.width/2),y:s.top+s.height/2-(q.top+q.height/2),scale:clamp(target/q.width,1,mobile?2.9:4.2),radius:Math.hypot(s.width/2,s.height/2)+2};
+  c.geometry={x:s.left+s.width/2-(q.left+q.width/2),y:s.top+s.height/2-(q.top+q.height/2),scale:clamp(target/q.width,1,mobile?3.5:4.6),radius:Math.hypot(s.width/2,s.height/2)+2};
   // Visual links remain tappable in their visible phase; persistent text CTA owns keyboard navigation.
   c.qr.tabIndex=-1;c.phone.tabIndex=-1;
  }
@@ -181,7 +187,7 @@ function loadRenderer(){
  rendererState='loading';heroHost.dataset.engine='loading';
  const fetchScript=src=>new Promise((resolve,reject)=>{const script=document.createElement('script');script.src=src;script.async=true;script.onload=resolve;script.onerror=reject;document.head.append(script)});
  // Slow devices are allowed to finish naturally: no wall-clock deadline or substitute artwork.
- Promise.all([fetchScript('./assets/vendor/three.min.js'),fetchScript('./assets/ascension.js?v=hero-retained-5')]).then(()=>{
+ Promise.all([fetchScript('./assets/vendor/three.min.js'),fetchScript('./assets/ascension.js?v=hero-framing-6')]).then(()=>{
   try{renderer=window.createAscension?.(shape)||null}catch{renderer=null}
   rendererState=renderer?'ready':'unavailable';heroHost.dataset.engine=rendererState;
   if(renderer&&(!initialTarget||heroNearViewport())){const h=hero.getBoundingClientRect();paintHeroWebGL(motion.matches?clamp(-h.top/Math.max(1,h.height)):0)}
