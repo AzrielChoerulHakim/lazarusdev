@@ -3,7 +3,8 @@
 Indonesian independent website studio. [Live catalogue](https://azrielchoerulhakim.github.io/lazarusdev/).
 
 ## Active site
-- Root: visual showcase — Threshold identity, three-stage material storytelling, seven Atlas demonstrations and closing scene.
+- Root: visual showcase — Threshold identity, three-stage material storytelling, seven Atlas demonstrations, a print-to-digital QR bridge and closing scene.
+- `contoh/`: three fictional, reachable QR destinations (CV portfolio, business card, small-business brochure). The QR SVGs are local assets; payloads are the canonical GitHub Pages URLs. Each QR payload was decoded in isolation before integration; rendered scan and physical-device QA remain to be checked.
 - `layanan.html`: portfolio and business pricing, add-on estimator, ordering process, terms, contact, design finder and WhatsApp order draft. Old root section fragments redirect here with JavaScript; normal navigation works without it.
 - `desain/`: foreshore, halfmile, ninth-meridian, cullet, mode, pencil-sketch, orbit-timeline. Each uses native standalone HTML with shared Atlas scripts and styling.
 - `playground/`: optional material experiment. `assets/`: brand, Manrope font, on-demand Three.js and renderer. No legacy forest assets are shipped.
