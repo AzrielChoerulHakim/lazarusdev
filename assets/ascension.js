@@ -1,6 +1,6 @@
 /* IMMERSION rebuild / Three.js r160, one event-driven renderer and continuous world. */
 (()=>{'use strict';window.createAscension=function(points){
- const T=window.THREE;if(!T)return null;let renderer;try{renderer=new T.WebGLRenderer({alpha:true,antialias:true,powerPreference:'low-power',failIfMajorPerformanceCaveat:false})}catch{return null}
+ const T=window.THREE;if(!T)return null;let renderer;try{renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true,powerPreference:'low-power',failIfMajorPerformanceCaveat:false})}catch{return null}
  const node=renderer.domElement;node.className='ascension-render';node.setAttribute('aria-hidden','true');renderer.setClearColor(0x000000,0);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.27;
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(34,1,.1,30);camera.position.set(0,0,6.1);
  const envScene=new T.Scene();envScene.background=new T.Color(0x24203a);
@@ -46,14 +46,15 @@
  tiles.forEach(({spec,obj,back,face,i})=>{obj.visible=emerge>.005;face.material.opacity=back.material.opacity=emerge;const s=blend(.72,1,assemble),arc=Math.sin(assemble*Math.PI)*.25;obj.position.set(blend(spec.ex,spec.x,assemble),blend(spec.ey,spec.y,assemble),.08+(1-assemble)*.12+arc*(i%2?1:-1));obj.rotation.set((1-assemble)*.16*Math.sin(i), (1-assemble)*.28*Math.cos(i*1.7), (1-assemble)*.12*Math.sin(i*2));obj.scale.setScalar(s);});
  };
  }
- let host=null,last='',lost=false;node.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;hide();window.dispatchEvent(new Event('lazarus-render-fallback'))});node.addEventListener('webglcontextrestored',()=>{lost=false;last='';window.dispatchEvent(new Event('lazarus-render-fallback'))});
- function hide(target){if(!host||target&&host!==target)return;host.classList.remove('webgl-ready');node.remove();host=null;last=''}
+ let host=null,last='',lost=false,drawWidth=0,drawHeight=0,drawRatio=0;node.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;hide();window.dispatchEvent(new Event('lazarus-render-fallback'))});node.addEventListener('webglcontextrestored',()=>{lost=false;invalidate();drawWidth=drawHeight=drawRatio=0;window.dispatchEvent(new Event('lazarus-render-fallback'))});
+ function invalidate(){last=''}
+ function hide(target){if(!host||target&&host!==target)return;host.classList.remove('webgl-ready');node.remove();host=null;invalidate()}
  function render(target,p,px,py,mode){if(lost||!target)return false;const w=target.clientWidth,h=target.clientHeight;if(!w||!h)return false;const ratio=Math.min(devicePixelRatio||1,matchMedia('(max-width:950px), (pointer:coarse)').matches?1.25:1.6,Math.sqrt(850000/(w*h)));const key=[w,h,ratio.toFixed(3),p.toFixed(3),px.toFixed(2),py.toFixed(2),mode].join(':');if(host===target&&last===key&&node.parentElement===target&&target.classList.contains('webgl-ready'))return true;
- if(host!==target){hide();host=target;}last=key;if(renderer.getPixelRatio()!==ratio)renderer.setPixelRatio(ratio);if(node.width!==Math.floor(w*ratio)||node.height!==Math.floor(h*ratio))renderer.setSize(w,h,false);camera.aspect=w/h;camera.position.z=mode==='story'?Math.max(5.1,5.3/camera.aspect):camera.aspect<1?6.8/camera.aspect:6.1;camera.position.x=mode==='story'?.17*Math.sin(p*Math.PI):0;camera.position.y=mode==='story'?.14*Math.sin(p*Math.PI):0;camera.lookAt(0,0,0);camera.updateProjectionMatrix();
+ if(host!==target){hide();host=target;}if(node.parentElement!==target)target.append(node);if(drawRatio!==ratio){renderer.setPixelRatio(ratio);drawRatio=ratio;drawWidth=drawHeight=0;}if(drawWidth!==w||drawHeight!==h){renderer.setSize(w,h,false);drawWidth=w;drawHeight=h;}camera.aspect=w/h;camera.position.z=mode==='story'?Math.max(5.1,5.3/camera.aspect):camera.aspect<1?6.8/camera.aspect:6.1;camera.position.x=mode==='story'?.17*Math.sin(p*Math.PI):0;camera.position.y=mode==='story'?.14*Math.sin(p*Math.PI):0;camera.lookAt(0,0,0);camera.updateProjectionMatrix();
  const t=Math.max(0,Math.min(1,p)),split=mode==='hero'?Math.sin(t*Math.PI*.85)*.38:Math.sin(t*Math.PI)*.20;group.rotation.set(.28+py*.19,-.39+px*.24+t*.58,.454-t*.26);group.scale.setScalar(mode==='hero'?1.32:1.13);if(mode==='story')initNarrative();if(narrative)narrative.visible=mode==='story';group.visible=true;group.position.set(0,0,0);for(const a of pieces){a.mesh.material.opacity=1;a.mesh.material.depthWrite=true;a.lamina.material.opacity=1;}
  for(const a of pieces){a.mesh.position.set(0,a.sign*(.035+split),-split*.18);a.mesh.rotation.y=a.sign*split*.75;a.lamina.visible=split>.045;a.lamina.position.set(a.sign*split*.25,a.sign*(.035+split*1.4),.22+split*.95);a.lamina.rotation.y=a.sign*split*1.1}
  if(mode==='story')narrativeFrame(t);
- try{if(node.parentElement!==target)target.append(node);renderer.render(scene,camera);if(renderer.getContext().isContextLost()){hide();return false;}node.dataset.progress=t.toFixed(3);node.dataset.scene=mode;target.classList.add('webgl-ready');return true}catch{hide();return false}
+ try{renderer.render(scene,camera);const gl=renderer.getContext();if(gl.isContextLost()){hide();return false;}gl.flush();last=key;node.dataset.progress=t.toFixed(3);node.dataset.scene=mode;target.classList.add('webgl-ready');return true}catch{invalidate();return false}
  }
- return {render,hide};
+ return {render,hide,invalidate};
 };})();
