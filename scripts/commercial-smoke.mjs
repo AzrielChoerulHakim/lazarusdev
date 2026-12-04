@@ -23,7 +23,7 @@ assert.equal((html.match(/class="design-frame live-thumb"/g)||[]).length,7,'seve
 assert.ok(!html.includes('class="design-image"'),'no physical mockup gallery');
 assert.ok(existsSync('assets/fonts/Manrope.ttf'));assert.ok(existsSync('assets/fonts/OFL-Manrope.txt'));assert.ok(existsSync('assets/brand/threshold.svg'));
 
-for(const m of html.matchAll(/href="\.\/(desain\/[^"]+\.html)"/g)){const preview=readFileSync(m[1],'utf8');assert.ok(!/<iframe\b/i.test(preview));assert.ok(preview.includes('class="specimen"'));assert.ok(preview.includes('src="./atlas.js?v=editorial-5"'));assert.ok(preview.includes('href="../#desain"'));assert.ok(!/<img\b[^>]*src="\.\/assets\//i.test(preview),'no physical mockup image in demo');}
+for(const m of html.matchAll(/href="\.\/(desain\/[^"]+\.html)"/g)){const preview=readFileSync(m[1],'utf8');assert.ok(!/<iframe\b/i.test(preview));assert.ok(preview.includes('class="specimen"'));if(/(?:foreshore|ninth-meridian|cullet|orbit-timeline)\.html$/.test(m[1])){assert.ok(preview.includes('PORTOFOLIO')||preview.includes('Portofolio')||preview.includes('portofolio'));const inline=preview.match(/<script>([\s\S]*?)<\/script>/);assert.ok(inline,m[1]);new vm.Script(inline[1]);}else assert.ok(preview.includes('src="./atlas.js?v=editorial-5"'));assert.ok(preview.includes('href="../#desain"'));assert.ok(!/<img\b[^>]*src="\.\/assets\//i.test(preview),'no physical mockup image in demo');}
 assert.ok(!html.includes('class="mini mini-'));
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n');
 assert.ok(gzipSync(scripts).length<15000,'JS budget');
