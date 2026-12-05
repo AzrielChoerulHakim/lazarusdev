@@ -173,7 +173,7 @@ try {
    if(slug==='mode'){await p.locator('[data-collection="1"]').click();assert.equal(await p.locator('#collection-title').innerText(),'Bentuk');await p.waitForFunction(()=>document.querySelector('#collection-art canvas').dataset.artReady==='true');await p.locator('#collection-close').click();}
    if(slug==='pencil-sketch'){await p.locator('#draw-again').click();assert.equal(await p.locator('#drawing rect').count(),6);assert.ok(await p.evaluate(()=>[...document.querySelectorAll('#drawing rect')].every(r=>+r.getAttribute('x')>=0&&+r.getAttribute('y')>=0)));}
    if(slug==='orbit-timeline'){await p.locator('button[data-state="2"]').click();assert.equal(await p.locator('#state-title').innerText(),'Portofolio');assert.equal(await p.locator('.orbit-ring').getAttribute('data-progress'),'2.000');}
-   assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'preview overflow '+slug+' '+width);
+   const overflow=await p.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>{const b=e.getBoundingClientRect();return b.width>0&&(b.right>innerWidth+1||b.left<-1)}).slice(0,12).map(e=>({tag:e.tagName,cls:String(e.className),right:Math.round(e.getBoundingClientRect().right)}))}));assert.ok(overflow.width<=overflow.viewport+1,'preview overflow '+slug+' '+width+' '+JSON.stringify(overflow));
    await p.screenshot({path:'artifacts/commercial/preview-'+slug+'-'+width+'.png',fullPage:true});
    await p.locator('.preview-top a[href="../#desain"]').click();await p.locator('#desain').waitFor();
    await p.goto(new URL(link,origin).href);
