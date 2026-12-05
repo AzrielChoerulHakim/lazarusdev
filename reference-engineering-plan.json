@@ -12,7 +12,7 @@
   },
   "evidence": [],
   "selections": [],
-  "noMechanismReason": "Refine existing object continuity with sliced source material and deterministic reconstruction; no new reference mechanism.",
+  "noMechanismReason": "Reuse existing scroll and renderer; remove duplicate implementation.",
   "rejectedAlternatives": [
     {
       "mechanismId": "progressive-chapter",
@@ -21,7 +21,7 @@
   ],
   "qa": {
     "reviewedCommit": "",
-    "environment": "Pending actual release review",
+    "environment": "Pending actual review",
     "checks": []
   }
 }

@@ -3,12 +3,12 @@
   "orchestrationVersion": 1,
   "project": {
     "repository": "AzrielChoerulHakim/lazarusdev",
-    "baseCommit": "8d8bffce26539c77d4011638d3ebfbaa86786cad",
+    "baseCommit": "81a5cdd1d3bb906f4319aa99ad55f96b9cb38bdb",
     "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
   },
   "task": {
     "type": "visual-revision",
-    "objective": "Birth of a Website: physical document fragmentation and coherent digital reconstruction",
+    "objective": "Unify desktop and mobile Birth WebGL; remove redundant 2D animation path and test scene ownership",
     "surfaces": [
       "ui",
       "motion",
@@ -17,25 +17,25 @@
     ],
     "paths": [
       "index.html",
-      "assets/ascension.js",
       "studio.css",
+      "assets/ascension.js",
       "scripts/commercial-smoke.mjs",
-      "execution-plan.json",
+      "scripts/commercial-browser.mjs",
+      "scripts/commercial-hero-startup.mjs",
       "scroll-plan.json",
+      "execution-plan.json",
       "reference-engineering-plan.json",
       "docs/atelier/"
     ],
     "preserve": [
-      "Three semantic story beats and one native scheduler",
-      "Hero, QR, catalogue and closing",
-      "Prices and order flows",
-      "Existing official families and baseline recovery"
+      "Threshold, Birth phase model, native scroll, three semantic chapters",
+      "QR, pricing, catalogue, closing, baseline guard"
     ],
     "acceptance": [
-      "Deterministic bounded four-phase material model",
-      "Actual document strips transform into six semantic components",
-      "Native reverse scroll, mobile Canvas and static fallback",
-      "Core production budget and full browser review"
+      "One WebGL canvas and scheduler",
+      "Visible mobile story owns WebGL; reverse deterministic frames",
+      "Static fallback reduced motion and GPU failure",
+      "No duplicate animated Canvas 2D path; payload decreases"
     ]
   },
   "visual": {
@@ -173,39 +173,38 @@
   ],
   "delivery": {
     "mode": "main",
-    "authorization": "Owner explicitly authorized direct main, no separate patch, for Birth of a Website only."
+    "authorization": "Continuation of explicit direct-main Birth development; owner requested mobile WebGL and code deduplication."
   },
   "qa": {
     "commit": "",
-    "environment": "Connector-side deterministic phase tests and syntax; browser CI not yet observed",
+    "environment": "Connector focused red/green and source comparisons; CI pending",
     "checks": [],
     "limitations": [
-      "No full local checkout or actual rendered visual review",
-      "Pre-existing commercial browser regression",
-      "Official OS gate not run"
+      "Actual browser/physical device review and full release gate pending",
+      "Pre-existing browser regressions and baseline hold"
     ]
   },
   "engineering": {
     "version": 1,
     "risks": [
       {
-        "risk": "Fragments can overlap or camera reframe; reduced motion and mobile clipping",
-        "mitigation": "Bounded stage, deterministic transforms, existing fit and static fallback, actual viewport captures required"
+        "risk": "Mobile GPU performance and scene handoff",
+        "mitigation": "One shared context, DPR cap, no perpetual render, static fallback; browser and device review"
       },
       {
-        "risk": "Prior browser and baseline hold failures",
-        "mitigation": "Preserve guards and tests, source commit only, inspect CI"
+        "risk": "Existing browser timeouts",
+        "mitigation": "Assert actual scene ownership rather than obsolete no-GPU policy; preserve neighboring checks"
       }
     ],
     "rollback": {
-      "sourceCommit": "8d8bffce26539c77d4011638d3ebfbaa86786cad",
-      "procedure": "Revert this scoped commit, non-forced; preserve original snapshot",
-      "trigger": "Motion or visual regression",
-      "dataRecovery": "No data mutations"
+      "sourceCommit": "81a5cdd1d3bb906f4319aa99ad55f96b9cb38bdb",
+      "procedure": "Non-forced revert; retain baseline recovery snapshot",
+      "trigger": "Visual or runtime regression",
+      "dataRecovery": "No data mutation"
     },
     "regression": {
       "mode": "existing-regression",
-      "reason": "Connector RED/GREEN phase model; actual browser regression remains pending",
+      "reason": "Old mobile story prohibited WebGL, new contract requires actual shared renderer and static fallback",
       "evidence": ""
     },
     "commands": [],

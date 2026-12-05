@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "orchestrationVersion": 1,
+  "project": {
+    "repository": "AzrielChoerulHakim/lazarusdev",
+    "baseCommit": "8d8bffce26539c77d4011638d3ebfbaa86786cad",
+    "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
+  },
+  "task": {
+    "type": "visual-revision",
+    "objective": "Birth of a Website: physical document fragmentation and coherent digital reconstruction",
+    "surfaces": [
+      "ui",
+      "motion",
+      "tooling",
+      "docs"
+    ],
+    "paths": [
+      "index.html",
+      "assets/ascension.js",
+      "studio.css",
+      "scripts/commercial-smoke.mjs",
+      "execution-plan.json",
+      "scroll-plan.json",
+      "reference-engineering-plan.json",
+      "docs/atelier/"
+    ],
+    "preserve": [
+      "Three semantic story beats and one native scheduler",
+      "Hero, QR, catalogue and closing",
+      "Prices and order flows",
+      "Existing official families and baseline recovery"
+    ],
+    "acceptance": [
+      "Deterministic bounded four-phase material model",
+      "Actual document strips transform into six semantic components",
+      "Native reverse scroll, mobile Canvas and static fallback",
+      "Core production budget and full browser review"
+    ]
+  },
+  "visual": {
+    "directionId": "existing",
+    "existingIdentity": "Threshold / existing lilac and mint commercial material storytelling",
+    "priorDirectionId": "existing",
+    "rationale": "Physical printed material is decomposed into content and rebuilt, expressing Lazarus's existing identity.",
+    "changeAuthorization": "",
+    "designContract": "",
+    "conceptMap": []
+  },
+  "skills": [
+    {
+      "name": "lazarus-execution",
+      "role": "orchestration",
+      "status": "manual",
+      "reason": "Apply current SOP",
+      "basis": "Read SKILL, AGENTS, SOP at pinned OS revision",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "engineering-suite-build",
+      "role": "engineering",
+      "status": "manual",
+      "reason": "Scoped implementation and regression tests",
+      "basis": "Read TDD skill, exercised RED/GREEN pure phase model in connector",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "manual-verification",
+      "role": "verification",
+      "status": "manual",
+      "reason": "Inspect actual CI and browser artifacts, disclose failures",
+      "basis": "121 deterministic phase samples, syntax and scoped source comparisons",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "github",
+      "role": "repository",
+      "status": "loaded",
+      "reason": "Authorized direct main publication",
+      "basis": "Verified push permission and pinned base",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        },
+        {
+          "kind": "repo-write",
+          "target": "AzrielChoerulHakim/lazarusdev",
+          "authorization": "Owner explicitly authorized direct main, no separate patch, for Birth of a Website only."
+        }
+      ]
+    },
+    {
+      "name": "lazarus-anti-generic",
+      "role": "visual-review",
+      "status": "manual",
+      "reason": "Avoid skeleton artwork and use real captures",
+      "basis": "Pinned skill read; visual review pending",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-mobile-integrity",
+      "role": "mobile",
+      "status": "manual",
+      "reason": "Preserve native mobile composition and verify geometry",
+      "basis": "Read pinned mobile integrity skill; browser capture and regression required",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-type-director",
+      "role": "typography",
+      "status": "manual",
+      "reason": "Keep approved Manrope, refine miniature type",
+      "basis": "Read pinned type director and existing source",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-scroll-director",
+      "role": "scroll",
+      "status": "manual",
+      "reason": "Refine object continuity within existing three steps",
+      "basis": "Read pinned skill and choreography; no additional mechanism",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-reference-atlas",
+      "role": "reference",
+      "status": "manual",
+      "reason": "Retain existing mechanism budget",
+      "basis": "Existing reference plan; no imported mechanism",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    }
+  ],
+  "delivery": {
+    "mode": "main",
+    "authorization": "Owner explicitly authorized direct main, no separate patch, for Birth of a Website only."
+  },
+  "qa": {
+    "commit": "",
+    "environment": "Connector-side deterministic phase tests and syntax; browser CI not yet observed",
+    "checks": [],
+    "limitations": [
+      "No full local checkout or actual rendered visual review",
+      "Pre-existing commercial browser regression",
+      "Official OS gate not run"
+    ]
+  },
+  "engineering": {
+    "version": 1,
+    "risks": [
+      {
+        "risk": "Fragments can overlap or camera reframe; reduced motion and mobile clipping",
+        "mitigation": "Bounded stage, deterministic transforms, existing fit and static fallback, actual viewport captures required"
+      },
+      {
+        "risk": "Prior browser and baseline hold failures",
+        "mitigation": "Preserve guards and tests, source commit only, inspect CI"
+      }
+    ],
+    "rollback": {
+      "sourceCommit": "8d8bffce26539c77d4011638d3ebfbaa86786cad",
+      "procedure": "Revert this scoped commit, non-forced; preserve original snapshot",
+      "trigger": "Motion or visual regression",
+      "dataRecovery": "No data mutations"
+    },
+    "regression": {
+      "mode": "existing-regression",
+      "reason": "Connector RED/GREEN phase model; actual browser regression remains pending",
+      "evidence": ""
+    },
+    "commands": [],
+    "security": {
+      "notes": "No new dependencies, external requests, private data or backend",
+      "evidence": ""
+    },
+    "deployment": null
+  }
+}
