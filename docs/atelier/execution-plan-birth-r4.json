@@ -1,0 +1,214 @@
+{
+  "schemaVersion": 1,
+  "orchestrationVersion": 1,
+  "project": {
+    "repository": "AzrielChoerulHakim/lazarusdev",
+    "baseCommit": "f01b7e4ad2bbf240e39c9866f86827e0924b6bc0",
+    "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
+  },
+  "task": {
+    "type": "visual-revision",
+    "objective": "Correct five visual findings from actual f01b7e4 browser captures: hero scale, mobile Birth stage continuity, desktop framing, finished-site depth, closing identity",
+    "surfaces": [
+      "ui",
+      "motion",
+      "tooling",
+      "docs"
+    ],
+    "paths": [
+      "index.html",
+      "studio.css",
+      "assets/ascension.js",
+      "scripts/commercial-smoke.mjs",
+      "scripts/commercial-browser.mjs",
+      "execution-plan.json",
+      "scroll-plan.json",
+      "reference-engineering-plan.json",
+      "docs/atelier/"
+    ],
+    "preserve": [
+      "One WebGL renderer and scheduler; deterministic phase timing and native scroll",
+      "Hero Threshold geometry, three semantic chapters, existing type and palette",
+      "QR, seven catalogue entries, prices, links and baseline guard"
+    ],
+    "acceptance": [
+      "Larger framed hero and story artwork within existing clip-safe camera bounds",
+      "Same architectural environment on mobile and desktop Birth",
+      "Assembled website has a perceptible side surface and shallow final perspective",
+      "Closing separate composition and angle, no extra renderer",
+      "Browser captures and visual review at narrow and wide widths"
+    ]
+  },
+  "visual": {
+    "directionId": "existing",
+    "existingIdentity": "Threshold / existing lilac and mint commercial material storytelling",
+    "priorDirectionId": "existing",
+    "rationale": "Physical printed material is decomposed into content and rebuilt, expressing Lazarus's existing identity.",
+    "changeAuthorization": "",
+    "designContract": "",
+    "conceptMap": []
+  },
+  "skills": [
+    {
+      "name": "lazarus-execution",
+      "role": "orchestration",
+      "status": "manual",
+      "reason": "Apply current SOP",
+      "basis": "Read SKILL, AGENTS, SOP at pinned OS revision",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "engineering-suite-build",
+      "role": "engineering",
+      "status": "manual",
+      "reason": "Scoped implementation and regression tests",
+      "basis": "Read TDD skill, exercised RED/GREEN pure phase model in connector",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "manual-verification",
+      "role": "verification",
+      "status": "manual",
+      "reason": "Inspect actual CI and browser artifacts, disclose failures",
+      "basis": "121 deterministic phase samples, syntax and scoped source comparisons",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "github",
+      "role": "repository",
+      "status": "loaded",
+      "reason": "Authorized direct main publication",
+      "basis": "Verified push permission and pinned base",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        },
+        {
+          "kind": "repo-write",
+          "target": "AzrielChoerulHakim/lazarusdev",
+          "authorization": "Owner explicitly authorized direct main, no separate patch, for Birth of a Website only."
+        }
+      ]
+    },
+    {
+      "name": "lazarus-anti-generic",
+      "role": "visual-review",
+      "status": "manual",
+      "reason": "Avoid skeleton artwork and use real captures",
+      "basis": "Pinned skill read; visual review pending",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-mobile-integrity",
+      "role": "mobile",
+      "status": "manual",
+      "reason": "Preserve native mobile composition and verify geometry",
+      "basis": "Read pinned mobile integrity skill; browser capture and regression required",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-type-director",
+      "role": "typography",
+      "status": "manual",
+      "reason": "Keep approved Manrope, refine miniature type",
+      "basis": "Read pinned type director and existing source",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-scroll-director",
+      "role": "scroll",
+      "status": "manual",
+      "reason": "Refine object continuity within existing three steps",
+      "basis": "Read pinned skill and choreography; no additional mechanism",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-reference-atlas",
+      "role": "reference",
+      "status": "manual",
+      "reason": "Retain existing mechanism budget",
+      "basis": "Existing reference plan; no imported mechanism",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    }
+  ],
+  "delivery": {
+    "mode": "main",
+    "authorization": "Owner explicitly requested all five visual fixes directly in main."
+  },
+  "qa": {
+    "commit": "",
+    "environment": "Inspected f01b7e4 actual browser evidence contact sheet; new source tested via connector camera contract and syntax, new browser evidence pending",
+    "checks": [],
+    "limitations": [
+      "Local GitHub DNS unavailable; full CI and latest actual visual inspection pending",
+      "Official anti-generic release gate and physical device review pending"
+    ]
+  },
+  "engineering": {
+    "version": 1,
+    "risks": [
+      {
+        "risk": "Tighter framing, changed final perspective and larger hero height",
+        "mitigation": "Existing camera-space corner fit remains; check real pixels, native scroll and mobile layouts in CI"
+      }
+    ],
+    "rollback": {
+      "sourceCommit": "f01b7e4ad2bbf240e39c9866f86827e0924b6bc0",
+      "procedure": "Non-forced revert; preserve baseline snapshot",
+      "trigger": "Clipping or visual regression",
+      "dataRecovery": "No data changes"
+    },
+    "regression": {
+      "mode": "existing-regression",
+      "reason": "Existing browser checks plus visible WebGL bounds test",
+      "evidence": ""
+    },
+    "commands": [],
+    "security": {
+      "notes": "No new dependencies, external requests, private data or backend",
+      "evidence": ""
+    },
+    "deployment": null
+  }
+}

@@ -12,7 +12,7 @@
   },
   "evidence": [],
   "selections": [],
-  "noMechanismReason": "Reuse existing scroll and renderer; remove duplicate implementation.",
+  "noMechanismReason": "Refine existing sticky-evidence mechanism on mobile; no new scroll mechanism or library.",
   "rejectedAlternatives": [
     {
       "mechanismId": "progressive-chapter",

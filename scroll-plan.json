@@ -39,7 +39,7 @@
       "systemId": "sticky-evidence-exchange",
       "why": "Seven real service stages each have a distinct input or output; the reader benefits from a compact persistent summary of the stage being read.",
       "readerBenefit": "Understand which material, payment or deliverable is relevant without losing the full ordered SOP.",
-      "implementation": "Desktop sticky stage, small screens three existing inline windows. Single shared WebGL canvas transfers to nearest visible story viewport; normalized phase based on viewport centers, same birthPhase as desktop. No duplicate animated 2D story path; static inline specimens on inactive, reduced-motion and WebGL-unavailable windows. Service SOP unchanged. Chapter centers aligned to .20/.50/1, single phase drives arrival, mobile artwork taller. Visual revision: tighter initial camera distance with existing bounds fit, shallow terminal page tilt, no timing change; matching room background on mobile and desktop.",
+      "implementation": "Persistent desktop stage; adequately tall mobile viewport uses same stage in native vertical flow above three chapters. Continuous monotone cubic progress anchored to exact chapter centers; one camera baseline, one scheduler and shared WebGL. Short or large-text screens retain existing in-flow illustrations with same progress anchors; reduced motion disables pin and narrative animation. Service SOP and QR remain unchanged.",
       "stateSource": "The ordered #alur .steps li elements and the viewport reading line; concise evidence labels sourced from each step. Three semantic #transformasi steps drive a separate canvas state.",
       "sourceBasis": "docs-reviewed",
       "sourceDescription": "Design OS cacef5a60ecea38914084dce758e61fa4b8dc7f2, current Scroll Director and existing authorized marketplace implementation",
@@ -54,7 +54,7 @@
       "fallback": {
         "noJs": "Complete semantic chapters and static inline illustrations.",
         "reducedMotion": "Static inline figures, no narrative GPU rendering or sticky stage.",
-        "mobile": "Three inline windows, one existing WebGL context and DPR cap, native scroll, static HTML when GPU unavailable or reduced motion. No new pin."
+        "mobile": "At height >=620 and normal font size, a compact sticky stage occupies at most 29vh plus caption and leaves reading space. Short viewport, large text, unavailable WebGL or reduced motion returns to inline specimens; native scroll throughout."
       }
     },
     {
@@ -101,7 +101,7 @@
   ],
   "qa": {
     "reviewedCommit": "",
-    "environment": "New visual source revision; browser evidence pending",
+    "environment": "New source candidate; browser evidence pending",
     "checks": [
       {
         "id": "no-js-content",
