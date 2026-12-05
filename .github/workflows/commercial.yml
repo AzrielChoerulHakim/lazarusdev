@@ -1,7 +1,7 @@
 name: Lazarus Commercial - source and responsive browser QA
 on:
   push:
-    branches: [main]
+    branches: [main, 'codex/marketplace-refinement']
     paths:
       - 'index.html'
       - 'layanan.html'
@@ -18,6 +18,7 @@ on:
       - 'sitemap.xml'
       - 'scroll-plan.json'
       - 'scripts/commercial-*.mjs'
+      - 'contoh/**'
       - '.github/workflows/commercial.yml'
   workflow_dispatch:
 permissions:
@@ -55,7 +56,11 @@ jobs:
             sleep 1
           done
           exit 1
+      - name: Capture real catalogue posters and section evidence
+        if: github.ref == 'refs/heads/codex/marketplace-refinement'
+        run: node scripts/commercial-capture.mjs
       - name: Cold-start hero before window load (no scroll)
+        if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
         run: node scripts/commercial-hero-startup.mjs
       - name: Full responsive and cross-route regression
         if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
