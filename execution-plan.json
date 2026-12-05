@@ -3,15 +3,14 @@
   "orchestrationVersion": 1,
   "project": {
     "repository": "AzrielChoerulHakim/lazarusdev",
-    "baseCommit": "55a48c130495545df2b6fc6154295f37c1e6ac1d",
+    "baseCommit": "f36928e084d7a0a2ede3a7eb98a5820b6d3aa22b",
     "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
   },
   "task": {
     "type": "visual-revision",
-    "objective": "Scoped landing-page refinement: recover hero regression, improve actual visual specimens and catalogue, refine scroll continuity without changing marketplace service content.",
+    "objective": "Visual Ascension: architectural stage, print material, gallery, typography, lighting and closing",
     "surfaces": [
       "ui",
-      "motion",
       "tooling",
       "docs"
     ],
@@ -19,30 +18,24 @@
       "index.html",
       "studio.css",
       "assets/ascension.js",
-      "assets/brand/catalogue/",
-      "scripts/commercial-browser.mjs",
-      "scripts/commercial-hero-startup.mjs",
+      "assets/brand/atelier-room.svg",
       "scripts/commercial-smoke.mjs",
-      "scripts/commercial-capture.mjs",
-      "scripts/build-static.mjs",
-      ".github/workflows/commercial.yml",
-      "docs/atelier/MARKETPLACE-REFINEMENT-2026-12-06.md",
-      "scroll-plan.json",
-      "reference-engineering-plan.json",
-      "execution-plan.json"
+      ".github/workflows/print-proposal-qa.yml",
+      "execution-plan.json",
+      "docs/atelier/"
     ],
     "preserve": [
-      "Official marketplace baseline and main branch",
-      "Seven design routes, order and source",
-      "Service prices, ordering and QR targets",
-      "Threshold identity, current palette and Manrope",
-      "WebGL-only hero policy and native scroll"
+      "Threshold shape and motion",
+      "Native scroll and QR camera",
+      "Seven official routes and order",
+      "Service pricing and founder anonymity",
+      "Baseline snapshot and guard"
     ],
     "acceptance": [
-      "Real hero WebGL starts before unrelated window load at six widths; deep link does not prewarm mobile hero",
-      "Actual capture posters are local lazy assets, no broken-image poster",
-      "Native reverse scroll and reduced motion remain functional",
-      "Source/build/browser tests pass and actual mobile/desktop visual evidence reviewed before promotion"
+      "Architectural stage and distinct gallery mounts",
+      "Original QR targets and catalogue routes",
+      "Static budget and rendered QA",
+      "Mobile and reduced-motion usability"
     ]
   },
   "visual": {
@@ -71,9 +64,9 @@
     {
       "name": "engineering-suite-build",
       "role": "engineering",
-      "status": "loaded",
+      "status": "manual",
       "reason": "Scoped implementation and regression tests",
-      "basis": "Loaded TDD instructions; current source and observed CI",
+      "basis": "Manual source-only visual revision",
       "actions": [
         {
           "kind": "read",
@@ -86,7 +79,7 @@
       "role": "verification",
       "status": "manual",
       "reason": "Inspect actual CI and browser artifacts, disclose failures",
-      "basis": "Read CI statuses and logs, source syntax checked; local network unavailable",
+      "basis": "Prior CI logs and current source comparisons",
       "actions": [
         {
           "kind": "read",
@@ -98,8 +91,8 @@
       "name": "github",
       "role": "repository",
       "status": "loaded",
-      "reason": "Read and commit development branch only",
-      "basis": "Connector read and non-forced branch ref update verified",
+      "reason": "Authorized direct main publication",
+      "basis": "Verified repository permission and current head",
       "actions": [
         {
           "kind": "read",
@@ -108,7 +101,7 @@
         {
           "kind": "repo-write",
           "target": "AzrielChoerulHakim/lazarusdev",
-          "authorization": "Owner authorized execution of scoped plan; development branch only"
+          "authorization": "Owner explicitly authorized Visual Ascension direct main publication for inspection."
         }
       ]
     },
@@ -117,7 +110,7 @@
       "role": "visual-review",
       "status": "manual",
       "reason": "Avoid skeleton artwork and use real captures",
-      "basis": "Read pinned anti-generic skill and inspected actual captured posters",
+      "basis": "Pinned skill read; visual review pending",
       "actions": [
         {
           "kind": "read",
@@ -131,32 +124,6 @@
       "status": "manual",
       "reason": "Preserve native mobile composition and verify geometry",
       "basis": "Read pinned mobile integrity skill; browser capture and regression required",
-      "actions": [
-        {
-          "kind": "read",
-          "target": "AzrielChoerulHakim/lazarusdev"
-        }
-      ]
-    },
-    {
-      "name": "lazarus-reference-atlas",
-      "role": "reference",
-      "status": "manual",
-      "reason": "Avoid adding a separate borrowed mechanism",
-      "basis": "Read existing reference contract and current source; zero additional selections",
-      "actions": [
-        {
-          "kind": "read",
-          "target": "AzrielChoerulHakim/lazarusdev"
-        }
-      ]
-    },
-    {
-      "name": "lazarus-scroll-director",
-      "role": "scroll",
-      "status": "manual",
-      "reason": "Refine existing beat choreography",
-      "basis": "Read pinned scroll specialist and choreography; current scroll-plan retained",
       "actions": [
         {
           "kind": "read",
@@ -179,50 +146,49 @@
     }
   ],
   "delivery": {
-    "mode": "branch",
-    "authorization": "Execute scoped plan in development branch; no main promotion while QA is incomplete"
+    "mode": "main",
+    "authorization": "Owner explicitly authorized Visual Ascension direct main publication for inspection."
   },
   "qa": {
     "commit": "",
-    "environment": "GitHub Actions Chromium; local Git network unavailable",
+    "environment": "GitHub connector; local clone DNS unavailable",
     "checks": [],
     "limitations": [
-      "Local full checkout and red-green loop unavailable",
-      "Browser and physical-device release review incomplete",
-      "Ninth Meridian external image missing during capture; retain prior thumbnail pending remedy",
-      "Prior official OS plan check not run before initial candidate; current branch decision gate added"
+      "Rendered review and official gates not run",
+      "Browser regression unresolved",
+      "Ninth image externally hosted"
     ]
   },
   "engineering": {
     "version": 1,
     "risks": [
       {
-        "risk": "Hero startup and anchor race; actual scroll regression",
-        "mitigation": "Focused WebGL startup and deep link tests, deterministic anchor guard"
+        "risk": "Headline fit and visual contrast",
+        "mitigation": "Desktop-only display scaling and dark text plane; actual mobile render review"
       },
       {
-        "risk": "Poster asset weight and mobile clipping",
-        "mitigation": "Lazy loading; preserve 1.2 MB core cap and separate 100 KB poster cap, verify renders"
+        "risk": "QR and existing browser timeouts",
+        "mitigation": "Preserve camera and scroll; retain regression assertions"
       },
       {
-        "risk": "Existing live marketplace lock",
-        "mitigation": "Development branch only; keep baseline snapshot and main untouched"
+        "risk": "Asset budget",
+        "mitigation": "Keep original cap and lazy Ninth photo fallback"
       }
     ],
     "rollback": {
-      "sourceCommit": "55a48c130495545df2b6fc6154295f37c1e6ac1d",
-      "procedure": "Keep main and baseline snapshot unchanged; revert development commits on branch if required.",
-      "trigger": "Failed source, browser or visual QA",
-      "dataRecovery": "No data mutations or backend changes"
+      "sourceCommit": "f36928e084d7a0a2ede3a7eb98a5820b6d3aa22b",
+      "procedure": "Non-forced revert; preserve baseline snapshot",
+      "trigger": "Visual regression or failed checks",
+      "dataRecovery": "No data mutations"
     },
     "regression": {
       "mode": "existing-regression",
-      "reason": "Existing CI failures reproduced from prior logs, targeted regression updated; local checkout unavailable.",
+      "reason": "Source comparisons passed; browser regression pending",
       "evidence": ""
     },
     "commands": [],
     "security": {
-      "notes": "No new dependency, no private client data, no backend or order integration changes; release review pending.",
+      "notes": "No dependency, private data or external domain added",
       "evidence": ""
     },
     "deployment": null

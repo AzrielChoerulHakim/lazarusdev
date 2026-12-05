@@ -40,9 +40,9 @@ jobs:
                 await page.waitForFunction(()=>window.lazarusPrintAtlas?.naturalWidth===1536,null,{timeout:10000});
                 const atlas=await page.evaluate(()=>{const c=document.createElement('canvas');c.width=1536;c.height=680;const g=c.getContext('2d');g.drawImage(window.lazarusPrintAtlas,0,0);return [g.getImageData(36,100,1,1).data[3],g.getImageData(700,300,1,1).data[3]]});
                 assert.deepEqual(atlas,[255,255]);
-                await page.locator('.story-input').scrollIntoViewIfNeeded();
+                const specimen=await page.locator('.story-stage').isVisible()?page.locator('.story-stage'):page.locator('.story-input');await specimen.scrollIntoViewIfNeeded();
                 await page.waitForTimeout(200);
-                await page.locator('#transformasi').screenshot({path:'artifacts/print/'+width+'-'+height+'-'+mode+'-story.png'});
+                await page.locator('#transformasi').screenshot({path:'artifacts/print/'+width+'-'+height+'-'+mode+'-story.png'});for(const id of ['hero','desain','closing']){await page.locator('#'+id).scrollIntoViewIfNeeded();await page.locator('#'+id).screenshot({path:'artifacts/print/'+width+'-'+height+'-'+mode+'-'+id+'.png'});}
                 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow');
                 for(const key of ['cv','kartu','brosur']){
                   const item=page.locator('[data-print-case="'+key+'"]'), qr=item.locator('.print-qr');

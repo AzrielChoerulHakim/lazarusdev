@@ -1,16 +1,16 @@
 /* IMMERSION rebuild / Three.js r160, one event-driven renderer and continuous world. */
 (()=>{'use strict';window.createAscension=function(points){
  const T=window.THREE;if(!T)return null;let renderer;try{renderer=new T.WebGLRenderer({alpha:true,antialias:true,preserveDrawingBuffer:true,powerPreference:'low-power',failIfMajorPerformanceCaveat:false})}catch{return null}
- const node=renderer.domElement;node.className='ascension-render';node.setAttribute('aria-hidden','true');renderer.setClearColor(0x000000,0);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.27;
+ const node=renderer.domElement;node.className='ascension-render';node.setAttribute('aria-hidden','true');renderer.setClearColor(0x000000,0);renderer.setPixelRatio(Math.min(devicePixelRatio||1,1.6));renderer.outputColorSpace=T.SRGBColorSpace;renderer.toneMapping=T.ACESFilmicToneMapping;renderer.toneMappingExposure=1.18;
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(34,1,.1,30);camera.position.set(0,0,6.1);
  const envScene=new T.Scene();envScene.background=new T.Color(0x24203a);
  const makePanel=(color,intensity,w,h,x,y,z)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(color).multiplyScalar(intensity),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);envScene.add(m)};
- makePanel(0xe8e4ff,5.2,3.2,5.0,-3.4,3.4,3);makePanel(0xb1ffe2,2.8,2.6,4,4,1,1);makePanel(0x9682ff,3.5,4,1.1,-1,-3,-3);makePanel(0xffffff,4.8,.75,5,1.7,2.4,4.2);makePanel(0x100d24,1,3,4,-1.2,-1.5,4);makePanel(0xf0eaff,2.8,4.7,2.8,-.5,.9,5.0);makePanel(0xc8f6e1,1.8,2.5,3.5,2.6,-1,3.6);
+ makePanel(0xe8e4ff,4.6,2.1,5.0,-3.4,3.4,3);makePanel(0xb1ffe2,2.8,2.6,4,4,1,1);makePanel(0x9682ff,3.5,4,1.1,-1,-3,-3);makePanel(0xffffff,5.2,.38,5,1.7,2.4,4.2);makePanel(0x100d24,1,3,4,-1.2,-1.5,4);makePanel(0xf0eaff,2.8,4.7,2.8,-.5,.9,5.0);makePanel(0xc8f6e1,1.8,2.5,3.5,2.6,-1,3.6);
  const pmrem=new T.PMREMGenerator(renderer),env=pmrem.fromScene(envScene,.035);scene.environment=env.texture;pmrem.dispose();envScene.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});
  const group=new T.Group();scene.add(group);
  const geometry=(sign,depth,bevel)=>{const sh=new T.Shape();points.forEach((p,i)=>{const x=p[0]*sign,y=-p[1]*sign;i?sh.lineTo(x,y):sh.moveTo(x,y)});sh.closePath();const g=new T.ExtrudeGeometry(sh,{depth,bevelEnabled:true,bevelThickness:bevel,bevelSize:bevel,bevelSegments:6,curveSegments:8,steps:1});g.translate(0,0,-depth/2);return g};
- const pieces=[];for(const sign of [1,-1]){const material=new T.MeshPhysicalMaterial({color:sign===1?0xc8b9fc:0xb3efd8,metalness:.69,roughness:.32,clearcoat:.75,clearcoatRoughness:.23,envMapIntensity:1.35});const mesh=new T.Mesh(geometry(sign,.29,.075),material);group.add(mesh);const lamina=new T.Mesh(geometry(sign,.035,.018),new T.MeshPhysicalMaterial({color:sign===1?0xe3d6ff:0xc1f6e0,metalness:.65,roughness:.28,envMapIntensity:1.1}));group.add(lamina);pieces.push({sign,mesh,lamina});}
- const key=new T.DirectionalLight(0xf4eeff,3.3);key.position.set(-3,4,5);scene.add(key);const rim=new T.DirectionalLight(0xb0ffe2,2.1);rim.position.set(4,-2,-3);scene.add(rim);scene.add(new T.AmbientLight(0xa89bde,.6));
+ const pieces=[];for(const sign of [1,-1]){const material=new T.MeshPhysicalMaterial({color:sign===1?0xc8b9fc:0xb3efd8,metalness:.72,roughness:.27,clearcoat:.78,clearcoatRoughness:.19,envMapIntensity:1.30});const mesh=new T.Mesh(geometry(sign,.29,.075),material);group.add(mesh);const lamina=new T.Mesh(geometry(sign,.035,.018),new T.MeshPhysicalMaterial({color:sign===1?0xe3d6ff:0xc1f6e0,metalness:.65,roughness:.28,envMapIntensity:1.1}));group.add(lamina);pieces.push({sign,mesh,lamina});}
+ const key=new T.DirectionalLight(0xf4eeff,3.1);key.position.set(-3,4,5);scene.add(key);const rim=new T.DirectionalLight(0xb0ffe2,2.6);rim.position.set(4,-2,-3);scene.add(rim);scene.add(new T.AmbientLight(0xa89bde,.42));
 
  // The same stage carries real semantic inputs, their components, and the finished digital layout.
  let narrative=null,narrativeFrame=null;
