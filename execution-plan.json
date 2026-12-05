@@ -1,0 +1,230 @@
+{
+  "schemaVersion": 1,
+  "orchestrationVersion": 1,
+  "project": {
+    "repository": "AzrielChoerulHakim/lazarusdev",
+    "baseCommit": "55a48c130495545df2b6fc6154295f37c1e6ac1d",
+    "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
+  },
+  "task": {
+    "type": "visual-revision",
+    "objective": "Scoped landing-page refinement: recover hero regression, improve actual visual specimens and catalogue, refine scroll continuity without changing marketplace service content.",
+    "surfaces": [
+      "ui",
+      "motion",
+      "tooling",
+      "docs"
+    ],
+    "paths": [
+      "index.html",
+      "studio.css",
+      "assets/ascension.js",
+      "assets/brand/catalogue/",
+      "scripts/commercial-browser.mjs",
+      "scripts/commercial-hero-startup.mjs",
+      "scripts/commercial-smoke.mjs",
+      "scripts/commercial-capture.mjs",
+      "scripts/build-static.mjs",
+      ".github/workflows/commercial.yml",
+      "docs/atelier/MARKETPLACE-REFINEMENT-2026-12-06.md",
+      "scroll-plan.json",
+      "reference-engineering-plan.json",
+      "execution-plan.json"
+    ],
+    "preserve": [
+      "Official marketplace baseline and main branch",
+      "Seven design routes, order and source",
+      "Service prices, ordering and QR targets",
+      "Threshold identity, current palette and Manrope",
+      "WebGL-only hero policy and native scroll"
+    ],
+    "acceptance": [
+      "Real hero WebGL starts before unrelated window load at six widths; deep link does not prewarm mobile hero",
+      "Actual capture posters are local lazy assets, no broken-image poster",
+      "Native reverse scroll and reduced motion remain functional",
+      "Source/build/browser tests pass and actual mobile/desktop visual evidence reviewed before promotion"
+    ]
+  },
+  "visual": {
+    "directionId": "existing",
+    "existingIdentity": "Threshold / existing lilac and mint commercial material storytelling",
+    "priorDirectionId": "existing",
+    "rationale": "Keep the approved marketplace direction and seven separate catalogue families; refine existing compositions only.",
+    "changeAuthorization": "",
+    "designContract": "",
+    "conceptMap": []
+  },
+  "skills": [
+    {
+      "name": "lazarus-execution",
+      "role": "orchestration",
+      "status": "manual",
+      "reason": "Apply current SOP",
+      "basis": "Read SKILL, AGENTS, SOP at pinned OS revision",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "engineering-suite-build",
+      "role": "engineering",
+      "status": "loaded",
+      "reason": "Scoped implementation and regression tests",
+      "basis": "Loaded TDD instructions; current source and observed CI",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "manual-verification",
+      "role": "verification",
+      "status": "manual",
+      "reason": "Inspect actual CI and browser artifacts, disclose failures",
+      "basis": "Read CI statuses and logs, source syntax checked; local network unavailable",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "github",
+      "role": "repository",
+      "status": "loaded",
+      "reason": "Read and commit development branch only",
+      "basis": "Connector read and non-forced branch ref update verified",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        },
+        {
+          "kind": "repo-write",
+          "target": "AzrielChoerulHakim/lazarusdev",
+          "authorization": "Owner authorized execution of scoped plan; development branch only"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-anti-generic",
+      "role": "visual-review",
+      "status": "manual",
+      "reason": "Avoid skeleton artwork and use real captures",
+      "basis": "Read pinned anti-generic skill and inspected actual captured posters",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-mobile-integrity",
+      "role": "mobile",
+      "status": "manual",
+      "reason": "Preserve native mobile composition and verify geometry",
+      "basis": "Read pinned mobile integrity skill; browser capture and regression required",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-reference-atlas",
+      "role": "reference",
+      "status": "manual",
+      "reason": "Avoid adding a separate borrowed mechanism",
+      "basis": "Read existing reference contract and current source; zero additional selections",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-scroll-director",
+      "role": "scroll",
+      "status": "manual",
+      "reason": "Refine existing beat choreography",
+      "basis": "Read pinned scroll specialist and choreography; current scroll-plan retained",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-type-director",
+      "role": "typography",
+      "status": "manual",
+      "reason": "Keep approved Manrope, refine miniature type",
+      "basis": "Read pinned type director and existing source",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    }
+  ],
+  "delivery": {
+    "mode": "branch",
+    "authorization": "Execute scoped plan in development branch; no main promotion while QA is incomplete"
+  },
+  "qa": {
+    "commit": "",
+    "environment": "GitHub Actions Chromium; local Git network unavailable",
+    "checks": [],
+    "limitations": [
+      "Local full checkout and red-green loop unavailable",
+      "Browser and physical-device release review incomplete",
+      "Ninth Meridian external image missing during capture; retain prior thumbnail pending remedy",
+      "Prior official OS plan check not run before initial candidate; current branch decision gate added"
+    ]
+  },
+  "engineering": {
+    "version": 1,
+    "risks": [
+      {
+        "risk": "Hero startup and anchor race; actual scroll regression",
+        "mitigation": "Focused WebGL startup and deep link tests, deterministic anchor guard"
+      },
+      {
+        "risk": "Poster asset weight and mobile clipping",
+        "mitigation": "Lazy loading; preserve 1.2 MB core cap and separate 100 KB poster cap, verify renders"
+      },
+      {
+        "risk": "Existing live marketplace lock",
+        "mitigation": "Development branch only; keep baseline snapshot and main untouched"
+      }
+    ],
+    "rollback": {
+      "sourceCommit": "55a48c130495545df2b6fc6154295f37c1e6ac1d",
+      "procedure": "Keep main and baseline snapshot unchanged; revert development commits on branch if required.",
+      "trigger": "Failed source, browser or visual QA",
+      "dataRecovery": "No data mutations or backend changes"
+    },
+    "regression": {
+      "mode": "existing-regression",
+      "reason": "Existing CI failures reproduced from prior logs, targeted regression updated; local checkout unavailable.",
+      "evidence": ""
+    },
+    "commands": [],
+    "security": {
+      "notes": "No new dependency, no private client data, no backend or order integration changes; release review pending.",
+      "evidence": ""
+    },
+    "deployment": null
+  }
+}

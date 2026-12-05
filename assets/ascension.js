@@ -58,7 +58,7 @@
  const t=Math.max(0,Math.min(1,p)),split=mode==='hero'?Math.sin(t*Math.PI*.85)*.38:Math.sin(t*Math.PI)*.20;group.rotation.set(.28+py*.19,-.39+px*.24+t*.58,.454-t*.26);group.scale.setScalar(mode==='hero'?1.32:1.13);if(mode==='story')initNarrative();if(narrative)narrative.visible=mode==='story';group.visible=true;group.position.set(0,0,0);for(const a of pieces){a.mesh.material.opacity=1;a.mesh.material.depthWrite=true;a.lamina.material.opacity=1;}
  for(const a of pieces){a.mesh.position.set(0,a.sign*(.035+split),-split*.18);a.mesh.rotation.y=a.sign*split*.75;a.lamina.visible=split>.045;a.lamina.position.set(a.sign*split*.25,a.sign*(.035+split*1.4),.22+split*.95);a.lamina.rotation.y=a.sign*split*1.1}
  if(mode==='story')narrativeFrame(t);
- fitVisibleFrame(mode==='story'&&narrative&& !group.visible?narrative:group);
+ fitVisibleFrame(mode==='story'?scene:group);
  try{renderer.render(scene,camera);const gl=renderer.getContext();if(gl.isContextLost()){hide();return false;}gl.flush();last=key;node.dataset.progress=t.toFixed(3);node.dataset.scene=mode;target.classList.add('webgl-ready');return true}catch{invalidate();return false}
  }
  return {render,hide,invalidate};

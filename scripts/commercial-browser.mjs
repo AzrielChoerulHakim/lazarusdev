@@ -91,7 +91,7 @@ try {
  for(const [width,height] of [[320,568],[390,680],[844,390]]){
   const small=await browser.newPage({viewport:{width,height},hasTouch:true,reducedMotion:'reduce'});const errors=[];small.on('pageerror',e=>errors.push(e.message));await small.goto(origin+'#desain');
   assert.equal(await small.locator('#keeper,.closing-orbit,.studio-workbench').count(),0);
-  assert.equal(await small.locator('.footer .workbench-link').count(),1);
+  assert.equal(await small.locator('.footer .workbench-link').count(),0,'retired playground stays absent');
   await small.locator('#open-design-lab').click();await small.frameLocator('#lab-frame-host iframe').locator('button[data-state="1"]').click();
   assert.ok(await small.locator('#lab-frame-host').evaluate(el=>el.getBoundingClientRect().height>=190),'usable embedded viewport '+width+'x'+height);
   await small.locator('#lab-choose').click();assert.equal(await small.locator('#order-design').inputValue(),'foreshore');assert.equal(await small.locator('#lab-frame-host iframe').count(),0);

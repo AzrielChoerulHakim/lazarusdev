@@ -1,0 +1,27 @@
+{
+  "schemaVersion": 1,
+  "project": {
+    "name": "Lazarus Dev",
+    "audience": "Mahasiswa, profesional muda dan UMKM",
+    "goal": "Compare seven website designs and understand how supplied materials become a website",
+    "readerJobs": [
+      "show-process",
+      "review-portfolio"
+    ],
+    "constraints": "Preserve existing marketplace identity and all existing routes. No additional reference mechanism."
+  },
+  "evidence": [],
+  "selections": [],
+  "noMechanismReason": "Refine the existing marketplace mechanisms in place; importing another reference effect would repeat work and risk the established motion.",
+  "rejectedAlternatives": [
+    {
+      "mechanismId": "progressive-chapter",
+      "reason": "Already provided by existing scroll choreography; no second implementation."
+    }
+  ],
+  "qa": {
+    "reviewedCommit": "",
+    "environment": "Pending actual release review",
+    "checks": []
+  }
+}
