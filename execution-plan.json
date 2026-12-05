@@ -3,12 +3,12 @@
   "orchestrationVersion": 1,
   "project": {
     "repository": "AzrielChoerulHakim/lazarusdev",
-    "baseCommit": "38b83e7eff7088bce0ca7898892c64612d1db5a6",
+    "baseCommit": "f01b7e4ad2bbf240e39c9866f86827e0924b6bc0",
     "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
   },
   "task": {
     "type": "visual-revision",
-    "objective": "Align Birth reading beats to artwork and fix confirmed Orbit .nodes transform overflow",
+    "objective": "Correct five visual findings from actual f01b7e4 browser captures: hero scale, mobile Birth stage continuity, desktop framing, finished-site depth, closing identity",
     "surfaces": [
       "ui",
       "motion",
@@ -19,25 +19,24 @@
       "index.html",
       "studio.css",
       "assets/ascension.js",
-      "desain/orbit-timeline.html",
       "scripts/commercial-smoke.mjs",
       "scripts/commercial-browser.mjs",
-      ".github/workflows/print-proposal-qa.yml",
       "execution-plan.json",
       "scroll-plan.json",
       "reference-engineering-plan.json",
       "docs/atelier/"
     ],
     "preserve": [
-      "One WebGL renderer and scheduler",
-      "Three semantic story chapters; native scroll",
-      "QR, pricing, hero, seven catalogue entries and closing",
-      "Baseline guard"
+      "One WebGL renderer and scheduler; deterministic phase timing and native scroll",
+      "Hero Threshold geometry, three semantic chapters, existing type and palette",
+      "QR, seven catalogue entries, prices, links and baseline guard"
     ],
     "acceptance": [
-      "Source documents at first chapter, opaque separated parts at second, fully assembled website at third",
-      "One renderer, actual 320/390/1440/landscape captures",
-      "No Orbit mobile page overflow"
+      "Larger framed hero and story artwork within existing clip-safe camera bounds",
+      "Same architectural environment on mobile and desktop Birth",
+      "Assembled website has a perceptible side surface and shallow final perspective",
+      "Closing separate composition and angle, no extra renderer",
+      "Browser captures and visual review at narrow and wide widths"
     ]
   },
   "visual": {
@@ -175,38 +174,34 @@
   ],
   "delivery": {
     "mode": "main",
-    "authorization": "Owner explicitly asked to verify desktop/mobile visually and fix directly; continuation of main publication."
+    "authorization": "Owner explicitly requested all five visual fixes directly in main."
   },
   "qa": {
     "commit": "",
-    "environment": "Actual base artifact review; candidate connector tests and pending CI",
+    "environment": "Inspected f01b7e4 actual browser evidence contact sheet; new source tested via connector camera contract and syntax, new browser evidence pending",
     "checks": [],
     "limitations": [
-      "New rendered screenshots pending; no physical device verification",
-      "Full official release audit not complete"
+      "Local GitHub DNS unavailable; full CI and latest actual visual inspection pending",
+      "Official anti-generic release gate and physical device review pending"
     ]
   },
   "engineering": {
     "version": 1,
     "risks": [
       {
-        "risk": "New mobile stage height and depth occlusion",
-        "mitigation": "Existing viewport/forward/reverse tests; compare actual captures"
-      },
-      {
-        "risk": "Orbit overflow may have another cause",
-        "mitigation": "Retain failing assertion and log offending geometry"
+        "risk": "Tighter framing, changed final perspective and larger hero height",
+        "mitigation": "Existing camera-space corner fit remains; check real pixels, native scroll and mobile layouts in CI"
       }
     ],
     "rollback": {
-      "sourceCommit": "38b83e7eff7088bce0ca7898892c64612d1db5a6",
-      "procedure": "Revert this commit; keep baseline snapshot",
-      "trigger": "Visual or runtime regression",
+      "sourceCommit": "f01b7e4ad2bbf240e39c9866f86827e0924b6bc0",
+      "procedure": "Non-forced revert; preserve baseline snapshot",
+      "trigger": "Clipping or visual regression",
       "dataRecovery": "No data changes"
     },
     "regression": {
       "mode": "existing-regression",
-      "reason": "Actual screenshot review and browser overflow offender; new pure phase checks and responsive captures",
+      "reason": "Existing browser checks plus visible WebGL bounds test",
       "evidence": ""
     },
     "commands": [],
