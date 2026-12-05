@@ -101,7 +101,7 @@
   ],
   "qa": {
     "reviewedCommit": "",
-    "environment": "Source candidate, visual and device review pending",
+    "environment": "New high-density visual revision, actual review pending",
     "checks": [
       {
         "id": "no-js-content",

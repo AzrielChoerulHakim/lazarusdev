@@ -1,0 +1,218 @@
+{
+  "schemaVersion": 1,
+  "orchestrationVersion": 1,
+  "project": {
+    "repository": "AzrielChoerulHakim/lazarusdev",
+    "baseCommit": "3ae531cde445b425af9fa5044828a027b0b69225",
+    "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
+  },
+  "task": {
+    "type": "visual-revision",
+    "objective": "Correct Birth scroll discontinuity: fixed camera envelope, stable mobile stage and continuous material handoff",
+    "surfaces": [
+      "ui",
+      "motion",
+      "tooling",
+      "docs"
+    ],
+    "paths": [
+      "index.html",
+      "assets/ascension.js",
+      "studio.css",
+      "scripts/commercial-smoke.mjs",
+      "scripts/commercial-browser.mjs",
+      "scripts/commercial-hero-startup.mjs",
+      "execution-plan.json",
+      "scroll-plan.json",
+      "reference-engineering-plan.json",
+      "docs/atelier/"
+    ],
+    "preserve": [
+      "One WebGL renderer and native event-driven scheduler",
+      "Three semantic beats, actual source sheets, finished layout, existing palette and typography",
+      "Hero, QR, catalogue, closing, order flows, baseline guard"
+    ],
+    "acceptance": [
+      "Fixed camera distance for entire scroll at unchanged aspect",
+      "Smooth bounded deterministic poses, no threshold jumps or square-root scale derivative",
+      "Stable mobile stage despite address bar changes; reading line uses stage's visible lower edge",
+      "Forward/reverse tests and actual browser screenshots"
+    ]
+  },
+  "visual": {
+    "directionId": "existing",
+    "existingIdentity": "Threshold / existing lilac and mint commercial material storytelling",
+    "priorDirectionId": "existing",
+    "rationale": "Physical printed material is decomposed into content and rebuilt, expressing Lazarus's existing identity.",
+    "changeAuthorization": "",
+    "designContract": "",
+    "conceptMap": []
+  },
+  "skills": [
+    {
+      "name": "lazarus-execution",
+      "role": "orchestration",
+      "status": "manual",
+      "reason": "Apply current SOP",
+      "basis": "Read SKILL, AGENTS, SOP at pinned OS revision",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "engineering-suite-build",
+      "role": "engineering",
+      "status": "manual",
+      "reason": "Scoped implementation and regression tests",
+      "basis": "Read TDD skill, exercised RED/GREEN pure phase model in connector",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "manual-verification",
+      "role": "verification",
+      "status": "manual",
+      "reason": "Inspect actual CI and browser artifacts, disclose failures",
+      "basis": "121 deterministic phase samples, syntax and scoped source comparisons",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "github",
+      "role": "repository",
+      "status": "loaded",
+      "reason": "Authorized direct main publication",
+      "basis": "Verified push permission and pinned base",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        },
+        {
+          "kind": "repo-write",
+          "target": "AzrielChoerulHakim/lazarusdev",
+          "authorization": "Owner explicitly authorized direct main, no separate patch, for Birth of a Website only."
+        }
+      ]
+    },
+    {
+      "name": "lazarus-anti-generic",
+      "role": "visual-review",
+      "status": "manual",
+      "reason": "Avoid skeleton artwork and use real captures",
+      "basis": "Pinned skill read; visual review pending",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-mobile-integrity",
+      "role": "mobile",
+      "status": "manual",
+      "reason": "Preserve native mobile composition and verify geometry",
+      "basis": "Read pinned mobile integrity skill; browser capture and regression required",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-type-director",
+      "role": "typography",
+      "status": "manual",
+      "reason": "Keep approved Manrope, refine miniature type",
+      "basis": "Read pinned type director and existing source",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-scroll-director",
+      "role": "scroll",
+      "status": "manual",
+      "reason": "Refine object continuity within existing three steps",
+      "basis": "Read pinned skill and choreography; no additional mechanism",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-reference-atlas",
+      "role": "reference",
+      "status": "manual",
+      "reason": "Retain existing mechanism budget",
+      "basis": "Existing reference plan; no imported mechanism",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    }
+  ],
+  "delivery": {
+    "mode": "main",
+    "authorization": "Owner explicitly requested execution of the scoped fixes after direct-main instruction."
+  },
+  "qa": {
+    "commit": "",
+    "environment": "Connector red-green pure envelope contract, JS parser, scope and payload checks; actual new CI/render review pending",
+    "checks": [],
+    "limitations": [
+      "Physical phone GPU performance and visual continuity unverified",
+      "Full OS release gate not executed locally; prior baseline guard retained"
+    ]
+  },
+  "engineering": {
+    "version": 1,
+    "risks": [
+      {
+        "risk": "Sampled envelope may leave excess space or rare intersample clipping",
+        "mitigation": "65 samples + clearance margin, original geometry, existing pixel bounds checks; inspect rendered evidence"
+      },
+      {
+        "risk": "Real phone GPU timing",
+        "mitigation": "No per-scroll mesh bounds traversal in story, one renderer, existing DPR cap and event scheduler; device check required"
+      }
+    ],
+    "rollback": {
+      "sourceCommit": "3ae531cde445b425af9fa5044828a027b0b69225",
+      "procedure": "Non-forced revert; preserve existing baseline recovery",
+      "trigger": "Clipping, excessive framing or performance regression",
+      "dataRecovery": "No data changes"
+    },
+    "regression": {
+      "mode": "existing-regression",
+      "reason": "Fixed camera geometry test, browser checks verify single distance across forward/reverse scroll",
+      "evidence": ""
+    },
+    "commands": [],
+    "security": {
+      "notes": "No new dependencies, external requests, private data or backend",
+      "evidence": ""
+    },
+    "deployment": null
+  }
+}
