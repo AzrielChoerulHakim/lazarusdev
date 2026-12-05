@@ -1,0 +1,25 @@
+name: Marketplace baseline hold
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  baseline-hold:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Verify designated marketplace baseline
+        env:
+          BASELINE: '4449c6d469da5045dc083ef798000ec9453e7c85'
+        run: |
+          git merge-base --is-ancestor "$BASELINE" HEAD
+          git diff --exit-code --no-renames "$BASELINE" HEAD -- . ':(exclude)AGENTS.md' ':(exclude)docs/MARKETPLACE_LOCK.md' ':(exclude).github/workflows/marketplace-lock.yml'
+          echo "Marketplace baseline preserved; governance-only changes allowed."
