@@ -3,46 +3,46 @@
   "orchestrationVersion": 1,
   "project": {
     "repository": "AzrielChoerulHakim/lazarusdev",
-    "baseCommit": "f36928e084d7a0a2ede3a7eb98a5820b6d3aa22b",
+    "baseCommit": "8d8bffce26539c77d4011638d3ebfbaa86786cad",
     "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
   },
   "task": {
     "type": "visual-revision",
-    "objective": "Visual Ascension: architectural stage, print material, gallery, typography, lighting and closing",
+    "objective": "Birth of a Website: physical document fragmentation and coherent digital reconstruction",
     "surfaces": [
       "ui",
+      "motion",
       "tooling",
       "docs"
     ],
     "paths": [
       "index.html",
-      "studio.css",
       "assets/ascension.js",
-      "assets/brand/atelier-room.svg",
+      "studio.css",
       "scripts/commercial-smoke.mjs",
-      ".github/workflows/print-proposal-qa.yml",
       "execution-plan.json",
+      "scroll-plan.json",
+      "reference-engineering-plan.json",
       "docs/atelier/"
     ],
     "preserve": [
-      "Threshold shape and motion",
-      "Native scroll and QR camera",
-      "Seven official routes and order",
-      "Service pricing and founder anonymity",
-      "Baseline snapshot and guard"
+      "Three semantic story beats and one native scheduler",
+      "Hero, QR, catalogue and closing",
+      "Prices and order flows",
+      "Existing official families and baseline recovery"
     ],
     "acceptance": [
-      "Architectural stage and distinct gallery mounts",
-      "Original QR targets and catalogue routes",
-      "Static budget and rendered QA",
-      "Mobile and reduced-motion usability"
+      "Deterministic bounded four-phase material model",
+      "Actual document strips transform into six semantic components",
+      "Native reverse scroll, mobile Canvas and static fallback",
+      "Core production budget and full browser review"
     ]
   },
   "visual": {
     "directionId": "existing",
     "existingIdentity": "Threshold / existing lilac and mint commercial material storytelling",
     "priorDirectionId": "existing",
-    "rationale": "Keep the approved marketplace direction and seven separate catalogue families; refine existing compositions only.",
+    "rationale": "Physical printed material is decomposed into content and rebuilt, expressing Lazarus's existing identity.",
     "changeAuthorization": "",
     "designContract": "",
     "conceptMap": []
@@ -66,7 +66,7 @@
       "role": "engineering",
       "status": "manual",
       "reason": "Scoped implementation and regression tests",
-      "basis": "Manual source-only visual revision",
+      "basis": "Read TDD skill, exercised RED/GREEN pure phase model in connector",
       "actions": [
         {
           "kind": "read",
@@ -79,7 +79,7 @@
       "role": "verification",
       "status": "manual",
       "reason": "Inspect actual CI and browser artifacts, disclose failures",
-      "basis": "Prior CI logs and current source comparisons",
+      "basis": "121 deterministic phase samples, syntax and scoped source comparisons",
       "actions": [
         {
           "kind": "read",
@@ -92,7 +92,7 @@
       "role": "repository",
       "status": "loaded",
       "reason": "Authorized direct main publication",
-      "basis": "Verified repository permission and current head",
+      "basis": "Verified push permission and pinned base",
       "actions": [
         {
           "kind": "read",
@@ -101,7 +101,7 @@
         {
           "kind": "repo-write",
           "target": "AzrielChoerulHakim/lazarusdev",
-          "authorization": "Owner explicitly authorized Visual Ascension direct main publication for inspection."
+          "authorization": "Owner explicitly authorized direct main, no separate patch, for Birth of a Website only."
         }
       ]
     },
@@ -143,52 +143,74 @@
           "target": "AzrielChoerulHakim/lazarusdev"
         }
       ]
+    },
+    {
+      "name": "lazarus-scroll-director",
+      "role": "scroll",
+      "status": "manual",
+      "reason": "Refine object continuity within existing three steps",
+      "basis": "Read pinned skill and choreography; no additional mechanism",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-reference-atlas",
+      "role": "reference",
+      "status": "manual",
+      "reason": "Retain existing mechanism budget",
+      "basis": "Existing reference plan; no imported mechanism",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
     }
   ],
   "delivery": {
     "mode": "main",
-    "authorization": "Owner explicitly authorized Visual Ascension direct main publication for inspection."
+    "authorization": "Owner explicitly authorized direct main, no separate patch, for Birth of a Website only."
   },
   "qa": {
     "commit": "",
-    "environment": "GitHub connector; local clone DNS unavailable",
+    "environment": "Connector-side deterministic phase tests and syntax; browser CI not yet observed",
     "checks": [],
     "limitations": [
-      "Rendered review and official gates not run",
-      "Browser regression unresolved",
-      "Ninth image externally hosted"
+      "No full local checkout or actual rendered visual review",
+      "Pre-existing commercial browser regression",
+      "Official OS gate not run"
     ]
   },
   "engineering": {
     "version": 1,
     "risks": [
       {
-        "risk": "Headline fit and visual contrast",
-        "mitigation": "Desktop-only display scaling and dark text plane; actual mobile render review"
+        "risk": "Fragments can overlap or camera reframe; reduced motion and mobile clipping",
+        "mitigation": "Bounded stage, deterministic transforms, existing fit and static fallback, actual viewport captures required"
       },
       {
-        "risk": "QR and existing browser timeouts",
-        "mitigation": "Preserve camera and scroll; retain regression assertions"
-      },
-      {
-        "risk": "Asset budget",
-        "mitigation": "Keep original cap and lazy Ninth photo fallback"
+        "risk": "Prior browser and baseline hold failures",
+        "mitigation": "Preserve guards and tests, source commit only, inspect CI"
       }
     ],
     "rollback": {
-      "sourceCommit": "f36928e084d7a0a2ede3a7eb98a5820b6d3aa22b",
-      "procedure": "Non-forced revert; preserve baseline snapshot",
-      "trigger": "Visual regression or failed checks",
+      "sourceCommit": "8d8bffce26539c77d4011638d3ebfbaa86786cad",
+      "procedure": "Revert this scoped commit, non-forced; preserve original snapshot",
+      "trigger": "Motion or visual regression",
       "dataRecovery": "No data mutations"
     },
     "regression": {
       "mode": "existing-regression",
-      "reason": "Source comparisons passed; browser regression pending",
+      "reason": "Connector RED/GREEN phase model; actual browser regression remains pending",
       "evidence": ""
     },
     "commands": [],
     "security": {
-      "notes": "No dependency, private data or external domain added",
+      "notes": "No new dependencies, external requests, private data or backend",
       "evidence": ""
     },
     "deployment": null

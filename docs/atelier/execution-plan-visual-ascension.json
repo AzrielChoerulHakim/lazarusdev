@@ -1,0 +1,196 @@
+{
+  "schemaVersion": 1,
+  "orchestrationVersion": 1,
+  "project": {
+    "repository": "AzrielChoerulHakim/lazarusdev",
+    "baseCommit": "f36928e084d7a0a2ede3a7eb98a5820b6d3aa22b",
+    "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
+  },
+  "task": {
+    "type": "visual-revision",
+    "objective": "Visual Ascension: architectural stage, print material, gallery, typography, lighting and closing",
+    "surfaces": [
+      "ui",
+      "tooling",
+      "docs"
+    ],
+    "paths": [
+      "index.html",
+      "studio.css",
+      "assets/ascension.js",
+      "assets/brand/atelier-room.svg",
+      "scripts/commercial-smoke.mjs",
+      ".github/workflows/print-proposal-qa.yml",
+      "execution-plan.json",
+      "docs/atelier/"
+    ],
+    "preserve": [
+      "Threshold shape and motion",
+      "Native scroll and QR camera",
+      "Seven official routes and order",
+      "Service pricing and founder anonymity",
+      "Baseline snapshot and guard"
+    ],
+    "acceptance": [
+      "Architectural stage and distinct gallery mounts",
+      "Original QR targets and catalogue routes",
+      "Static budget and rendered QA",
+      "Mobile and reduced-motion usability"
+    ]
+  },
+  "visual": {
+    "directionId": "existing",
+    "existingIdentity": "Threshold / existing lilac and mint commercial material storytelling",
+    "priorDirectionId": "existing",
+    "rationale": "Keep the approved marketplace direction and seven separate catalogue families; refine existing compositions only.",
+    "changeAuthorization": "",
+    "designContract": "",
+    "conceptMap": []
+  },
+  "skills": [
+    {
+      "name": "lazarus-execution",
+      "role": "orchestration",
+      "status": "manual",
+      "reason": "Apply current SOP",
+      "basis": "Read SKILL, AGENTS, SOP at pinned OS revision",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "engineering-suite-build",
+      "role": "engineering",
+      "status": "manual",
+      "reason": "Scoped implementation and regression tests",
+      "basis": "Manual source-only visual revision",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "manual-verification",
+      "role": "verification",
+      "status": "manual",
+      "reason": "Inspect actual CI and browser artifacts, disclose failures",
+      "basis": "Prior CI logs and current source comparisons",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "github",
+      "role": "repository",
+      "status": "loaded",
+      "reason": "Authorized direct main publication",
+      "basis": "Verified repository permission and current head",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        },
+        {
+          "kind": "repo-write",
+          "target": "AzrielChoerulHakim/lazarusdev",
+          "authorization": "Owner explicitly authorized Visual Ascension direct main publication for inspection."
+        }
+      ]
+    },
+    {
+      "name": "lazarus-anti-generic",
+      "role": "visual-review",
+      "status": "manual",
+      "reason": "Avoid skeleton artwork and use real captures",
+      "basis": "Pinned skill read; visual review pending",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-mobile-integrity",
+      "role": "mobile",
+      "status": "manual",
+      "reason": "Preserve native mobile composition and verify geometry",
+      "basis": "Read pinned mobile integrity skill; browser capture and regression required",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-type-director",
+      "role": "typography",
+      "status": "manual",
+      "reason": "Keep approved Manrope, refine miniature type",
+      "basis": "Read pinned type director and existing source",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    }
+  ],
+  "delivery": {
+    "mode": "main",
+    "authorization": "Owner explicitly authorized Visual Ascension direct main publication for inspection."
+  },
+  "qa": {
+    "commit": "",
+    "environment": "GitHub connector; local clone DNS unavailable",
+    "checks": [],
+    "limitations": [
+      "Rendered review and official gates not run",
+      "Browser regression unresolved",
+      "Ninth image externally hosted"
+    ]
+  },
+  "engineering": {
+    "version": 1,
+    "risks": [
+      {
+        "risk": "Headline fit and visual contrast",
+        "mitigation": "Desktop-only display scaling and dark text plane; actual mobile render review"
+      },
+      {
+        "risk": "QR and existing browser timeouts",
+        "mitigation": "Preserve camera and scroll; retain regression assertions"
+      },
+      {
+        "risk": "Asset budget",
+        "mitigation": "Keep original cap and lazy Ninth photo fallback"
+      }
+    ],
+    "rollback": {
+      "sourceCommit": "f36928e084d7a0a2ede3a7eb98a5820b6d3aa22b",
+      "procedure": "Non-forced revert; preserve baseline snapshot",
+      "trigger": "Visual regression or failed checks",
+      "dataRecovery": "No data mutations"
+    },
+    "regression": {
+      "mode": "existing-regression",
+      "reason": "Source comparisons passed; browser regression pending",
+      "evidence": ""
+    },
+    "commands": [],
+    "security": {
+      "notes": "No dependency, private data or external domain added",
+      "evidence": ""
+    },
+    "deployment": null
+  }
+}
