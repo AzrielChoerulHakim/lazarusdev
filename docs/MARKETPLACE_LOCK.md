@@ -30,3 +30,7 @@ Keep the recovery snapshot at its original SHA. For future development, obtain e
 ## Lock verification
 
 The guard is intentionally read-only. It compares Git trees, not rendered quality. A synthetic local Git fixture confirmed governance-only changes pass, while runtime modifications, renames and deletions fail. The repository CI run must be observed separately. A green lock check is not a green commercial browser check.
+
+## Owner-requested inspection publication (6 December 2026)
+
+The owner reopened the scope for the two named existing enhancement branches and explicitly requested publication to main for inspection. See [source integration record](atelier/PRINT_MARKETPLACE_INTEGRATION_2026-12-06.md). The original baseline and hold workflow remain intact; runtime divergence is intentionally visible to CI. No replacement baseline or verified release is claimed.
