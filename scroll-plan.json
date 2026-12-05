@@ -39,7 +39,7 @@
       "systemId": "sticky-evidence-exchange",
       "why": "Seven real service stages each have a distinct input or output; the reader benefits from a compact persistent summary of the stage being read.",
       "readerBenefit": "Understand which material, payment or deliverable is relevant without losing the full ordered SOP.",
-      "implementation": "Desktop sticky stage, small screens three existing inline windows. Single shared WebGL canvas transfers to nearest visible story viewport; normalized phase based on viewport centers, same birthPhase as desktop. No duplicate animated 2D story path; static inline specimens on inactive, reduced-motion and WebGL-unavailable windows. Service SOP unchanged.",
+      "implementation": "Desktop sticky stage, small screens three existing inline windows. Single shared WebGL canvas transfers to nearest visible story viewport; normalized phase based on viewport centers, same birthPhase as desktop. No duplicate animated 2D story path; static inline specimens on inactive, reduced-motion and WebGL-unavailable windows. Service SOP unchanged. Chapter centers aligned to .20/.50/1, single phase drives arrival, mobile artwork taller.",
       "stateSource": "The ordered #alur .steps li elements and the viewport reading line; concise evidence labels sourced from each step. Three semantic #transformasi steps drive a separate canvas state.",
       "sourceBasis": "docs-reviewed",
       "sourceDescription": "Design OS cacef5a60ecea38914084dce758e61fa4b8dc7f2, current Scroll Director and existing authorized marketplace implementation",
@@ -101,7 +101,7 @@
   ],
   "qa": {
     "reviewedCommit": "",
-    "environment": "New source candidate; browser evidence pending",
+    "environment": "Candidate after actual prior screenshot review",
     "checks": [
       {
         "id": "no-js-content",

@@ -3,12 +3,12 @@
   "orchestrationVersion": 1,
   "project": {
     "repository": "AzrielChoerulHakim/lazarusdev",
-    "baseCommit": "db51ae526aa5e73a17b0e9b7acaad8b1fb8d33c4",
+    "baseCommit": "38b83e7eff7088bce0ca7898892c64612d1db5a6",
     "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
   },
   "task": {
     "type": "visual-revision",
-    "objective": "Fix ghosted Birth material and narrow Orbit preview overflow based on actual screenshots and failed CI",
+    "objective": "Align Birth reading beats to artwork and fix confirmed Orbit .nodes transform overflow",
     "surfaces": [
       "ui",
       "motion",
@@ -16,13 +16,16 @@
       "docs"
     ],
     "paths": [
-      "assets/ascension.js",
       "index.html",
       "studio.css",
+      "assets/ascension.js",
       "desain/orbit-timeline.html",
-      "scripts/commercial-browser.mjs",
       "scripts/commercial-smoke.mjs",
+      "scripts/commercial-browser.mjs",
+      ".github/workflows/print-proposal-qa.yml",
       "execution-plan.json",
+      "scroll-plan.json",
+      "reference-engineering-plan.json",
       "docs/atelier/"
     ],
     "preserve": [
@@ -32,9 +35,9 @@
       "Baseline guard"
     ],
     "acceptance": [
-      "Opaque depth-tested story pieces, clearer mobile stage",
-      "Orbit 320px preview no horizontal overflow",
-      "Full source/browser regression and actual new render review"
+      "Source documents at first chapter, opaque separated parts at second, fully assembled website at third",
+      "One renderer, actual 320/390/1440/landscape captures",
+      "No Orbit mobile page overflow"
     ]
   },
   "visual": {
@@ -176,12 +179,11 @@
   },
   "qa": {
     "commit": "",
-    "environment": "Prior exact-source CI images inspected; updated code syntax checked; new CI pending",
+    "environment": "Actual base artifact review; candidate connector tests and pending CI",
     "checks": [],
     "limitations": [
-      "New rendered review pending",
-      "Physical device and official release audit not performed",
-      "Orbit exact offending element unconfirmed before fix"
+      "New rendered screenshots pending; no physical device verification",
+      "Full official release audit not complete"
     ]
   },
   "engineering": {
@@ -197,14 +199,14 @@
       }
     ],
     "rollback": {
-      "sourceCommit": "db51ae526aa5e73a17b0e9b7acaad8b1fb8d33c4",
+      "sourceCommit": "38b83e7eff7088bce0ca7898892c64612d1db5a6",
       "procedure": "Revert this commit; keep baseline snapshot",
       "trigger": "Visual or runtime regression",
       "dataRecovery": "No data changes"
     },
     "regression": {
       "mode": "existing-regression",
-      "reason": "Prior CI observed Orbit overflow and visual ghosting; existing full suite retained, extra offender reporting",
+      "reason": "Actual screenshot review and browser overflow offender; new pure phase checks and responsive captures",
       "evidence": ""
     },
     "commands": [],

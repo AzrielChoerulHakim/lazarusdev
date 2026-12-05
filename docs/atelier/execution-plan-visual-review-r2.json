@@ -1,0 +1,217 @@
+{
+  "schemaVersion": 1,
+  "orchestrationVersion": 1,
+  "project": {
+    "repository": "AzrielChoerulHakim/lazarusdev",
+    "baseCommit": "db51ae526aa5e73a17b0e9b7acaad8b1fb8d33c4",
+    "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
+  },
+  "task": {
+    "type": "visual-revision",
+    "objective": "Fix ghosted Birth material and narrow Orbit preview overflow based on actual screenshots and failed CI",
+    "surfaces": [
+      "ui",
+      "motion",
+      "tooling",
+      "docs"
+    ],
+    "paths": [
+      "assets/ascension.js",
+      "index.html",
+      "studio.css",
+      "desain/orbit-timeline.html",
+      "scripts/commercial-browser.mjs",
+      "scripts/commercial-smoke.mjs",
+      "execution-plan.json",
+      "docs/atelier/"
+    ],
+    "preserve": [
+      "One WebGL renderer and scheduler",
+      "Three semantic story chapters; native scroll",
+      "QR, pricing, hero, seven catalogue entries and closing",
+      "Baseline guard"
+    ],
+    "acceptance": [
+      "Opaque depth-tested story pieces, clearer mobile stage",
+      "Orbit 320px preview no horizontal overflow",
+      "Full source/browser regression and actual new render review"
+    ]
+  },
+  "visual": {
+    "directionId": "existing",
+    "existingIdentity": "Threshold / existing lilac and mint commercial material storytelling",
+    "priorDirectionId": "existing",
+    "rationale": "Physical printed material is decomposed into content and rebuilt, expressing Lazarus's existing identity.",
+    "changeAuthorization": "",
+    "designContract": "",
+    "conceptMap": []
+  },
+  "skills": [
+    {
+      "name": "lazarus-execution",
+      "role": "orchestration",
+      "status": "manual",
+      "reason": "Apply current SOP",
+      "basis": "Read SKILL, AGENTS, SOP at pinned OS revision",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "engineering-suite-build",
+      "role": "engineering",
+      "status": "manual",
+      "reason": "Scoped implementation and regression tests",
+      "basis": "Read TDD skill, exercised RED/GREEN pure phase model in connector",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "manual-verification",
+      "role": "verification",
+      "status": "manual",
+      "reason": "Inspect actual CI and browser artifacts, disclose failures",
+      "basis": "121 deterministic phase samples, syntax and scoped source comparisons",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "github",
+      "role": "repository",
+      "status": "loaded",
+      "reason": "Authorized direct main publication",
+      "basis": "Verified push permission and pinned base",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        },
+        {
+          "kind": "repo-write",
+          "target": "AzrielChoerulHakim/lazarusdev",
+          "authorization": "Owner explicitly authorized direct main, no separate patch, for Birth of a Website only."
+        }
+      ]
+    },
+    {
+      "name": "lazarus-anti-generic",
+      "role": "visual-review",
+      "status": "manual",
+      "reason": "Avoid skeleton artwork and use real captures",
+      "basis": "Pinned skill read; visual review pending",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-mobile-integrity",
+      "role": "mobile",
+      "status": "manual",
+      "reason": "Preserve native mobile composition and verify geometry",
+      "basis": "Read pinned mobile integrity skill; browser capture and regression required",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-type-director",
+      "role": "typography",
+      "status": "manual",
+      "reason": "Keep approved Manrope, refine miniature type",
+      "basis": "Read pinned type director and existing source",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-scroll-director",
+      "role": "scroll",
+      "status": "manual",
+      "reason": "Refine object continuity within existing three steps",
+      "basis": "Read pinned skill and choreography; no additional mechanism",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-reference-atlas",
+      "role": "reference",
+      "status": "manual",
+      "reason": "Retain existing mechanism budget",
+      "basis": "Existing reference plan; no imported mechanism",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    }
+  ],
+  "delivery": {
+    "mode": "main",
+    "authorization": "Owner explicitly asked to verify desktop/mobile visually and fix directly; continuation of main publication."
+  },
+  "qa": {
+    "commit": "",
+    "environment": "Prior exact-source CI images inspected; updated code syntax checked; new CI pending",
+    "checks": [],
+    "limitations": [
+      "New rendered review pending",
+      "Physical device and official release audit not performed",
+      "Orbit exact offending element unconfirmed before fix"
+    ]
+  },
+  "engineering": {
+    "version": 1,
+    "risks": [
+      {
+        "risk": "New mobile stage height and depth occlusion",
+        "mitigation": "Existing viewport/forward/reverse tests; compare actual captures"
+      },
+      {
+        "risk": "Orbit overflow may have another cause",
+        "mitigation": "Retain failing assertion and log offending geometry"
+      }
+    ],
+    "rollback": {
+      "sourceCommit": "db51ae526aa5e73a17b0e9b7acaad8b1fb8d33c4",
+      "procedure": "Revert this commit; keep baseline snapshot",
+      "trigger": "Visual or runtime regression",
+      "dataRecovery": "No data changes"
+    },
+    "regression": {
+      "mode": "existing-regression",
+      "reason": "Prior CI observed Orbit overflow and visual ghosting; existing full suite retained, extra offender reporting",
+      "evidence": ""
+    },
+    "commands": [],
+    "security": {
+      "notes": "No new dependencies, external requests, private data or backend",
+      "evidence": ""
+    },
+    "deployment": null
+  }
+}
