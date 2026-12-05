@@ -3,12 +3,12 @@
   "orchestrationVersion": 1,
   "project": {
     "repository": "AzrielChoerulHakim/lazarusdev",
-    "baseCommit": "797e15a83c037d0604631c9a986eb4b74f4f0ec4",
+    "baseCommit": "3ae531cde445b425af9fa5044828a027b0b69225",
     "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
   },
   "task": {
     "type": "visual-revision",
-    "objective": "Fix discontinuous Birth scroll, scene handoff, reading alignment and camera breathing",
+    "objective": "Correct Birth scroll discontinuity: fixed camera envelope, stable mobile stage and continuous material handoff",
     "surfaces": [
       "ui",
       "motion",
@@ -17,27 +17,26 @@
     ],
     "paths": [
       "index.html",
-      "studio.css",
       "assets/ascension.js",
+      "studio.css",
       "scripts/commercial-smoke.mjs",
       "scripts/commercial-browser.mjs",
       "scripts/commercial-hero-startup.mjs",
-      ".github/workflows/print-proposal-qa.yml",
       "execution-plan.json",
       "scroll-plan.json",
       "reference-engineering-plan.json",
       "docs/atelier/"
     ],
     "preserve": [
-      "One existing WebGL renderer and event scheduler",
-      "Three semantic chapters, art and palette",
-      "Hero, QR, catalogue, closing, order flows and baseline guard"
+      "One WebGL renderer and native event-driven scheduler",
+      "Three semantic beats, actual source sheets, finished layout, existing palette and typography",
+      "Hero, QR, catalogue, closing, order flows, baseline guard"
     ],
     "acceptance": [
-      "Continuous first derivative of progress at chapter boundaries; exact anchors and reverse",
-      "One persistent story canvas on adequately tall mobile and desktop",
-      "Readable focused chapter outside mobile stage; no pin on short, reduced-motion or large-font viewports",
-      "Stable camera baseline and bounded render pixels"
+      "Fixed camera distance for entire scroll at unchanged aspect",
+      "Smooth bounded deterministic poses, no threshold jumps or square-root scale derivative",
+      "Stable mobile stage despite address bar changes; reading line uses stage's visible lower edge",
+      "Forward/reverse tests and actual browser screenshots"
     ]
   },
   "visual": {
@@ -175,34 +174,38 @@
   ],
   "delivery": {
     "mode": "main",
-    "authorization": "User requested direct correction to ongoing main Birth implementation; preceding explicit main delivery."
+    "authorization": "Owner explicitly requested execution of the scoped fixes after direct-main instruction."
   },
   "qa": {
     "commit": "",
-    "environment": "Connector reproduced progress velocity discontinuity and verified new curve; browser CI pending",
+    "environment": "Connector red-green pure envelope contract, JS parser, scope and payload checks; actual new CI/render review pending",
     "checks": [],
     "limitations": [
-      "Physical device smoothness and actual screenshots pending",
-      "Official anti-generic release audit not complete"
+      "Physical phone GPU performance and visual continuity unverified",
+      "Full OS release gate not executed locally; prior baseline guard retained"
     ]
   },
   "engineering": {
     "version": 1,
     "risks": [
       {
-        "risk": "Mobile sticky art could obscure text at small heights or larger fonts",
-        "mitigation": "Minimum 620px height, font-size guard, bounded stage and visible reading line, static fallback; check real focused text and reduced motion"
+        "risk": "Sampled envelope may leave excess space or rare intersample clipping",
+        "mitigation": "65 samples + clearance margin, original geometry, existing pixel bounds checks; inspect rendered evidence"
+      },
+      {
+        "risk": "Real phone GPU timing",
+        "mitigation": "No per-scroll mesh bounds traversal in story, one renderer, existing DPR cap and event scheduler; device check required"
       }
     ],
     "rollback": {
-      "sourceCommit": "797e15a83c037d0604631c9a986eb4b74f4f0ec4",
-      "procedure": "Revert this source commit without force push",
-      "trigger": "Mobile sticky obstruction or motion regression",
-      "dataRecovery": "No data mutation"
+      "sourceCommit": "3ae531cde445b425af9fa5044828a027b0b69225",
+      "procedure": "Non-forced revert; preserve existing baseline recovery",
+      "trigger": "Clipping, excessive framing or performance regression",
+      "dataRecovery": "No data changes"
     },
     "regression": {
       "mode": "existing-regression",
-      "reason": "Observed source derivative discontinuity and mobile host swaps; verify exact phase, monotonic scroll, one canvas parent, focused text",
+      "reason": "Fixed camera geometry test, browser checks verify single distance across forward/reverse scroll",
       "evidence": ""
     },
     "commands": [],

@@ -21,7 +21,7 @@
   ],
   "qa": {
     "reviewedCommit": "",
-    "environment": "Pending actual render review",
+    "environment": "Actual review pending",
     "checks": []
   }
 }

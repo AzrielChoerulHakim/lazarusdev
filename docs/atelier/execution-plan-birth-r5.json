@@ -1,0 +1,215 @@
+{
+  "schemaVersion": 1,
+  "orchestrationVersion": 1,
+  "project": {
+    "repository": "AzrielChoerulHakim/lazarusdev",
+    "baseCommit": "797e15a83c037d0604631c9a986eb4b74f4f0ec4",
+    "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
+  },
+  "task": {
+    "type": "visual-revision",
+    "objective": "Fix discontinuous Birth scroll, scene handoff, reading alignment and camera breathing",
+    "surfaces": [
+      "ui",
+      "motion",
+      "tooling",
+      "docs"
+    ],
+    "paths": [
+      "index.html",
+      "studio.css",
+      "assets/ascension.js",
+      "scripts/commercial-smoke.mjs",
+      "scripts/commercial-browser.mjs",
+      "scripts/commercial-hero-startup.mjs",
+      ".github/workflows/print-proposal-qa.yml",
+      "execution-plan.json",
+      "scroll-plan.json",
+      "reference-engineering-plan.json",
+      "docs/atelier/"
+    ],
+    "preserve": [
+      "One existing WebGL renderer and event scheduler",
+      "Three semantic chapters, art and palette",
+      "Hero, QR, catalogue, closing, order flows and baseline guard"
+    ],
+    "acceptance": [
+      "Continuous first derivative of progress at chapter boundaries; exact anchors and reverse",
+      "One persistent story canvas on adequately tall mobile and desktop",
+      "Readable focused chapter outside mobile stage; no pin on short, reduced-motion or large-font viewports",
+      "Stable camera baseline and bounded render pixels"
+    ]
+  },
+  "visual": {
+    "directionId": "existing",
+    "existingIdentity": "Threshold / existing lilac and mint commercial material storytelling",
+    "priorDirectionId": "existing",
+    "rationale": "Physical printed material is decomposed into content and rebuilt, expressing Lazarus's existing identity.",
+    "changeAuthorization": "",
+    "designContract": "",
+    "conceptMap": []
+  },
+  "skills": [
+    {
+      "name": "lazarus-execution",
+      "role": "orchestration",
+      "status": "manual",
+      "reason": "Apply current SOP",
+      "basis": "Read SKILL, AGENTS, SOP at pinned OS revision",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "engineering-suite-build",
+      "role": "engineering",
+      "status": "manual",
+      "reason": "Scoped implementation and regression tests",
+      "basis": "Read TDD skill, exercised RED/GREEN pure phase model in connector",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "manual-verification",
+      "role": "verification",
+      "status": "manual",
+      "reason": "Inspect actual CI and browser artifacts, disclose failures",
+      "basis": "121 deterministic phase samples, syntax and scoped source comparisons",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "github",
+      "role": "repository",
+      "status": "loaded",
+      "reason": "Authorized direct main publication",
+      "basis": "Verified push permission and pinned base",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        },
+        {
+          "kind": "repo-write",
+          "target": "AzrielChoerulHakim/lazarusdev",
+          "authorization": "Owner explicitly authorized direct main, no separate patch, for Birth of a Website only."
+        }
+      ]
+    },
+    {
+      "name": "lazarus-anti-generic",
+      "role": "visual-review",
+      "status": "manual",
+      "reason": "Avoid skeleton artwork and use real captures",
+      "basis": "Pinned skill read; visual review pending",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-mobile-integrity",
+      "role": "mobile",
+      "status": "manual",
+      "reason": "Preserve native mobile composition and verify geometry",
+      "basis": "Read pinned mobile integrity skill; browser capture and regression required",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-type-director",
+      "role": "typography",
+      "status": "manual",
+      "reason": "Keep approved Manrope, refine miniature type",
+      "basis": "Read pinned type director and existing source",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-scroll-director",
+      "role": "scroll",
+      "status": "manual",
+      "reason": "Refine object continuity within existing three steps",
+      "basis": "Read pinned skill and choreography; no additional mechanism",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-reference-atlas",
+      "role": "reference",
+      "status": "manual",
+      "reason": "Retain existing mechanism budget",
+      "basis": "Existing reference plan; no imported mechanism",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    }
+  ],
+  "delivery": {
+    "mode": "main",
+    "authorization": "User requested direct correction to ongoing main Birth implementation; preceding explicit main delivery."
+  },
+  "qa": {
+    "commit": "",
+    "environment": "Connector reproduced progress velocity discontinuity and verified new curve; browser CI pending",
+    "checks": [],
+    "limitations": [
+      "Physical device smoothness and actual screenshots pending",
+      "Official anti-generic release audit not complete"
+    ]
+  },
+  "engineering": {
+    "version": 1,
+    "risks": [
+      {
+        "risk": "Mobile sticky art could obscure text at small heights or larger fonts",
+        "mitigation": "Minimum 620px height, font-size guard, bounded stage and visible reading line, static fallback; check real focused text and reduced motion"
+      }
+    ],
+    "rollback": {
+      "sourceCommit": "797e15a83c037d0604631c9a986eb4b74f4f0ec4",
+      "procedure": "Revert this source commit without force push",
+      "trigger": "Mobile sticky obstruction or motion regression",
+      "dataRecovery": "No data mutation"
+    },
+    "regression": {
+      "mode": "existing-regression",
+      "reason": "Observed source derivative discontinuity and mobile host swaps; verify exact phase, monotonic scroll, one canvas parent, focused text",
+      "evidence": ""
+    },
+    "commands": [],
+    "security": {
+      "notes": "No new dependencies, external requests, private data or backend",
+      "evidence": ""
+    },
+    "deployment": null
+  }
+}
