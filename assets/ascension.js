@@ -7,7 +7,7 @@
  const envScene=new T.Scene();envScene.background=new T.Color(0x24203a);
  const makePanel=(color,intensity,w,h,x,y,z)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(color).multiplyScalar(intensity),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);envScene.add(m)};
  makePanel(0xe8e4ff,4.6,2.1,5.0,-3.4,3.4,3);makePanel(0xb1ffe2,2.8,2.6,4,4,1,1);makePanel(0x9682ff,3.5,4,1.1,-1,-3,-3);makePanel(0xffffff,5.6,.46,5,1.7,2.4,4.2);makePanel(0x100d24,1,3,4,-1.2,-1.5,4);makePanel(0xf0eaff,2.8,4.7,2.8,-.5,.9,5.0);makePanel(0xc8f6e1,1.8,2.5,3.5,2.6,-1,3.6);
- const pmrem=new T.PMREMGenerator(renderer),env=pmrem.fromScene(envScene,.035);scene.environment=env.texture;pmrem.dispose();envScene.traverse(o=>{o.geometry?.dispose();o.material?.dispose()});
+ let env;function refreshEnvironment(){const pmrem=new T.PMREMGenerator(renderer);try{const next=pmrem.fromScene(envScene,.035);env?.dispose();env=next;scene.environment=env.texture}finally{pmrem.dispose()}}refreshEnvironment();
  const group=new T.Group();scene.add(group);
  const geometry=(sign,depth,bevel)=>{const sh=new T.Shape();points.forEach((p,i)=>{const x=p[0]*sign,y=-p[1]*sign;i?sh.lineTo(x,y):sh.moveTo(x,y)});sh.closePath();const g=new T.ExtrudeGeometry(sh,{depth,bevelEnabled:true,bevelThickness:bevel,bevelSize:bevel,bevelSegments:6,curveSegments:8,steps:1});g.translate(0,0,-depth/2);return g};
  const pieces=[];for(const sign of [1,-1]){const material=new T.MeshPhysicalMaterial({color:sign===1?0xc8b9fc:0xb3efd8,metalness:.72,roughness:.27,clearcoat:.78,clearcoatRoughness:.19,envMapIntensity:1.30});const mesh=new T.Mesh(geometry(sign,.29,.075),material);group.add(mesh);const lamina=new T.Mesh(geometry(sign,.035,.018),new T.MeshPhysicalMaterial({color:sign===1?0xe3d6ff:0xc1f6e0,metalness:.65,roughness:.28,envMapIntensity:1.1}));group.add(lamina);pieces.push({sign,mesh,lamina});}
@@ -48,7 +48,7 @@
  tiles.forEach(({spec,obj,i})=>{obj.visible=arrival>0;const s=blend(.88,1,assemble)*arrival,arc=Math.sin(assemble*Math.PI),scatter=(1-assemble);obj.position.set(blend(spec.ex,spec.x,assemble)+arc*Math.sin(i*2)*.19,blend(spec.ey,spec.y,assemble)+arc*Math.cos(i*2)*.12,.08+scatter*(.12+.22*Math.sin(i))+arc*.23*(i%2?1:-1));obj.rotation.set(scatter*.13*Math.sin(i),scatter*.22*Math.cos(i*1.7),scatter*.09*Math.sin(i*2));obj.scale.setScalar(s);});
  };
  }
- let host=null,last='',lost=false,drawWidth=0,drawHeight=0,drawRatio=0;node.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;hide();window.dispatchEvent(new Event('lazarus-render-fallback'))});node.addEventListener('webglcontextrestored',()=>{lost=false;invalidate();drawWidth=drawHeight=drawRatio=0;window.dispatchEvent(new Event('lazarus-render-fallback'))});
+ let host=null,last='',lost=false,drawWidth=0,drawHeight=0,drawRatio=0;function contextChanged(){window.dispatchEvent(new Event('lazarus-render-context'))}node.addEventListener('webglcontextlost',e=>{e.preventDefault();lost=true;hide();contextChanged()});node.addEventListener('webglcontextrestored',()=>{try{refreshEnvironment();lost=false;invalidate();drawWidth=drawHeight=drawRatio=0}catch{lost=true;hide()}contextChanged()});
  function invalidate(){last=''}
  function hide(target){if(!host||target&&host!==target)return;host.classList.remove('webgl-ready');node.remove();host=null;invalidate()}
  // Fit the visible transformed mesh bounds in camera space; preserve the original pose and material.
@@ -71,7 +71,7 @@
  if(host!==target){hide();host=target;}if(node.parentElement!==target)target.append(node);if(drawRatio!==ratio){renderer.setPixelRatio(ratio);drawRatio=ratio;drawWidth=drawHeight=0;}if(drawWidth!==w||drawHeight!==h){renderer.setSize(w,h,false);drawWidth=w;drawHeight=h;}camera.aspect=w/h;camera.position.z=frameDistance(camera.aspect,mode);camera.position.x=0;camera.position.y=0;camera.lookAt(0,0,0);camera.updateProjectionMatrix();
  const t=Math.max(0,Math.min(1,p));if(mode==='story'){initNarrative();if(storyAspect!==camera.aspect){storyAspect=camera.aspect;storyDistance=storyCameraDistance(camera.aspect,q=>{applyPose(q,0,0,'story');return requiredClearance(scene)})}camera.position.z=storyDistance;camera.updateMatrixWorld(true)}applyPose(t,px,py,mode);
  if(mode==='hero')fitVisibleFrame(group);
- try{renderer.render(scene,camera);const gl=renderer.getContext();if(gl.isContextLost()){hide();return false;}gl.flush();last=key;node.dataset.progress=t.toFixed(3);node.dataset.scene=mode;node.dataset.cameraDistance=camera.position.z.toFixed(5);node.dataset.pixelRatio=ratio.toFixed(3);target.classList.add('webgl-ready');return true}catch{invalidate();return false}
+ try{renderer.render(scene,camera);const gl=renderer.getContext();if(gl.isContextLost()){lost=true;hide();contextChanged();return false;}gl.flush();last=key;node.dataset.progress=t.toFixed(3);node.dataset.scene=mode;node.dataset.cameraDistance=camera.position.z.toFixed(5);node.dataset.pixelRatio=ratio.toFixed(3);target.classList.add('webgl-ready');return true}catch{lost=true;hide();contextChanged();return false}
  }
- return {render,hide,invalidate};
+ return {render,hide,invalidate,get available(){return !lost}};
 };})();

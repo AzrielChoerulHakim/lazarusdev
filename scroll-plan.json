@@ -101,7 +101,7 @@
   ],
   "qa": {
     "reviewedCommit": "",
-    "environment": "New high-density visual revision, actual review pending",
+    "environment": "GPU recovery revision; actual browser QA pending",
     "checks": [
       {
         "id": "no-js-content",

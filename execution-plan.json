@@ -3,12 +3,12 @@
   "orchestrationVersion": 1,
   "project": {
     "repository": "AzrielChoerulHakim/lazarusdev",
-    "baseCommit": "fb0786717af04e2de9c1ce842c9874963a182a73",
+    "baseCommit": "9abee7510986210f92b826dad9d883a9e6dbcab5",
     "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
   },
   "task": {
-    "type": "visual-revision",
-    "objective": "Sharpen Birth WebGL documents and layout on high-density screens without modifying narrative timing or camera",
+    "type": "bugfix",
+    "objective": "Audit and repair Birth GPU failure and context recovery; preserve high-DPI rendering and native scroll",
     "surfaces": [
       "ui",
       "motion",
@@ -16,8 +16,9 @@
       "docs"
     ],
     "paths": [
-      "assets/ascension.js",
       "index.html",
+      "assets/ascension.js",
+      "studio.css",
       "scripts/commercial-smoke.mjs",
       "scripts/commercial-browser.mjs",
       "execution-plan.json",
@@ -26,14 +27,14 @@
       "docs/atelier/"
     ],
     "preserve": [
-      "Single WebGL renderer, fixed story camera, native scroll and phase mapping",
-      "Existing layout, source artwork, hero pixel policy, reduced motion, QR, catalogue and order flow"
+      "One renderer, high-DPI pixel budget, camera envelope, phase mapping and native scroll",
+      "Actual document artwork and all three semantic illustrations",
+      "Existing desktop header, catalogue, QR, order and baseline guard"
     ],
     "acceptance": [
-      "Mobile Birth render scale up to 2.25 and <=500000 pixels; desktop up to 2 and <=850000 pixels",
-      "Anisotropic texture filtering bounded by GPU capability",
-      "No change to camera, geometry, animation or texture art",
-      "Actual browser high-DPI test and unchanged reverse-scrolling checks"
+      "Blocked WebGL script restores all three static illustrations at mobile and desktop widths",
+      "Context loss unpins story, restoration recovers same canvas and environment",
+      "Normal and reduced-motion regression preserved"
     ]
   },
   "visual": {
@@ -171,34 +172,34 @@
   ],
   "delivery": {
     "mode": "main",
-    "authorization": "Owner asks to improve blurry visual in ongoing direct-main Birth revision."
+    "authorization": "Owner explicitly requested audit and direct repair in the ongoing main-branch workflow."
   },
   "qa": {
     "commit": "",
-    "environment": "Connector RED old ratio 1, GREEN 48 budget checks, JS parser and cache-only HTML change; current CI pending",
+    "environment": "Prior full CI green at 9abee75; connector RED/GREEN layout policy and syntax, new runtime CI pending",
     "checks": [],
     "limitations": [
-      "Actual device screenshot after fix and GPU timing unverified",
-      "Higher pixel count may cost performance; no full official release gate"
+      "Physical GPU context loss and device frame timing not reproduced; browser test simulates context events",
+      "Official exact-source visual release gate not executed locally"
     ]
   },
   "engineering": {
     "version": 1,
     "risks": [
       {
-        "risk": "Increased fill rate on mobile",
-        "mitigation": "500k pixel cap, 2.25 DPR cap, one renderer, no continuous idle rendering, retain prior camera and timing"
+        "risk": "Context loss changes layout",
+        "mitigation": "Reveal semantic inline illustrations, retain desktop mast; restore original renderer and environment on recovery"
       }
     ],
     "rollback": {
-      "sourceCommit": "fb0786717af04e2de9c1ce842c9874963a182a73",
+      "sourceCommit": "9abee7510986210f92b826dad9d883a9e6dbcab5",
       "procedure": "Non-forced revert",
-      "trigger": "GPU performance or visual regression",
+      "trigger": "Unexpected fallback, context restore or layout regression",
       "dataRecovery": "No data changes"
     },
     "regression": {
       "mode": "existing-regression",
-      "reason": "Old 1x render cap on high-DPR screen reproduced; high-DPR browser regression added",
+      "reason": "Prior source leaves desktop sticky on script failure and hides illustrations while GPU lost; added failure-mode regressions",
       "evidence": ""
     },
     "commands": [],
