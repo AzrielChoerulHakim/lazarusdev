@@ -3,12 +3,12 @@
   "orchestrationVersion": 1,
   "project": {
     "repository": "AzrielChoerulHakim/lazarusdev",
-    "baseCommit": "9abee7510986210f92b826dad9d883a9e6dbcab5",
+    "baseCommit": "3cfa8540689bd8e99ecfed38a99e7d1bc3f16ac5",
     "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
   },
   "task": {
     "type": "bugfix",
-    "objective": "Audit and repair Birth GPU failure and context recovery; preserve high-DPI rendering and native scroll",
+    "objective": "Fix flat atlas flash and overly compressed Birth transformation during native scroll",
     "surfaces": [
       "ui",
       "motion",
@@ -21,20 +21,21 @@
       "studio.css",
       "scripts/commercial-smoke.mjs",
       "scripts/commercial-browser.mjs",
+      "scripts/commercial-hero-startup.mjs",
       "execution-plan.json",
       "scroll-plan.json",
       "reference-engineering-plan.json",
       "docs/atelier/"
     ],
     "preserve": [
-      "One renderer, high-DPI pixel budget, camera envelope, phase mapping and native scroll",
-      "Actual document artwork and all three semantic illustrations",
-      "Existing desktop header, catalogue, QR, order and baseline guard"
+      "One renderer, high-DPI, fixed camera, existing artwork and semantic copy",
+      "Native scroll, reversible poses, GPU fallback, QR, catalogue and closing"
     ],
     "acceptance": [
-      "Blocked WebGL script restores all three static illustrations at mobile and desktop widths",
-      "Context loss unpins story, restoration recovers same canvas and environment",
-      "Normal and reduced-motion regression preserved"
+      "No misleading flat atlas on loading; actual documents at progress zero",
+      "Paper remains fully formed through first chapter; paper-to-components spans .20–.50 and assembly .50–1",
+      "Longer scroll distance per reading beat, one visible-scene owner",
+      "Delayed WebGL loading and actual browser reverse and resize checks"
     ]
   },
   "visual": {
@@ -172,34 +173,34 @@
   ],
   "delivery": {
     "mode": "main",
-    "authorization": "Owner explicitly requested audit and direct repair in the ongoing main-branch workflow."
+    "authorization": "Continuation of owner-authorized Birth direct-main bugfix workflow; user reports two defects."
   },
   "qa": {
     "commit": "",
-    "environment": "Prior full CI green at 9abee75; connector RED/GREEN layout policy and syntax, new runtime CI pending",
+    "environment": "Previous CI passed at 3cfa854; RED/GREEN phase samples, syntax and source comparison passed; new CI pending",
     "checks": [],
     "limitations": [
-      "Physical GPU context loss and device frame timing not reproduced; browser test simulates context events",
-      "Official exact-source visual release gate not executed locally"
+      "Screenshot shows flat fallback but precise GPU/network cause on user's phone not independently reproduced",
+      "Physical scroll pacing and current rendered appearance unverified; full official release gate not executed"
     ]
   },
   "engineering": {
     "version": 1,
     "risks": [
       {
-        "risk": "Context loss changes layout",
-        "mitigation": "Reveal semantic inline illustrations, retain desktop mast; restore original renderer and environment on recovery"
+        "risk": "Longer narrative height and slower perceived motion",
+        "mitigation": "Modest beat heights, existing 2.3 viewport budget, no scroll-jacking or independent animation"
       }
     ],
     "rollback": {
-      "sourceCommit": "9abee7510986210f92b826dad9d883a9e6dbcab5",
+      "sourceCommit": "3cfa8540689bd8e99ecfed38a99e7d1bc3f16ac5",
       "procedure": "Non-forced revert",
-      "trigger": "Unexpected fallback, context restore or layout regression",
+      "trigger": "Clipping, lost rendering or scroll regression",
       "dataRecovery": "No data changes"
     },
     "regression": {
       "mode": "existing-regression",
-      "reason": "Prior source leaves desktop sticky on script failure and hides illustrations while GPU lost; added failure-mode regressions",
+      "reason": "Reproduce incomplete first beat and concentrated phase transition; test delayed WebGL and extended phase intervals",
       "evidence": ""
     },
     "commands": [],
