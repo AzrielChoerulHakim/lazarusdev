@@ -3,12 +3,12 @@
   "orchestrationVersion": 1,
   "project": {
     "repository": "AzrielChoerulHakim/lazarusdev",
-    "baseCommit": "3cfa8540689bd8e99ecfed38a99e7d1bc3f16ac5",
+    "baseCommit": "d0092afad41ce444f8779f174ae57228eede5960",
     "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
   },
   "task": {
     "type": "bugfix",
-    "objective": "Fix flat atlas flash and overly compressed Birth transformation during native scroll",
+    "objective": "Fix intermittent disappearing Hero during shared renderer handoff, deep-link return and GPU failure",
     "surfaces": [
       "ui",
       "motion",
@@ -17,10 +17,8 @@
     ],
     "paths": [
       "index.html",
-      "assets/ascension.js",
       "studio.css",
       "scripts/commercial-smoke.mjs",
-      "scripts/commercial-browser.mjs",
       "scripts/commercial-hero-startup.mjs",
       "execution-plan.json",
       "scroll-plan.json",
@@ -28,14 +26,14 @@
       "docs/atelier/"
     ],
     "preserve": [
-      "One renderer, high-DPI, fixed camera, existing artwork and semantic copy",
-      "Native scroll, reversible poses, GPU fallback, QR, catalogue and closing"
+      "One WebGL renderer, scheduler, original Hero geometry and Birth timing and DPI",
+      "Existing catalogue, QR, closing, service and baseline guard"
     ],
     "acceptance": [
-      "No misleading flat atlas on loading; actual documents at progress zero",
-      "Paper remains fully formed through first chapter; paper-to-components spans .20–.50 and assembly .50–1",
-      "Longer scroll distance per reading beat, one visible-scene owner",
-      "Delayed WebGL loading and actual browser reverse and resize checks"
+      "Hero retains renderer when visible; Birth owns after exit",
+      "Ready renderer not blocked by stale initial anchor; visual viewport resize schedules update",
+      "Genuine GPU unavailable shows existing brand mark; no flat startup fallback",
+      "Overlap, deep link, reverse and cold-start checks"
     ]
   },
   "visual": {
@@ -173,34 +171,34 @@
   ],
   "delivery": {
     "mode": "main",
-    "authorization": "Continuation of owner-authorized Birth direct-main bugfix workflow; user reports two defects."
+    "authorization": "Owner reports intermittent Hero bug in ongoing direct-main repair workflow."
   },
   "qa": {
     "commit": "",
-    "environment": "Previous CI passed at 3cfa854; RED/GREEN phase samples, syntax and source comparison passed; new CI pending",
+    "environment": "Previous QA green; connector red/green ownership and anchor contracts, syntax/scope checks; new CI pending",
     "checks": [],
     "limitations": [
-      "Screenshot shows flat fallback but precise GPU/network cause on user's phone not independently reproduced",
-      "Physical scroll pacing and current rendered appearance unverified; full official release gate not executed"
+      "Exact intermittent symptom not reproduced on physical device; isolated code-policy reproduction",
+      "Full browser and official release gate pending"
     ]
   },
   "engineering": {
     "version": 1,
     "risks": [
       {
-        "risk": "Longer narrative height and slower perceived motion",
-        "mitigation": "Modest beat heights, existing 2.3 viewport budget, no scroll-jacking or independent animation"
+        "risk": "Simultaneous visible scenes: Birth waits until Hero leaves",
+        "mitigation": "Prioritize visible Hero, preserve Birth layout and loading status, no duplicate context"
       }
     ],
     "rollback": {
-      "sourceCommit": "3cfa8540689bd8e99ecfed38a99e7d1bc3f16ac5",
+      "sourceCommit": "d0092afad41ce444f8779f174ae57228eede5960",
       "procedure": "Non-forced revert",
-      "trigger": "Clipping, lost rendering or scroll regression",
+      "trigger": "Hero or Birth handoff regression",
       "dataRecovery": "No data changes"
     },
     "regression": {
       "mode": "existing-regression",
-      "reason": "Reproduce incomplete first beat and concentrated phase transition; test delayed WebGL and extended phase intervals",
+      "reason": "Comparative visibility lets visible Hero lose only canvas; stale deep link gate blocks ready renderer. Add forced overlap browser check.",
       "evidence": ""
     },
     "commands": [],

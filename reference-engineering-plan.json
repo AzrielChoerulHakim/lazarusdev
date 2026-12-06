@@ -21,7 +21,7 @@
   ],
   "qa": {
     "reviewedCommit": "",
-    "environment": "New revision pending visual review",
+    "environment": "Pending visual review",
     "checks": []
   }
 }

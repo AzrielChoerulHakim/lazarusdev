@@ -229,7 +229,7 @@
 @media(prefers-reduced-motion:reduce){.print-example[data-print-motion=on] .print-shot{position:static}}
 
 /* One transparent WebGL canvas; never hide it before the browser can composite its first frame. */
-.rebirth-field>.ascension-render{visibility:visible;opacity:1;z-index:1}.rebirth-field>.light-field{z-index:0}
+.rebirth-field[data-engine=unavailable]::after{content:"";position:absolute;inset:24%;background:url('./assets/brand/favicon.svg') center/contain no-repeat;pointer-events:none}.rebirth-field>.ascension-render{visibility:visible;opacity:1;z-index:1}.rebirth-field>.light-field{z-index:0}
 
 /* Editorial: decorative captions removed; preserve actual state and all motion. */
 .closing-art figcaption:has(#closing-specimen[hidden]){display:none}.exhibit-label{justify-content:flex-end}.hero-copy h1{max-width:14ch}.closing-copy h2{max-width:13ch}
