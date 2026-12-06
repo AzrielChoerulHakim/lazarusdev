@@ -1,0 +1,7 @@
+# R1 baseline and candidate policy evidence
+
+Baseline `af0a9b6c54e78cca5df4445993e2eba77bade843`; OS `cacef5a60ecea38914084dce758e61fa4b8dc7f2`. CI https://github.com/AzrielChoerulHakim/lazarusdev/actions/runs/47673194205, job 146156892132. Six cold starts (320, 360, 390, 430, 844 landscape, 1440) passed; `commercial-hero-startup.mjs:23:795` timed out after 30 seconds while waiting for Birth canvas after releasing delayed Three.js. Full responsive/cross-route regression passed on baseline. This is an existing browser failure, not yet a local reproduction.
+
+Candidate hypothesis: unconditional visible Hero precedence can steal the shared renderer during an initial direct Birth entry. Extracted the actual sceneOwner function in connector V8 and evaluated eight cases. Baseline: 2 failed (direct Birth overlap), 6 passed. Candidate: 8 passed. This proves isolated ownership logic, not browser recovery or the precise runtime cause. Inline HTML script parse passed via V8. Section markup unchanged. Browser timeout diagnostics and targeted direct-anchor overlap test added; original timing, no-scroll and single-canvas assertions retained.
+
+Local `git ls-remote` failed DNS (`Could not resolve host: github.com`); official plan gate could not execute locally before patch. Dedicated CI branch includes actual OS plan gate and existing full regression. No physical device, visual audit, full candidate build or browser results observed at authoring; no release or deployment claim. Main and hold workflow unchanged.

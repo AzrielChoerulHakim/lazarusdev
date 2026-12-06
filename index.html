@@ -41,7 +41,7 @@ function paintHeroWebGL(p){
  return ready;
 }
 function heroEntryAllowed(deep,settled,origin,current,state){return !deep||state==='ready'||(settled&&(state!=='idle'||current<=1||origin!==null&&current<origin-12));}
-function sceneOwner(heroVisible,storyVisible,heroNear,heroAllowed){return heroAllowed&&heroVisible>0?'hero':storyVisible?'story':heroAllowed&&heroNear?'hero':'none'}
+function sceneOwner(heroVisible,storyVisible,heroNear,heroAllowed,preferStory=false){return storyVisible&&preferStory?'story':heroAllowed&&heroVisible>0?'hero':storyVisible?'story':heroAllowed&&heroNear?'hero':'none'}
 function heroNearViewport(){
  const h=hero.getBoundingClientRect(),b=heroHost.getBoundingClientRect();
  return b.width>0&&b.height>0&&h.bottom>0&&h.top<innerHeight;
@@ -118,9 +118,12 @@ function update(){frame=0;if(document.hidden)return;paintPrint();const line=head
  if(cb.bottom>0&&cb.top<innerHeight){const t=motion.matches?clamp((innerHeight-cb.top-cb.height*.08)/Math.max(1,innerHeight*.62)):1;const q=(1-ease(t));closingArt.style.setProperty('--join',t.toFixed(3));closingArt.closest('.closing').style.setProperty('--form-progress',t.toFixed(3));closingArt.dataset.progress=t.toFixed(3);drawGate(closingCanvas,q,'closing');}
  const hr=hero.getBoundingClientRect(),ar=heroHost.getBoundingClientRect(),sr=journey.getBoundingClientRect(),hp=motion.matches?clamp(-hr.top/Math.max(1,hr.height)):0;
  const visible=b=>b.width>0?Math.max(0,Math.min(b.bottom,innerHeight)-Math.max(b.top,header))/Math.max(1,b.height):0;
- if(!anchorSettled){const b=initialTarget.getBoundingClientRect();anchorSettled=scrollY>0&&b.top<innerHeight&&b.bottom>0;if(anchorSettled)anchorScroll=scrollY;}
+ if(initialTarget&&(!anchorSettled||anchorScroll===0)){const b=initialTarget.getBoundingClientRect();if(scrollY>0&&b.top<innerHeight&&b.bottom>0){anchorSettled=true;anchorScroll=scrollY;}}
  const wide=root.classList.contains('scroll-enhanced')&&!root.classList.contains('birth-static'),mobilePin=root.classList.contains('birth-pinned'),pinned=wide||mobilePin,readingTop=mobilePin?Math.min(sr.height,Math.max(0,sr.bottom),innerHeight):header,storyLine=readingTop+(innerHeight-readingTop)*.46,viewRects=pinned?[]:storyViews.map(el=>el.getBoundingClientRect()),viewIndex=pinned?-1:birthView(viewRects,storyLine,innerHeight,header),storyTarget=motion.matches&&!root.classList.contains('birth-static')?(pinned?(visible(story.getBoundingClientRect())>0?story:null):(viewIndex<0?null:storyViews[viewIndex])):null;
- const owner=sceneOwner(visible(ar),!!storyTarget,heroNearViewport(),heroEntryAllowed(initialTarget,anchorSettled,anchorScroll,scrollY,rendererState)),heroOwns=owner==='hero',storyOwns=owner==='story';
+ // A direct Birth entry owns its visible stage until the visitor returns to Hero.
+ if(anchorSettled&&anchorScroll>0&&anchorScroll!==Infinity&&(scrollY<=1||(!storyTarget&&visible(ar)>0&&scrollY<anchorScroll-12)))anchorScroll=Infinity;
+ const preferStory=initialTarget?.id==='transformasi'&&location.hash==='#transformasi'&&anchorScroll!==Infinity;
+ const owner=sceneOwner(visible(ar),!!storyTarget,heroNearViewport(),heroEntryAllowed(initialTarget,anchorSettled,anchorScroll,scrollY,rendererState),preferStory),heroOwns=owner==='hero',storyOwns=owner==='story';
  if(!redirect&&(heroOwns||storyOwns))loadRenderer();
  hero.style.setProperty('--departure',hp.toFixed(3));
  if(heroOwns)paintHeroWebGL(hp);

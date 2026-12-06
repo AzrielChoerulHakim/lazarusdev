@@ -1,7 +1,7 @@
 name: Lazarus Commercial - source and responsive browser QA
 on:
   push:
-    branches: [main, 'codex/marketplace-refinement']
+    branches: [main, 'codex/marketplace-refinement', 'fix/r1-stabilization']
     paths:
       - 'index.html'
       - 'layanan.html'
@@ -24,6 +24,21 @@ on:
 permissions:
   contents: read
 jobs:
+  r1-plan:
+    if: github.ref == 'refs/heads/fix/r1-stabilization'
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Validate pinned R1 execution plan
+        run: |
+          git clone --quiet https://github.com/AzrielChoerulHakim/lazarus-design-os.git /tmp/lazarus-design-os-r1
+          git -C /tmp/lazarus-design-os-r1 checkout --quiet cacef5a60ecea38914084dce758e61fa4b8dc7f2
+          node /tmp/lazarus-design-os-r1/scripts/execution-gate.mjs check "$GITHUB_WORKSPACE/execution-plan.json" --stage plan
   catalogue:
     runs-on: ubuntu-latest
     timeout-minutes: 10
