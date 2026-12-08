@@ -1,0 +1,22 @@
+name: Workshop R14 dissolve QA
+on:
+  push:
+    branches: [qa/workshop-r14-20261208]
+permissions:
+  contents: read
+jobs:
+  workshop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/build-static.mjs
+      - name: Focused browser regression
+        run: |
+          npm install --prefix /tmp/r14qa --no-audit --no-fund playwright@1.56.1
+          ln -s /tmp/r14qa/node_modules node_modules
+          python3 -m http.server 4186 --bind 127.0.0.1 >/tmp/r14-http.log 2>&1 &
+          node scripts/commercial-workshop-copy.mjs
