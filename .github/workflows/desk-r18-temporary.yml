@@ -1,0 +1,45 @@
+name: Writing Desk R18 QA
+on:
+  push:
+    branches: [qa/desk-r18-20261208]
+permissions:
+  contents: read
+jobs:
+  desk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/build-static.mjs
+      - name: Smoke suite
+        continue-on-error: true
+        run: node scripts/commercial-smoke.mjs
+      - name: QR and shared stage regression
+        run: |
+          npm install --prefix /tmp/deskqa --no-audit --no-fund playwright@1.56.1 sharp@0.34.3 jsqr@1.4.0
+          ln -s /tmp/deskqa/node_modules node_modules
+          python3 -m http.server 4186 --bind 127.0.0.1 >/tmp/desk-http.log 2>&1 &
+          node scripts/commercial-desk.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: desk-r18-screens
+          path: artifacts/desk/
+  previous:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Preserve workshop and theatre
+        run: |
+          npm install --prefix /tmp/deskqa --no-audit --no-fund playwright@1.56.1
+          ln -s /tmp/deskqa/node_modules node_modules
+          python3 -m http.server 4186 --bind 127.0.0.1 >/tmp/desk-http.log 2>&1 &
+          node scripts/commercial-workshop-copy.mjs
+          node scripts/commercial-gallery.mjs
