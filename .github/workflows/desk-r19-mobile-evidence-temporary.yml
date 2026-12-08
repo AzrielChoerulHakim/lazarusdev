@@ -1,0 +1,25 @@
+name: R19 mobile and accessibility evidence
+on:
+  push:
+    branches: [qa/desk-r19-mobile-evidence]
+permissions:
+  contents: read
+jobs:
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --prefix /tmp/r19qa --no-audit --no-fund playwright@1.56.1 sharp@0.34.3
+          ln -s /tmp/r19qa/node_modules node_modules
+          python3 -m http.server 4186 --bind 127.0.0.1 >/tmp/r19-http.log 2>&1 &
+          node scripts/desk-r19-mobile-evidence-temporary.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r19-mobile-evidence
+          path: artifacts/r19-mobile/
