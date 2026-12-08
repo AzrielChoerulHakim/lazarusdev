@@ -315,3 +315,81 @@
  #hero .hero-actions{gap:8px 15px}
 }
 @media(prefers-reduced-motion:reduce){#hero .light-field{transform:none}}
+
+/* Living Atelier R2 — frame the reading, not the illustrated world.
+   Both scenes remain edge-to-edge; the original shared WebGL stage is retained. */
+#hero,#transformasi{
+ --atelier-ink:#211b38;
+ --atelier-panel:rgba(28,24,48,.96);
+ --atelier-rule:#d9b58b70;
+ --atelier-paper:#f4e9d8;
+}
+#hero .hero-copy,#transformasi .story-intro,#transformasi .beat-copy{
+ background:var(--atelier-panel);
+ border:1px solid var(--atelier-rule);
+ border-left:3px solid #d9b58b;
+ box-sizing:border-box;
+ border-radius:0;
+}
+#hero .hero-copy{
+ padding:clamp(22px,2.8vw,42px);
+ margin-block:clamp(24px,4vw,65px);
+ color:var(--atelier-paper);
+}
+#hero .hero-copy h1{font-size:clamp(3rem,5.5vw,6.6rem);letter-spacing:-.065em}
+#hero .hero-copy .studio-index{color:#e8cba7}
+#hero .hero-copy>p:not(.studio-index){color:#f0edf9;text-shadow:none}
+#hero::after{background:linear-gradient(0deg,#211b38 0%,#211b3800 13%);opacity:.85}
+
+/* The approved workshop painting is the section environment, not a frame
+   behind the animation. One viewport-sized image follows the natural section
+   boundary; the existing pinned stages and native scroll remain untouched. */
+#transformasi{position:relative;isolation:isolate;overflow:clip;background:#211b38}
+#transformasi .atelier-workshop-world{position:absolute;inset:0;z-index:-1;pointer-events:none}
+#transformasi .atelier-workshop-world picture{display:block;position:sticky;top:0;width:100%;height:min(100svh,100%);min-height:320px}
+#transformasi .atelier-workshop-world img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+#transformasi .atelier-workshop-world picture::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#211b3899 0%,transparent 15%,transparent 78%,#211b38d9 100%);pointer-events:none}
+#transformasi>.wrap{position:relative;z-index:1}
+#transformasi .story-intro{display:flex;flex-direction:column;align-items:flex-start;width:min(100%,650px);padding:clamp(21px,3vw,38px);gap:15px;margin-bottom:clamp(30px,5vw,64px)}
+#transformasi .story-intro h2{font-size:clamp(2.5rem,5vw,5.6rem);line-height:1.04;letter-spacing:-.055em}
+#transformasi .story-intro>p{max-width:45ch;color:#efe7f4}
+#transformasi .story-layout{gap:clamp(24px,4vw,60px)}
+#transformasi .story-stage,#transformasi .story-screen,#transformasi .story-visual{background:transparent;border:0;box-shadow:none;border-radius:0}
+#transformasi .story-screen{overflow:visible}
+#transformasi .story-stage figcaption{background:var(--atelier-panel);border:1px solid var(--atelier-rule);padding:9px 13px;color:#f4e9d8}
+#transformasi .story-beat{border-top:0}
+#transformasi .beat-copy{padding:clamp(18px,2.3vw,32px);gap:10px}
+#transformasi .beat-copy>span{color:#e8cba7}
+#transformasi .story-beat[data-active=true] .beat-copy{border-left-color:var(--mint)}
+#transformasi .story-beat[data-active=true] .beat-copy>span{color:var(--mint)}
+#transformasi .beat-copy p{color:#efe7f4}
+#transformasi .story-exit{border:0;justify-content:flex-start}
+#transformasi .story-exit .text-link{display:inline-flex;flex:0 1 auto;min-height:44px;align-items:center;padding:9px 18px;background:var(--atelier-panel);border:1px solid var(--atelier-rule)}
+@media(min-width:1100px){
+ .scroll-enhanced:not(.birth-static) #transformasi .story-layout{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)}
+ .scroll-enhanced:not(.birth-static) #transformasi .story-stage{grid-column:2;grid-row:1;align-self:start;margin:0}
+ .scroll-enhanced:not(.birth-static) #transformasi .story-sequence{grid-column:1;grid-row:1}
+}
+@media(max-width:950px){
+ #hero .hero-copy{width:min(100%,620px);margin:22px auto -14px;padding:clamp(19px,3.2vw,34px);z-index:3}
+ #hero .hero-copy h1{font-size:clamp(2.65rem,8.3vw,5.5rem)}
+ #hero .hero-art{background-color:var(--atelier-night)}
+ #hero .hero-art::after{background:linear-gradient(180deg,#201c4040 0%,transparent 11%),linear-gradient(0deg,#211b38 0%,transparent 13%)}
+ #transformasi .atelier-workshop-world img{object-position:center}
+ #transformasi .story-intro{max-width:100%}
+}
+@media(max-width:1099px){
+ .birth-pinned #transformasi .story-stage{margin-inline:calc(-1 * var(--g));padding-inline:var(--g);background:linear-gradient(180deg,#211b3840,#211b3888),url("./assets/world/workshop/workshop-mobile.webp") center 43%/cover no-repeat;border:0}
+ .birth-pinned #transformasi .story-stage figcaption{margin:0}
+}
+@media(max-width:640px){
+ #hero .hero-copy{padding:19px;margin-top:19px;margin-bottom:-14px;gap:12px}
+ #hero .hero-copy h1{font-size:clamp(2.45rem,10.3vw,4.3rem)}
+ #transformasi .story-intro{padding:20px;margin-bottom:22px;gap:10px}
+ #transformasi .story-intro h2{font-size:clamp(2.15rem,9vw,3.8rem)}
+ #transformasi .beat-copy{padding:18px;gap:7px}
+ #transformasi .story-beat{gap:14px}
+}
+@media(prefers-reduced-motion:reduce){
+ #transformasi .atelier-workshop-world picture{position:relative}
+}
