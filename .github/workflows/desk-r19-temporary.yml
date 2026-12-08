@@ -1,0 +1,66 @@
+name: R19 cinematic desk QA
+on:
+  push:
+    branches: [qa/desk-r19-release]
+permissions:
+  contents: read
+jobs:
+  desk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          git clone --quiet https://github.com/AzrielChoerulHakim/lazarus-design-os.git /tmp/lazarus-design-os
+          git -C /tmp/lazarus-design-os checkout --quiet cacef5a60ecea38914084dce758e61fa4b8dc7f2
+          node /tmp/lazarus-design-os/scripts/execution-gate.mjs check "$GITHUB_WORKSPACE/execution-plan.json" --stage plan
+          node scripts/commercial-smoke.mjs
+          node scripts/build-static.mjs
+      - run: |
+          npm install --prefix /tmp/r19qa --no-audit --no-fund playwright@1.56.1 sharp@0.34.3
+          ln -s /tmp/r19qa/node_modules node_modules
+          python3 -m http.server 4186 --bind 127.0.0.1 >/tmp/r19-http.log 2>&1 &
+          node scripts/commercial-desk.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: cinematic-desk
+          path: artifacts/desk/
+  mobile:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --prefix /tmp/r19qa --no-audit --no-fund playwright@1.56.1 sharp@0.34.3
+          ln -s /tmp/r19qa/node_modules node_modules
+          python3 -m http.server 4186 --bind 127.0.0.1 >/tmp/r19-http.log 2>&1 &
+          node scripts/desk-r19-mobile-evidence-temporary.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r19-mobile-evidence
+          path: artifacts/r19-mobile/
+  adjacent:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: |
+          npm install --prefix /tmp/r19qa --no-audit --no-fund playwright@1.56.1 sharp@0.34.3
+          ln -s /tmp/r19qa/node_modules node_modules
+          python3 -m http.server 4186 --bind 127.0.0.1 >/tmp/r19-http.log 2>&1 &
+          node scripts/commercial-workshop-copy.mjs
+          node scripts/commercial-gallery.mjs
+          SITE_ORIGIN=http://127.0.0.1:4186/ node scripts/commercial-hero-startup.mjs
