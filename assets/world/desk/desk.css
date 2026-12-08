@@ -45,6 +45,7 @@
 #dari-cetak [data-desk=on] .print-cue{background:#2d2239;padding:0 10px;min-height:32px;border-radius:2px;color:#f5e2c9}
 #dari-cetak [data-desk=on] .print-cue-track i{background:#ebc492}
 #dari-cetak [data-desk=on] .print-cue-end{color:#ebc492}
+#dari-cetak .desk-run:not([data-desk]) .print-head{background:#281f35e8;padding:clamp(12px,2vw,22px);border-left:1px solid #dfbb8a}
 #dari-cetak .desk-run:not([data-desk]) .print-copy{background:#2a2038e8;padding:20px;border:1px solid #b28c6655;border-radius:3px}
 @media(max-width:950px){
  #dari-cetak .desk-pin{background-image:url("./desk-mobile.webp")}
