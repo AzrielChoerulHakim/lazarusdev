@@ -33,7 +33,7 @@ assert.equal((service.match(/id="order-plan"/g)||[]).length,1);
 const coreMotionCss=readFileSync('studio.css','utf8'),closingCameraRule=coreMotionCss.match(/#closing \.closing-world\{[^}]+\}/)?.[0];
 assert.ok(closingCameraRule?.includes('animation-play-state:paused'),'Closing camera paused by default');
 assert.ok(coreMotionCss.includes('#closing[data-closing-live] .closing-world{animation-play-state:running}'),'Closing camera runs only under lifecycle gate');
-assert.ok(html.includes('closingLive=visible&&motion.matches&&!closingMotionPaused&&!document.hidden'),'Closing visible/active motion gate');
+assert.ok(html.includes('closingLive=visible&&motion.matches&&!document.hidden'),'Closing visible/active motion gate');
 assert.ok(!/animation\s*:[^;}]*infinite/i.test(html+coreMotionCss.replace(closingCameraRule,'')),'no uncontrolled permanent animation');
 assert.ok(!/<style\b/.test(html),'no inherited inline stylesheet');
 assert.deepEqual([...html.matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map(m=>m[1].split('?')[0]),['./studio.css','./assets/world/workshop/atelier.css','./assets/world/gallery/gallery.css','./assets/world/desk/desk.css'],'core and scoped atelier stylesheets');
@@ -182,3 +182,10 @@ assert.ok(continuityCss.includes('object-fit:contain')&&html.includes("closingPo
 for(const [name,limit,magic] of [['closing-desktop.mp4',1500000,'ftyp'],['closing-mobile.mp4',800000,'ftyp'],['closing-desktop.webp',150000,'WEBP'],['closing-mobile.webp',150000,'WEBP']]){const bytes=readFileSync('assets/world/closing/'+name);assert.ok(bytes.length>1024&&bytes.length<=limit);assert.equal(bytes.toString('ascii',magic==='ftyp'?4:8,magic==='ftyp'?8:12),magic);}
 assert.ok(readFileSync('assets/world/closing/closing-mobile.webp').length===138028&&readFileSync('assets/world/closing/closing-mobile.mp4').length===499501,'recomposed portrait assets');
 console.log('R25 Unified World source, media and navigation contract passed');
+
+// R26: mobile final field fills the dynamic viewport, no visible/manual motion control.
+assert.ok(!/closingMotionPaused|closingMotionButton|closing-motion-toggle/.test(html+continuityCss));
+assert.ok(continuityCss.includes('width:100%;max-width:100%;min-height:100svh;min-height:100dvh')&&continuityCss.includes('inset:0;height:100%;aspect-ratio:auto')&&continuityCss.includes('object-fit:cover;object-position:80% center'));
+assert.ok(html.includes('closingVideo.muted=true')&&html.includes("closingVideo.addEventListener('canplay',schedule)")&&html.includes('closing.dataset.mediaError'));
+assert.ok(html.includes("window.addEventListener('pagehide',stopClosingMedia)"));
+console.log('R26 viewport and media lifecycle source contract passed');

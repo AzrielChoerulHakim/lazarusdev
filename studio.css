@@ -325,13 +325,12 @@
 #closing .closing-actions .btn{max-width:100%;white-space:normal;background:#efd3a0;color:#2b2139;border:1px solid #f7e0b5;border-radius:3px;font-weight:700;min-height:44px;padding:10px 20px;line-height:1.35;box-shadow:none}
 #closing .closing-actions .btn:hover{background:#f9e4bb}
 #closing .closing-links{display:flex;flex-wrap:wrap;align-items:center;justify-content:flex-start;gap:0 20px}
-#closing .closing-links a,#closing .closing-motion-toggle{min-height:44px;display:inline-flex;align-items:center;color:#fbf1dd;text-decoration:underline;text-underline-offset:4px;font-size:clamp(.85rem,1.2vw,1rem);line-height:1.4}
-#closing .closing-motion-toggle{appearance:none;background:none;border:0;padding:0;color:#e3d6d5;font:inherit;font-size:.8rem;cursor:pointer}
-#closing .closing-motion-toggle[hidden]{display:none}
+#closing .closing-links a{min-height:44px;display:inline-flex;align-items:center;color:#fbf1dd;text-decoration:underline;text-underline-offset:4px;font-size:clamp(.85rem,1.2vw,1rem);line-height:1.4}
 #closing :is(a,button):focus-visible{outline:2px solid #ffe5a9;outline-offset:4px}
 @media(max-width:950px) and (orientation:portrait){
- #closing .closing-field{aspect-ratio:9/16;grid-template-rows:minmax(clamp(220px,100vw,700px),1fr) auto}
- #closing .closing-world{aspect-ratio:9/16}
+ #closing .closing-field{width:100%;max-width:100%;min-height:100svh;min-height:100dvh;aspect-ratio:9/16;grid-template-rows:minmax(clamp(220px,100vw,700px),1fr) auto}
+ #closing .closing-world{inset:0;height:100%;aspect-ratio:auto}
+ #closing .closing-poster img,#closing #closing-video{object-fit:cover;object-position:80% center}
  #closing .closing-field::after{background:linear-gradient(0deg,#151329 0%,#151329a0 7%,transparent 34%)}
  #closing .closing-actions{justify-self:stretch;justify-items:center;text-align:center;padding-inline:16px}
  #closing .closing-links{justify-content:center;gap:0 18px}

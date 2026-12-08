@@ -3,12 +3,12 @@
   "orchestrationVersion": 1,
   "project": {
     "repository": "AzrielChoerulHakim/lazarusdev",
-    "baseCommit": "eee41f7eaab18050b2acee8a04bc54fbf9ecaa05",
+    "baseCommit": "7121d5d22aef38eb3c590d360f18eb92c6012a5d",
     "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
   },
   "task": {
     "type": "visual-revision",
-    "objective": "R25 Unified World: master gate/character retained in portrait with sky/foreground extensions; remove Closing renderer, copy and landing footer; four existing actions inside artwork.",
+    "objective": "R26: full-height portrait Closing with safe focal framing; remove manual pause control; audit prior acts and replace stale Foreshore iframe assertions; transition ideas only.",
     "surfaces": [
       "ui",
       "motion",
@@ -17,32 +17,28 @@
     "paths": [
       "index.html",
       "studio.css",
-      "assets/ascension.js",
       "scripts/commercial-smoke.mjs",
       "scripts/commercial-browser.mjs",
       ".github/workflows/print-proposal-qa.yml",
       "execution-plan.json",
       "scroll-plan.json",
-      "reference-engineering-plan.json",
-      "assets/world/closing/closing-mobile.webp",
-      "assets/world/closing/closing-mobile.mp4",
-      "scripts/build-static.mjs"
+      "reference-engineering-plan.json"
     ],
     "preserve": [
-      "Desktop artwork/video unchanged; master gate, sun, moon, traveler; existing direction and all previous acts.",
-      "Service order/contact and service footer; Hero/Workshop renderer and one scheduler; no new dependencies or planning docs."
+      "R25 media bytes and desktop composition, all four Closing links, Hero/Workshop/Desk choreography, service pages and all seven catalogue designs.",
+      "Existing viewport/hidden-tab/reduced-motion media gates and single scroll scheduler; no new runtime asset, dependency, footer or planning doc."
     ],
     "acceptance": [
-      "Final painted environment, four links, no title/description/frame/footer or Closing renderer/timer.",
-      "Portrait recomposition from master core, 900x1600 poster, 720x1280 10s H264 loop, no aspect distortion.",
-      "Visibility/manual pause, reduced motion, poster fallback, no trailing gap."
+      "Portrait field at least dynamic viewport height and at most viewport width; focal art uses native ratio and shared poster/video position; all links fit.",
+      "No manual pause button/state; keep automatic lifecycle and static poster fallback; diagnose actual decode/play errors.",
+      "Replace obsolete Foreshore controls in browser QA with existing project-details interaction; no transition system implemented."
     ]
   },
   "visual": {
     "directionId": "existing",
     "existingIdentity": "Living Atelier / original watercolor surrealist Writing Desk",
     "priorDirectionId": "existing",
-    "rationale": "Actual master pixels preserved through gate/character region; authored atmospheric extensions above/below; existing desktop unchanged. Actions directly over cloud field.",
+    "rationale": "R25 portrait already preserves master gate; allow modest responsive edge trim (80% object position) of portrait only, no desktop crop or geometric distortion. Remove one unneeded visible control per owner.",
     "changeAuthorization": "",
     "designContract": "",
     "conceptMap": []
@@ -53,7 +49,7 @@
       "role": "orchestration",
       "status": "manual",
       "reason": "Apply current SOP",
-      "basis": "R25 current OS/repo and master art inspected; local media verified; browser review pending.",
+      "basis": "R26 current OS and R25 exact source, CI failures and isolated browser geometry inspected.",
       "actions": [
         {
           "kind": "read",
@@ -66,7 +62,7 @@
       "role": "engineering",
       "status": "loaded",
       "reason": "Scoped implementation and regression tests",
-      "basis": "R25 current OS/repo and master art inspected; local media verified; browser review pending.",
+      "basis": "R26 current OS and R25 exact source, CI failures and isolated browser geometry inspected.",
       "actions": [
         {
           "kind": "read",
@@ -79,7 +75,7 @@
       "role": "verification",
       "status": "manual",
       "reason": "Inspect actual CI and browser artifacts, disclose failures",
-      "basis": "R25 current OS/repo and master art inspected; local media verified; browser review pending.",
+      "basis": "R26 current OS and R25 exact source, CI failures and isolated browser geometry inspected.",
       "actions": [
         {
           "kind": "read",
@@ -92,7 +88,7 @@
       "role": "repository",
       "status": "loaded",
       "reason": "Authorized direct main publication",
-      "basis": "R25 current OS/repo and master art inspected; local media verified; browser review pending.",
+      "basis": "R26 current OS and R25 exact source, CI failures and isolated browser geometry inspected.",
       "actions": [
         {
           "kind": "read",
@@ -101,7 +97,7 @@
         {
           "kind": "repo-write",
           "target": "AzrielChoerulHakim/lazarusdev",
-          "authorization": "Owner approved revised R25 direct-main execution."
+          "authorization": "Owner requested full-screen mobile Closing, remove pause feature, inspect preceding sections; continuing direct-main scoped repair."
         }
       ]
     },
@@ -110,7 +106,7 @@
       "role": "visual-review",
       "status": "manual",
       "reason": "Avoid skeleton artwork and use real captures",
-      "basis": "R25 current OS/repo and master art inspected; local media verified; browser review pending.",
+      "basis": "R26 current OS and R25 exact source, CI failures and isolated browser geometry inspected.",
       "actions": [
         {
           "kind": "read",
@@ -123,7 +119,7 @@
       "role": "mobile",
       "status": "manual",
       "reason": "Preserve native mobile composition and verify geometry",
-      "basis": "R25 current OS/repo and master art inspected; local media verified; browser review pending.",
+      "basis": "R26 current OS and R25 exact source, CI failures and isolated browser geometry inspected.",
       "actions": [
         {
           "kind": "read",
@@ -136,7 +132,7 @@
       "role": "typography",
       "status": "manual",
       "reason": "Keep approved Manrope, refine miniature type",
-      "basis": "R25 current OS/repo and master art inspected; local media verified; browser review pending.",
+      "basis": "R26 current OS and R25 exact source, CI failures and isolated browser geometry inspected.",
       "actions": [
         {
           "kind": "read",
@@ -149,7 +145,7 @@
       "role": "scroll",
       "status": "manual",
       "reason": "Refine object continuity within existing three steps",
-      "basis": "R25 current OS/repo and master art inspected; local media verified; browser review pending.",
+      "basis": "R26 current OS and R25 exact source, CI failures and isolated browser geometry inspected.",
       "actions": [
         {
           "kind": "read",
@@ -162,7 +158,7 @@
       "role": "reference",
       "status": "manual",
       "reason": "Retain existing mechanism budget",
-      "basis": "R25 current OS/repo and master art inspected; local media verified; browser review pending.",
+      "basis": "R26 current OS and R25 exact source, CI failures and isolated browser geometry inspected.",
       "actions": [
         {
           "kind": "read",
@@ -173,50 +169,50 @@
   ],
   "delivery": {
     "mode": "direct-main",
-    "authorization": "Owner approved revised R25 direct-main execution."
+    "authorization": "Owner requested full-screen mobile Closing, remove pause feature, inspect preceding sections; continuing direct-main scoped repair."
   },
   "qa": {
     "commit": "",
-    "environment": "Local image inspection, FFmpeg/ffprobe and Git blob hashes; connector source checks; full browser/OS gate pending; inline script and renderer syntax compiled; 12 isolated lifecycle scenarios passed",
+    "environment": "Isolated Chromium layout reproduction using exact Closing CSS and actual R25 portrait, 5 viewport cases; local H264 data URI playback; connector source predicates; full CI pending",
     "checks": [],
     "limitations": [
-      "No local GitHub checkout due DNS; full npm and browser not run. Visual layout and device playback unverified pending CI.",
-      "Local spatial displacement video, not generative image-to-video; portrait center uses master crop and extended atmosphere, not a different gate."
+      "Local full checkout blocked by DNS. Isolated browser layout and media probe are not full-page device proof. R25 Print QA passed 320 reduced motion, Birth frames and idle Desk at 320 normal motion, then Closing playback timed out; exact cause unconfirmed. Commercial browser QA stale Foreshore button selector confirmed; runtime retest pending.",
+      "Removing manual pause per owner means looping motion no longer has an in-page pause control; reduced motion and automatic offscreen/hidden pause retained. WCAG 2.2.2 compliance not established."
     ]
   },
   "engineering": {
     "version": 1,
     "risks": [
       {
-        "risk": "Portrait seams and action readability",
-        "mitigation": "Preserve master core, inspected preview, native aspect ratio and contrast-only shading; runtime QA."
+        "risk": "Aspect-ratio transfers min-height into horizontal overflow",
+        "mitigation": "Explicit width and max-width; 5 isolated browser viewport cases and CI width/height assertions."
       },
       {
-        "risk": "Retired renderer assertions",
-        "mitigation": "Remove Closing-only ownership and timer; preserve Hero/Workshop and service persistence; update video and link tests."
+        "risk": "Unsupported/blocked media",
+        "mitigation": "Wait until ready, explicitly mute, preserve static fallback and capture decode/play diagnostic; no claims of resolved CI timeout until retest."
       }
     ],
     "rollback": {
-      "sourceCommit": "eee41f7eaab18050b2acee8a04bc54fbf9ecaa05",
-      "procedure": "Revert atomic R25 commit",
-      "trigger": "Visual or interaction regression",
+      "sourceCommit": "7121d5d22aef38eb3c590d360f18eb92c6012a5d",
+      "procedure": "Revert atomic R26 commit",
+      "trigger": "Geometry or playback regression",
       "dataRecovery": "No user data changes"
     },
     "regression": {
       "mode": "red-green",
-      "reason": "Old source fails R25 conditions; candidate checked with source predicates and media metadata/hash; runtime assertions added. Exact media lifecycle functions passed twelve mock-state scenarios, including rotation while paused, error, offscreen and hidden tab.",
+      "reason": "Baseline 390x844 height 693.33; fixed 844 in isolated Chromium. 320x720 568.88->720; 430x932 764.44->932. Source predicates and syntax checked; updated real browser assertions.",
       "evidence": ""
     },
     "commands": [],
     "security": {
-      "notes": "Existing same-origin media and verified source URLs; no dependencies.",
+      "notes": "No new resources or dependency; verified existing destinations unchanged.",
       "evidence": ""
     },
     "deployment": {
       "target": "",
-      "authorization": "Existing main auto delivery only.",
-      "rollbackTarget": "eee41f7eaab18050b2acee8a04bc54fbf9ecaa05",
-      "smokePlan": "Inspect CI and live route."
+      "authorization": "Existing main automatic delivery only",
+      "rollbackTarget": "7121d5d22aef38eb3c590d360f18eb92c6012a5d",
+      "smokePlan": "Observe CI and inspect live route."
     }
   }
 }
