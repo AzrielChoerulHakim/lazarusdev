@@ -12,7 +12,7 @@
   },
   "evidence": [],
   "selections": [],
-  "noMechanismReason": "Refine existing sticky-evidence mechanism on mobile; no new scroll mechanism or library.",
+  "noMechanismReason": "R19 refines the existing sticky-evidence exchange inside the current native scroll coordinator; original painted assets and DOM only, no additional reference mechanism/library.",
   "rejectedAlternatives": [
     {
       "mechanismId": "progressive-chapter",
