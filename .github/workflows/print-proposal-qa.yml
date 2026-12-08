@@ -47,12 +47,16 @@ jobs:
                 assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow');
                 for(const key of ['cv','kartu','brosur']){
                   const item=page.locator('[data-print-case="'+key+'"]'), qr=item.locator('.print-qr');
-                  assert.equal(await qr.getAttribute('href'),'./contoh/'+key+'.html');
+                  assert.equal(await qr.evaluate(el=>el.tagName),'SPAN');assert.equal(await item.locator('a').count(),0);
                   await qr.locator('img').evaluate(img=>{img.loading='eager';return img.decode()});
                   assert.ok(await qr.locator('img').evaluate(img=>img.naturalWidth>0));
-                  await item.evaluate(el=>window.scrollTo(0,Math.max(0,scrollY+el.getBoundingClientRect().top-100)));
-                  await page.waitForTimeout(150);
-                  await item.locator('.print-scene').screenshot({path:'artifacts/print/'+width+'-'+height+'-'+mode+'-'+key+'.png'});
+                  const enhanced=await page.locator('.desk-run').getAttribute('data-desk')==='on';
+                  if(enhanced){
+                    await page.evaluate(key=>{const run=document.querySelector('.desk-run'),pin=run.querySelector('.desk-pin'),travel=(run.offsetHeight-pin.offsetHeight)/3.8,top=parseFloat(getComputedStyle(pin).top)||0;scrollTo({top:Math.round(scrollY+run.getBoundingClientRect().top-top+(.8+['cv','kartu','brosur'].indexOf(key)+.45)*travel),behavior:'instant'})},key);
+                    await page.waitForFunction(key=>document.querySelector('[data-desk-active]')?.dataset.printCase===key&&document.querySelector('[data-desk-active]')?.dataset.printPhase==='1',key);
+                    await page.screenshot({path:'artifacts/print/'+width+'-'+height+'-'+mode+'-'+key+'.png'});
+                  }else{await item.locator('.print-scene').screenshot({path:'artifacts/print/'+width+'-'+height+'-'+mode+'-'+key+'.png'});}
+
                 }
                 assert.deepEqual(errors,[]);
                 console.log('PRINT PASS',width,height,mode);

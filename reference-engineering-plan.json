@@ -12,7 +12,7 @@
   },
   "evidence": [],
   "selections": [],
-  "noMechanismReason": "R19 refines the existing sticky-evidence exchange inside the current native scroll coordinator; original painted assets and DOM only, no additional reference mechanism/library. R20 is a scoped pacing/copy revision with no additional mechanism.",
+  "noMechanismReason": "R19 refines the existing sticky-evidence exchange inside the current native scroll coordinator; original painted assets and DOM only, no additional reference mechanism/library. R20 is a scoped pacing/copy revision with no additional mechanism. R21 removes navigation and reuses Workshop reading-frame grammar without adding motion.",
   "rejectedAlternatives": [
     {
       "mechanismId": "progressive-chapter",
@@ -21,7 +21,7 @@
   ],
   "qa": {
     "reviewedCommit": "",
-    "environment": "R20 visual review pending",
+    "environment": "R21 visual QA pending",
     "checks": []
   }
 }

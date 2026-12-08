@@ -1,0 +1,219 @@
+{
+  "schemaVersion": 1,
+  "orchestrationVersion": 1,
+  "project": {
+    "repository": "AzrielChoerulHakim/lazarusdev",
+    "baseCommit": "3eb14b74f3a47360ceaa686b44d4c442890e781d",
+    "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
+  },
+  "task": {
+    "type": "visual-revision",
+    "objective": "R20: remove Writing Desk upper explanatory paragraph and redundant progress/eyebrow copy; increase scroll travel 25%; recompose the lower description as a physical parchment note. Point 4 remains planning only.",
+    "surfaces": [
+      "ui",
+      "motion",
+      "tooling",
+      "docs"
+    ],
+    "paths": [
+      "index.html",
+      "assets/world/desk/desk.css",
+      "scripts/commercial-smoke.mjs",
+      "scripts/commercial-desk.mjs",
+      "execution-plan.json",
+      "scroll-plan.json",
+      "reference-engineering-plan.json",
+      "docs/atelier/"
+    ],
+    "preserve": [
+      "Existing desk paintings, texture and environment geometry, camera beat timings, original printFrame, QR SVGs and destinations, one scheduler and one sticky stage.",
+      "Other acts and service flow untouched."
+    ],
+    "acceptance": [
+      "Only title remains above; no progress cue or redundant category label; lower editorial paper note remains readable with original copy and link.",
+      "Scroll travel increases approximately 25%; forward/reverse phase mapping unchanged.",
+      "No new artwork or atmospheric effect until point 4 is approved."
+    ]
+  },
+  "visual": {
+    "directionId": "existing",
+    "existingIdentity": "Living Atelier / original watercolor surrealist Writing Desk",
+    "priorDirectionId": "existing",
+    "rationale": "Preserve Living Atelier; render copy as an ink-on-parchment desk annotation instead of dark interface card; no new family or decorative mechanism.",
+    "changeAuthorization": "",
+    "designContract": "",
+    "conceptMap": []
+  },
+  "skills": [
+    {
+      "name": "lazarus-execution",
+      "role": "orchestration",
+      "status": "manual",
+      "reason": "Apply current SOP",
+      "basis": "R20 scoped revision, current OS read and connector source inspection; no visual approval.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "engineering-suite-build",
+      "role": "engineering",
+      "status": "loaded",
+      "reason": "Scoped implementation and regression tests",
+      "basis": "R20 scoped revision, current OS read and connector source inspection; no visual approval.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "verification-before-completion",
+      "role": "verification",
+      "status": "manual",
+      "reason": "Inspect actual CI and browser artifacts, disclose failures",
+      "basis": "R20 scoped revision, current OS read and connector source inspection; no visual approval.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "github",
+      "role": "repository",
+      "status": "loaded",
+      "reason": "Authorized direct main publication",
+      "basis": "R20 scoped revision, current OS read and connector source inspection; no visual approval.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        },
+        {
+          "kind": "repo-write",
+          "target": "AzrielChoerulHakim/lazarusdev",
+          "authorization": "Owner requested execution of points 1–3 directly and reaffirmed GitHub access; point 4 plan only."
+        }
+      ]
+    },
+    {
+      "name": "lazarus-anti-generic",
+      "role": "visual-review",
+      "status": "manual",
+      "reason": "Avoid skeleton artwork and use real captures",
+      "basis": "R20 scoped revision, current OS read and connector source inspection; no visual approval.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-mobile-integrity",
+      "role": "mobile",
+      "status": "manual",
+      "reason": "Preserve native mobile composition and verify geometry",
+      "basis": "R20 scoped revision, current OS read and connector source inspection; no visual approval.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-type-director",
+      "role": "typography",
+      "status": "manual",
+      "reason": "Keep approved Manrope, refine miniature type",
+      "basis": "R20 scoped revision, current OS read and connector source inspection; no visual approval.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-scroll-director",
+      "role": "scroll",
+      "status": "manual",
+      "reason": "Refine object continuity within existing three steps",
+      "basis": "R20 scoped revision, current OS read and connector source inspection; no visual approval.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-reference-atlas",
+      "role": "reference",
+      "status": "manual",
+      "reason": "Retain existing mechanism budget",
+      "basis": "R20 scoped revision, current OS read and connector source inspection; no visual approval.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    }
+  ],
+  "delivery": {
+    "mode": "direct-main",
+    "authorization": "Owner requested execution of points 1–3 directly and reaffirmed GitHub access; point 4 plan only."
+  },
+  "qa": {
+    "commit": "",
+    "environment": "Connector source inspection only; browser QA and release gate pending",
+    "checks": [],
+    "limitations": [
+      "Terminal cannot resolve GitHub; no local checkout or executable release gate. Source contract evaluated against fetched baseline and candidate in connector; full npm and browser checks not run locally.",
+      "No physical-device or visual inspection of candidate. Existing unrelated browser failures remain open."
+    ]
+  },
+  "engineering": {
+    "version": 1,
+    "risks": [
+      {
+        "risk": "Slower scroll makes route longer",
+        "mitigation": "Bounded 25% increase; same normalized phases and native scroll."
+      },
+      {
+        "risk": "Lower caption contrast/fit",
+        "mitigation": "Opaque parchment, dark ink, no clipping; run browser geometry and contrast QA."
+      }
+    ],
+    "rollback": {
+      "sourceCommit": "3eb14b74f3a47360ceaa686b44d4c442890e781d",
+      "procedure": "Revert R20 atomic source commit, no forced update.",
+      "trigger": "Unexpected scroll/layout/QR regression",
+      "dataRecovery": "No data changes"
+    },
+    "regression": {
+      "mode": "red-green",
+      "reason": "Connector compared existing and candidate caption/pacing source contract; persisted source and browser assertions.",
+      "evidence": ""
+    },
+    "commands": [],
+    "security": {
+      "notes": "No new dependencies or links; all QR hrefs preserved.",
+      "evidence": ""
+    },
+    "deployment": {
+      "target": "",
+      "authorization": "No separate deployment action requested; existing main workflows may auto-deploy.",
+      "rollbackTarget": "3eb14b74f3a47360ceaa686b44d4c442890e781d",
+      "smokePlan": "Inspect existing CI and live only after deployment."
+    }
+  }
+}

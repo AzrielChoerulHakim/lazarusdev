@@ -52,10 +52,10 @@ assert.ok(service.includes('note:note.value.slice(0,2000)'),'draft survives cros
 
 // Physical-to-digital bridge: real local destinations, not fake QR decoration.
 assert.ok(html.indexOf('id="desain"')<html.indexOf('id="dari-cetak"')&&html.indexOf('id="dari-cetak"')<html.indexOf('id="closing"'));
-for(const slug of ['cv','kartu','brosur']){assert.ok(html.includes('data-print-case="'+slug+'"'));assert.ok(html.includes('href="./contoh/'+slug+'.html"'));assert.ok(html.includes('src="./assets/brand/qr-'+slug+'.svg"'));assert.ok(existsSync('assets/brand/qr-'+slug+'.svg'));const demo=readFileSync('contoh/'+slug+'.html','utf8');assert.ok(demo.includes('href="../#dari-cetak"'));assert.ok(demo.includes('Contoh fiktif'));assert.ok(demo.includes('id="isi"'));}
+for(const slug of ['cv','kartu','brosur']){assert.ok(html.includes('data-print-case="'+slug+'"'));assert.ok(html.includes('src="./assets/brand/qr-'+slug+'.svg"'));assert.ok(existsSync('assets/brand/qr-'+slug+'.svg'));assert.ok(!existsSync('contoh/'+slug+'.html'),'retired example route '+slug);assert.ok(!html.includes('href="./contoh/'+slug+'.html"'));}
 
 // Spatial transit shares the existing frame scheduler and preserves the semantic direct links.
-assert.equal((html.match(/class="print-shot"/g)||[]).length,3);assert.equal((html.match(/class="print-visit print-direct"/g)||[]).length,3);assert.ok(!html.includes('class="print-example print-cv"'),'CV paper styling must not apply to the article');assert.ok(html.includes('function printFrame(p,g)')&&html.includes("root.classList.toggle('hero-mast-past',scrollY>24);paintPrint();"));assert.ok(continuityCss.includes('clip-path:circle(var(--portal-radius) at 50% 50%)'));assert.ok(html.includes('min-height:660px')&&html.includes('if(!fits)'),'short viewport/content fallback');
+assert.equal((html.match(/class="print-shot"/g)||[]).length,3);assert.equal((html.match(/class="print-visit print-direct"/g)||[]).length,0);assert.ok(!html.includes('class="print-example print-cv"'),'CV paper styling must not apply to the article');assert.ok(html.includes('function printFrame(p,g)')&&html.includes("root.classList.toggle('hero-mast-past',scrollY>24);paintPrint();"));assert.ok(continuityCss.includes('clip-path:circle(var(--portal-radius) at 50% 50%)'));assert.ok(html.includes('min-height:660px')&&html.includes('if(!fits)'),'short viewport/content fallback');
 const printModel=html.match(/function printFrame\(p,g\)\{[\s\S]*?\n\}/)[0];const frameModel=vm.runInNewContext('const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n)),mix=(a,b,t)=>a+(b-a)*t,ease=t=>t*t*(3-2*t);'+printModel+';printFrame');const camera={x:31,y:-62,scale:3,radius:240};for(const p of [0,.1,.22,.45,.54,.7,.84,1]){const v=frameModel(p,camera);assert.ok(Object.values(v).every(Number.isFinite));assert.ok(v.s>=1&&v.s<=3&&v.r>=0&&v.r<=240)}assert.equal(frameModel(0,camera).s,1);assert.equal(frameModel(.5,camera).s,3);assert.equal(frameModel(.5,camera).x,93);assert.equal(frameModel(1,camera).r,240);assert.equal(frameModel(0,camera).phase,0);assert.equal(frameModel(1,camera).phase,3);
 
 // WebGL-only hero: no substitute sculpture, input gate or arbitrary initialization deadline.
@@ -65,7 +65,7 @@ const heroWebGLSource=html.match(/function paintHeroWebGL\(p\)\{[\s\S]*?\n\}/)[0
 // Event-driven WebGL must retain the last frame between input events. A cached frame is valid only after actual render.
 const ascension=readFileSync('assets/ascension.js','utf8');assert.ok(ascension.includes('preserveDrawingBuffer:true'));assert.ok(ascension.includes('gl.flush();last=key;'));assert.ok(ascension.includes('if(drawWidth!==w||drawHeight!==h)'));assert.ok(!ascension.includes('node.width!==Math.floor(w*ratio)'));assert.ok(html.includes('renderer?.invalidate();restoreMaterial();configure()'));assert.ok(html.includes('hero-framing-8'));assert.ok(html.includes('visibilitychange'));assert.ok(!html.includes("['wheel','touchstart','keydown']"));
 
-assert.ok(!/Ideas come|The next|THRESHOLD \/ IMMERSION|THRESHOLD \/ REASSEMBLY|Eksperimen material|workbench-link/.test(html));assert.ok(html.includes('CV jadi web.')&&html.includes('Dari kertas,'));assert.ok(!/playground\//.test(readFileSync('scripts/build-static.mjs','utf8')));assert.ok(html.includes('function paintHeroWebGL(')&&html.includes('function birthView(')&&html.includes('function printFrame(')&&html.includes('function loadLab('));assert.equal((html.match(/data-print-case=/g)||[]).length,3);
+assert.ok(!/Ideas come|The next|THRESHOLD \/ IMMERSION|THRESHOLD \/ REASSEMBLY|Eksperimen material|workbench-link/.test(html));assert.ok(html.includes('CV jadi web.')&&html.includes('aria-label="Dari kertas ke layar'));assert.ok(!/playground\//.test(readFileSync('scripts/build-static.mjs','utf8')));assert.ok(html.includes('function paintHeroWebGL(')&&html.includes('function birthView(')&&html.includes('function printFrame(')&&html.includes('function loadLab('));assert.equal((html.match(/data-print-case=/g)||[]).length,3);
 
 // Refinement: one reversible QR timeline with a native-flow option, and mobile route progress.
 const deskModel=html.match(/function deskProgress\([^\n]+/)[0];const deskProgress=vm.runInNewContext('const clamp=(n,a=0,b=1)=>Math.max(a,Math.min(b,n));'+deskModel+';deskProgress');for(const travel of [380,500,630]){for(let i=0;i<3;i++)for(const p of [0,.2,.5,.85,.99]){const v=deskProgress((i+p)*travel,travel,3);assert.equal(v.i,i);assert.ok(Math.abs(v.p-p)<1e-8)}assert.equal(deskProgress(travel*3,travel,3).p,1)}assert.ok(!/Space in between|Space in<br>between|Explore work \+|FORM \/ STUDIO/.test(html+ascension));assert.ok(!readFileSync('desain/atlas.js','utf8').includes('displayed=compact?1:t'));assert.ok(readFileSync('desain/atlas.js','utf8').includes('routeSticky'));assert.ok(!continuityCss.includes('.finished-caption{'));
@@ -140,6 +140,15 @@ console.log('R19 projective camera, inverse, rest bounds, timeline and handoff c
 // R20: source-level contract for the pared-back Writing Desk, preserving the R19 camera.
 assert.ok(!html.includes('QR ini sungguhan.')&&!html.includes('class="print-cue"')&&!html.includes('class="print-type"')&&!html.includes('c.cue'),'no obsolete Writing Desk captions');
 assert.ok(deskCss.includes('--desk-travel:clamp(475px,81.25svh,788px)'),'25% longer scroll travel without retiming camera beats');
-assert.ok(deskCss.includes('background:#ead8b9')&&deskCss.includes('color:#352637')&&deskCss.includes('var(--desk-scene-h) + 12px'),'paper note and compact gap after scene');
+assert.ok(deskCss.includes('border-radius:48% 52% 5px 5px')&&deskCss.includes('color:#f4e9d8')&&deskCss.includes('var(--desk-scene-h) + 12px'),'Workshop-aligned architectural frame and compact gap');
 for(const t of [.16,.74,.90,1])assert.ok(Number.isFinite(r19Model.deskBeat(t,false).p));
 console.log('R20 Writing Desk source contract passed');
+
+// R21: Writing Desk is a self-contained visual story, not a navigation branch.
+const deskSection=html.match(/<section class="print-bridge"[\s\S]*?<\/section>/)[0];
+assert.ok(!/<a\b|class="print-head"|class="print-tail"|class="print-screen-action"/.test(deskSection),'no upper column, links or tail branch');
+assert.equal((deskSection.match(/<span class="print-qr"/g)||[]).length,3);assert.equal((deskSection.match(/<div class="print-phone"/g)||[]).length,3);
+assert.ok(!html.includes('desk-title')&&!html.includes('head.bottom>s.top-4'));
+assert.ok(!readFileSync('scripts/build-static.mjs','utf8').includes("'contoh'"));
+for(const slug of ['cv','kartu','brosur']){const qr=readFileSync('assets/brand/qr-'+slug+'.svg','utf8');assert.ok(qr.includes('Contoh QR tanpa URL')&&!qr.includes('github.io'));}
+console.log('R21 visual-only Writing Desk source contract passed');

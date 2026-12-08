@@ -4,7 +4,7 @@ Indonesian independent website studio. [Live catalogue](https://azrielchoerulhak
 
 ## Active site
 - Root: visual showcase — Threshold identity, three-stage material storytelling, seven Atlas demonstrations, a scroll-driven print-to-digital QR transit and closing scene.
-- `contoh/`: three fictional, reachable QR destinations (CV portfolio, business card, small-business brochure). The QR SVGs are local assets; payloads are the canonical GitHub Pages URLs. Each QR payload was decoded in isolation before integration; rendered scan and physical-device QA remain to be checked.
+- Writing Desk: three inline, noninteractive print-to-website illustrations. The three former `contoh/` routes are retired; local sample QR codes encode text, not a website URL. The commercial ordering route and seven design catalogue demos remain active.
 - `layanan.html`: portfolio and business pricing, add-on estimator, ordering process, terms, contact, design finder and WhatsApp order draft. Old root section fragments redirect here with JavaScript; normal navigation works without it.
 - `desain/`: foreshore, halfmile, ninth-meridian, cullet, mode, pencil-sketch, orbit-timeline. Each uses native standalone HTML with shared Atlas scripts and styling.
 - `assets/`: brand, Manrope font, on-demand Three.js and renderer. No legacy forest assets are shipped.
