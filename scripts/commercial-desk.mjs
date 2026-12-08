@@ -15,13 +15,14 @@ try{
 for(const [w,h,dpr,mobile] of cases){
  const p=await browser.newPage({viewport:{width:w,height:h},deviceScaleFactor:dpr,isMobile:mobile,hasTouch:mobile,reducedMotion:'no-preference'});
  const errors=[],failed=[];p.on('pageerror',e=>errors.push(e.message));p.on('requestfailed',r=>{if(r.url().includes('/assets/world/desk/'))failed.push(r.url())});await p.goto(origin+'#dari-cetak',{waitUntil:'load'});await p.evaluate(()=>document.fonts.ready);await p.waitForTimeout(300);
+ check(await p.locator('#dari-cetak .print-head p,#dari-cetak .print-cue,#dari-cetak .print-type').count()===0,w+' no redundant captions');
  const run=p.locator('.desk-run');const start=await run.evaluate(e=>e.getBoundingClientRect().top+scrollY);let d=await measure(p),top=d.header,travel=d.travel;
  await p.evaluate(y=>scrollTo({top:y,behavior:'instant'}),start-top);await p.waitForTimeout(180);d=await measure(p);console.log('R19 INITIAL '+JSON.stringify({w,h,...d}));
  check(d.overflow<=1,w+' page overflow');const art=w<=950&&w<h?'desk-mobile.webp':'desk-desktop.webp';check((d.mode==='on'?d.art:d.bg).includes(art),w+' native composition');
  check(d.papers.every((a,i)=>a.href===['./contoh/cv.html','./contoh/kartu.html','./contoh/brosur.html'][i]&&a.qr===a.href),w+' QR targets unchanged');
  if([320,390,430,768,1024,1440].includes(w)&&h>=720)check(d.mode==='on',w+' expected pinned stage');
  if(d.mode==='on'){
-  check(d.sticky===1,w+' one sticky');const initial=d.pin;const scroll=async u=>{await p.evaluate(y=>scrollTo({top:Math.round(y),behavior:'instant'}),start-top+u*travel);await p.waitForFunction(u=>Math.abs(Number(document.querySelector('.desk-run').dataset.deskOffset)-u)<.004,u,{timeout:5000});return measure(p)};
+  check(d.travel>=474,w+' slower travel');check(d.sticky===1,w+' one sticky');const initial=d.pin;const scroll=async u=>{await p.evaluate(y=>scrollTo({top:Math.round(y),behavior:'instant'}),start-top+u*travel);await p.waitForFunction(u=>Math.abs(Number(document.querySelector('.desk-run').dataset.deskOffset)-u)<.004,u,{timeout:5000});return measure(p)};
   const intro=[];
   for(const [k,u] of [[0,0],[1,.79],[2,.4],[3,.08],[4,.79]]){
    d=await scroll(u);intro.push(d);

@@ -136,3 +136,10 @@ for(const g of [{w:1440,h:832,aw:1440,ah:810,horizon:426,edge:701,depth:275,mobi
 }
 assert.equal(r19Model.deskTimeline(0,500,3).view,'intro');assert.equal(r19Model.deskTimeline(399.9,500,3).view,'intro');assert.equal(r19Model.deskTimeline(400,500,3).i,0);assert.equal(r19Model.deskTimeline(1900,500,3).p,1);assert.equal(r19Model.deskBeat(.16,false).p,0);assert.equal(r19Model.deskBeat(.74,false).p,1);assert.equal(r19Model.deskBeat(1,false).lift,0);assert.equal(r19Model.deskBeat(1,true).p,1);
 console.log('R19 projective camera, inverse, rest bounds, timeline and handoff contracts passed');
+
+// R20: source-level contract for the pared-back Writing Desk, preserving the R19 camera.
+assert.ok(!html.includes('QR ini sungguhan.')&&!html.includes('class="print-cue"')&&!html.includes('class="print-type"')&&!html.includes('c.cue'),'no obsolete Writing Desk captions');
+assert.ok(deskCss.includes('--desk-travel:clamp(475px,81.25svh,788px)'),'25% longer scroll travel without retiming camera beats');
+assert.ok(deskCss.includes('background:#ead8b9')&&deskCss.includes('color:#352637')&&deskCss.includes('var(--desk-scene-h) + 12px'),'paper note and compact gap after scene');
+for(const t of [.16,.74,.90,1])assert.ok(Number.isFinite(r19Model.deskBeat(t,false).p));
+console.log('R20 Writing Desk source contract passed');

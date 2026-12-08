@@ -1,0 +1,245 @@
+{
+  "schemaVersion": 1,
+  "orchestrationVersion": 1,
+  "project": {
+    "repository": "AzrielChoerulHakim/lazarusdev",
+    "baseCommit": "0b51949e4ec6d8cef6745d0ca4e5e3fe1a8c1846",
+    "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
+  },
+  "task": {
+    "type": "feature",
+    "objective": "ACT IV overhead-to-window camera reveal before the existing three QR demonstrations",
+    "surfaces": [
+      "ui",
+      "motion",
+      "tooling",
+      "docs",
+      "deployment"
+    ],
+    "paths": [
+      "index.html",
+      "assets/world/desk/desk.css",
+      "scripts/commercial-desk.mjs",
+      "scripts/commercial-smoke.mjs",
+      "scripts/commercial-browser.mjs",
+      "execution-plan.json",
+      "scroll-plan.json",
+      "reference-engineering-plan.json",
+      "docs/atelier/",
+      "assets/world/desk/desk-tail.webp"
+    ],
+    "preserve": [
+      "Approved desktop/portrait paintings and all original physical specimens/QR SVGs, real links, text and printFrame animation.",
+      "Hero, workshop, gallery, closing and services untouched; one pin and one scheduler; no new renderer."
+    ],
+    "acceptance": [
+      "Three real physical specimens visible on same top-down desk before demos.",
+      "Scroll-linked shared projective plane settles exactly into approved window composition; continuous forward and reverse.",
+      "Actual paper lifted from rest into original QR camera with matched transform; other paper remains visible.",
+      "Responsive portrait and static fallback, no blank bands, preserved links and keyboard access."
+    ]
+  },
+  "visual": {
+    "directionId": "existing",
+    "existingIdentity": "Living Atelier / original watercolor surrealist Writing Desk",
+    "priorDirectionId": "existing",
+    "rationale": "Extend the approved Writing Desk spatially using the same authored painting and original semantic paper elements. One bounded 2.5D perspective intro within sticky evidence exchange.",
+    "changeAuthorization": "",
+    "designContract": "",
+    "conceptMap": []
+  },
+  "skills": [
+    {
+      "name": "lazarus-execution",
+      "role": "orchestration",
+      "status": "manual",
+      "reason": "Apply current SOP",
+      "basis": "Pinned R19 Design OS instructions and actual R18 source; QA pending",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "engineering-suite-build",
+      "role": "engineering",
+      "status": "loaded",
+      "reason": "Scoped implementation and regression tests",
+      "basis": "Engineering Suite Build TDD skill actually loaded in this session; native connector implementation and GitHub Actions tests",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "verification-before-completion",
+      "role": "verification",
+      "status": "loaded",
+      "reason": "Inspect actual CI and browser artifacts, disclose failures",
+      "basis": "Skill actually loaded; fresh CI source/build/targeted browser and rendered screenshot checks.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "github",
+      "role": "repository",
+      "status": "loaded",
+      "reason": "Authorized direct main publication",
+      "basis": "Pinned R19 Design OS instructions and actual R18 source; QA pending",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        },
+        {
+          "kind": "repo-write",
+          "target": "AzrielChoerulHakim/lazarusdev",
+          "authorization": "Owner explicitly authorized direct execution of R19 plan, no intermediate confirmation, in lazarusdev."
+        }
+      ]
+    },
+    {
+      "name": "lazarus-anti-generic",
+      "role": "visual-review",
+      "status": "manual",
+      "reason": "Avoid skeleton artwork and use real captures",
+      "basis": "Pinned R19 Design OS instructions and actual R18 source; QA pending",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-mobile-integrity",
+      "role": "mobile",
+      "status": "manual",
+      "reason": "Preserve native mobile composition and verify geometry",
+      "basis": "Pinned R19 Design OS instructions and actual R18 source; QA pending",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-type-director",
+      "role": "typography",
+      "status": "manual",
+      "reason": "Keep approved Manrope, refine miniature type",
+      "basis": "Pinned R19 Design OS instructions and actual R18 source; QA pending",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-scroll-director",
+      "role": "scroll",
+      "status": "manual",
+      "reason": "Refine object continuity within existing three steps",
+      "basis": "Pinned R19 Design OS instructions and actual R18 source; QA pending",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-reference-atlas",
+      "role": "reference",
+      "status": "manual",
+      "reason": "Retain existing mechanism budget",
+      "basis": "Pinned R19 Design OS instructions and actual R18 source; QA pending",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "vercel",
+      "role": "deployment",
+      "status": "loaded",
+      "reason": "Existing GitHub main auto-deploys to production; verify exact deployed SHA",
+      "basis": "Vercel connector used for verified R18 deployment identity; direct main is owner-authorized",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "https://lazarusdev.vercel.app/"
+        },
+        {
+          "kind": "deploy",
+          "target": "https://lazarusdev.vercel.app/",
+          "authorization": "Owner explicitly authorized direct execution of R19 plan, no intermediate confirmation, in lazarusdev."
+        }
+      ]
+    }
+  ],
+  "delivery": {
+    "mode": "direct-main",
+    "authorization": "Owner explicitly authorized direct execution of R19 plan, no intermediate confirmation, in lazarusdev."
+  },
+  "qa": {
+    "commit": "",
+    "environment": "R19 plan; exact browser evidence pending",
+    "checks": [],
+    "limitations": [
+      "Physical-device verification unavailable; emulate resize and touch.",
+      "2.5D reconstruction from single painting cannot recover unseen geometry."
+    ]
+  },
+  "engineering": {
+    "version": 1,
+    "risks": [
+      {
+        "risk": "Single painting warps if all scene elements share one planar transform",
+        "mitigation": "Separate window and desk at calibrated back edge; project table plane and live papers in the same homography; exact identity at final pose."
+      },
+      {
+        "risk": "Paper teleport or duplicate focus during handoff",
+        "mitigation": "Reuse original live nodes; interpolate projected paper quadrilateral to old camera stage; preserve static links and focus."
+      },
+      {
+        "risk": "Repeating painted table-apron ornament exposes a false seam on tall mobile",
+        "mitigation": "Replace the existing extension with an unornamented original-paint texture; inspect final portrait frame."
+      }
+    ],
+    "rollback": {
+      "sourceCommit": "0b51949e4ec6d8cef6745d0ca4e5e3fe1a8c1846",
+      "procedure": "Non-forced revert of scoped R19 commits",
+      "trigger": "Viewport gaps, broken QR, visual discontinuity or navigation regression",
+      "dataRecovery": "No backend or data changes"
+    },
+    "regression": {
+      "mode": "red-green",
+      "reason": "Existing R18 starts CV demo directly; require overhead state and all three live objects prior to first demo.",
+      "evidence": ""
+    },
+    "commands": [],
+    "security": {
+      "notes": "No external dependencies, data transmission, backend or new URL destinations; existing links unchanged.",
+      "evidence": ""
+    },
+    "deployment": {
+      "target": "https://lazarusdev.vercel.app/",
+      "authorization": "Owner authorized direct R19 main execution; existing Vercel main deployment",
+      "rollbackTarget": "0b51949e4ec6d8cef6745d0ca4e5e3fe1a8c1846",
+      "smokePlan": "Check exact Vercel commit READY, root route and Writing Desk interaction, no regression to neighboring scenes."
+    }
+  }
+}
