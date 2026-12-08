@@ -13,7 +13,7 @@ try {
   await page.locator('#hero-title').waitFor();
   assert.equal(await page.locator('[data-addon],.steps li,.terms details').count(),0);
   await page.locator("#rebirth-core").waitFor();await page.evaluate(()=>document.fonts.ready);
-  assert.equal(await page.locator('link[rel="stylesheet"]').count(),2);
+  assert.equal(await page.locator('link[rel="stylesheet"]').count(),3);
   assert.equal(await page.locator('style').count(),0);
   await page.waitForFunction(()=>document.querySelector('.rebirth-field').dataset.engine==='webgl');assert.ok(await page.locator('#rebirth-core canvas.ascension-render').evaluate(c=>c.width>0&&c.height>0));assert.equal(Number(await page.locator('#rebirth-core canvas').getAttribute('data-progress')),0);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow '+width);
@@ -170,8 +170,8 @@ try {
    await tile.scrollIntoViewIfNeeded();assert.equal(await tile.locator('.live-thumb').count(),1);
    const worldRoutes={"foreshore":"https://lazarus-foreshore.vercel.app/","halfmile":"https://lazarus-halfmile.vercel.app/","ninth-meridian":"https://lazarus-ninthmeridian.vercel.app/","cullet":"https://lazarus-cullet.vercel.app/","mode":"https://lazarus-mode.vercel.app/","pencil-sketch":"https://lazarus-pencilsketchloader.vercel.app/","orbit-timeline":"https://lazarus-orbittimeline.vercel.app/"};assert.equal(await tile.getAttribute('href'),worldRoutes[slug]);const link=await tile.getAttribute('data-local-preview');
    const response=await p.goto(new URL(link,origin).href);assert.equal(response.status(),200);
-   await p.evaluate(()=>document.fonts.ready);assert.equal(await p.locator('.specimen').count(),1);if(['foreshore','cullet','mode'].includes(slug)){await p.waitForFunction(()=>[...document.querySelectorAll('canvas[data-art],#field')].filter(c=>c.getBoundingClientRect().width>0).every(c=>c.dataset.artReady==='true'));assert.ok(await p.locator('canvas[data-art-ready="true"]').count()>0);}
-   if(slug==='foreshore'){await p.locator('button[data-state="1"]').click();assert.equal(await p.locator('#state-title').innerText(),'Rekaman terputus');assert.equal(await p.locator('#rec-v0').innerText(),'4 / 6');assert.equal(await p.locator('#samples circle').count(),4);assert.equal(await p.locator('#field').getAttribute('data-art-ready'),'true');}
+   await p.evaluate(()=>document.fonts.ready);assert.equal(await p.locator('.specimen').count(),1);if(['cullet','mode'].includes(slug)){await p.waitForFunction(()=>[...document.querySelectorAll('canvas[data-art],#field')].filter(c=>c.getBoundingClientRect().width>0).every(c=>c.dataset.artReady==='true'));assert.ok(await p.locator('canvas[data-art-ready="true"]').count()>0);}
+   if(slug==='foreshore'){assert.match(await p.locator('h1').innerText(),/Hal-hal kecil/);assert.ok(await p.locator('.landscape img').evaluate(img=>img.complete&&img.naturalWidth>0));await p.locator('.project details').first().locator('summary').click();assert.equal(await p.locator('.project details').first().getAttribute('open'),'');}
    if(slug==='halfmile'){assert.equal(await p.locator('#route-path').count(),1);assert.equal(await p.locator('.route-steps li').count(),3);}
    if(slug==='ninth-meridian'){await p.locator('button[data-state="2"]').click();assert.equal(await p.locator('.night-stage').getAttribute('data-state'),'2');assert.equal(await p.locator('.night-stage').getAttribute('data-progress'),'1.000');}
    if(slug==='cullet'){await p.locator('button[data-state="2"]').click();assert.equal(await p.locator('.poster').getAttribute('data-poster'),'2');assert.equal(await p.locator('#process-range').inputValue(),'100');assert.equal(await p.locator('#state-title').innerText(),'Putar balik');await p.locator('button[data-state="0"]').click();assert.equal(await p.locator('.poster').getAttribute('data-poster'),'0');}

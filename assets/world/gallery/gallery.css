@@ -1,0 +1,92 @@
+/* Gallery of Seven Worlds: one native painting, live exhibition, no scroll pin. */
+#desain{
+ --gallery-art:url("./gallery-desktop.webp");--gallery-aspect:16/9;--gallery-ink:#382640;
+ position:relative;isolation:isolate;overflow:clip;padding:0;border:0;color:#f8efe0;
+ background:#342641 url("./gallery-floor.webp") center bottom/100% auto repeat-y;
+}
+#desain::before{
+ content:"";position:absolute;z-index:-1;inset:0 0 auto;width:100%;aspect-ratio:var(--gallery-aspect);
+ background:var(--gallery-art) center/100% auto no-repeat;pointer-events:none;
+}
+#desain>.wrap{
+ width:100%;max-width:none;min-height:56.25vw;margin:0;
+ display:grid;grid-template-columns:minmax(0,.35fr) minmax(0,.65fr);align-items:start;gap:clamp(24px,5vw,80px);
+ padding:clamp(50px,11vw,190px) 11vw clamp(28px,4vw,68px) 15vw;
+}
+#desain .gallery-plaque{
+ position:relative;min-width:0;padding:clamp(28px,4vw,60px) clamp(17px,2vw,34px) 24px;
+ color:var(--gallery-ink);border:5px solid transparent;border-radius:48% 52% 4px 4px/60px 60px 4px 4px;
+ background:linear-gradient(145deg,#f4e7d4,#e6cbb9) padding-box,linear-gradient(135deg,#8f634c,#f0d29a 48%,#ab7951) border-box;
+ box-shadow:0 0 0 1px #d1ae77,0 12px 25px #20142b44;
+}
+#desain .gallery-plaque::after{content:"";position:absolute;right:4%;top:-15px;width:48px;aspect-ratio:133/113;background:url("../workshop/paper-butterfly.webp") center/contain no-repeat;pointer-events:none;transform:rotate(9deg)}
+#desain .gallery-kicker{display:block;font:600 .68rem/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase;margin-bottom:16px}
+#desain .section-head{display:block;margin:0}
+#desain .section-head h2{font:400 clamp(2.15rem,3.7vw,4.85rem)/1.04 Georgia,serif;letter-spacing:-.055em;color:var(--gallery-ink);margin-bottom:16px}
+#desain .section-head p{color:#513b49;line-height:1.55;font-size:clamp(.88rem,1.16vw,1.05rem)}
+#desain .exhibition-controls:not([hidden]){display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:20px 0 0;padding:14px 0 0;border-top:1px solid #a77a5277}
+#desain .exhibition-index{display:grid;gap:2px;min-width:0}
+#desain .exhibition-index #exhibit-number,#desain .exhibition-index strong{color:var(--gallery-ink)}
+#desain .exhibition-index strong{font:600 clamp(.95rem,1.3vw,1.3rem)/1.2 Georgia,serif;overflow-wrap:anywhere}
+#desain .exhibition-index .exhibit-character{display:block;color:#79534b;border:0;padding:0}
+#desain .exhibition-buttons{gap:5px}
+#desain .exhibition-buttons button{color:var(--gallery-ink);background:transparent;border:1px solid #a77a52;border-radius:50%;width:44px;height:44px}
+#desain .exhibition-buttons button:hover:not(:disabled){background:#382640;color:#fff4df;border-color:#382640}
+#desain .gallery-exhibits{min-width:0;align-self:start}
+#desain .design-collection{display:flex;align-items:stretch;gap:0;padding:0;scroll-snap-type:x mandatory;scrollbar-width:none}
+#desain .design-collection::-webkit-scrollbar{display:none}
+#desain .design-entry{flex:0 0 100%;align-self:stretch;min-width:0;padding:0 0 12px;background:#251e36ed;border-bottom:1px solid #d6b68177}
+#desain .design-frame{
+ aspect-ratio:1.65;border-radius:0;border:clamp(6px,1.1vw,14px) solid transparent;
+ background:linear-gradient(#201a31,#201a31) padding-box,linear-gradient(125deg,#855329,#e8c88a 25%,#a67842 55%,#f0cf92 76%,#80572e) border-box;
+ box-shadow:inset 0 0 0 1px #f6d89a,0 4px 12px #100a20a0;overflow:hidden;
+}
+#desain .design-frame .catalogue-poster{object-fit:contain;object-position:center}
+#desain .design-preview:hover .design-frame,#desain .design-preview:focus-visible .design-frame{transform:none}
+#desain .design-preview:focus-visible{outline:2px solid #f7d18c;outline-offset:-2px}
+#desain .design-preview h3{font:400 clamp(1.5rem,2.4vw,2.5rem)/1.1 Georgia,serif;color:#f4e5ce;margin:0 16px 5px}
+#desain .design-entry p{color:#e3d9e7;margin:0 16px;font-size:.88rem;line-height:1.5}
+#desain .exhibit-label{padding:8px 16px 5px}
+#desain .design-preview .exhibit-label>span:last-child{color:#eed09a}
+#desain .exhibition-meter:not([hidden]){display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(44px,1fr);gap:5px;margin:12px 0 0;overflow-x:auto;scrollbar-width:thin;padding:3px 2px 5px}
+#desain .exhibition-meter button{display:grid;gap:5px;align-content:start;text-align:center;padding:0 0 4px;min-height:44px;color:#eee4d9;font-size:.68rem;background:#281f37c9}
+#desain .exhibition-meter button::before{position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:1.35;border:2px solid #aa865f;background:var(--sample) center/cover no-repeat;opacity:.8}
+#desain .exhibition-meter button[aria-pressed=true]{color:#ffe3a5;font-weight:800}
+#desain .exhibition-meter button[aria-pressed=true]::before{border-color:#ffe1a1;opacity:1;box-shadow:0 0 0 1px #ffe1a1}
+#desain .exhibition-meter button:nth-child(1){--sample:url("../../demos/storybook/assets/landscape.svg")}
+#desain .exhibition-meter button:nth-child(2){--sample:url("../../brand/catalogue/halfmile.webp")}
+#desain .exhibition-meter button:nth-child(3){--sample:url("https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Woman_with_a_digital_camera_%28Unsplash%29.jpg/1024px-Woman_with_a_digital_camera_%28Unsplash%29.jpg")}
+#desain .exhibition-meter button:nth-child(4){--sample:url("../../brand/catalogue/cullet.webp")}
+#desain .exhibition-meter button:nth-child(5){--sample:url("../../brand/catalogue/mode.webp")}
+#desain .exhibition-meter button:nth-child(6){--sample:url("../../brand/catalogue/pencil-sketch.webp")}
+#desain .exhibition-meter button:nth-child(7){--sample:url("../../brand/catalogue/orbit-timeline.webp")}
+#desain .lab-invite:not([hidden]){border-top:1px solid #d8b58577;background:#251e36db;padding:12px 16px;margin:8px 0 0;gap:8px}
+#desain .lab-invite p{color:#f0e6d7}
+#desain .lab-invite .btn{background:#f1d9a9;border:1px solid #d8ad69;color:#30233d;border-radius:2px;min-height:44px}
+#desain .catalogue-note,#desain .gallery-help{color:#f4e5d4;text-shadow:0 1px 3px #21182e;padding:8px 12px;margin:0;background:#251e36d9}
+#desain .gallery-help{display:inline-flex;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+@media(max-width:950px){
+ #desain>.wrap{grid-template-columns:minmax(0,1fr);max-width:760px;margin:auto;min-height:100svh;padding:clamp(24px,5vw,48px) clamp(16px,5vw,36px) 32px;gap:clamp(24px,6vw,46px)}
+ #desain .gallery-plaque{width:100%;max-width:620px;justify-self:center;padding:35px clamp(16px,4.6vw,28px) 20px}
+ #desain .section-head h2{font-size:clamp(2rem,7.8vw,3.8rem)}
+ #desain .gallery-kicker{margin-bottom:12px}
+ #desain .exhibition-controls:not([hidden]){margin-top:16px}
+ #desain .gallery-exhibits{width:100%}
+}
+@media(max-width:640px){
+ #desain{--gallery-art:url("./gallery-mobile.webp");--gallery-aspect:9/16}
+ /* Reference plate: hide all printed text, sample and buttons before the live UI. */
+ #desain::before{
+  mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0),linear-gradient(#000 0 0),linear-gradient(#000 0 0);
+  mask-size:100% 100%,72% 29%,58% 32%,80% 13%;
+  mask-position:0 0,center 10%,center 64%,center 87.5%;
+  mask-repeat:no-repeat;mask-composite:exclude,exclude,exclude,add;
+ }
+ #desain>.wrap{min-height:177.7778vw;gap:clamp(26px,8vw,42px);padding-top:clamp(20px,5vw,32px)}
+ #desain .gallery-plaque{border-width:4px;border-radius:48% 52% 4px 4px/34px 34px 4px 4px;min-height:61vw;padding:29px 17px 15px}
+ #desain .gallery-kicker{font-size:.59rem;letter-spacing:.1em;margin-bottom:10px}
+ #desain .section-head h2{margin-bottom:12px}
+ #desain .section-head p{font-size:.9rem}
+ #desain .exhibition-index .exhibit-character{display:none}
+ #desain .lab-invite:not([hidden]){display:grid}
+}
