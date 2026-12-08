@@ -49,6 +49,9 @@
 
 
 @media(min-width:1100px){
+ .scroll-enhanced:not(.birth-static) #transformasi .story-layout{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)}
+ .scroll-enhanced:not(.birth-static) #transformasi .story-stage{grid-column:2;grid-row:1;align-self:start;margin:0}
+ .scroll-enhanced:not(.birth-static) #transformasi .story-sequence{grid-column:1;grid-row:1}
 }
 @media(max-width:950px){
  #hero .hero-copy{width:min(100%,620px);margin:22px auto -14px;padding:clamp(19px,3.2vw,34px);z-index:3}
@@ -59,6 +62,7 @@
  #transformasi .story-intro{max-width:100%}
 }
 @media(max-width:1099px){
+ .birth-pinned #transformasi .story-stage{margin-inline:calc(-1 * var(--g));padding-inline:var(--g);background:linear-gradient(180deg,#211b3840,#211b3888),url("./workshop-mobile.webp") center 43%/cover no-repeat;border:0}
  .birth-pinned #transformasi .story-stage figcaption{margin:0}
 }
 @media(max-width:640px){
@@ -96,6 +100,7 @@
  #hero .hero-copy h1{font-size:clamp(2.25rem,10.3vw,4.3rem)}
 }
 @media(max-width:1099px){
+ .birth-pinned #transformasi .story-stage{background:linear-gradient(180deg,#211b38cc,#211b3840);border:0}
 }
 
 /* R4 — architectural reading arches. The border is continuous, with a
@@ -143,18 +148,42 @@
  
 }
 
+/* R5: frame the actual moving exhibit, not a redundant status strip.
+   Preserve the canvas dimensions, sticky geometry and shared renderer. */
+#transformasi .story-screen,#transformasi .story-visual{
+ border-radius:48% 52% 7px 7px / 25px 25px 7px 7px;
+ background:linear-gradient(160deg,#211b38e8,#211b38c9);
+ overflow:hidden;
+ box-shadow:inset 0 0 0 1px #dfc29bb3,inset 0 0 0 5px #211b38b3,0 0 0 1px #211b3870;
+}
+#transformasi .story-screen::after,#transformasi .story-visual::after{
+ content:"";position:absolute;inset:5px;z-index:4;pointer-events:none;
+ border:1px solid #b6a2c46b;border-radius:inherit;
+}
+
+.birth-pinned #transformasi .story-stage{background:none;padding-block:8px}
+@media(max-width:640px){
+ #transformasi .story-screen,#transformasi .story-visual{border-radius:48% 52% 5px 5px / 18px 18px 5px 5px}
+}
+
 /* R6 — uninterrupted, sharp scene behind the entire workshop.
    A single pinned painting covers the viewport; no blurred duplicate or bands.
    Use the full scene as the section fallback below/above the sticky interval. */
 #hero::after,#hero .hero-art::after{display:none}
 #hero::before{mask-image:none;-webkit-mask-image:none}
 #transformasi{background:#211b38;overflow:clip}
+#transformasi .atelier-workshop-world{position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("./workshop-desktop.webp") center/cover no-repeat}
+#transformasi .atelier-workshop-world picture{display:block;position:sticky;top:0;width:100%;height:100vh;height:100svh;min-height:0;overflow:hidden}
+#transformasi .atelier-workshop-world img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
 #transformasi .workshop-first-pose{position:absolute;inset:0;width:76%;height:76%;margin:auto;object-fit:contain;z-index:0;pointer-events:none}
 #transformasi .story-screen.webgl-ready>.workshop-first-pose{visibility:hidden}
 #transformasi .story-screen>.ascension-render{z-index:1}
 @media(max-width:950px){
-  }
-@media(prefers-reduced-motion:reduce){
+ #transformasi .atelier-workshop-world{background-image:url("./workshop-mobile.webp")}
+ #transformasi .atelier-workshop-world img{object-position:50% 46%}
+}
+@media(prefers-reduced-motion:reduce){#transformasi .atelier-workshop-world picture{position:sticky}}
+
 /* Living Atelier R7: native painting geometry, shared mast, unchanged renderer. */
 :root:has(#hero){--hero-mast-h:var(--header,0px)}
 :root.js:has(#hero) .mast{margin-bottom:calc(-1 * var(--hero-mast-h));background:transparent;border:0;box-shadow:none;position:relative;z-index:20}
@@ -175,32 +204,3 @@
  #hero .hero-art{inset:auto 24% calc(var(--hero-art-h) * .21) 57%;width:auto;height:calc(var(--hero-art-h) * .18)}
 }
 @media(max-width:640px){#hero .hero-copy{margin-top:16px}}
-
-/* R8: the painting and the unframed WebGL exhibit share native coordinates. */
-#transformasi{padding:0;background:#33264e;border:0}
-#transformasi>.wrap{width:100%;max-width:none;padding:0}
-#transformasi .story-layout{display:block}
-#transformasi .workshop-scene{position:relative;isolation:isolate;width:100%;aspect-ratio:16/9;align-self:start}
-#transformasi .workshop-scene picture,#transformasi .workshop-scene picture img{display:block;width:100%;height:100%}
-#transformasi .workshop-scene picture img{object-fit:contain;object-position:center}
-#transformasi .story-stage{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;pointer-events:none;background:none;border:0}
-#transformasi .story-screen,#transformasi .story-visual{background:none;box-shadow:none;border-radius:0;border:0;overflow:hidden}
-#transformasi .story-screen::after,#transformasi .story-visual::after{content:none}
-#transformasi .story-screen{position:absolute;left:50%;right:14%;top:29%;bottom:38%;width:auto;height:auto;aspect-ratio:auto}
-#transformasi .workshop-first-pose{width:90%;height:90%}
-#transformasi .story-text{position:relative;padding:clamp(20px,4vw,55px) var(--g);min-width:0}
-#transformasi .story-intro,#transformasi .beat-copy{width:100%;max-width:none}
-#transformasi .beat-copy::after{content:"";position:absolute;z-index:2;right:7%;top:-12px;width:clamp(26px,3vw,42px);aspect-ratio:133/113;background:url("./paper-butterfly.webp") center/contain no-repeat;pointer-events:none;transform:rotate(-12deg)}
-@media(min-width:1100px){
- .scroll-enhanced:not(.birth-static) #transformasi .story-layout{display:grid;grid-template-columns:minmax(0,1fr);gap:0;align-items:start}
- .scroll-enhanced:not(.birth-static) #transformasi .workshop-scene{grid-area:1/1;position:sticky;top:min(var(--header),calc(100svh - 56.25vw));z-index:0}
- .scroll-enhanced:not(.birth-static) #transformasi .story-text{grid-area:1/1;z-index:1;width:33%;margin-left:3%;padding:11vw 0 max(32px,calc(56.25vw - 45vh))}
- .scroll-enhanced:not(.birth-static) #transformasi .story-intro h2{font-size:clamp(2rem,3.6vw,4.8rem)}
- .scroll-enhanced:not(.birth-static) #transformasi .story-beat{min-height:clamp(390px,54vh,500px)}
-}
-.birth-pinned #transformasi .workshop-scene{position:sticky;top:0;z-index:2}
-.birth-pinned #transformasi .story-text{padding-top:20px}
-@media(max-width:950px){
- #transformasi .workshop-scene{aspect-ratio:4/5}
- #transformasi .story-screen{left:37%;right:13%;top:34%;bottom:38%}
-}
