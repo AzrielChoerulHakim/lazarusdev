@@ -1,0 +1,30 @@
+name: Verify published Writing Desk
+on:
+  push:
+    branches: [qa/desk-r18-published]
+permissions:
+  contents: read
+jobs:
+  desk:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/build-static.mjs
+      - name: Source suite
+        continue-on-error: true
+        run: node scripts/commercial-smoke.mjs
+      - name: Actual Writing Desk
+        run: |
+          npm install --prefix /tmp/deskqa --no-audit --no-fund playwright@1.56.1 sharp@0.34.3
+          ln -s /tmp/deskqa/node_modules node_modules
+          python3 -m http.server 4186 --bind 127.0.0.1 >/tmp/desk-http.log 2>&1 &
+          node scripts/commercial-desk.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: published-writing-desk
+          path: artifacts/desk/
