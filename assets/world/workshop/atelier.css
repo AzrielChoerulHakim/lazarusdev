@@ -80,9 +80,6 @@
 /* R3: native aspect ratios, full-length portal composition, artwork crosses
    only the safe outer border of the reading panel. No baked text or logo. */
 @media(min-width:951px){
- #hero .hero-stage{min-height:max(540px,66.6667vw)}
- #hero::before{background-size:100% auto;background-position:center bottom}
- #hero .hero-art{top:auto;bottom:calc(66.6667vw * .22);height:calc(66.6667vw * .57)}
 }
 
 
@@ -91,12 +88,12 @@
 @media(max-width:950px){
  #hero{background:#25234e}
  #hero .hero-stage{display:flow-root;position:static;min-height:150vw;padding-bottom:96vw}
- #hero::before{display:block;inset:auto 0 0;height:150vw;background:url("../hero/hero-mobile.webp") center bottom/100% 100% no-repeat;z-index:-2}
+ #hero::before{display:block;inset:0;z-index:-2}
  #hero .hero-copy{width:min(100%,620px);margin:22px auto 0;padding:clamp(19px,3.2vw,34px);border:1px solid #d9b58b;border-left:2px solid #d9b58b;background:rgba(28,24,48,.93);position:relative;z-index:3}
  #hero .hero-art{position:absolute;inset:auto 0 0;width:100%;height:150vw;aspect-ratio:auto;margin:0;background:none;overflow:visible;z-index:1;pointer-events:none}
  #hero .hero-art::after{display:none}
  #hero #rebirth-core{position:absolute;left:37%;right:25%;top:47%;bottom:20%;width:auto;height:auto}
- #hero::after{display:block;inset:auto 0 0;height:150vw;background:url("../hero/hero-mobile.webp") center bottom/100% 100% no-repeat;opacity:1;z-index:4;clip-path:polygon(94% 19%,100% 15%,100% 54%,94% 54%,94% 44%,91% 39%,94% 35%);pointer-events:none}
+
 }
 @media(max-width:640px){
  #hero .hero-copy{margin-top:19px;margin-bottom:0;padding:19px}
@@ -184,7 +181,26 @@
 @media(max-width:950px){
  #transformasi .atelier-workshop-world{background-image:url("./workshop-mobile.webp")}
  #transformasi .atelier-workshop-world img{object-position:50% 46%}
- #hero{background:#25234e url("../hero/hero-mobile.webp") center bottom/100% auto no-repeat}
- #hero::before{background:none}
 }
 @media(prefers-reduced-motion:reduce){#transformasi .atelier-workshop-world picture{position:sticky}}
+
+/* Living Atelier R7: native painting geometry, shared mast, unchanged renderer. */
+:root:has(#hero){--hero-mast-h:var(--header,0px)}
+:root.js:has(#hero) .mast{margin-bottom:calc(-1 * var(--hero-mast-h));background:transparent;border:0;box-shadow:none;position:relative;z-index:20}
+:root.js.scroll-enhanced:has(#hero) .mast{position:sticky;top:0}
+:root.js.hero-mast-past:has(#hero) .mast{background:#202052f5}
+#hero{--hero-art-h:66.6666667vw;--hero-art-image:url('../hero/hero-desktop.webp');--hero-sky-image:url('../hero/hero-desktop-sky.webp');background:#202052;overflow:clip;border:0}
+#hero::before{display:block;inset:0;background-image:var(--hero-art-image),var(--hero-sky-image);background-position:center bottom,center top;background-size:100% auto,100% max(0px,calc(100% - var(--hero-art-h)));background-repeat:no-repeat}
+#hero .hero-stage{min-height:var(--hero-art-h);padding:var(--hero-mast-h) 0 0}
+#hero .hero-copy{margin-block:clamp(18px,3vw,44px);align-self:center}
+#hero .hero-art{inset:auto 15% calc(var(--hero-art-h) * .33) 69%;width:auto;height:calc(var(--hero-art-h) * .28);min-height:0;aspect-ratio:auto;margin:0;background:none;overflow:visible;pointer-events:none}
+#hero #rebirth-core{position:absolute;inset:0;width:100%;height:100%;min-height:0}
+@media(max-width:950px){
+ :root:has(#hero) .nav{border-top:0}
+ :root:has(#hero) .mast:has(.menu-toggle[aria-expanded=true]){background:#202052f7}
+ #hero{--hero-art-h:115.75vw;--hero-art-image:url('../hero/hero-mobile.webp');--hero-sky-image:url('../hero/hero-mobile-sky.webp')}
+ #hero .hero-stage{min-height:var(--hero-art-h);padding:var(--hero-mast-h) 0 calc(var(--hero-art-h) * .48)}
+ #hero .hero-copy{margin:18px auto 0}
+ #hero .hero-art{inset:auto 24% calc(var(--hero-art-h) * .21) 57%;width:auto;height:calc(var(--hero-art-h) * .18)}
+}
+@media(max-width:640px){#hero .hero-copy{margin-top:16px}}
