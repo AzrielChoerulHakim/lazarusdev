@@ -63,9 +63,9 @@
     {
       "name": "engineering-suite-build",
       "role": "engineering",
-      "status": "manual",
+      "status": "loaded",
       "reason": "Scoped implementation and regression tests",
-      "basis": "Pinned R19 Design OS instructions and actual R18 source; QA pending",
+      "basis": "Engineering Suite Build TDD skill actually loaded in this session; native connector implementation and GitHub Actions tests",
       "actions": [
         {
           "kind": "read",
@@ -171,7 +171,7 @@
     }
   ],
   "delivery": {
-    "mode": "main",
+    "mode": "direct-main",
     "authorization": "Owner explicitly authorized direct execution of R19 plan, no intermediate confirmation, in lazarusdev."
   },
   "qa": {
