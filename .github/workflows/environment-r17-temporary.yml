@@ -1,0 +1,47 @@
+name: R17 environment and interaction QA
+on:
+  push:
+    branches: [qa/environment-r17-20261208]
+permissions:
+  contents: read
+jobs:
+  environment:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/build-static.mjs
+      - name: Existing smoke suite
+        continue-on-error: true
+        run: node scripts/commercial-smoke.mjs
+      - name: Install isolated QA dependencies
+        run: |
+          npm install --prefix /tmp/r17qa --no-audit --no-fund playwright@1.56.1 sharp@0.34.3
+          ln -s /tmp/r17qa/node_modules node_modules
+      - name: Three-scene visual geometry and density
+        run: |
+          python3 -m http.server 4186 --bind 127.0.0.1 >/tmp/r17-http.log 2>&1 &
+          node scripts/commercial-environment-r17.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r17-environments
+          path: artifacts/r17/
+  interactions:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Existing workshop and theatre interaction regressions
+        run: |
+          npm install --prefix /tmp/r17qa --no-audit --no-fund playwright@1.56.1
+          ln -s /tmp/r17qa/node_modules node_modules
+          python3 -m http.server 4186 --bind 127.0.0.1 >/tmp/r17-http.log 2>&1 &
+          node scripts/commercial-workshop-copy.mjs
+          node scripts/commercial-gallery.mjs
