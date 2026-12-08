@@ -61,20 +61,15 @@
  let storyAspect=-1,storyDistance=0;
  function applyPose(t,px,py,mode){ const split=mode==='hero'?Math.sin(t*Math.PI*.85)*.38:Math.sin(t*Math.PI)*.20;group.rotation.set(.28+py*.19,-.39+px*.24+t*.58,.454-t*.26);group.scale.setScalar(mode==='hero'?1.32:1.13);if(narrative)narrative.visible=mode==='story';group.visible=true;group.position.set(0,0,0);for(const a of pieces){a.mesh.material.opacity=1;a.mesh.material.transparent=false;a.mesh.material.depthWrite=true;a.lamina.material.opacity=1;a.lamina.material.transparent=false;}
  for(const a of pieces){a.mesh.position.set(0,a.sign*(.035+split),-split*.18);a.mesh.rotation.y=a.sign*split*.75;a.lamina.visible=mode==='story'?split>0:split>.045;a.lamina.scale.setScalar(mode==='story'?Math.min(1,split/.045):1);a.lamina.position.set(a.sign*split*.25,a.sign*(.035+split*1.4),.22+split*.95);a.lamina.rotation.y=a.sign*split*1.1}
- if(mode==='closing'){
-  const phase=t*Math.PI*2;group.rotation.set(.18+.045*Math.cos(phase),-.36+.31*Math.sin(phase),.21+.035*Math.cos(phase));group.scale.setScalar(.91);group.position.y=.085*Math.sin(phase);
-  for(const part of pieces){part.mesh.position.set(0,part.sign*.035,0);part.mesh.rotation.y=0;part.lamina.visible=false;}
- }
- key.color.set(mode==='closing'?0xffe1b7:0xf4eeff);rim.color.set(mode==='closing'?0xd2b4ff:0xb0ffe2);
  if(mode==='story')narrativeFrame(t);
 
  }
  // High-density story pixels, capped independently of device DPR to bound GPU work.
  function renderRatio(w,h,mode,mobile,dpr){return Math.min(dpr||1,mode==='story'?(mobile?3:2.5):(mobile?1.25:1.6),Math.sqrt((mobile&&mode==='story'?700000:850000)/(w*h)))}
- function render(target,p,px,py,mode){if(lost||!target)return false;const w=target.clientWidth,h=target.clientHeight;if(!w||!h)return false;const ratio=renderRatio(w,h,mode,matchMedia('(max-width:950px), (pointer:coarse)').matches,devicePixelRatio);const closingColor=mode==='closing'?(getComputedStyle(target.closest('.closing')).getPropertyValue('--specimen-light').trim()||'#b3efd8'):'';const key=[w,h,ratio.toFixed(3),p.toFixed(3),px.toFixed(2),py.toFixed(2),mode,closingColor].join(':');if(host===target&&last===key&&node.parentElement===target&&target.classList.contains('webgl-ready'))return true;
+ function render(target,p,px,py,mode){if(lost||!target)return false;const w=target.clientWidth,h=target.clientHeight;if(!w||!h)return false;const ratio=renderRatio(w,h,mode,matchMedia('(max-width:950px), (pointer:coarse)').matches,devicePixelRatio);const key=[w,h,ratio.toFixed(3),p.toFixed(3),px.toFixed(2),py.toFixed(2),mode].join(':');if(host===target&&last===key&&node.parentElement===target&&target.classList.contains('webgl-ready'))return true;
  if(host!==target){hide();host=target;}if(node.parentElement!==target)target.append(node);if(drawRatio!==ratio){renderer.setPixelRatio(ratio);drawRatio=ratio;drawWidth=drawHeight=0;}if(drawWidth!==w||drawHeight!==h){renderer.setSize(w,h,false);drawWidth=w;drawHeight=h;}camera.aspect=w/h;camera.position.z=frameDistance(camera.aspect,mode);camera.position.x=0;camera.position.y=0;camera.lookAt(0,0,0);camera.updateProjectionMatrix();
- const t=Math.max(0,Math.min(1,p));if(mode==='story'){initNarrative();if(storyAspect!==camera.aspect){storyAspect=camera.aspect;storyDistance=storyCameraDistance(camera.aspect,q=>{applyPose(q,0,0,'story');return requiredClearance(scene)})}camera.position.z=storyDistance;camera.updateMatrixWorld(true)}applyPose(t,px,py,mode);pieces[1].mesh.material.color.set(closingColor||0xb3efd8);
- if(mode==='hero'||mode==='closing')fitVisibleFrame(group);
+ const t=Math.max(0,Math.min(1,p));if(mode==='story'){initNarrative();if(storyAspect!==camera.aspect){storyAspect=camera.aspect;storyDistance=storyCameraDistance(camera.aspect,q=>{applyPose(q,0,0,'story');return requiredClearance(scene)})}camera.position.z=storyDistance;camera.updateMatrixWorld(true)}applyPose(t,px,py,mode);
+ if(mode==='hero')fitVisibleFrame(group);
  try{renderer.render(scene,camera);const gl=renderer.getContext();if(gl.isContextLost()){lost=true;hide();contextChanged();return false;}gl.flush();last=key;node.dataset.progress=t.toFixed(3);node.dataset.scene=mode;node.dataset.cameraDistance=camera.position.z.toFixed(5);node.dataset.pixelRatio=ratio.toFixed(3);target.classList.add('webgl-ready');return true}catch{lost=true;hide();contextChanged();return false}
  }
  return {render,hide,invalidate,get available(){return !lost}};
