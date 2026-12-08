@@ -64,7 +64,7 @@ try {
   assert.match(await page.locator('#order-output').inputValue(),/1[.]149[.]000/);
   assert.equal(await page.locator('#edit-addons').isVisible(),true);
   await page.locator('#order-note').fill('catatan sementara');
-  await page.goto(origin+'#desain');await page.locator('.design-preview[href="./desain/foreshore.html"]').click();
+  await page.goto(origin+'#desain');const foreshoreLink=page.locator('.design-preview[data-local-preview="./desain/foreshore.html"]');assert.equal(await foreshoreLink.getAttribute('href'),'https://lazarus-foreshore.vercel.app/');await page.goto(new URL(await foreshoreLink.getAttribute('data-local-preview'),origin).href);
   await page.locator('.choose').first().click();
   assert.equal(await page.locator('#order-plan').inputValue(),'Business / UMKM');
   assert.equal(await page.locator('#order-design').inputValue(),'foreshore');
@@ -166,9 +166,9 @@ try {
   const p=await browser.newPage({viewport:{width,height:900},reducedMotion:'reduce'});const errs=[];p.on('pageerror',e=>errs.push(e.message));
   await p.goto(origin+'#desain');assert.equal(await p.locator('.design-preview').count(),7);
   for(const slug of designs){
-   const tile=p.locator('.design-preview[href="./desain/'+slug+'.html"]');
+   const tile=p.locator('.design-preview[data-local-preview="./desain/'+slug+'.html"]');
    await tile.scrollIntoViewIfNeeded();assert.equal(await tile.locator('.live-thumb').count(),1);
-   const link=await tile.getAttribute('href');
+   const worldRoutes={"foreshore":"https://lazarus-foreshore.vercel.app/","halfmile":"https://lazarus-halfmile.vercel.app/","ninth-meridian":"https://lazarus-ninthmeridian.vercel.app/","cullet":"https://lazarus-cullet.vercel.app/","mode":"https://lazarus-mode.vercel.app/","pencil-sketch":"https://lazarus-pencilsketchloader.vercel.app/","orbit-timeline":"https://lazarus-orbittimeline.vercel.app/"};assert.equal(await tile.getAttribute('href'),worldRoutes[slug]);const link=await tile.getAttribute('data-local-preview');
    const response=await p.goto(new URL(link,origin).href);assert.equal(response.status(),200);
    await p.evaluate(()=>document.fonts.ready);assert.equal(await p.locator('.specimen').count(),1);if(['foreshore','cullet','mode'].includes(slug)){await p.waitForFunction(()=>[...document.querySelectorAll('canvas[data-art],#field')].filter(c=>c.getBoundingClientRect().width>0).every(c=>c.dataset.artReady==='true'));assert.ok(await p.locator('canvas[data-art-ready="true"]').count()>0);}
    if(slug==='foreshore'){await p.locator('button[data-state="1"]').click();assert.equal(await p.locator('#state-title').innerText(),'Rekaman terputus');assert.equal(await p.locator('#rec-v0').innerText(),'4 / 6');assert.equal(await p.locator('#samples circle').count(),4);assert.equal(await p.locator('#field').getAttribute('data-art-ready'),'true');}
