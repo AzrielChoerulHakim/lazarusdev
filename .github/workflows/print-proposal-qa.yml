@@ -58,6 +58,20 @@ jobs:
                   }else{await item.locator('.print-scene').screenshot({path:'artifacts/print/'+width+'-'+height+'-'+mode+'-'+key+'.png'});}
 
                 }
+                const deskState=()=>page.evaluate(()=>{const run=document.querySelector('.desk-run'),pin=run.querySelector('.desk-pin'),cloud=pin.querySelector('.desk-atmosphere'),plane=pin.querySelector('.desk-plane'),section=document.querySelector('#dari-cetak'),closing=document.querySelector('#closing'),b=e=>e.getBoundingClientRect();return{mode:run.dataset.desk||'static',exit:Number(run.dataset.deskExit),y:b(cloud).top-b(pin).top,planeBottom:b(plane).bottom-b(pin).top,h:b(pin).height,gap:b(closing).top-b(section).bottom,active:run.querySelector('[data-desk-active]')?.dataset.printCase,phase:run.querySelector('[data-desk-active]')?.dataset.printPhase,cloudVisible:!!cloud.getClientRects().length};});
+                let descent=await deskState();assert.ok(Math.abs(descent.gap)<=2,'no structural gap before Closing');
+                if(descent.mode==='on'){
+                  const end=await page.evaluate(()=>{const run=document.querySelector('.desk-run'),pin=run.querySelector('.desk-pin');return scrollY+run.getBoundingClientRect().top-(parseFloat(getComputedStyle(pin).top)||0)+run.offsetHeight-pin.offsetHeight;});
+                  const seek=async y=>{await page.evaluate(y=>scrollTo({top:Math.round(y),behavior:'instant'}),y);};
+                  await seek(end);await page.waitForFunction(()=>Number(document.querySelector('.desk-run').dataset.deskOffset)>3.795&&Number(document.querySelector('.desk-run').dataset.deskExit)<.005);
+                  const rest=await deskState();assert.ok(Math.abs(rest.y-Math.max(0,Math.min(rest.h,rest.planeBottom)-12))<=2,'painted apron continuity');
+                  await seek(end+rest.h*.30);await page.waitForFunction(()=>Number(document.querySelector('.desk-run').dataset.deskExit)>.05);
+                  descent=await deskState();assert.ok(descent.y<rest.y&&descent.active==='brosur'&&descent.phase==='3','exit rises without altering brochure state');
+                  await page.screenshot({path:'artifacts/print/'+width+'-'+height+'-descent.png'});
+                  await seek(end);await page.waitForFunction(()=>Number(document.querySelector('.desk-run').dataset.deskExit)<.005);
+                  assert.ok(Math.abs((await deskState()).y-rest.y)<=2,'reverse returns to same crop');
+                  console.log('DESCENT PASS',width,height,JSON.stringify({rest,exit:descent}));
+                }else{assert.equal(descent.cloudVisible,false,'static fallback no cloud overlay');}
                 assert.deepEqual(errors,[]);
                 console.log('PRINT PASS',width,height,mode);
                 await page.close();

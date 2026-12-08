@@ -152,3 +152,12 @@ assert.ok(!html.includes('desk-title')&&!html.includes('head.bottom>s.top-4'));
 assert.ok(!readFileSync('scripts/build-static.mjs','utf8').includes("'contoh'"));
 for(const slug of ['cv','kartu','brosur']){const qr=readFileSync('assets/brand/qr-'+slug+'.svg','utf8');assert.ok(qr.includes('Contoh QR tanpa URL')&&!qr.includes('github.io'));}
 console.log('R21 visual-only Writing Desk source contract passed');
+
+// R22: the native unpin is the exit clock. No extra scroll, tile filler or new renderer.
+assert.ok(deskSection.includes('class="desk-atmosphere"')&&!deskCss.includes('desk-tail.webp'));
+assert.ok(deskCss.includes('hero-desktop.webp')&&deskCss.includes('hero-mobile.webp')&&deskCss.includes('3.8*var(--desk-travel)'));
+assert.ok(!existsSync('assets/world/desk/desk-tail.webp')&&!existsSync('docs/atelier/ATMOSPHERIC_DESCENT_PLAN.md'));
+const descentSource=html.match(/function deskAtmosphereFrame\([^\n]+\)\{[\s\S]*?\n\}/)[0];
+const descent=vm.runInNewContext(descentSource+';deskAtmosphereFrame');
+for(const [w,ht] of [[320,568],[320,720],[390,844],[430,932],[640,960],[768,1024],[844,390],[1024,768],[1440,900]]){const art=Math.min(w,ht*(w<=950?2/3:16/9))*(w<=950?1.5:9/16),start=descent(art,ht,0),end=descent(art,ht,ht);assert.ok(Math.abs(start.y-(Math.min(ht,art)-12))<1e-8);assert.equal(start.progress,0);assert.equal(end.progress,1);assert.ok(Math.abs(end.y+ht*.08)<1e-8);let prev=start;const frames=[];for(let i=0;i<=100;i++){const v=descent(art,ht,ht*i/100);assert.ok(Object.values(v).every(Number.isFinite)&&v.y<=prev.y+1e-8&&v.drift>=prev.drift-1e-8);frames.push(JSON.stringify(v));prev=v;}for(let i=100;i>=0;i--)assert.equal(JSON.stringify(descent(art,ht,ht*i/100)),frames[i]);}
+console.log('R22 Atmospheric Descent source geometry and deterministic reverse passed');
