@@ -76,3 +76,32 @@
 @media(prefers-reduced-motion:reduce){
  #transformasi .atelier-workshop-world picture{position:relative}
 }
+
+/* R3: native aspect ratios, full-length portal composition, artwork crosses
+   only the safe outer border of the reading panel. No baked text or logo. */
+@media(min-width:951px){
+ #hero .hero-stage{min-height:max(540px,66.6667vw)}
+ #hero::before{background-size:100% auto;background-position:center bottom}
+ #hero .hero-art{top:auto;bottom:calc(66.6667vw * .22);height:calc(66.6667vw * .57)}
+}
+#transformasi .atelier-workshop-world picture{height:auto;min-height:0}
+#transformasi .atelier-workshop-world img{width:100%;height:auto;object-fit:contain}
+#transformasi .story-intro{position:relative}
+#transformasi .story-intro::after{content:"";position:absolute;right:0;top:-25px;width:clamp(45px,6vw,72px);aspect-ratio:133/113;background:url("./paper-butterfly.webp") center/contain no-repeat;pointer-events:none}
+@media(max-width:950px){
+ #hero{background:#25234e}
+ #hero .hero-stage{display:flow-root;position:static;min-height:150vw;padding-bottom:96vw}
+ #hero::before{display:block;inset:auto 0 0;height:150vw;background:url("../hero/hero-mobile.webp") center bottom/100% 100% no-repeat;mask-image:linear-gradient(180deg,transparent 0%,#000 8%);z-index:-2}
+ #hero .hero-copy{width:min(100%,620px);margin:22px auto 0;padding:clamp(19px,3.2vw,34px);border:1px solid #d9b58b;border-left:2px solid #d9b58b;background:rgba(28,24,48,.93);position:relative;z-index:3}
+ #hero .hero-art{position:absolute;inset:auto 0 0;width:100%;height:150vw;aspect-ratio:auto;margin:0;background:none;overflow:visible;z-index:1;pointer-events:none}
+ #hero .hero-art::after{display:none}
+ #hero #rebirth-core{position:absolute;left:37%;right:25%;top:47%;bottom:20%;width:auto;height:auto}
+ #hero::after{display:block;inset:auto 0 0;height:150vw;background:url("../hero/hero-mobile.webp") center bottom/100% 100% no-repeat;opacity:1;z-index:4;clip-path:polygon(94% 19%,100% 15%,100% 54%,94% 54%,94% 44%,91% 39%,94% 35%);pointer-events:none}
+}
+@media(max-width:640px){
+ #hero .hero-copy{margin-top:19px;margin-bottom:0;padding:19px}
+ #hero .hero-copy h1{font-size:clamp(2.25rem,10.3vw,4.3rem)}
+}
+@media(max-width:1099px){
+ .birth-pinned #transformasi .story-stage{background:linear-gradient(180deg,#211b38cc,#211b3840);border:0}
+}
