@@ -1,3 +1,9 @@
+# Marketplace baseline — historical record (freeze retired)
+
+Owner directive, 8 December 2026: retire the marketplace source-tree equality freeze to permit authorized Lazarus environment development. The workflow `.github/workflows/marketplace-lock.yml` is removed. The historical baseline, recovery branch, and prior failed QA remain valid evidence, not an active development prohibition. Normal build, regression, security, deployment and Design OS gates remain unchanged. No new release certification or permission to force-push is implied.
+
+## Historical record (6 December 2026; superseded governance, retained verbatim)
+
 # Official marketplace baseline — HOLD
 
 Owner designation: 6 December 2026.
