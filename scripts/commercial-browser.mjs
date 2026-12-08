@@ -13,7 +13,7 @@ try {
   await page.locator('#hero-title').waitFor();
   assert.equal(await page.locator('[data-addon],.steps li,.terms details').count(),0);
   await page.locator("#rebirth-core").waitFor();await page.evaluate(()=>document.fonts.ready);
-  assert.equal(await page.locator('link[rel="stylesheet"]').count(),3);
+  assert.equal(await page.locator('link[rel="stylesheet"]').count(),4);
   assert.equal(await page.locator('style').count(),0);
   await page.waitForFunction(()=>document.querySelector('.rebirth-field').dataset.engine==='webgl');assert.ok(await page.locator('#rebirth-core canvas.ascension-render').evaluate(c=>c.width>0&&c.height>0));assert.equal(Number(await page.locator('#rebirth-core canvas').getAttribute('data-progress')),0);
   assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'overflow '+width);
