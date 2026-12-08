@@ -1,0 +1,27 @@
+name: Three environment read-only audit
+on:
+  push:
+    branches: [qa/environment-audit-r16]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 7
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/build-static.mjs
+      - name: Three-scene measurements
+        run: |
+          npm install --prefix /tmp/envaudit --no-audit --no-fund playwright@1.56.1 sharp@0.34.3
+          ln -s /tmp/envaudit/node_modules node_modules
+          python3 -m http.server 4186 --bind 127.0.0.1 >/tmp/env-http.log 2>&1 &
+          node scripts/environment-audit-temporary.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: three-environment-audit
+          path: artifacts/environment-audit/
