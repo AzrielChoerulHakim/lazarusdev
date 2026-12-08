@@ -24,7 +24,8 @@
       "execution-plan.json",
       "scroll-plan.json",
       "reference-engineering-plan.json",
-      "docs/atelier/"
+      "docs/atelier/",
+      "assets/world/desk/desk-tail.webp"
     ],
     "preserve": [
       "Approved desktop/portrait paintings and all original physical specimens/QR SVGs, real links, text and printFrame animation.",
@@ -74,11 +75,11 @@
       ]
     },
     {
-      "name": "manual-verification",
+      "name": "verification-before-completion",
       "role": "verification",
-      "status": "manual",
+      "status": "loaded",
       "reason": "Inspect actual CI and browser artifacts, disclose failures",
-      "basis": "Pinned R19 Design OS instructions and actual R18 source; QA pending",
+      "basis": "Skill actually loaded; fresh CI source/build/targeted browser and rendered screenshot checks.",
       "actions": [
         {
           "kind": "read",
@@ -193,6 +194,10 @@
       {
         "risk": "Paper teleport or duplicate focus during handoff",
         "mitigation": "Reuse original live nodes; interpolate projected paper quadrilateral to old camera stage; preserve static links and focus."
+      },
+      {
+        "risk": "Repeating painted table-apron ornament exposes a false seam on tall mobile",
+        "mitigation": "Replace the existing extension with an unornamented original-paint texture; inspect final portrait frame."
       }
     ],
     "rollback": {
@@ -211,6 +216,11 @@
       "notes": "No external dependencies, data transmission, backend or new URL destinations; existing links unchanged.",
       "evidence": ""
     },
-    "deployment": null
+    "deployment": {
+      "target": "https://lazarusdev.vercel.app/",
+      "authorization": "Owner authorized direct R19 main execution; existing Vercel main deployment",
+      "rollbackTarget": "0b51949e4ec6d8cef6745d0ca4e5e3fe1a8c1846",
+      "smokePlan": "Check exact Vercel commit READY, root route and Writing Desk interaction, no regression to neighboring scenes."
+    }
   }
 }

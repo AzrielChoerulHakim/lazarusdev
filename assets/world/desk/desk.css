@@ -1,5 +1,5 @@
 /* ACT IV — one projective table plane, one window, one native scroll pin. */
-#dari-cetak{position:relative;isolation:isolate;padding:0;border:0;overflow:clip;background:#33243b url("./desk-tail.webp") center top/100% auto repeat-y;color:#f5e7d5}
+#dari-cetak{position:relative;isolation:isolate;padding:0;border:0;overflow:clip;background:#33243b url("./desk-tail.webp") center top/320px 96px repeat;color:#f5e7d5}
 #dari-cetak>.wrap{width:100%;max-width:none;margin:0;padding:0}
 #dari-cetak .desk-pin{position:relative;isolation:isolate;background:url("./desk-desktop.webp") center top/100% auto no-repeat;padding:clamp(24px,6vw,80px) var(--g)}
 #dari-cetak .print-head{max-width:980px;margin:0 auto 28px;gap:12px;color:#fff1da;text-shadow:0 2px 9px #211a32,0 0 24px #211a32}
@@ -18,13 +18,13 @@
 #dari-cetak .desk-run{--desk-top:0px;--desk-h:calc(100lvh - var(--desk-top));--desk-art-w:min(100vw,calc(var(--desk-h)*16/9));--desk-art-h:calc(var(--desk-art-w)*9/16);--desk-art:url("./desk-desktop.webp");--desk-horizon:.527;--desk-edge:.865;--desk-travel:clamp(380px,65svh,630px);--desk-scene-top:calc(var(--desk-art-h)*.46);--desk-scene-h:calc(var(--desk-art-h)*.37);--copy-x:calc(50% - var(--desk-art-w)*.39);--copy-w:calc(var(--desk-art-w)*.28);--copy-y:var(--desk-scene-top);--copy-bottom:16px}
 .scroll-enhanced #dari-cetak .desk-run{--desk-top:var(--header)}
 #dari-cetak .desk-run[data-desk=on]{height:calc(var(--desk-h) + 3.8*var(--desk-travel))}
-#dari-cetak [data-desk=on] .desk-pin{position:sticky;top:var(--desk-top);height:var(--desk-h);padding:0;overflow:hidden;background:url("./desk-tail.webp") center bottom/100% auto repeat-y}
+#dari-cetak [data-desk=on] .desk-pin{position:sticky;top:var(--desk-top);height:var(--desk-h);padding:0;overflow:hidden;background:url("./desk-tail.webp") center top/320px 96px repeat}
 #dari-cetak .desk-world{display:none}
 #dari-cetak [data-desk=on] .desk-world:not([hidden]){display:block;position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 #dari-cetak .desk-window,#dari-cetak .desk-plane{position:absolute;top:0;left:0;width:var(--desk-art-w);transform-origin:0 0;background-image:var(--desk-art);background-size:var(--desk-art-w) var(--desk-art-h);background-repeat:no-repeat}
 #dari-cetak .desk-window{height:calc(var(--desk-art-h)*var(--desk-horizon));background-position:0 0}
 #dari-cetak .desk-plane{height:calc(var(--desk-art-h)*(1 - var(--desk-horizon)));background-position:0 calc(-1*var(--desk-art-h)*var(--desk-horizon))}
-#dari-cetak [data-desk=on] .print-head{position:absolute;z-index:4;top:clamp(14px,3svh,32px);left:50%;transform:translateX(-50%);width:min(72%,920px);margin:0;padding:8px 14px;background:linear-gradient(90deg,#251c36ae,#251c3630,transparent);border-radius:2px;opacity:var(--desk-title,0);pointer-events:none}
+#dari-cetak [data-desk=on] .print-head{position:absolute;z-index:4;top:clamp(14px,3svh,32px);left:50%;transform:translateX(-50%);width:min(72%,920px);margin:0;padding:8px 14px;background:linear-gradient(90deg,#251c36ae,#251c3670,transparent);border-radius:2px;opacity:var(--desk-title,0);pointer-events:none}
 #dari-cetak [data-desk=on] .print-examples{position:absolute;inset:0}
 #dari-cetak [data-desk=on] .print-example{position:absolute;inset:0;min-height:0;padding:0;pointer-events:none;z-index:1;visibility:visible;opacity:1}
 #dari-cetak [data-desk=on] .print-example[data-desk-active]{z-index:3}
@@ -42,7 +42,7 @@
 #dari-cetak [data-desk=on] .print-example[data-desk-active][data-parked] .print-cue{visibility:hidden}
 #dari-cetak [data-desk=on] .print-scene{display:block;position:relative;overflow:hidden;height:var(--desk-scene-h);width:100%;max-width:none;padding:0;background:none;border:0}
 #dari-cetak [data-desk=on] .print-digital{border:0;background:var(--spec-bg);box-shadow:0 8px 24px #26192680}
-#dari-cetak [data-desk=on] .print-cue{background:#2d2239e0;padding:0 10px;min-height:32px;border-radius:2px;color:#f5e2c9}
+#dari-cetak [data-desk=on] .print-cue{background:#2d2239;padding:0 10px;min-height:32px;border-radius:2px;color:#f5e2c9}
 #dari-cetak [data-desk=on] .print-cue-track i{background:#ebc492}
 #dari-cetak [data-desk=on] .print-cue-end{color:#ebc492}
 #dari-cetak .desk-run:not([data-desk]) .print-copy{background:#2a2038e8;padding:20px;border:1px solid #b28c6655;border-radius:3px}

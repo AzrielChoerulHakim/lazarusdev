@@ -9,7 +9,7 @@ const failures=[],check=(v,m)=>{if(!v)failures.push(m)};
 const cases=[[320,568,2,true],[320,720,2,true],[390,844,2.75,true],[430,932,3,true],[768,1024,2,true],[844,390,2,true],[1024,768,1,false],[1440,900,1,false]];
 const measure=p=>p.evaluate(()=>{const run=document.querySelector('.desk-run'),pin=run.querySelector('.desk-pin'),head=pin.querySelector('.print-head'),section=document.querySelector('#dari-cetak'),a=[...run.querySelectorAll('[data-print-case]')],active=a.find(e=>e.hasAttribute('data-desk-active')),b=e=>{const r=e.getBoundingClientRect();return [r.x,r.y,r.width,r.height,r.right,r.bottom]},visible=e=>getComputedStyle(e).visibility==='visible'&&e.getBoundingClientRect().width>0;return{mode:run.dataset.desk||'static',view:run.dataset.deskView,progress:Number(run.dataset.deskProgress),pin:b(pin),run:b(run),section:b(section),head:b(head),header:parseFloat(getComputedStyle(pin).top)||0,travel:(run.offsetHeight-pin.offsetHeight)/3.8,active:active?.dataset.printCase,phase:active?.dataset.printPhase,demoProgress:active?.style.getPropertyValue('--print-progress'),bg:getComputedStyle(pin).backgroundImage,art:getComputedStyle(pin.querySelector('.desk-plane')).backgroundImage,plane:getComputedStyle(pin.querySelector('.desk-plane')).transform,window:getComputedStyle(pin.querySelector('.desk-window')).transform,frame:active?b(active.querySelector('.print-copy')):null,scene:active?b(active.querySelector('.print-scene')):null,stage:active?b(active.querySelector('.print-stage')):null,copyFits:active?active.querySelector('.print-copy').scrollHeight<=active.querySelector('.print-copy').clientHeight+2:true,sticky:[...run.querySelectorAll('*')].filter(e=>getComputedStyle(e).position==='sticky').length,activeCount:a.filter(e=>e.hasAttribute('data-desk-active')).length,parked:a.filter(e=>e.hasAttribute('data-parked')).length,papers:a.map(e=>({parked:e.hasAttribute('data-parked'),rect:b(e.querySelector('.print-physical')),paper:b(e.querySelector('.print-physical>div')),qrRect:b(e.querySelector('.print-qr')),visible:visible(e.querySelector('.print-qr')),copyInert:e.querySelector('.print-copy').inert,trackInert:e.querySelector('.print-stage-track').inert,href:e.querySelector('.print-direct').getAttribute('href'),qr:e.querySelector('.print-qr').getAttribute('href'),img:e.querySelector('.print-qr img').naturalWidth})),overflow:document.documentElement.scrollWidth-innerWidth}});
 const captured=[];
-async function shot(p,n){const png=await p.screenshot({path:'artifacts/desk/'+n+'.png',scale:'css'});if(['390-intro0','390-intro1','390-demo0','1440-intro0','1440-intro1','1440-demo0','1440-mid1'].includes(n)){const jpg=await sharp(png).resize({width:720,height:850,fit:'inside',withoutEnlargement:true}).jpeg({quality:65}).toBuffer();captured.push([n,jpg.toString('base64')]);}return png}
+async function shot(p,n){const png=await p.screenshot({path:'artifacts/desk/'+n+'.png',scale:'css'});if(['320-intro0','320-intro1','320-demo0','390-intro0','390-intro1','390-demo0','1440-intro0','1440-intro1','1440-demo0','1440-mid1'].includes(n)){const jpg=await sharp(png).resize({width:720,height:850,fit:'inside',withoutEnlargement:true}).jpeg({quality:65}).toBuffer();captured.push([n,jpg.toString('base64')]);}return png}
 const dist=(a,b)=>Math.hypot(a[0]+a[2]/2-b[0]-b[2]/2,a[1]+a[3]/2-b[1]-b[3]/2);
 try{
 for(const [w,h,dpr,mobile] of cases){
@@ -25,14 +25,14 @@ for(const [w,h,dpr,mobile] of cases){
   const intro=[];
   for(const [k,u] of [[0,0],[1,.79],[2,.4],[3,.08],[4,.79]]){
    d=await scroll(u);intro.push(d);
-   check(d.view==='intro'&&d.parked===3&&d.activeCount===0,w+' 3 live parked papers '+u);check(d.papers.every(a=>a.visible&&a.qrRect[2]>14&&a.qrRect[3]>10),w+' QR visible '+u);check(d.papers.every(a=>a.paper[0]>=-2&&a.paper[4]<=w+2&&a.paper[1]>=top-2&&a.paper[5]<=h+2),w+' paper bounds '+u);check(Math.abs(d.pin[1]-top)<2&&d.pin[5]>=h-2,w+' full stable pin '+u);
+   check(d.view==='intro'&&d.parked===3&&d.activeCount===0&&d.papers.every(x=>x.copyInert&&x.trackInert),w+' 3 live parked papers '+u);check(d.papers.every(a=>a.visible&&a.qrRect[2]>14&&a.qrRect[3]>10),w+' QR visible '+u);check(d.papers.every(a=>a.paper[0]>=-2&&a.paper[4]<=w+2&&a.paper[1]>=top-2&&a.paper[5]<=h+2),w+' paper bounds '+u);check(Math.abs(d.pin[1]-top)<2&&d.pin[5]>=h-2,w+' full stable pin '+u);
    if(k===0||k===1)await shot(p,w+'-intro'+k);
    console.log('R19 INTRO '+JSON.stringify({w,h,u,progress:d.progress,papers:d.papers.map(x=>x.paper),plane:d.plane,window:d.window}));
   }
   check(intro[0].papers.every((x,i)=>x.qrRect[2]>intro[1].papers[i].qrRect[2]),w+' camera pulls back');
   check(intro[1].papers.every((x,i)=>dist(x.paper,intro[4].papers[i].paper)<2),w+' reverse deterministic');
   for(let i=0;i<3;i++){
-   const name=['cv','kartu','brosur'][i];const begin=await scroll(.8+i+.01),before=await scroll(.8+i+.159),after=await scroll(.8+i+.161);
+   const name=['cv','kartu','brosur'][i];const begin=await scroll(.8+i+.01),before=await scroll(.8+i+.155),after=await scroll(.8+i+.165);
    check(begin.active===name&&begin.parked===3,w+' begins lift '+name);
    check(before.papers[i].parked&&after.papers[i].parked===false,w+' single original figure handoff '+name);
    check(dist(before.papers[i].paper,after.papers[i].paper)<12,w+' no teleport '+name+' '+dist(before.papers[i].paper,after.papers[i].paper).toFixed(2));
@@ -48,6 +48,16 @@ for(const [w,h,dpr,mobile] of cases){
  check(!errors.length,w+' runtime '+errors.join(','));check(!failed.length,w+' art requests '+failed.join(','));await p.close();
 }
 for(const reducedMotion of ['reduce']){const p=await browser.newPage({viewport:{width:390,height:844},reducedMotion});await p.goto(origin+'#dari-cetak');const d=await measure(p);check(d.mode==='static'&&d.sticky===0&&d.papers.every(x=>!x.copyInert&&!x.trackInert),'reduced motion all examples');check(await p.locator('.print-qr:visible').count()===3,'all real QR fallback');await p.close()}
+// Click the actual QR anchors at the overhead pose; no decorative duplicate or intercepted URL.
+const clickPage=await browser.newPage({viewport:{width:390,height:844},deviceScaleFactor:2.75,isMobile:true,hasTouch:true});
+for(const slug of ['cv','kartu','brosur']){
+ await clickPage.goto(origin+'#dari-cetak',{waitUntil:'load'});await clickPage.evaluate(()=>document.fonts.ready);
+ await clickPage.locator('.desk-run').evaluate(e=>scrollTo({top:e.getBoundingClientRect().top+scrollY,behavior:'instant'}));
+ await clickPage.waitForFunction(()=>document.querySelector('.desk-run').dataset.deskView==='intro'&&document.querySelectorAll('[data-parked]').length===3);
+ await clickPage.locator('[data-print-case="'+slug+'"] .print-qr').tap({timeout:5000});
+ await clickPage.waitForURL('**/contoh/'+slug+'.html',{timeout:10000});console.log('R19 QR LINK PASS '+slug);
+}
+await clickPage.close();
 const nojs=await browser.newPage({viewport:{width:390,height:844},javaScriptEnabled:false});await nojs.goto(origin+'#dari-cetak');check(await nojs.locator('.print-direct:visible').count()===3,'all direct links no JS');await nojs.close();
 console.log('R19 RESULTS '+JSON.stringify(failures));for(const [n,b64] of captured)for(let i=0;i<b64.length;i+=3000)console.log('R19_PROOF '+n+' '+b64.slice(i,i+3000));assert.deepEqual(failures,[]);
 }finally{await browser.close()}
