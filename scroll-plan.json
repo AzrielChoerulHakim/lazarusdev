@@ -8,7 +8,7 @@
       "navigate-longform",
       "scan-chapters"
     ],
-    "constraints": "Native scroll; one event-driven scheduler and WebGL renderer shared by hero and desktop/mobile Birth story; static figures for reduced motion and WebGL failure. Existing QR pin and demo-local timeline unchanged.",
+    "constraints": "Existing event-driven scheduler and native scroll, one shared WebGL renderer for other sections. ACT IV uses a projective 2.5D intro as part of existing sticky evidence exchange, no new scheduler or renderer; short, reduced-motion, no-JS and content-fit fallback.",
     "baseline": "semantic-document"
   },
   "evidence": [
@@ -39,8 +39,8 @@
       "systemId": "sticky-evidence-exchange",
       "why": "Seven real service stages each have a distinct input or output; the reader benefits from a compact persistent summary of the stage being read.",
       "readerBenefit": "Understand which material, payment or deliverable is relevant without losing the full ordered SOP.",
-      "implementation": "Persistent desktop stage; adequately tall mobile viewport uses same stage in native vertical flow above three chapters. Continuous monotone cubic progress anchored to exact chapter centers; one camera baseline, one scheduler and shared WebGL. Short or large-text screens retain existing in-flow illustrations with same progress anchors; reduced motion disables pin and narrative animation. Service SOP and QR remain unchanged. Scroll continuity: sample deterministic 65-pose geometry once per aspect and keep story camera distance fixed; overlap opaque scaling document and component poses; stable svh stage and visible stage edge reading line. No new scroll effect. R9: first WebGL pose is full source documents, material decomposition spans first-to-second anchor (.20–.50), assembly spans second-to-third (.50–1). Beat distances modestly increased; only actual visible screen owns scene. No flat atlas placeholder; loading status while waiting, original inline art on GPU failure. R10: visible Hero owns shared canvas until exit; stale deep anchor cannot block a ready renderer, visual viewport resize schedules existing coordinator. Genuine failure uses existing brand mark in Hero and inline Birth fallback.",
-      "stateSource": "The ordered #alur .steps li elements and the viewport reading line; concise evidence labels sourced from each step. Three semantic #transformasi steps drive a separate canvas state.",
+      "implementation": "Persistent desktop stage; adequately tall mobile viewport uses same stage in native vertical flow above three chapters. Continuous monotone cubic progress anchored to exact chapter centers; one camera baseline, one scheduler and shared WebGL. Short or large-text screens retain existing in-flow illustrations with same progress anchors; reduced motion disables pin and narrative animation. Service SOP and QR remain unchanged. Scroll continuity: sample deterministic 65-pose geometry once per aspect and keep story camera distance fixed; overlap opaque scaling document and component poses; stable svh stage and visible stage edge reading line. No new scroll effect. R9: first WebGL pose is full source documents, material decomposition spans first-to-second anchor (.20–.50), assembly spans second-to-third (.50–1). Beat distances modestly increased; only actual visible screen owns scene. No flat atlas placeholder; loading status while waiting, original inline art on GPU failure. R10: visible Hero owns shared canvas until exit; stale deep anchor cannot block a ready renderer, visual viewport resize schedules existing coordinator. Genuine failure uses existing brand mark in Hero and inline Birth fallback. R19 ACT IV: within existing native sticky evidence exchange, a single camera-intro interval interpolates calibrated table-plane corners and window reveal; original three QR-bearing specimens retain coordinates, then each is lifted to the existing printFrame camera. Same scroll snapshot controls both intro and demos. No additional independent scroll system; static fallback remains.",
+      "stateSource": "The ordered #alur .steps li elements and the viewport reading line; concise evidence labels sourced from each step. Three semantic #transformasi steps drive a separate canvas state.; #dari-cetak .desk-run normalized native offset, one camera intro then three existing proof chapters.",
       "sourceBasis": "docs-reviewed",
       "sourceDescription": "Design OS cacef5a60ecea38914084dce758e61fa4b8dc7f2, current Scroll Director and existing authorized marketplace implementation",
       "evidenceIds": [
@@ -54,7 +54,7 @@
       "fallback": {
         "noJs": "Complete semantic chapters and static inline illustrations.",
         "reducedMotion": "Static inline figures, no narrative GPU rendering or sticky stage.",
-        "mobile": "At height >=620 and normal font size, a compact sticky stage occupies at most 29vh plus caption and leaves reading space. Short viewport, large text, unavailable WebGL or reduced motion returns to inline specimens; native scroll throughout."
+        "mobile": "At height >=620 and normal font size, a compact sticky stage occupies at most 29vh plus caption and leaves reading space. Short viewport, large text, unavailable WebGL or reduced motion returns to inline specimens; native scroll throughout. ACT IV uses independent portrait source, two-plus-one specimen layout, no pin on short screens."
       }
     },
     {
