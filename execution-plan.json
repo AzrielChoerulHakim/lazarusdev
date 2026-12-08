@@ -13,7 +13,8 @@
       "ui",
       "motion",
       "tooling",
-      "docs"
+      "docs",
+      "deployment"
     ],
     "paths": [
       "index.html",
@@ -167,6 +168,24 @@
         {
           "kind": "read",
           "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "vercel",
+      "role": "deployment",
+      "status": "loaded",
+      "reason": "Existing GitHub main auto-deploys to production; verify exact deployed SHA",
+      "basis": "Vercel connector used for verified R18 deployment identity; direct main is owner-authorized",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "https://lazarusdev.vercel.app/"
+        },
+        {
+          "kind": "deploy",
+          "target": "https://lazarusdev.vercel.app/",
+          "authorization": "Owner explicitly authorized direct execution of R19 plan, no intermediate confirmation, in lazarusdev."
         }
       ]
     }
