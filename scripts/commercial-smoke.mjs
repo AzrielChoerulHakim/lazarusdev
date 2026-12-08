@@ -29,7 +29,12 @@ const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).j
 assert.ok(gzipSync(scripts).length<15000,'JS budget');
 assert.equal((service.match(/id="order-design"/g)||[]).length,1);
 assert.equal((service.match(/id="order-plan"/g)||[]).length,1);
-assert.ok(!/animation\s*:[^;}]*infinite/i.test(html+readFileSync('studio.css','utf8')),'no permanent animation');
+// The only authorized infinite animation in core CSS is Closing's visibility-gated camera.
+const coreMotionCss=readFileSync('studio.css','utf8'),closingCameraRule=coreMotionCss.match(/#closing \.closing-world\{[^}]+\}/)?.[0];
+assert.ok(closingCameraRule?.includes('animation-play-state:paused'),'Closing camera paused by default');
+assert.ok(coreMotionCss.includes('#closing[data-closing-live] .closing-world{animation-play-state:running}'),'Closing camera runs only under lifecycle gate');
+assert.ok(html.includes('closingLive=visible&&motion.matches&&!closingMotionPaused&&!document.hidden'),'Closing visible/active motion gate');
+assert.ok(!/animation\s*:[^;}]*infinite/i.test(html+coreMotionCss.replace(closingCameraRule,'')),'no uncontrolled permanent animation');
 assert.ok(!/<style\b/.test(html),'no inherited inline stylesheet');
 assert.deepEqual([...html.matchAll(/<link rel="stylesheet" href="([^"]+)">/g)].map(m=>m[1].split('?')[0]),['./studio.css','./assets/world/workshop/atelier.css','./assets/world/gallery/gallery.css','./assets/world/desk/desk.css'],'core and scoped atelier stylesheets');
 assert.ok(/href="\.\/studio\.css\?v=[^"]+"/.test(html));assert.equal((html.match(/id="transform-core"/g)||[]).length,1);assert.equal((service.match(/class="rate-row"/g)||[]).length,12);assert.equal((html.match(/id="rebirth-core"/g)||[]).length,1);
