@@ -122,6 +122,7 @@
 /* The accessible original copy is the scroll track; one visual frame reads its current chapter. */
 :is(.scroll-enhanced,.birth-pinned):not(.birth-static) #transformasi .workshop-pin{
  position:sticky;top:var(--pin-top);height:var(--pin-h);width:100%;overflow:hidden;z-index:1;
+ background:var(--work-floor,none) center bottom/100% max(0px,calc(var(--pin-h) - var(--art-h))) no-repeat,linear-gradient(180deg,#302443,#493650 68%,#302443);
 }
 :is(.scroll-enhanced,.birth-pinned):not(.birth-static) #transformasi .atelier-workshop-world{
  position:absolute;top:0;left:50%;transform:translateX(-50%);width:var(--art-w);height:var(--art-h);pointer-events:none;
@@ -169,5 +170,5 @@
 .birth-pinned:not(.birth-static) #transformasi .workshop-reading h2{font-size:clamp(1.85rem,7.6vw,3rem)}
 .birth-pinned:not(.birth-static) #transformasi .workshop-reading h3{font-size:clamp(1.4rem,5.8vw,2rem)}
 @media(max-width:640px) and (max-aspect-ratio:2/3){
- #transformasi{--work-art:url("./workshop-mobile.webp");--ratio:.666666667;--portal-x:.39;--portal-w:.45;--portal-y:.38;--portal-h:.27}
+ #transformasi{--work-art:url("./workshop-mobile.webp");--work-floor:url("./workshop-floor.webp");--ratio:.666666667;--portal-x:.39;--portal-w:.45;--portal-y:.38;--portal-h:.27}
 }
