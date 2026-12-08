@@ -1,0 +1,45 @@
+name: Isolated Workshop R9 QA
+on:
+  push:
+    branches: [qa/workshop-r9-20261208]
+permissions:
+  contents: read
+jobs:
+  workshop:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Build and baseline comparison
+        run: |
+          node scripts/build-static.mjs
+          mkdir -p /tmp/qa-site/before
+          git archive 65b9f69dd92fcf06e9564862de2f9d68fb9b5fae | tar -x -C /tmp/qa-site/before
+          ln -s "$GITHUB_WORKSPACE" /tmp/qa-site/after
+          python3 -m http.server 4186 --bind 127.0.0.1 --directory /tmp/qa-site >/tmp/qa-http.log 2>&1 &
+          npm install --prefix /tmp/qa --no-audit --no-fund playwright@1.56.1 sharp@0.34.3
+          curl -fsS http://127.0.0.1:4186/after/ >/dev/null
+      - name: Verify actual rendering, shared stage and protected hero
+        run: |
+          cat > /tmp/qa-test.cjs <<'NODE'
+          const {chromium}=require('/tmp/qa/node_modules/playwright');const sharp=require('/tmp/qa/node_modules/sharp');const assert=require('node:assert/strict');
+          (async()=>{const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});try{
+          for(const [width,height] of [[390,844],[1440,900],[320,720],[768,1024]]){
+          const page=await browser.newPage({viewport:{width,height},reducedMotion:'no-preference'});const errors=[];page.on('pageerror',e=>errors.push(e.message));
+          const hero=async variant=>{await page.goto('http://127.0.0.1:4186/'+variant+'/');await page.evaluate(()=>document.fonts.ready);await page.waitForFunction(()=>document.querySelector('#rebirth-core').dataset.engine==='webgl',{},{timeout:15000});return page.evaluate(()=>['#hero','.hero-copy','.hero-art','.mast','#rebirth-core'].map(s=>{const e=document.querySelector(s),b=e.getBoundingClientRect(),c=getComputedStyle(e);return [s,b.x,b.y,b.width,b.height,c.backgroundImage,c.borderRadius,c.position]}))};
+          const before=await hero('before'),after=await hero('after');assert.deepEqual(after,before,'hero regression '+width);
+          const render=async(label)=>{const b=await page.screenshot();const data=await sharp(b).resize({width:width<1000?width:800}).jpeg({quality:60}).toBuffer();console.log('PROOF '+label+' '+data.toString('base64'))};
+          for(const i of [0,1,2,1,0]){await page.evaluate(i=>{const stage=document.querySelector('.story-stage'),r=document.querySelectorAll('.story-beat')[i].getBoundingClientRect(),mobile=document.documentElement.classList.contains('birth-pinned'),h=mobile?Math.min(stage.offsetHeight,innerHeight):document.querySelector('.mast').getBoundingClientRect().height;window.scrollTo(0,scrollY+r.top+r.height/2-(h+(innerHeight-h)*.46))},i);
+          await page.waitForFunction(i=>{const c=document.querySelector('#transform-core .ascension-render');return c?.dataset.scene==='story'&&Math.abs(Number(c.dataset.progress)-[.2,.5,1][i])<.05},i,{timeout:15000});
+          const g=await page.evaluate(i=>{const a=document.querySelector('.story-stage'),b=document.querySelector('#transform-core'),t=document.querySelectorAll('.beat-copy')[i],r=a.getBoundingClientRect(),s=b.getBoundingClientRect(),p=t.getBoundingClientRect(),c=getComputedStyle(b),cs=getComputedStyle(a);return {ratio:r.width/r.height,x:(s.left-r.left)/r.width,y:(s.top-r.top)/r.height,w:s.width/r.width,h:s.height/r.height,shadow:c.boxShadow,bg:c.backgroundImage,border:c.borderTopWidth,fit:cs.backgroundSize,canvas:document.querySelectorAll('.ascension-render').length,overflow:document.documentElement.scrollWidth>innerWidth+1,stage:[r.top,r.bottom],copy:[p.top,p.bottom],viewport:innerHeight,mobile:innerWidth<=640,pinned:document.documentElement.classList.contains('birth-pinned')}},i);
+          assert.ok(Math.abs(g.ratio-(g.mobile?2/3:16/9))<.01,'native ratio');assert.equal(g.fit,'contain');assert.equal(g.shadow,'none');assert.equal(g.bg,'none');assert.equal(g.border,'0px');assert.equal(g.canvas,1);assert.equal(g.overflow,false);assert.ok(Math.abs(g.x-(g.mobile?.39:.50))<.015&&Math.abs(g.y-(g.mobile?.38:.29))<.015,'canvas in opening');if(g.pinned)assert.ok(g.copy[0]>=g.stage[1]-1&&g.copy[1]<=g.viewport+2,'copy outside pinned art '+JSON.stringify(g));console.log('PASS '+width+' phase '+i+' '+JSON.stringify(g));if(i===0||i===2)await render(width+'-'+i);}
+          await page.emulateMedia({reducedMotion:'reduce'});await page.waitForFunction(()=>!document.documentElement.classList.contains('birth-pinned')&&!document.documentElement.classList.contains('scroll-enhanced'));assert.equal(await page.locator('.story-visual:visible').count(),3);assert.deepEqual(errors,[]);await page.close();}
+          console.log('WORKSHOP_AND_HERO_PASS');}finally{await browser.close()}})().catch(e=>{console.error(e);process.exit(1)});
+          
+          NODE
+          node /tmp/qa-test.cjs
