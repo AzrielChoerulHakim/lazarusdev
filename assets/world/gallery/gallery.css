@@ -1,6 +1,6 @@
 /* Theatre of Forms — replace R15, no mockup masks, no second renderer. */
 #desain{--theatre-gold:#e5c18a;--theatre-ink:#f7e8ce;isolation:isolate;position:relative;overflow:clip;padding:0;border:0;color:var(--theatre-ink);background:#382743 url("./gallery-floor.webp") center bottom/100% auto repeat-y}
-#desain>.theatre-hall{width:100%;max-width:none;margin:0;position:relative;padding:0 0 22px;background:url("./gallery-desktop.webp") center top/100% auto no-repeat}
+#desain>.theatre-hall{width:100%;max-width:none;min-height:max(100lvh,56.25vw);margin:0;position:relative;padding:0 0 22px;background:url("./gallery-desktop.webp") center top/100% auto no-repeat}
 #desain .section-head{display:block;text-align:center;margin:0 auto;position:relative;z-index:1;max-width:780px;padding:clamp(35px,10.4vw,170px) 18px 12px;text-shadow:0 2px 7px #1b142c,0 0 24px #1b142c}
 #desain .section-head h2{font:400 clamp(2.2rem,4.1vw,5rem)/1.03 Georgia,serif;letter-spacing:-.045em;color:var(--theatre-ink);margin:0 0 8px}
 #desain .section-head p{max-width:58ch;margin:auto;color:#f8eddf;font-size:clamp(.88rem,1.12vw,1.1rem);line-height:1.5}
@@ -48,15 +48,20 @@
 #desain .catalogue-note,#desain .gallery-help{display:block;text-align:center;font-size:.78rem;color:#f4e2ca;text-shadow:0 1px 5px #1a1428;margin:0;padding:10px 16px 0}
 #desain .gallery-help{min-height:44px;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:950px){
- #desain>.theatre-hall{background:none}
- #desain .section-head{padding:34px 20px 20px;background:linear-gradient(180deg,#2c203ee8,#392945b8)}
+ #desain>.theatre-hall{min-height:max(100lvh,150vw);background-image:url("./gallery-mobile.webp")}
+ #desain .section-head{padding:clamp(18px,5vw,40px) 18px 12px;background:linear-gradient(180deg,#21193570,transparent)}
  #desain .section-head h2{font-size:clamp(2.15rem,7.5vw,3.6rem)}
- #desain .design-collection[data-theatre=ready]{height:56.25vw;min-height:0;background:url("./gallery-desktop.webp") center/100% auto no-repeat}
- #desain [data-theatre=ready] .design-entry{width:59%;top:56%}
+ #desain .design-collection[data-theatre=ready]{height:clamp(180px,70vw,520px);min-height:0;background:none}
+ #desain [data-theatre=ready] .design-entry{width:59%;top:50%}
  #desain [data-theatre=ready] .design-entry:is([data-slot="-1"],[data-slot="1"]){--scale:.60}
  #desain [data-theatre=ready] [data-slot="-1"]{--spot:4%}
  #desain [data-theatre=ready] [data-slot="1"]{--spot:96%}
  #desain [data-theatre=ready] .design-entry:is([data-slot="-2"],[data-slot="2"],[data-slot="-3"],[data-slot="3"]){visibility:hidden}
  #desain .theatre-plaque:not([hidden]){margin:8px auto 0;padding-top:20px}
+}
+@media(max-width:950px) and (orientation:landscape) and (max-height:550px){
+ #desain>.theatre-hall{min-height:max(100lvh,56.25vw);background-image:url("./gallery-desktop.webp")}
+ #desain .design-collection[data-theatre=ready]{height:clamp(180px,32vw,320px)}
+ #desain [data-theatre=ready] .design-entry{width:35%}
 }
 @media(prefers-reduced-motion:reduce){#desain [data-theatre=ready] .design-entry{transition:none}}
