@@ -17,7 +17,7 @@
 #dari-cetak .print-tail .btn{background:#f0d5a2;border-color:#e8c28c;color:#30243b}
 #dari-cetak .desk-run{--desk-top:0px;--desk-h:calc(100lvh - var(--desk-top));--desk-art-w:min(100vw,calc(var(--desk-h)*16/9));--desk-art-h:calc(var(--desk-art-w)*9/16);--desk-art:url("./desk-desktop.webp");--desk-horizon:.527;--desk-edge:.865;--desk-travel:clamp(380px,65svh,630px);--desk-scene-top:calc(var(--desk-art-h)*.46);--desk-scene-h:calc(var(--desk-art-h)*.37);--copy-x:calc(50% - var(--desk-art-w)*.39);--copy-w:calc(var(--desk-art-w)*.28);--copy-y:var(--desk-scene-top);--copy-bottom:16px}
 .scroll-enhanced #dari-cetak .desk-run{--desk-top:var(--header)}
-#dari-cetak .desk-run[data-desk=on]{height:calc(var(--desk-h) + 3.8*var(--desk-travel))}
+#dari-cetak .desk-run[data-desk=on]{height:calc(var(--desk-h) + 3.8*var(--desk-travel));overflow-anchor:none}
 #dari-cetak [data-desk=on] .desk-pin{position:sticky;top:var(--desk-top);height:var(--desk-h);padding:0;overflow:hidden;background:url("./desk-tail.webp") center top/320px 96px repeat}
 #dari-cetak .desk-world{display:none}
 #dari-cetak [data-desk=on] .desk-world:not([hidden]){display:block;position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
