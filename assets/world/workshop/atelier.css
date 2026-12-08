@@ -28,10 +28,10 @@
    behind the animation. One viewport-sized image follows the natural section
    boundary; the existing pinned stages and native scroll remain untouched. */
 #transformasi{position:relative;isolation:isolate;overflow:clip;background:#211b38}
-#transformasi .atelier-workshop-world{position:absolute;inset:0;z-index:-1;pointer-events:none}
-#transformasi .atelier-workshop-world picture{display:block;position:sticky;top:0;width:100%;height:min(100svh,100%);min-height:320px}
-#transformasi .atelier-workshop-world img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
-#transformasi .atelier-workshop-world picture::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#211b3899 0%,transparent 15%,transparent 78%,#211b38d9 100%);pointer-events:none}
+
+
+
+
 #transformasi>.wrap{position:relative;z-index:1}
 #transformasi .story-intro{display:flex;flex-direction:column;align-items:flex-start;width:min(100%,650px);padding:clamp(21px,3vw,38px);gap:15px;margin-bottom:clamp(30px,5vw,64px)}
 #transformasi .story-intro h2{font-size:clamp(2.5rem,5vw,5.6rem);line-height:1.04;letter-spacing:-.055em}
@@ -46,8 +46,8 @@
 #transformasi .story-beat[data-active=true] .beat-copy{border-left-color:var(--mint)}
 #transformasi .story-beat[data-active=true] .beat-copy>span{color:var(--mint)}
 #transformasi .beat-copy p{color:#efe7f4}
-#transformasi .story-exit{border:0;justify-content:flex-start}
-#transformasi .story-exit .text-link{display:inline-flex;flex:0 1 auto;min-height:44px;align-items:center;padding:9px 18px;background:var(--atelier-panel);border:1px solid var(--atelier-rule)}
+
+
 @media(min-width:1100px){
  .scroll-enhanced:not(.birth-static) #transformasi .story-layout{grid-template-columns:minmax(0,.78fr) minmax(0,1.22fr)}
  .scroll-enhanced:not(.birth-static) #transformasi .story-stage{grid-column:2;grid-row:1;align-self:start;margin:0}
@@ -58,7 +58,7 @@
  #hero .hero-copy h1{font-size:clamp(2.65rem,8.3vw,5.5rem)}
  #hero .hero-art{background-color:var(--atelier-night)}
  #hero .hero-art::after{background:linear-gradient(180deg,#201c4040 0%,transparent 11%),linear-gradient(0deg,#211b38 0%,transparent 13%)}
- #transformasi .atelier-workshop-world img{object-position:center}
+ 
  #transformasi .story-intro{max-width:100%}
 }
 @media(max-width:1099px){
@@ -74,7 +74,7 @@
  #transformasi .story-beat{gap:14px}
 }
 @media(prefers-reduced-motion:reduce){
- #transformasi .atelier-workshop-world picture{position:relative}
+ 
 }
 
 /* R3: native aspect ratios, full-length portal composition, artwork crosses
@@ -84,14 +84,14 @@
  #hero::before{background-size:100% auto;background-position:center bottom}
  #hero .hero-art{top:auto;bottom:calc(66.6667vw * .22);height:calc(66.6667vw * .57)}
 }
-#transformasi .atelier-workshop-world picture{height:auto;min-height:0}
-#transformasi .atelier-workshop-world img{width:100%;height:auto;object-fit:contain}
+
+
 #transformasi .story-intro{position:relative}
 #transformasi .story-intro::after{content:"";position:absolute;right:0;top:-25px;width:clamp(45px,6vw,72px);aspect-ratio:133/113;background:url("./paper-butterfly.webp") center/contain no-repeat;pointer-events:none}
 @media(max-width:950px){
  #hero{background:#25234e}
  #hero .hero-stage{display:flow-root;position:static;min-height:150vw;padding-bottom:96vw}
- #hero::before{display:block;inset:auto 0 0;height:150vw;background:url("../hero/hero-mobile.webp") center bottom/100% 100% no-repeat;mask-image:linear-gradient(180deg,transparent 0%,#000 8%);z-index:-2}
+ #hero::before{display:block;inset:auto 0 0;height:150vw;background:url("../hero/hero-mobile.webp") center bottom/100% 100% no-repeat;z-index:-2}
  #hero .hero-copy{width:min(100%,620px);margin:22px auto 0;padding:clamp(19px,3.2vw,34px);border:1px solid #d9b58b;border-left:2px solid #d9b58b;background:rgba(28,24,48,.93);position:relative;z-index:3}
  #hero .hero-art{position:absolute;inset:auto 0 0;width:100%;height:150vw;aspect-ratio:auto;margin:0;background:none;overflow:visible;z-index:1;pointer-events:none}
  #hero .hero-art::after{display:none}
@@ -133,37 +133,22 @@
  transform:rotate(9deg);pointer-events:none;
 }
 #transformasi .story-beat[data-active=true] .beat-copy{border-left-color:transparent;box-shadow:0 0 0 1px #c8f6e18a,inset 0 0 0 1px #b3a1c14d}
-#transformasi .atelier-workshop-world{
- --workshop-art:url("./workshop-desktop.webp");
- background:#211b38 var(--workshop-art) center/cover no-repeat;
-}
-#transformasi .atelier-workshop-world picture{
- position:sticky;top:0;display:block;width:100%;height:100vh;height:100svh;
- min-height:0;overflow:hidden;isolation:isolate;
-}
-#transformasi .atelier-workshop-world picture::before{
- content:"";position:absolute;inset:-24px;z-index:0;
- background:var(--workshop-art) center/cover no-repeat;
- filter:blur(18px);opacity:.9;pointer-events:none;
-}
-#transformasi .atelier-workshop-world img{
- position:relative;z-index:1;display:block;width:100%;height:100%;
- object-fit:contain;object-position:center;
-}
-#transformasi .atelier-workshop-world picture::after{
- z-index:2;background:linear-gradient(180deg,#211b3840,transparent 17%,transparent 86%,#211b3850);
-}
+
+
+
+
+
 @media(max-width:950px){
  #hero::after{display:none}
  #hero .hero-copy{--arch-rise:clamp(48px,15vw,86px);margin:30px auto 0;
  padding:calc(var(--arch-rise) * .85 + 8px) clamp(20px,5.8vw,40px) 28px}
  #hero .hero-copy h1{font-size:clamp(2.15rem,9.7vw,4.8rem);line-height:1.04}
- #transformasi .atelier-workshop-world{--workshop-art:url("./workshop-mobile.webp")}
+ 
  #transformasi .story-intro{padding:calc(var(--arch-rise) * .82 + 10px) 22px 26px}
  #transformasi .beat-copy{padding:calc(var(--arch-rise) * .7 + 9px) 18px 20px}
 }
 @media(prefers-reduced-motion:reduce){
- #transformasi .atelier-workshop-world picture{position:sticky}
+ 
 }
 
 /* R5: frame the actual moving exhibit, not a redundant status strip.
@@ -178,8 +163,28 @@
  content:"";position:absolute;inset:5px;z-index:4;pointer-events:none;
  border:1px solid #b6a2c46b;border-radius:inherit;
 }
-#transformasi .story-screen:not(.webgl-ready)::before{z-index:1}
+
 .birth-pinned #transformasi .story-stage{background:none;padding-block:8px}
 @media(max-width:640px){
  #transformasi .story-screen,#transformasi .story-visual{border-radius:48% 52% 5px 5px / 18px 18px 5px 5px}
 }
+
+/* R6 — uninterrupted, sharp scene behind the entire workshop.
+   A single pinned painting covers the viewport; no blurred duplicate or bands.
+   Use the full scene as the section fallback below/above the sticky interval. */
+#hero::after,#hero .hero-art::after{display:none}
+#hero::before{mask-image:none;-webkit-mask-image:none}
+#transformasi{background:#211b38;overflow:clip}
+#transformasi .atelier-workshop-world{position:absolute;inset:0;z-index:-1;pointer-events:none;background:url("./workshop-desktop.webp") center/cover no-repeat}
+#transformasi .atelier-workshop-world picture{display:block;position:sticky;top:0;width:100%;height:100vh;height:100svh;min-height:0;overflow:hidden}
+#transformasi .atelier-workshop-world img{display:block;width:100%;height:100%;object-fit:cover;object-position:center}
+#transformasi .workshop-first-pose{position:absolute;inset:0;width:76%;height:76%;margin:auto;object-fit:contain;z-index:0;pointer-events:none}
+#transformasi .story-screen.webgl-ready>.workshop-first-pose{visibility:hidden}
+#transformasi .story-screen>.ascension-render{z-index:1}
+@media(max-width:950px){
+ #transformasi .atelier-workshop-world{background-image:url("./workshop-mobile.webp")}
+ #transformasi .atelier-workshop-world img{object-position:50% 46%}
+ #hero{background:#25234e url("../hero/hero-mobile.webp") center bottom/100% auto no-repeat}
+ #hero::before{background:none}
+}
+@media(prefers-reduced-motion:reduce){#transformasi .atelier-workshop-world picture{position:sticky}}
