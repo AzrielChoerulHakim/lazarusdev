@@ -197,7 +197,7 @@
 .print-cue{display:none}
 @media(max-width:1000px){.print-shot{grid-template-columns:1fr;gap:24px}}
 /* The original comparison is the unenhanced, short-height and reduced-motion baseline. */
-.print-example[data-print-motion=on]{--camera-x:0px;--camera-y:0px;--camera-scale:1;--portal-radius:0px;--print-progress:0;--print-travel:clamp(650px,78svh,750px);padding:0;min-height:calc(var(--print-shot-h,550px) + var(--print-travel));position:relative}
+.print-example[data-print-motion=on]{--camera-x:0px;--camera-y:0px;--camera-scale:1;--portal-radius:0px;--print-progress:0}
 
 .print-example[data-print-motion=on] .print-physical,.print-example[data-print-motion=on] .print-digital{position:absolute;inset:0;margin:0;display:grid;place-items:center;align-content:center;justify-items:center;gap:0;min-width:0;transform-origin:center;isolation:isolate}
 .print-example[data-print-motion=on] .print-physical{display:flex;align-items:center;justify-content:center;transform:translate3d(var(--camera-x),var(--camera-y),0) scale(var(--camera-scale));perspective:none}
@@ -233,8 +233,8 @@
 .closing-art figcaption:has(#closing-specimen[hidden]){display:none}.exhibit-label{justify-content:flex-end}.hero-copy h1{max-width:14ch}.closing-copy h2{max-width:13ch}
 @media(max-width:640px){.hero-copy h1{font-size:clamp(2.6rem,10.5vw,4.7rem)}.closing-copy h2{font-size:clamp(2.6rem,10.5vw,5rem)}}
 
-.print-example[data-print-motion=on][data-print-flow=on]{min-height:0;padding:24px 0}
-.print-example[data-print-motion=on][data-print-stage-pin=on] .print-stage-track{min-height:calc(var(--print-stage-h) + var(--print-travel))}
+
+
 @media(max-width:350px){.print-example[data-print-motion=on] .print-cv{width:min(75%,200px)}.print-example[data-print-motion=on] .print-cards{width:min(78%,220px)}.print-example[data-print-motion=on] .print-flyer{width:min(76%,190px)}.print-example[data-print-motion=on] .print-qr{width:70px}.print-example[data-print-motion=on] .print-phone-inner strong{font-size:clamp(19px,6.8vw,24px)}}
 
 
