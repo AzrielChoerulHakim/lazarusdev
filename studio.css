@@ -35,7 +35,7 @@
 
 
 .immersion-world{position:relative;isolation:isolate;background:#151329;color:#f9f8ff;overflow:clip}
-.immersion-world::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(162deg,#211d30,#151329 42%,#2a2538 83%,#312b40)}
+.immersion-world::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none}
 .design-gallery{--gallery-tint:#f4f1f8;background:linear-gradient(180deg,#26203e 0,var(--gallery-tint) 65px,var(--paper) 350px);padding-top:clamp(88px,9vw,132px)}
 
 
@@ -109,7 +109,7 @@
 :where([data-material-direction=orbit-timeline],[data-exhibit=orbit-timeline]){--specimen-light:#c9bfff;--specimen-mid:#8270c9;--specimen-dark:#493b82;--specimen-paper:#eeebf8;--specimen-ink:#5545ad}
 /* Uninterrupted dark world resolves into the paper catalogue, then returns
    to the same dark material field at the order/closing seam. */
-
+.immersion-world::before{background:radial-gradient(ellipse 55% 28% at 78% 15%,#4d406e85,transparent 75%),radial-gradient(ellipse 62% 40% at 27% 63%,#3d345b82,transparent 78%),linear-gradient(160deg,#211d36 0%,#151329 43%,#211a37 79%,#26203e 100%)}
 .story-exit{border-top-color:#bcb0f64d;padding-bottom:8px}
 .design-gallery{background:linear-gradient(180deg,#26203e 0,#eeecf5 52px,var(--paper) 180px);border-bottom-color:#d8d3e7}
 .design-gallery>.wrap{background:radial-gradient(ellipse at 55% 12%,#e3dcf55e,transparent 54%)}
@@ -269,18 +269,15 @@
 .print-case-cv .print-phone-inner .print-screen-art>span,.print-kartu .print-phone-inner .print-screen-art>span{display:none}
 
 /* Atelier: sculpture in a room. */
-/* R2: shared architecture, independently framed per surface. */
-#hero,#transformasi .story-screen,#transformasi .story-visual,#dari-cetak .print-scene,#closing .closing-field{--atelier-room:url("./assets/brand/atelier-room.svg?v=r2");background-color:#171626;background-repeat:no-repeat}
-#hero{background-image:linear-gradient(90deg,#171626 0%,#171626f5 30%,#171626b0 46%,#17162600 77%),var(--atelier-room);background-position:center,right center;background-size:cover}
-#transformasi .story-screen,#transformasi .story-visual{background-image:linear-gradient(110deg,#17162655,#1716260d),var(--atelier-room);background-position:center,70% center;background-size:cover}
-#dari-cetak .print-scene{background-image:linear-gradient(110deg,#17162677,#17162625),var(--atelier-room);background-position:center,75% 65%;background-size:cover}
+#hero,#transformasi .story-screen,#dari-cetak .print-scene{background:#171626 url("./assets/brand/atelier-room.svg") center/cover no-repeat}
+#hero{background-image:linear-gradient(90deg,#171626 0%,#171626e8 32%,#17162612 76%),url("./assets/brand/atelier-room.svg");background-position:center,right center}
 #hero .light-field{border-radius:0;inset:0;background:radial-gradient(ellipse 44% 8% at 54% 84%,#090914a6,transparent);transform:none}
 @media(min-width:951px) and (min-height:501px){#hero .hero-stage{grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr)}#hero h1{font-size:clamp(4.5rem,7.7vw,8.5rem);letter-spacing:-.057em}#desain h2,#transformasi h2,#dari-cetak h2,#closing h2{font-size:clamp(3.2rem,6.2vw,7.2rem);letter-spacing:-.055em;line-height:.99}}
-#desain{background:linear-gradient(180deg,#d3cedb 0%,#e8e5ec 85px,#f4f2f6 280px)}#desain>.wrap{background:none}#desain .exhibition-controls{border-top:1px solid #9992a8;padding-top:15px}#desain .design-frame{border-radius:0;box-shadow:0 12px 20px #17162625;border:clamp(5px,1vw,15px) solid var(--mount,#262329)}#desain .catalogue-poster{object-position:center top}
+#desain{background:linear-gradient(180deg,#dfdce7,#f4f2f6 44%)}#desain>.wrap{background:none}#desain .exhibition-controls{border-top:1px solid #9992a8;padding-top:15px}#desain .design-frame{border-radius:0;box-shadow:0 12px 20px #17162625;border:clamp(5px,1vw,15px) solid var(--mount,#262329)}#desain .catalogue-poster{object-position:center top}
 [data-direction=foreshore]{--mount:#173b39}[data-direction=halfmile]{--mount:#974436}[data-direction=cullet]{--mount:#5324ac}[data-direction=mode]{--mount:#b4a18c}[data-direction=pencil-sketch]{--mount:#e0deda}[data-direction=orbit-timeline]{--mount:#283f79}
 #desain .ninth-photo{position:absolute;inset:0 0 0 auto;width:59%;height:100%;object-fit:cover;filter:grayscale(1);opacity:.85;z-index:0}#desain .atlas-mini.aperture b{z-index:2;text-shadow:0 2px 8px #000}
 #dari-cetak :is(.print-cv,.print-card-back,.print-flyer){box-shadow:1px 2px 0 #c8c1b3,2px 4px 0 #a9a295,6px 16px 24px #080610b5}#dari-cetak .print-card-front>b{text-shadow:0 -1px #0c2318,0 1px #d9e6cb70}#dari-cetak .print-art-menu{background:#e8c59d url("./assets/brand/print-paper.webp")}#dari-cetak .print-art-menu>span{position:static;display:block;padding:9%;font-size:clamp(9px,1.5vw,20px);line-height:1.6;color:#583528}
-#closing .closing-field{background-image:radial-gradient(ellipse at 50% 48%,color-mix(in srgb,var(--specimen-dark) 55%,transparent),#17162633 68%),var(--atelier-room);background-position:center,70% center;background-size:cover;border-bottom:1px solid #c8f6e14d}#closing .closing-field canvas{filter:drop-shadow(0 18px 16px #07061199)}
-@media(max-width:640px){#hero{background-image:linear-gradient(180deg,#171626 0 48%,#171626ee 58%,#17162600 88%),var(--atelier-room);background-position:center,73% bottom;background-size:cover,auto 65%}}
+#closing .closing-field{background:radial-gradient(ellipse at 50% 48%,color-mix(in srgb,var(--specimen-dark) 70%,#675c8a),#171626 68%);border-bottom:1px solid #c8f6e14d}#closing .closing-field canvas{filter:drop-shadow(0 18px 16px #07061199)}
+@media(max-width:640px){#hero{background-image:linear-gradient(180deg,#171626 0 38%,#171626e0 58%,transparent),url("./assets/brand/atelier-room.svg");background-position:center,bottom right}}
 
-
+#transformasi .story-visual{background:#171626 url('./assets/brand/atelier-room.svg') 70% center/cover no-repeat}
