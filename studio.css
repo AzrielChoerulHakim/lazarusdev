@@ -40,7 +40,7 @@
 
 
 
-@media(max-width:640px){}
+
 
 
 
@@ -198,8 +198,6 @@
 @media(max-width:1000px){.print-shot{grid-template-columns:1fr;gap:24px}}
 /* The original comparison is the unenhanced, short-height and reduced-motion baseline. */
 .print-example[data-print-motion=on]{--camera-x:0px;--camera-y:0px;--camera-scale:1;--portal-radius:0px;--print-progress:0;--print-travel:clamp(650px,78svh,750px);padding:0;min-height:calc(var(--print-shot-h,550px) + var(--print-travel));position:relative}
-.print-example[data-print-motion=on] .print-shot{position:sticky;top:var(--print-top,12px);padding:22px 0;align-items:center}
-.print-example[data-print-motion=on] .print-scene{display:block;position:relative;overflow:hidden;height:clamp(320px,54svh,540px);max-width:none;padding:0;background:radial-gradient(ellipse at 50% 42%,#493d65 0%,#2a2340 41%,#1b172d 83%);border:1px solid #bcb0f631}
 
 .print-example[data-print-motion=on] .print-physical,.print-example[data-print-motion=on] .print-digital{position:absolute;inset:0;margin:0;display:grid;place-items:center;align-content:center;justify-items:center;gap:0;min-width:0;transform-origin:center;isolation:isolate}
 .print-example[data-print-motion=on] .print-physical{display:flex;align-items:center;justify-content:center;transform:translate3d(var(--camera-x),var(--camera-y),0) scale(var(--camera-scale));perspective:none}
@@ -224,9 +222,9 @@
 .print-example[data-print-motion=on] .print-cue{display:grid;grid-template-columns:minmax(0,1fr) minmax(50px,1.6fr) auto;align-items:center;gap:12px;min-height:36px;font-size:.7rem;color:#d4cde7}
 .print-cue-track{height:2px;background:#bcb0f62b;overflow:hidden}.print-cue-track i{display:block;height:100%;width:100%;background:var(--mint);transform:scaleX(var(--print-progress));transform-origin:left}
 .print-cue-end{color:var(--mint)}
-@media(max-width:1000px){.print-example[data-print-motion=on] .print-shot{gap:13px}.print-example[data-print-motion=on] .print-scene{height:clamp(300px,44svh,460px)}.print-example[data-print-motion=on]{--print-travel:clamp(450px,76svh,550px)}}
-@media(max-width:600px){.print-example[data-print-motion=on] .print-shot{padding:12px 0;gap:12px}.print-example[data-print-motion=on] .print-copy h3{font-size:clamp(1.48rem,6.5vw,2rem);margin-bottom:8px}.print-example[data-print-motion=on] .print-type{margin-bottom:5px}.print-example[data-print-motion=on] .print-copy p{font-size:.86rem;line-height:1.5}.print-example[data-print-motion=on] .print-direct{margin-top:3px}.print-example[data-print-motion=on] .print-scene{height:clamp(242px,40svh,330px)}.print-example[data-print-motion=on] .print-cv{width:min(61%,200px);min-height:0;aspect-ratio:1/1.18}.print-example[data-print-motion=on] .print-cards{width:min(67%,220px);gap:5px}.print-example[data-print-motion=on] .print-card-front,.print-example[data-print-motion=on] .print-card-back{min-height:83px}.print-example[data-print-motion=on] .print-flyer{width:min(58%,190px)}.print-example[data-print-motion=on] .print-flyer-main{min-height:108px}.print-example[data-print-motion=on] .print-phone-inner{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);padding:16px;gap:10px}.print-example[data-print-motion=on] .print-phone-inner strong{font-size:clamp(24px,7.2vw,36px)}.print-example[data-print-motion=on] .print-phone-top{min-height:32px;padding:7px 12px;font-size:10px}.print-example[data-print-motion=on] .print-cue{min-height:28px;font-size:.65rem;gap:8px}}
-@media(prefers-reduced-motion:reduce){.print-example[data-print-motion=on] .print-shot{position:static}}
+
+@media(max-width:600px){.print-example[data-print-motion=on] .print-copy h3{font-size:clamp(1.48rem,6.5vw,2rem);margin-bottom:8px}.print-example[data-print-motion=on] .print-type{margin-bottom:5px}.print-example[data-print-motion=on] .print-copy p{font-size:.86rem;line-height:1.5}.print-example[data-print-motion=on] .print-direct{margin-top:3px}.print-example[data-print-motion=on] .print-cv{width:min(61%,200px);min-height:0;aspect-ratio:1/1.18}.print-example[data-print-motion=on] .print-cards{width:min(67%,220px);gap:5px}.print-example[data-print-motion=on] .print-card-front,.print-example[data-print-motion=on] .print-card-back{min-height:83px}.print-example[data-print-motion=on] .print-flyer{width:min(58%,190px)}.print-example[data-print-motion=on] .print-flyer-main{min-height:108px}.print-example[data-print-motion=on] .print-phone-inner{grid-template-columns:minmax(0,1fr) minmax(0,.9fr);padding:16px;gap:10px}.print-example[data-print-motion=on] .print-phone-inner strong{font-size:clamp(24px,7.2vw,36px)}.print-example[data-print-motion=on] .print-phone-top{min-height:32px;padding:7px 12px;font-size:10px}.print-example[data-print-motion=on] .print-cue{min-height:28px;font-size:.65rem;gap:8px}}
+
 
 /* One transparent WebGL canvas; never hide it before the browser can composite its first frame. */
 .rebirth-field[data-engine=unavailable]::after{content:"";position:absolute;inset:24%;background:url('./assets/brand/favicon.svg') center/contain no-repeat;pointer-events:none}.rebirth-field>.ascension-render{visibility:visible;opacity:1;z-index:1}.rebirth-field>.light-field{z-index:0}
@@ -235,14 +233,10 @@
 .closing-art figcaption:has(#closing-specimen[hidden]){display:none}.exhibit-label{justify-content:flex-end}.hero-copy h1{max-width:14ch}.closing-copy h2{max-width:13ch}
 @media(max-width:640px){.hero-copy h1{font-size:clamp(2.6rem,10.5vw,4.7rem)}.closing-copy h2{font-size:clamp(2.6rem,10.5vw,5rem)}}
 
-/* Compact QR transit: the same camera in native flow when a sticky shot cannot fit. */
 .print-example[data-print-motion=on][data-print-flow=on]{min-height:0;padding:24px 0}
-.print-example[data-print-motion=on][data-print-flow=on] .print-shot{position:static;padding:0;display:block}.print-example[data-print-motion=on][data-print-flow=on] .print-copy{margin-bottom:16px}
-/* Pin only the visual, never the copy, when a full shot cannot fit. The track supplies a bounded native scroll distance. */
-.print-example[data-print-motion=on][data-print-stage-pin=on] .print-stage-track{min-height:calc(var(--print-stage-h) + var(--print-travel))}.print-example[data-print-motion=on][data-print-stage-pin=on] .print-stage{position:sticky;top:var(--print-top,12px)}
-.print-example[data-print-motion=on][data-print-flow=on] .print-scene{height:clamp(220px,47svh,330px)}
+.print-example[data-print-motion=on][data-print-stage-pin=on] .print-stage-track{min-height:calc(var(--print-stage-h) + var(--print-travel))}
 @media(max-width:350px){.print-example[data-print-motion=on] .print-cv{width:min(75%,200px)}.print-example[data-print-motion=on] .print-cards{width:min(78%,220px)}.print-example[data-print-motion=on] .print-flyer{width:min(76%,190px)}.print-example[data-print-motion=on] .print-qr{width:70px}.print-example[data-print-motion=on] .print-phone-inner strong{font-size:clamp(19px,6.8vw,24px)}}
-@media(max-height:500px){.print-example[data-print-motion=on][data-print-flow=on] .print-scene{height:clamp(180px,66svh,300px)}.print-example[data-print-motion=on][data-print-flow=on] .print-cv{width:min(62%,150px);aspect-ratio:auto}.print-example[data-print-motion=on][data-print-flow=on] .print-card-front,.print-example[data-print-motion=on][data-print-flow=on] .print-card-back{min-height:75px;padding:8px}.print-example[data-print-motion=on][data-print-flow=on] .print-flyer-main{min-height:96px}.print-example[data-print-motion=on][data-print-flow=on] .print-qr{width:65px}.print-example[data-print-motion=on][data-print-flow=on] .print-phone-inner{padding:12px;gap:6px}.print-example[data-print-motion=on][data-print-flow=on] .print-phone-inner strong{font-size:clamp(20px,4vw,36px)}}
+
 
 /* 2026-12-04 portfolio thumbnails only: four independently composed identities */
 .atlas-mini.ocean{background:#090f18;color:#79e8e0;justify-content:flex-start;padding-top:16%;font-family:ui-monospace,monospace}.atlas-mini.ocean b{font-size:clamp(14px,9cqw,56px);font-weight:800}.atlas-mini.ocean .wave-mini{background:repeating-linear-gradient(0deg,#79e8e0 0 2px,transparent 2px 12px);clip-path:polygon(0 0,100% 0,100% 100%,35% 100%,35% 70%,10% 70%,10% 35%,0 35%);transform:none;width:42%;height:45%;right:5%;bottom:10%;top:auto;opacity:.7}.atlas-mini.aperture{background:white;color:#111;justify-content:flex-start;padding-top:12%}.atlas-mini.aperture .night-mini{background:linear-gradient(135deg,#191919 0 48%,#777 48% 70%,#ddd 70%);filter:grayscale(1);box-shadow:none;inset:auto 7% 8% 45%;width:48%;height:67%;clip-path:none}.atlas-mini.aperture .night-mini:after{display:none}.atlas-mini.heat{background:#ff4937;color:#151515;justify-content:space-between}.atlas-mini.heat b{font-family:Impact,'Arial Black',sans-serif;font-weight:900;font-size:clamp(14px,10cqw,60px);letter-spacing:-.025em}.atlas-mini.heat .heat-mini{background:repeating-conic-gradient(#d4ff39 0 12deg,#5725e5 12deg 25deg);clip-path:polygon(50% 0,62% 34%,100% 30%,75% 58%,94% 100%,50% 77%,6% 100%,25% 58%,0 30%,38% 34%);transform:none}.atlas-mini.orbit{background:#e7efff;color:#1549de}.atlas-mini.orbit .orbit-mini{background:conic-gradient(#1549de 0 32%,#bcd1fb 32%);border:5px solid white;box-shadow:none}.atlas-mini.orbit .orbit-mini i{background:#1549de;border-color:white}
@@ -271,7 +265,7 @@
 .print-case-cv .print-phone-inner .print-screen-art>span,.print-kartu .print-phone-inner .print-screen-art>span{display:none}
 
 /* Atelier: sculpture in a room. */
-#hero,#transformasi .story-screen,#dari-cetak .print-scene{background:#171626 url("./assets/brand/atelier-room.svg") center/cover no-repeat}
+#hero,#transformasi .story-screen{background:#171626 url("./assets/brand/atelier-room.svg") center/cover no-repeat}
 #hero{background-image:linear-gradient(90deg,#171626 0%,#171626e8 32%,#17162612 76%),url("./assets/brand/atelier-room.svg");background-position:center,right center}
 #hero .light-field{border-radius:0;inset:0;background:radial-gradient(ellipse 44% 8% at 54% 84%,#090914a6,transparent);transform:none}
 @media(min-width:951px) and (min-height:501px){#hero .hero-stage{grid-template-columns:minmax(0,1.03fr) minmax(0,.97fr)}#hero h1{font-size:clamp(4.5rem,7.7vw,8.5rem);letter-spacing:-.057em}#transformasi h2,#dari-cetak h2,#closing h2{font-size:clamp(3.2rem,6.2vw,7.2rem);letter-spacing:-.055em;line-height:.99}}
