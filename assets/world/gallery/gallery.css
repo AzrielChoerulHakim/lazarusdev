@@ -1,92 +1,62 @@
-/* Gallery of Seven Worlds: one native painting, live exhibition, no scroll pin. */
-#desain{
- --gallery-art:url("./gallery-desktop.webp");--gallery-aspect:16/9;--gallery-ink:#382640;
- position:relative;isolation:isolate;overflow:clip;padding:0;border:0;color:#f8efe0;
- background:#342641 url("./gallery-floor.webp") center bottom/100% auto repeat-y;
-}
-#desain::before{
- content:"";position:absolute;z-index:-1;inset:0 0 auto;width:100%;aspect-ratio:var(--gallery-aspect);
- background:var(--gallery-art) center/100% auto no-repeat;pointer-events:none;
-}
-#desain>.wrap{
- width:100%;max-width:none;min-height:56.25vw;margin:0;
- display:grid;grid-template-columns:minmax(0,.35fr) minmax(0,.65fr);align-items:start;gap:clamp(24px,5vw,80px);
- padding:clamp(50px,11vw,190px) 11vw clamp(28px,4vw,68px) 15vw;
-}
-#desain .gallery-plaque{
- position:relative;min-width:0;padding:clamp(28px,4vw,60px) clamp(17px,2vw,34px) 24px;
- color:var(--gallery-ink);border:5px solid transparent;border-radius:48% 52% 4px 4px/60px 60px 4px 4px;
- background:linear-gradient(145deg,#f4e7d4,#e6cbb9) padding-box,linear-gradient(135deg,#8f634c,#f0d29a 48%,#ab7951) border-box;
- box-shadow:0 0 0 1px #d1ae77,0 12px 25px #20142b44;
-}
-#desain .gallery-plaque::after{content:"";position:absolute;right:4%;top:-15px;width:48px;aspect-ratio:133/113;background:url("../workshop/paper-butterfly.webp") center/contain no-repeat;pointer-events:none;transform:rotate(9deg)}
-#desain .gallery-kicker{display:block;font:600 .68rem/1.6 Georgia,serif;letter-spacing:.15em;text-transform:uppercase;margin-bottom:16px}
-#desain .section-head{display:block;margin:0}
-#desain .section-head h2{font:400 clamp(2.15rem,3.7vw,4.85rem)/1.04 Georgia,serif;letter-spacing:-.055em;color:var(--gallery-ink);margin-bottom:16px}
-#desain .section-head p{color:#513b49;line-height:1.55;font-size:clamp(.88rem,1.16vw,1.05rem)}
-#desain .exhibition-controls:not([hidden]){display:flex;flex-wrap:wrap;gap:9px;align-items:center;margin:20px 0 0;padding:14px 0 0;border-top:1px solid #a77a5277}
-#desain .exhibition-index{display:grid;gap:2px;min-width:0}
-#desain .exhibition-index #exhibit-number,#desain .exhibition-index strong{color:var(--gallery-ink)}
-#desain .exhibition-index strong{font:600 clamp(.95rem,1.3vw,1.3rem)/1.2 Georgia,serif;overflow-wrap:anywhere}
-#desain .exhibition-index .exhibit-character{display:block;color:#79534b;border:0;padding:0}
-#desain .exhibition-buttons{gap:5px}
-#desain .exhibition-buttons button{color:var(--gallery-ink);background:transparent;border:1px solid #a77a52;border-radius:50%;width:44px;height:44px}
-#desain .exhibition-buttons button:hover:not(:disabled){background:#382640;color:#fff4df;border-color:#382640}
-#desain .gallery-exhibits{min-width:0;align-self:start}
-#desain .design-collection{display:flex;align-items:stretch;gap:0;padding:0;scroll-snap-type:x mandatory;scrollbar-width:none}
-#desain .design-collection::-webkit-scrollbar{display:none}
-#desain .design-entry{flex:0 0 100%;align-self:stretch;min-width:0;padding:0 0 12px;background:#251e36ed;border-bottom:1px solid #d6b68177}
-#desain .design-frame{
- aspect-ratio:1.65;border-radius:0;border:clamp(6px,1.1vw,14px) solid transparent;
- background:linear-gradient(#201a31,#201a31) padding-box,linear-gradient(125deg,#855329,#e8c88a 25%,#a67842 55%,#f0cf92 76%,#80572e) border-box;
- box-shadow:inset 0 0 0 1px #f6d89a,0 4px 12px #100a20a0;overflow:hidden;
-}
+/* Theatre of Forms — replace R15, no mockup masks, no second renderer. */
+#desain{--theatre-gold:#e5c18a;--theatre-ink:#f7e8ce;isolation:isolate;position:relative;overflow:clip;padding:0;border:0;color:var(--theatre-ink);background:#382743 url("./gallery-floor.webp") center bottom/100% auto repeat-y}
+#desain>.theatre-hall{width:100%;max-width:none;margin:0;position:relative;padding:0 0 22px;background:url("./gallery-desktop.webp") center top/100% auto no-repeat}
+#desain .section-head{display:block;text-align:center;margin:0 auto;position:relative;z-index:1;max-width:780px;padding:clamp(35px,10.4vw,170px) 18px 12px;text-shadow:0 2px 7px #1b142c,0 0 24px #1b142c}
+#desain .section-head h2{font:400 clamp(2.2rem,4.1vw,5rem)/1.03 Georgia,serif;letter-spacing:-.045em;color:var(--theatre-ink);margin:0 0 8px}
+#desain .section-head p{max-width:58ch;margin:auto;color:#f8eddf;font-size:clamp(.88rem,1.12vw,1.1rem);line-height:1.5}
+#desain .gallery-exhibits{position:relative;min-width:0}
+#desain .design-collection{gap:16px;padding:16px;max-width:100%;scroll-snap-type:x mandatory}
+#desain .design-entry{flex:0 0 min(78%,460px);min-width:0}
+#desain .design-frame{border:6px solid transparent;border-radius:2px;aspect-ratio:1.46;background:linear-gradient(#241e33,#241e33) padding-box,linear-gradient(135deg,#74451e,#f4d69c 24%,#966333 52%,#e4b879 77%,#633b21) border-box;box-shadow:0 2px 0 #f5d295,0 7px 15px #130e28a8;overflow:hidden}
 #desain .design-frame .catalogue-poster{object-fit:contain;object-position:center}
-#desain .design-preview:hover .design-frame,#desain .design-preview:focus-visible .design-frame{transform:none}
-#desain .design-preview:focus-visible{outline:2px solid #f7d18c;outline-offset:-2px}
-#desain .design-preview h3{font:400 clamp(1.5rem,2.4vw,2.5rem)/1.1 Georgia,serif;color:#f4e5ce;margin:0 16px 5px}
-#desain .design-entry p{color:#e3d9e7;margin:0 16px;font-size:.88rem;line-height:1.5}
-#desain .exhibit-label{padding:8px 16px 5px}
-#desain .design-preview .exhibit-label>span:last-child{color:#eed09a}
-#desain .exhibition-meter:not([hidden]){display:grid;grid-template-columns:none;grid-auto-flow:column;grid-auto-columns:minmax(44px,1fr);gap:5px;margin:12px 0 0;overflow-x:auto;scrollbar-width:thin;padding:3px 2px 5px}
-#desain .exhibition-meter button{display:grid;gap:5px;align-content:start;text-align:center;padding:0 0 4px;min-height:44px;color:#eee4d9;font-size:.68rem;background:#281f37c9}
-#desain .exhibition-meter button::before{position:relative;inset:auto;display:block;width:100%;height:auto;aspect-ratio:1.35;border:2px solid #aa865f;background:var(--sample) center/cover no-repeat;opacity:.8}
-#desain .exhibition-meter button[aria-pressed=true]{color:#ffe3a5;font-weight:800}
-#desain .exhibition-meter button[aria-pressed=true]::before{border-color:#ffe1a1;opacity:1;box-shadow:0 0 0 1px #ffe1a1}
-#desain .exhibition-meter button:nth-child(1){--sample:url("../../demos/storybook/assets/landscape.svg")}
-#desain .exhibition-meter button:nth-child(2){--sample:url("../../brand/catalogue/halfmile.webp")}
-#desain .exhibition-meter button:nth-child(3){--sample:url("https://upload.wikimedia.org/wikipedia/commons/thumb/a/a5/Woman_with_a_digital_camera_%28Unsplash%29.jpg/1024px-Woman_with_a_digital_camera_%28Unsplash%29.jpg")}
-#desain .exhibition-meter button:nth-child(4){--sample:url("../../brand/catalogue/cullet.webp")}
-#desain .exhibition-meter button:nth-child(5){--sample:url("../../brand/catalogue/mode.webp")}
-#desain .exhibition-meter button:nth-child(6){--sample:url("../../brand/catalogue/pencil-sketch.webp")}
-#desain .exhibition-meter button:nth-child(7){--sample:url("../../brand/catalogue/orbit-timeline.webp")}
-#desain .lab-invite:not([hidden]){border-top:1px solid #d8b58577;background:#251e36db;padding:12px 16px;margin:8px 0 0;gap:8px}
-#desain .lab-invite p{color:#f0e6d7}
-#desain .lab-invite .btn{background:#f1d9a9;border:1px solid #d8ad69;color:#30233d;border-radius:2px;min-height:44px}
-#desain .catalogue-note,#desain .gallery-help{color:#f4e5d4;text-shadow:0 1px 3px #21182e;padding:8px 12px;margin:0;background:#251e36d9}
-#desain .gallery-help{display:inline-flex;text-decoration:underline;text-underline-offset:3px;min-height:44px}
+#desain .design-preview h3{font:400 1.3rem/1.1 Georgia,serif;color:var(--theatre-ink);margin:10px 0 4px}
+#desain .design-entry p,#desain .exhibit-label{color:#f2e0cf}
+#desain .design-preview:focus-visible{outline:3px solid #fff4ce;outline-offset:5px}
+#desain .design-preview:hover .design-frame,#desain .design-preview:focus-visible .design-frame{transform:none;box-shadow:0 0 0 2px #ffdc8b,0 7px 25px #100a20b0}
+#desain .design-collection[data-theatre=ready]{display:block;position:relative;height:clamp(245px,26vw,440px);padding:0;overflow:hidden;perspective:1200px;touch-action:pan-y;scroll-snap-type:none}
+#desain [data-theatre=ready] .design-entry{--spot:50%;--scale:1;--turn:0deg;--level:0%;--z:8;position:absolute;left:var(--spot);top:calc(50% + var(--level));width:34%;max-width:580px;transform:translate(-50%,-50%) rotateY(var(--turn)) scale(var(--scale));transform-origin:center bottom;z-index:var(--z);transition:left .48s cubic-bezier(.22,.7,.22,1),top .48s cubic-bezier(.22,.7,.22,1),transform .48s cubic-bezier(.22,.7,.22,1),filter .4s ease;filter:brightness(.83)}
+#desain [data-theatre=ready] .design-entry[data-slot="0"]{filter:brightness(1.07)}
+#desain [data-theatre=ready] .design-entry:is([data-slot="-1"],[data-slot="1"]){--scale:.58;--level:3%;--z:6}
+#desain [data-theatre=ready] .design-entry:is([data-slot="-2"],[data-slot="2"]){--scale:.46;--level:1%;--z:4}
+#desain [data-theatre=ready] .design-entry:is([data-slot="-3"],[data-slot="3"]){--scale:.38;--level:-2%;--z:2}
+#desain [data-theatre=ready] [data-slot="-1"]{--spot:25%;--turn:21deg}
+#desain [data-theatre=ready] [data-slot="1"]{--spot:75%;--turn:-21deg}
+#desain [data-theatre=ready] [data-slot="-2"]{--spot:11%;--turn:28deg}
+#desain [data-theatre=ready] [data-slot="2"]{--spot:89%;--turn:-28deg}
+#desain [data-theatre=ready] [data-slot="-3"]{--spot:1%;--turn:34deg}
+#desain [data-theatre=ready] [data-slot="3"]{--spot:99%;--turn:-34deg}
+#desain [data-theatre=ready] .design-entry[data-slot="0"] .design-frame{border-width:clamp(7px,.85vw,14px);box-shadow:0 0 0 1px #ffdf9b,0 0 30px #ffc46d40,0 12px 20px #180e2688}
+#desain [data-theatre=ready] .design-entry .design-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,#ffd7950c,transparent 35%)}
+#desain [data-theatre=ready] .design-entry p,#desain [data-theatre=ready] .exhibit-label,#desain [data-theatre=ready] .design-preview h3{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#desain .theatre-plaque:not([hidden]){position:relative;z-index:9;display:grid;gap:9px;width:min(calc(100% - 36px),580px);margin:-5px auto 0;padding:18px clamp(14px,3vw,32px) 8px;color:#f8e6cb;text-align:center;border:4px solid transparent;border-radius:46% 54% 3px 3px/21px 21px 3px 3px;background:linear-gradient(145deg,#271d35f8,#352741f8) padding-box,linear-gradient(140deg,#8a5b38,#e7c792 35%,#956943 70%,#dbb574) border-box;box-shadow:0 7px 14px #21142d88}
+#desain .exhibition-controls:not([hidden]){display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:9px;align-items:center;margin:0;padding:0;border:0}
+#desain .exhibition-controls>button{font:400 2rem/1 Georgia,serif;color:#f3d7a9;background:#2d223d;border:1px solid #d2ab75;border-radius:50%;width:44px;height:44px;cursor:pointer}
+#desain .exhibition-index{display:grid;gap:2px;justify-items:center}
+#desain .exhibition-index #exhibit-number{font-size:.72rem;color:#e6c18a}
+#desain .exhibition-index strong{font:400 clamp(1.15rem,2.1vw,1.85rem)/1.13 Georgia,serif;color:#f8e9d1}
+#desain .exhibit-character{color:#e8c99f;border:0;padding:0;font-size:.74rem}
+#desain #exhibit-description{min-height:3em;color:#efdfd2;font-size:.87rem;line-height:1.45}
+#desain .theatre-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+#desain .theatre-actions .btn{min-height:44px;padding:8px 18px;border:1px solid #d5af78;border-radius:2px;background:#f0d5a2;color:#2d223a;font-size:.88rem;text-decoration:none}
+#desain .lab-invite:not([hidden]){display:block;margin:0;padding:0;border:0}
+#desain .lab-invite .btn{background:transparent;color:#f2ddb9}
+#desain .exhibition-meter:not([hidden]){display:flex;justify-content:center;gap:0;margin:0;padding:0}
+#desain .exhibition-meter button{width:clamp(30px,9vw,44px);height:44px;padding:0;min-height:44px;display:grid;place-items:center;color:#e6c18a}
+#desain .exhibition-meter button::before{position:static;width:8px;height:8px;border:1px solid #d6b77f;background:transparent;transform:rotate(45deg)}
+#desain .exhibition-meter button[aria-pressed=true]::before{height:9px;background:#f4d390;box-shadow:0 0 6px #e9bc73}
+#desain .exhibition-meter button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+#desain .catalogue-note,#desain .gallery-help{display:block;text-align:center;font-size:.78rem;color:#f4e2ca;text-shadow:0 1px 5px #1a1428;margin:0;padding:10px 16px 0}
+#desain .gallery-help{min-height:44px;text-decoration:underline;text-underline-offset:3px}
 @media(max-width:950px){
- #desain>.wrap{grid-template-columns:minmax(0,1fr);max-width:760px;margin:auto;min-height:100svh;padding:clamp(24px,5vw,48px) clamp(16px,5vw,36px) 32px;gap:clamp(24px,6vw,46px)}
- #desain .gallery-plaque{width:100%;max-width:620px;justify-self:center;padding:35px clamp(16px,4.6vw,28px) 20px}
- #desain .section-head h2{font-size:clamp(2rem,7.8vw,3.8rem)}
- #desain .gallery-kicker{margin-bottom:12px}
- #desain .exhibition-controls:not([hidden]){margin-top:16px}
- #desain .gallery-exhibits{width:100%}
+ #desain>.theatre-hall{background:none}
+ #desain .section-head{padding:34px 20px 20px;background:linear-gradient(180deg,#2c203ee8,#392945b8)}
+ #desain .section-head h2{font-size:clamp(2.15rem,7.5vw,3.6rem)}
+ #desain .design-collection[data-theatre=ready]{height:56.25vw;min-height:0;background:url("./gallery-desktop.webp") center/100% auto no-repeat}
+ #desain [data-theatre=ready] .design-entry{width:59%;top:56%}
+ #desain [data-theatre=ready] .design-entry:is([data-slot="-1"],[data-slot="1"]){--scale:.60}
+ #desain [data-theatre=ready] [data-slot="-1"]{--spot:4%}
+ #desain [data-theatre=ready] [data-slot="1"]{--spot:96%}
+ #desain [data-theatre=ready] .design-entry:is([data-slot="-2"],[data-slot="2"],[data-slot="-3"],[data-slot="3"]){visibility:hidden}
+ #desain .theatre-plaque:not([hidden]){margin:8px auto 0;padding-top:20px}
 }
-@media(max-width:640px){
- #desain{--gallery-art:url("./gallery-mobile.webp");--gallery-aspect:9/16}
- /* Reference plate: hide all printed text, sample and buttons before the live UI. */
- #desain::before{
-  mask-image:linear-gradient(#000 0 0),linear-gradient(#000 0 0),linear-gradient(#000 0 0),linear-gradient(#000 0 0);
-  mask-size:100% 100%,72% 29%,58% 32%,80% 13%;
-  mask-position:0 0,center 10%,center 64%,center 87.5%;
-  mask-repeat:no-repeat;mask-composite:exclude,exclude,exclude,add;
- }
- #desain>.wrap{min-height:177.7778vw;gap:clamp(26px,8vw,42px);padding-top:clamp(20px,5vw,32px)}
- #desain .gallery-plaque{border-width:4px;border-radius:48% 52% 4px 4px/34px 34px 4px 4px;min-height:61vw;padding:29px 17px 15px}
- #desain .gallery-kicker{font-size:.59rem;letter-spacing:.1em;margin-bottom:10px}
- #desain .section-head h2{margin-bottom:12px}
- #desain .section-head p{font-size:.9rem}
- #desain .exhibition-index .exhibit-character{display:none}
- #desain .lab-invite:not([hidden]){display:grid}
-}
+@media(prefers-reduced-motion:reduce){#desain [data-theatre=ready] .design-entry{transition:none}}
