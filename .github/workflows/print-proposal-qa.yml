@@ -58,20 +58,22 @@ jobs:
                   }else{await item.locator('.print-scene').screenshot({path:'artifacts/print/'+width+'-'+height+'-'+mode+'-'+key+'.png'});}
 
                 }
-                const deskState=()=>page.evaluate(()=>{const run=document.querySelector('.desk-run'),pin=run.querySelector('.desk-pin'),cloud=pin.querySelector('.desk-atmosphere'),plane=pin.querySelector('.desk-plane'),section=document.querySelector('#dari-cetak'),closing=document.querySelector('#closing'),b=e=>e.getBoundingClientRect();return{mode:run.dataset.desk||'static',exit:Number(run.dataset.deskExit),y:b(cloud).top-b(pin).top,planeBottom:b(plane).bottom-b(pin).top,h:b(pin).height,gap:b(closing).top-b(section).bottom,active:run.querySelector('[data-desk-active]')?.dataset.printCase,phase:run.querySelector('[data-desk-active]')?.dataset.printPhase,cloudVisible:!!cloud.getClientRects().length};});
-                let descent=await deskState();assert.ok(Math.abs(descent.gap)<=2,'no structural gap before Closing');
-                if(descent.mode==='on'){
+                const deskState=()=>page.evaluate(()=>{const run=document.querySelector('.desk-run'),pin=run.querySelector('.desk-pin'),cloud=pin.querySelector('.desk-atmosphere'),plane=pin.querySelector('.desk-plane'),section=document.querySelector('#dari-cetak'),closing=document.querySelector('#closing'),active=run.querySelector('[data-desk-active]'),b=e=>e.getBoundingClientRect(),rect=e=>e?[b(e).x,b(e).y,b(e).width,b(e).height]:null;return{mode:run.dataset.desk||'static',offset:run.dataset.deskOffset,scroll:scrollY,y:b(cloud).top-b(pin).top,planeBottom:b(plane).bottom-b(pin).top,h:b(pin).height,gap:b(closing).top-b(section).bottom,progress:active?.style.getPropertyValue('--print-progress'),scene:rect(active?.querySelector('.print-scene')),copy:rect(active?.querySelector('.print-copy')),cloudVisible:!!cloud.getClientRects().length,motion:['::before','::after'].map(p=>{const s=getComputedStyle(cloud,p);return {transform:s.transform,play:s.animationPlayState,name:s.animationName}})};});
+                const state=await deskState();assert.ok(Math.abs(state.gap)<=2,'no structural gap before Closing');
+                if(state.mode==='on'){
                   const end=await page.evaluate(()=>{const run=document.querySelector('.desk-run'),pin=run.querySelector('.desk-pin');return scrollY+run.getBoundingClientRect().top-(parseFloat(getComputedStyle(pin).top)||0)+run.offsetHeight-pin.offsetHeight;});
-                  const seek=async y=>{await page.evaluate(y=>scrollTo({top:Math.round(y),behavior:'instant'}),y);};
-                  await seek(end);await page.waitForFunction(()=>Number(document.querySelector('.desk-run').dataset.deskOffset)>3.795&&Number(document.querySelector('.desk-run').dataset.deskExit)<.005);
-                  const rest=await deskState();assert.ok(Math.abs(rest.y-Math.max(0,Math.min(rest.h,rest.planeBottom)-12))<=2,'painted apron continuity');
-                  await seek(end+rest.h*.30);await page.waitForFunction(()=>Number(document.querySelector('.desk-run').dataset.deskExit)>.05);
-                  descent=await deskState();assert.ok(descent.y<rest.y&&descent.active==='brosur'&&descent.phase==='3','exit rises without altering brochure state');
-                  await page.screenshot({path:'artifacts/print/'+width+'-'+height+'-descent.png'});
-                  await seek(end);await page.waitForFunction(()=>Number(document.querySelector('.desk-run').dataset.deskExit)<.005);
-                  assert.ok(Math.abs((await deskState()).y-rest.y)<=2,'reverse returns to same crop');
-                  console.log('DESCENT PASS',width,height,JSON.stringify({rest,exit:descent}));
-                }else{assert.equal(descent.cloudVisible,false,'static fallback no cloud overlay');}
+                  const seek=async y=>page.evaluate(y=>scrollTo({top:Math.round(y),behavior:'instant'}),y);
+                  await seek(end);await page.waitForFunction(()=>Number(document.querySelector('.desk-run').dataset.deskOffset)>3.795&&document.querySelector('.desk-run').hasAttribute('data-cloud-live'));
+                  const before=await deskState();assert.ok(Math.abs(before.y-Math.max(0,Math.min(before.planeBottom-12,before.h-Math.min(96,before.h*.12))))<=2,'painted apron anchor');
+                  await page.waitForTimeout(850);const after=await deskState();
+                  assert.equal(after.scroll,before.scroll);assert.equal(after.offset,before.offset);assert.equal(after.progress,before.progress);assert.deepEqual(after.scene,before.scene);assert.deepEqual(after.copy,before.copy);
+                  assert.ok(before.motion.every((x,i)=>x.play==='running'&&x.transform!==after.motion[i].transform),'cloud motion without scroll');await page.screenshot({path:'artifacts/print/'+width+'-'+height+'-idle-cloud.png'});
+                  if(width===390){
+                    await seek(0);await page.waitForFunction(()=>!document.querySelector('.desk-run').hasAttribute('data-cloud-live'));const paused=await deskState();await page.waitForTimeout(250);const still=await deskState();assert.ok(paused.motion.every((x,i)=>x.play==='paused'&&x.transform===still.motion[i].transform),'offscreen pause');
+                    await seek(end);await page.waitForFunction(()=>document.querySelector('.desk-run').hasAttribute('data-cloud-live')&&Number(document.querySelector('.desk-run').dataset.deskOffset)>3.795);const resumed=await deskState();await page.waitForTimeout(500);const later=await deskState();assert.ok(resumed.motion.every((x,i)=>x.play==='running'&&x.transform!==later.motion[i].transform),'resume');assert.ok(Math.abs(resumed.y-before.y)<=2,'reverse restores anchor');
+                  }
+                  console.log('IDLE CLOUD PASS',width,height);
+                }else{assert.equal(state.cloudVisible,true,'static cloud bank');assert.ok(state.motion.every(x=>mode==='reduce'?x.name==='none':x.play==='paused'),'static fallback no animation');}
                 assert.deepEqual(errors,[]);
                 console.log('PRINT PASS',width,height,mode);
                 await page.close();

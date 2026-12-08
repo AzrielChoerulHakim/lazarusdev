@@ -14,12 +14,16 @@
 #dari-cetak .desk-run[data-desk=on]{height:calc(var(--desk-h) + 3.8*var(--desk-travel));overflow-anchor:none}
 #dari-cetak [data-desk=on] .desk-pin{position:sticky;top:var(--desk-top);height:var(--desk-h);padding:0;overflow:hidden;background:#151329}
 #dari-cetak .desk-world{display:none}
-/* Atmospheric Descent: two distinct crops of the already shipped painted Hero sky.
-   The crop masks join edges only; no new artwork, video, blur layer or spacer. */
-#dari-cetak .desk-atmosphere{position:absolute;inset:0;z-index:1;overflow:hidden;pointer-events:none;background:#151329;transform:translate3d(0,var(--desk-cloud-y,100%),0);mask-image:linear-gradient(to bottom,transparent,#000 12px);--cloud-source:url("../hero/hero-desktop.webp");--cloud-near-size:495.484%;--cloud-near-ratio:310/190;--cloud-near-position:43.765%;--cloud-far-size:590.769%;--cloud-far-ratio:260/145}
+/* Living Atmosphere: painted bank with independent time-based drift. */
+#dari-cetak .desk-atmosphere{position:absolute;inset:auto 0 0;height:clamp(96px,16vh,180px);z-index:0;overflow:hidden;pointer-events:none;background:#151329;mask-image:linear-gradient(to bottom,transparent,#000 12px);--cloud-source:url("../hero/hero-desktop.webp");--cloud-near-size:495.484%;--cloud-near-ratio:310/190;--cloud-near-position:43.765%;--cloud-far-size:590.769%;--cloud-far-ratio:260/145}
 #dari-cetak .desk-atmosphere::before,#dari-cetak .desk-atmosphere::after{content:"";position:absolute;top:0;background-image:var(--cloud-source);background-repeat:no-repeat;pointer-events:none;filter:saturate(.76) brightness(.79);mask-image:radial-gradient(ellipse at 50% 48%,#000 27%,#000e 46%,transparent 74%)}
-#dari-cetak .desk-atmosphere::before{left:-9%;width:min(83%,1040px);aspect-ratio:var(--cloud-near-ratio);background-size:var(--cloud-near-size) auto;background-position:left var(--cloud-near-position);transform:translate3d(var(--desk-cloud-drift,0px),0,0)}
-#dari-cetak .desk-atmosphere::after{right:-7%;top:clamp(14px,4vh,52px);width:min(72%,860px);aspect-ratio:var(--cloud-far-ratio);background-size:var(--cloud-far-size) auto;background-position:left top;transform:translate3d(calc(-.65 * var(--desk-cloud-drift,0px)),0,0) rotate(180deg)}
+#dari-cetak .desk-atmosphere::before{left:-9%;width:min(83%,1040px);aspect-ratio:var(--cloud-near-ratio);background-size:var(--cloud-near-size) auto;background-position:left var(--cloud-near-position);animation:desk-cloud-near 22s ease-in-out infinite alternate;animation-delay:-7s;animation-play-state:paused}
+#dari-cetak .desk-atmosphere::after{right:-7%;top:clamp(14px,4vh,52px);width:min(72%,860px);aspect-ratio:var(--cloud-far-ratio);background-size:var(--cloud-far-size) auto;background-position:left top;transform:rotate(180deg);animation:desk-cloud-far 36s ease-in-out infinite alternate;animation-delay:-11s;animation-play-state:paused}
+#dari-cetak [data-desk=on] .desk-atmosphere{inset:0;height:auto;transform:translate3d(0,var(--desk-cloud-y,100%),0)}
+#dari-cetak .desk-run[data-desk=on][data-cloud-live] .desk-atmosphere::before,#dari-cetak .desk-run[data-desk=on][data-cloud-live] .desk-atmosphere::after{animation-play-state:running}
+@keyframes desk-cloud-near{from{transform:translate3d(-6%,0,0)}to{transform:translate3d(7%,-2%,0)}}
+@keyframes desk-cloud-far{from{transform:translate3d(6%,-1%,0) rotate(180deg)}to{transform:translate3d(-7%,2%,0) rotate(180deg)}}
+#dari-cetak .print-examples{position:relative;z-index:1}
 #dari-cetak [data-desk=on] .desk-world:not([hidden]){display:block;position:absolute;inset:0;z-index:0;pointer-events:none;overflow:hidden}
 #dari-cetak .desk-window,#dari-cetak .desk-plane{position:absolute;top:0;left:0;width:var(--desk-art-w);transform-origin:0 0;background-image:var(--desk-art);background-size:var(--desk-art-w) var(--desk-art-h);background-repeat:no-repeat}
 #dari-cetak .desk-window{height:calc(var(--desk-art-h)*var(--desk-horizon));background-position:0 0}
@@ -50,4 +54,4 @@
 }
 @media(max-width:950px) and (orientation:landscape){#dari-cetak .desk-run:not([data-desk]) .desk-pin{background-image:url("./desk-desktop.webp")}}
 
-@media(prefers-reduced-motion:reduce){#dari-cetak .desk-atmosphere{display:none}}
+@media(prefers-reduced-motion:reduce){#dari-cetak .desk-atmosphere::before,#dari-cetak .desk-atmosphere::after{animation:none}}

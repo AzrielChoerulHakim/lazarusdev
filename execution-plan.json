@@ -3,17 +3,16 @@
   "orchestrationVersion": 1,
   "project": {
     "repository": "AzrielChoerulHakim/lazarusdev",
-    "baseCommit": "8414d06cae299fe5be33c9540b17f8a0dbd32e4d",
+    "baseCommit": "881efb5f029042740efb36edb1d7d61bce7ea952",
     "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
   },
   "task": {
     "type": "visual-revision",
-    "objective": "R22: integrate Atmospheric Descent using existing painted cloud fragments and the native unpin, replace repeated recess texture, remove standalone completed plan.",
+    "objective": "R23 Living Atmosphere: autonomous CSS cloud drift instead of R22 scroll-linked exit; pause offscreen/hidden, retain static bank.",
     "surfaces": [
       "ui",
       "motion",
-      "tooling",
-      "docs"
+      "tooling"
     ],
     "paths": [
       "index.html",
@@ -23,25 +22,23 @@
       ".github/workflows/print-proposal-qa.yml",
       "execution-plan.json",
       "scroll-plan.json",
-      "reference-engineering-plan.json",
-      "docs/atelier/ATMOSPHERIC_DESCENT_PLAN.md",
-      "assets/world/desk/desk-tail.webp"
+      "reference-engineering-plan.json"
     ],
     "preserve": [
-      "Approved desk paintings, R19 camera and printFrame, R20 3.8-unit travel, R21 visual-only specimens and Workshop-aligned reading frame.",
-      "Other acts, all catalogue links and commercial flow; one sticky stage and one scheduler."
+      "R19 camera and printFrame, R20 travel, R21 visual-only examples and captions, approved paintings, other acts and routes.",
+      "One scheduler and sticky stage; no new assets, libraries, video or documentation."
     ],
     "acceptance": [
-      "Replace exposed repeated recess texture with painted cloud crops from existing Hero artwork; retain original desk plane and readable foreground.",
-      "Native exit progresses deterministically and reverses, no new spacer, video, asset, listener or renderer.",
-      "Static/no-JS fallback remains in flow; completed standalone plan and retired filler texture removed."
+      "Both clouds move at fixed scroll while specimens stay unchanged.",
+      "Offscreen and hidden-tab pause; static and reduced-motion fallback; bounded apron anchor.",
+      "Remove R22 exit variables and replace related tests."
     ]
   },
   "visual": {
     "directionId": "existing",
     "existingIdentity": "Living Atelier / original watercolor surrealist Writing Desk",
     "priorDirectionId": "existing",
-    "rationale": "Reuse painted cloud fragments from existing Living Atelier Hero (separate desktop/portrait crop) and current midnight palette. Cropped art edges blend into recess and Closing; no new visual mechanism or ornament.",
+    "rationale": "Two existing painted sky crops, independent CSS transforms (22s/36s alternate), behind all specimens; retain original palette and composition.",
     "changeAuthorization": "",
     "designContract": "",
     "conceptMap": []
@@ -52,7 +49,7 @@
       "role": "orchestration",
       "status": "manual",
       "reason": "Apply current SOP",
-      "basis": "R22 scoped revision; current Design OS, actual desktop/portrait desk and hero paintings inspected, pure geometry tested; no rendered approval.",
+      "basis": "R23 scoped revision, current OS and R22 source inspected; visual approval pending.",
       "actions": [
         {
           "kind": "read",
@@ -65,7 +62,7 @@
       "role": "engineering",
       "status": "loaded",
       "reason": "Scoped implementation and regression tests",
-      "basis": "R22 scoped revision; current Design OS, actual desktop/portrait desk and hero paintings inspected, pure geometry tested; no rendered approval.",
+      "basis": "R23 scoped revision, current OS and R22 source inspected; visual approval pending.",
       "actions": [
         {
           "kind": "read",
@@ -78,7 +75,7 @@
       "role": "verification",
       "status": "manual",
       "reason": "Inspect actual CI and browser artifacts, disclose failures",
-      "basis": "R22 scoped revision; current Design OS, actual desktop/portrait desk and hero paintings inspected, pure geometry tested; no rendered approval.",
+      "basis": "R23 scoped revision, current OS and R22 source inspected; visual approval pending.",
       "actions": [
         {
           "kind": "read",
@@ -91,7 +88,7 @@
       "role": "repository",
       "status": "loaded",
       "reason": "Authorized direct main publication",
-      "basis": "R22 scoped revision; current Design OS, actual desktop/portrait desk and hero paintings inspected, pure geometry tested; no rendered approval.",
+      "basis": "R23 scoped revision, current OS and R22 source inspected; visual approval pending.",
       "actions": [
         {
           "kind": "read",
@@ -100,7 +97,7 @@
         {
           "kind": "repo-write",
           "target": "AzrielChoerulHakim/lazarusdev",
-          "authorization": "Owner approved Atmospheric Descent plan execution and deletion of standalone plan; continuing direct-main scope."
+          "authorization": "Owner approved R23 direct-main implementation following agreed plan."
         }
       ]
     },
@@ -109,7 +106,7 @@
       "role": "visual-review",
       "status": "manual",
       "reason": "Avoid skeleton artwork and use real captures",
-      "basis": "R22 scoped revision; current Design OS, actual desktop/portrait desk and hero paintings inspected, pure geometry tested; no rendered approval.",
+      "basis": "R23 scoped revision, current OS and R22 source inspected; visual approval pending.",
       "actions": [
         {
           "kind": "read",
@@ -122,7 +119,7 @@
       "role": "mobile",
       "status": "manual",
       "reason": "Preserve native mobile composition and verify geometry",
-      "basis": "R22 scoped revision; current Design OS, actual desktop/portrait desk and hero paintings inspected, pure geometry tested; no rendered approval.",
+      "basis": "R23 scoped revision, current OS and R22 source inspected; visual approval pending.",
       "actions": [
         {
           "kind": "read",
@@ -135,7 +132,7 @@
       "role": "typography",
       "status": "manual",
       "reason": "Keep approved Manrope, refine miniature type",
-      "basis": "R22 scoped revision; current Design OS, actual desktop/portrait desk and hero paintings inspected, pure geometry tested; no rendered approval.",
+      "basis": "R23 scoped revision, current OS and R22 source inspected; visual approval pending.",
       "actions": [
         {
           "kind": "read",
@@ -148,7 +145,7 @@
       "role": "scroll",
       "status": "manual",
       "reason": "Refine object continuity within existing three steps",
-      "basis": "R22 scoped revision; current Design OS, actual desktop/portrait desk and hero paintings inspected, pure geometry tested; no rendered approval.",
+      "basis": "R23 scoped revision, current OS and R22 source inspected; visual approval pending.",
       "actions": [
         {
           "kind": "read",
@@ -161,7 +158,7 @@
       "role": "reference",
       "status": "manual",
       "reason": "Retain existing mechanism budget",
-      "basis": "R22 scoped revision; current Design OS, actual desktop/portrait desk and hero paintings inspected, pure geometry tested; no rendered approval.",
+      "basis": "R23 scoped revision, current OS and R22 source inspected; visual approval pending.",
       "actions": [
         {
           "kind": "read",
@@ -172,50 +169,49 @@
   ],
   "delivery": {
     "mode": "direct-main",
-    "authorization": "Owner approved Atmospheric Descent plan execution and deletion of standalone plan; continuing direct-main scope."
+    "authorization": "Owner approved R23 direct-main implementation following agreed plan."
   },
   "qa": {
     "commit": "",
-    "environment": "Connector source and exact pure-function model checks; CI browser and OS release review pending",
+    "environment": "Connector source checks and pure anchor arithmetic; CI/browser review pending",
     "checks": [],
     "limitations": [
-      "No local GitHub checkout or browser execution available; prior R21 Print QA and Pages passed, broader Commercial QA failed. R22 actual rendering and full release gate not verified here.",
-      "No new art files; crop composition subject to rendered review. No extra pin interval or lightning chosen."
+      "No local full npm, browser or OS release gate executed. Actual cloud appearance, hidden-tab and device performance pending. R22 Print QA and Pages passed; broader commercial QA failed."
     ]
   },
   "engineering": {
     "version": 1,
     "risks": [
       {
-        "risk": "Cloud crop seam or contrast",
-        "mitigation": "Reuse actual painted art, distinct crops per device, mask crop edge only, layer behind existing caption."
+        "risk": "Continuous motion offscreen",
+        "mitigation": "Paused default, pin IntersectionObserver and existing visibility listener; reduced-motion disables animation."
       },
       {
-        "risk": "Native unpin transition too short or layout gap",
-        "mitigation": "Keep 3.8-unit timeline; test real boundary, exit and reverse in existing browser workflow; no arbitrary new spacer."
+        "risk": "Recess coverage and crop fit",
+        "mitigation": "Bounded apron anchor, cloud layer behind specimens, responsive existing crops."
       }
     ],
     "rollback": {
-      "sourceCommit": "8414d06cae299fe5be33c9540b17f8a0dbd32e4d",
-      "procedure": "Revert atomic R22 commit, restoring prior texture and plan if necessary.",
-      "trigger": "Visible seam, layout or scroll regression",
+      "sourceCommit": "881efb5f029042740efb36edb1d7d61bce7ea952",
+      "procedure": "Revert R23 atomic commit.",
+      "trigger": "Geometry or motion regression",
       "dataRecovery": "No data changes"
     },
     "regression": {
       "mode": "red-green",
-      "reason": "Baseline absent source markers and repeated texture; exact candidate function tested over nine viewport geometries and forward/reverse 101 samples; focused CI assertions added.",
+      "reason": "Source predicates fail on R22, pass on candidate; 36 anchor cases checked; idle/pause/resume assertions in existing CI.",
       "evidence": ""
     },
     "commands": [],
     "security": {
-      "notes": "No external requests beyond existing same-origin Hero artwork; no new packages or navigation.",
+      "notes": "No new external resources or dependencies.",
       "evidence": ""
     },
     "deployment": {
       "target": "",
-      "authorization": "Existing main automatic delivery only.",
-      "rollbackTarget": "8414d06cae299fe5be33c9540b17f8a0dbd32e4d",
-      "smokePlan": "Inspect CI and production route after automatic deployment."
+      "authorization": "Existing main auto delivery only.",
+      "rollbackTarget": "881efb5f029042740efb36edb1d7d61bce7ea952",
+      "smokePlan": "Review CI and live route."
     }
   }
 }
