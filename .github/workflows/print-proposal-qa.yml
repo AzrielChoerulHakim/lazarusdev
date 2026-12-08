@@ -74,6 +74,18 @@ jobs:
                   }
                   console.log('IDLE CLOUD PASS',width,height);
                 }else{assert.equal(state.cloudVisible,true,'static cloud bank');assert.ok(state.motion.every(x=>mode==='reduce'?x.name==='none':x.play==='paused'),'static fallback no animation');}
+                if(width===390||width===1440){
+                  await page.locator('.closing-core-host').scrollIntoViewIfNeeded();
+                  if(mode==='no-preference'){
+                    await page.waitForFunction(()=>document.querySelector('.closing-core-host .ascension-render')?.dataset.scene==='closing',null,{timeout:20000});
+                    const before=await page.evaluate(()=>({y:scrollY,p:document.querySelector('.closing-core-host .ascension-render').dataset.progress}));
+                    await page.waitForFunction(p=>document.querySelector('.closing-core-host .ascension-render')?.dataset.progress!==p,before.p);
+                    assert.equal(await page.evaluate(()=>scrollY),before.y);assert.equal(await page.locator('.ascension-render').count(),1);
+                    assert.equal(await page.locator('#closing-video').evaluate(v=>v.getAttribute('src')), './assets/world/closing/closing-'+(width<=640?'mobile':'desktop')+'.mp4');
+                    await page.screenshot({path:'artifacts/print/'+width+'-last-gate.png'});
+                    await page.locator('.closing-motion-toggle').click();await page.waitForFunction(()=>!document.querySelector('#closing').hasAttribute('data-closing-live'));assert.ok(await page.locator('#closing-video').evaluate(v=>v.paused));
+                  }else{assert.equal(await page.locator('.closing-core-host .ascension-render').count(),0);assert.ok(await page.locator('#closing-video').evaluate(v=>v.paused&&!v.getAttribute('src')));}
+                }
                 assert.deepEqual(errors,[]);
                 console.log('PRINT PASS',width,height,mode);
                 await page.close();

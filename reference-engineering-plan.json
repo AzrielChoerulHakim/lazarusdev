@@ -12,7 +12,7 @@
   },
   "evidence": [],
   "selections": [],
-  "noMechanismReason": "R19 refines the existing sticky-evidence exchange inside the current native scroll coordinator; original painted assets and DOM only, no additional reference mechanism/library. R20 is a scoped pacing/copy revision with no additional mechanism. R21 removes navigation and reuses Workshop reading-frame grammar without adding motion. R23 replaces scroll-linked clouds with decorative CSS idle motion using owned art; no new high-salience mechanism.",
+  "noMechanismReason": "R19 refines the existing sticky-evidence exchange inside the current native scroll coordinator; original painted assets and DOM only, no additional reference mechanism/library. R20 is a scoped pacing/copy revision with no additional mechanism. R21 removes navigation and reuses Workshop reading-frame grammar without adding motion. R23 replaces scroll-linked clouds with decorative CSS idle motion using owned art; no new high-salience mechanism. R24 ambient motion uses original portal art and native video, no SuperDesign source copied, no new scroll mechanism. Existing Three.js model reused; one scene owner at a time.",
   "rejectedAlternatives": [
     {
       "mechanismId": "progressive-chapter",
@@ -21,7 +21,7 @@
   ],
   "qa": {
     "reviewedCommit": "",
-    "environment": "R23 visual QA pending",
+    "environment": "R24 rendered review pending",
     "checks": []
   }
 }

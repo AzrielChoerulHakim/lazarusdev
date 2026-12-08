@@ -164,3 +164,12 @@ assert.ok(html.includes('new IntersectionObserver')&&html.includes('deskCloudVis
 const anchorSource=html.match(/function deskCloudAnchor\([^\n]+\)\{[\s\S]*?\n\}/)[0],cloudAnchor=vm.runInNewContext(anchorSource+';deskCloudAnchor');
 for(const [w,ht] of [[320,568],[320,720],[390,844],[430,932],[640,960],[768,1024],[844,390],[1024,768],[1440,900]]){const art=Math.min(w,ht*(w<=950?2/3:16/9))*(w<=950?1.5:9/16),band=Math.min(96,ht*.12);for(const edge of [0,art,ht,ht*1.5]){const y=cloudAnchor(edge,ht);assert.ok(Number.isFinite(y)&&y>=0&&y<=ht-band+1e-8);assert.equal(y,Math.max(0,Math.min(edge-12,ht-band)));}}
 console.log('R23 Living Atmosphere source and anchor contract passed');
+
+// R24: Closing reuses one renderer, preserves exact copy, plays one lazy media variant and supports static motion fallback.
+assert.ok(html.includes('id="closing-video"')&&html.includes('muted playsinline loop preload="none"')&&html.includes("closingVideo.src='./assets/world/closing/closing-'+variant+'.mp4'"));
+assert.ok(html.includes("closingOwns")&&html.includes("schedule(false)")&&html.includes("stopClosingIdle()")&&html.includes("closingMotionPaused"));
+assert.equal(sceneOwner(0,false,false,true,true),'closing');assert.equal(sceneOwner(.1,true,true,true,true),'hero');assert.equal(sceneOwner(0,true,true,true,true),'story');
+assert.ok(ascension.includes("mode==='closing'")&&continuityCss.includes('@keyframes closing-camera')&&continuityCss.includes('#closing .closing-world{animation:none}'));
+for(const [name,limit,magic] of [['closing-desktop.mp4',1500000,'ftyp'],['closing-mobile.mp4',800000,'ftyp'],['closing-desktop.webp',200000,'WEBP'],['closing-mobile.webp',200000,'WEBP']]){const bytes=readFileSync('assets/world/closing/'+name);assert.ok(bytes.length>1024&&bytes.length<=limit);assert.equal(bytes.toString('ascii',magic==='ftyp'?4:8,magic==='ftyp'?8:12),magic);}
+assert.ok(html.includes('Punya bahan?')&&html.includes('Kirim saja.')&&html.includes('Belum yakin desainnya? Pilih paket dulu atau tanyakan kebutuhanmu kepada kami.')&&html.includes('Siapkan pesanan'));
+console.log('R24 Last Gate media, renderer ownership and preserved copy contract passed');

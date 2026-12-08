@@ -3,12 +3,12 @@
   "orchestrationVersion": 1,
   "project": {
     "repository": "AzrielChoerulHakim/lazarusdev",
-    "baseCommit": "881efb5f029042740efb36edb1d7d61bce7ea952",
+    "baseCommit": "9ff709a99b70e4977c0f7c58d064249022cc0f43",
     "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
   },
   "task": {
     "type": "visual-revision",
-    "objective": "R23 Living Atmosphere: autonomous CSS cloud drift instead of R22 scroll-linked exit; pause offscreen/hidden, retain static bank.",
+    "objective": "R24 The Last Gate living painting: full-bleed approved golden portal, independent ambient loop and shared WebGL floating symbol; preserve existing description and CTA, no frame.",
     "surfaces": [
       "ui",
       "motion",
@@ -16,29 +16,34 @@
     ],
     "paths": [
       "index.html",
-      "assets/world/desk/desk.css",
+      "studio.css",
+      "assets/ascension.js",
+      "scripts/build-static.mjs",
       "scripts/commercial-smoke.mjs",
-      "scripts/commercial-desk.mjs",
       ".github/workflows/print-proposal-qa.yml",
       "execution-plan.json",
       "scroll-plan.json",
-      "reference-engineering-plan.json"
+      "reference-engineering-plan.json",
+      "assets/world/closing/closing-desktop.mp4",
+      "assets/world/closing/closing-desktop.webp",
+      "assets/world/closing/closing-mobile.mp4",
+      "assets/world/closing/closing-mobile.webp"
     ],
     "preserve": [
-      "R19 camera and printFrame, R20 travel, R21 visual-only examples and captions, approved paintings, other acts and routes.",
-      "One scheduler and sticky stage; no new assets, libraries, video or documentation."
+      "R23 Writing Desk and all previous acts/routes, material selection and order CTA, existing copy exactly.",
+      "Single Three.js renderer, one event-coalesced RAF, no external libraries or standalone planning docs."
     ],
     "acceptance": [
-      "Both clouds move at fixed scroll while specimens stay unchanged.",
-      "Offscreen and hidden-tab pause; static and reduced-motion fallback; bounded apron anchor.",
-      "Remove R22 exit variables and replace related tests."
+      "Responsive exact painted portal and 10s H264 loops; fixed character head and feet, localized cloud/cloth deformation, camera drift shared by video and core.",
+      "Real WebGL floats independently inside portal; one active renderer, bounded closing idle, video/animation pause offscreen or hidden and accessible manual pause; static poster fallback.",
+      "One selected media variant loaded near Closing; current core 1.2MB cap unchanged, separate lazy Closing budgets."
     ]
   },
   "visual": {
     "directionId": "existing",
     "existingIdentity": "Living Atelier / original watercolor surrealist Writing Desk",
     "priorDirectionId": "existing",
-    "rationale": "Two existing painted sky crops, independent CSS transforms (22s/36s alternate), behind all specimens; retain original palette and composition.",
+    "rationale": "Owner-approved generated illustration. Offline localized procedural deformation with symmetric periodic endpoints instead of unavailable image-to-video generation; portrait derived from protected central crop, not a new independent composition. Full-bleed image and unframed existing copy; original symbol and selected material retained.",
     "changeAuthorization": "",
     "designContract": "",
     "conceptMap": []
@@ -49,7 +54,7 @@
       "role": "orchestration",
       "status": "manual",
       "reason": "Apply current SOP",
-      "basis": "R23 scoped revision, current OS and R22 source inspected; visual approval pending.",
+      "basis": "R24 scoped visual motion, current OS and R23 source; original illustration locally encoded, four git blobs verified; visual browser approval pending.",
       "actions": [
         {
           "kind": "read",
@@ -62,7 +67,7 @@
       "role": "engineering",
       "status": "loaded",
       "reason": "Scoped implementation and regression tests",
-      "basis": "R23 scoped revision, current OS and R22 source inspected; visual approval pending.",
+      "basis": "R24 scoped visual motion, current OS and R23 source; original illustration locally encoded, four git blobs verified; visual browser approval pending.",
       "actions": [
         {
           "kind": "read",
@@ -75,7 +80,7 @@
       "role": "verification",
       "status": "manual",
       "reason": "Inspect actual CI and browser artifacts, disclose failures",
-      "basis": "R23 scoped revision, current OS and R22 source inspected; visual approval pending.",
+      "basis": "R24 scoped visual motion, current OS and R23 source; original illustration locally encoded, four git blobs verified; visual browser approval pending.",
       "actions": [
         {
           "kind": "read",
@@ -88,7 +93,7 @@
       "role": "repository",
       "status": "loaded",
       "reason": "Authorized direct main publication",
-      "basis": "R23 scoped revision, current OS and R22 source inspected; visual approval pending.",
+      "basis": "R24 scoped visual motion, current OS and R23 source; original illustration locally encoded, four git blobs verified; visual browser approval pending.",
       "actions": [
         {
           "kind": "read",
@@ -97,7 +102,7 @@
         {
           "kind": "repo-write",
           "target": "AzrielChoerulHakim/lazarusdev",
-          "authorization": "Owner approved R23 direct-main implementation following agreed plan."
+          "authorization": "Owner approved R24 execution with original text/description and no new frames; continued direct-main delivery."
         }
       ]
     },
@@ -106,7 +111,7 @@
       "role": "visual-review",
       "status": "manual",
       "reason": "Avoid skeleton artwork and use real captures",
-      "basis": "R23 scoped revision, current OS and R22 source inspected; visual approval pending.",
+      "basis": "R24 scoped visual motion, current OS and R23 source; original illustration locally encoded, four git blobs verified; visual browser approval pending.",
       "actions": [
         {
           "kind": "read",
@@ -119,7 +124,7 @@
       "role": "mobile",
       "status": "manual",
       "reason": "Preserve native mobile composition and verify geometry",
-      "basis": "R23 scoped revision, current OS and R22 source inspected; visual approval pending.",
+      "basis": "R24 scoped visual motion, current OS and R23 source; original illustration locally encoded, four git blobs verified; visual browser approval pending.",
       "actions": [
         {
           "kind": "read",
@@ -132,7 +137,7 @@
       "role": "typography",
       "status": "manual",
       "reason": "Keep approved Manrope, refine miniature type",
-      "basis": "R23 scoped revision, current OS and R22 source inspected; visual approval pending.",
+      "basis": "R24 scoped visual motion, current OS and R23 source; original illustration locally encoded, four git blobs verified; visual browser approval pending.",
       "actions": [
         {
           "kind": "read",
@@ -145,7 +150,7 @@
       "role": "scroll",
       "status": "manual",
       "reason": "Refine object continuity within existing three steps",
-      "basis": "R23 scoped revision, current OS and R22 source inspected; visual approval pending.",
+      "basis": "R24 scoped visual motion, current OS and R23 source; original illustration locally encoded, four git blobs verified; visual browser approval pending.",
       "actions": [
         {
           "kind": "read",
@@ -158,7 +163,7 @@
       "role": "reference",
       "status": "manual",
       "reason": "Retain existing mechanism budget",
-      "basis": "R23 scoped revision, current OS and R22 source inspected; visual approval pending.",
+      "basis": "R24 scoped visual motion, current OS and R23 source; original illustration locally encoded, four git blobs verified; visual browser approval pending.",
       "actions": [
         {
           "kind": "read",
@@ -169,49 +174,51 @@
   ],
   "delivery": {
     "mode": "direct-main",
-    "authorization": "Owner approved R23 direct-main implementation following agreed plan."
+    "authorization": "Owner approved R24 execution with original text/description and no new frames; continued direct-main delivery."
   },
   "qa": {
     "commit": "",
-    "environment": "Connector source checks and pure anchor arithmetic; CI/browser review pending",
+    "environment": "Local FFmpeg and decoded frame checks, exact Git blob identity, connector source predicates; full browser and OS release gate pending",
     "checks": [],
     "limitations": [
-      "No local full npm, browser or OS release gate executed. Actual cloud appearance, hidden-tab and device performance pending. R22 Print QA and Pages passed; broader commercial QA failed."
+      "Motion media is procedural deformation, not generative image-to-video; hair/star animation not separately authored; optical quality and mobile GPU not verified on actual device.",
+      "Mobile is a centered crop of the approved image, preserving main portal/character; desktop video 734184 bytes, mobile 166927 bytes, both 10s/24fps. Local ffprobe and decoded frame comparisons ran; no local full checkout/browser or OS gate.",
+      "Existing R23 Print artwork QA and Pages passed; broader Commercial QA failed. No R24 release readiness claim."
     ]
   },
   "engineering": {
     "version": 1,
     "risks": [
       {
-        "risk": "Continuous motion offscreen",
-        "mitigation": "Paused default, pin IntersectionObserver and existing visibility listener; reduced-motion disables animation."
+        "risk": "Video loading/GPU cost",
+        "mitigation": "Lazy select one local MP4, separate caps, one shared renderer, bounded 42ms idle tick only when core visible; stop on offscreen/hidden and manual pause."
       },
       {
-        "risk": "Recess coverage and crop fit",
-        "mitigation": "Bounded apron anchor, cloud layer behind specimens, responsive existing crops."
+        "risk": "Portal registration and seams",
+        "mitigation": "Same transformed parent for poster/video/core, exact aspect ratios, central portrait crop; static poster and 2D symbol if video/WebGL fail."
       }
     ],
     "rollback": {
-      "sourceCommit": "881efb5f029042740efb36edb1d7d61bce7ea952",
-      "procedure": "Revert R23 atomic commit.",
-      "trigger": "Geometry or motion regression",
+      "sourceCommit": "9ff709a99b70e4977c0f7c58d064249022cc0f43",
+      "procedure": "Revert atomic R24 commit; all four media assets and Closing runtime changes removed.",
+      "trigger": "Visual seam, ownership regression or performance issue",
       "dataRecovery": "No data changes"
     },
     "regression": {
       "mode": "red-green",
-      "reason": "Source predicates fail on R22, pass on candidate; 36 anchor cases checked; idle/pause/resume assertions in existing CI.",
+      "reason": "Source contracts checked on old/candidate; video metadata and frame comparisons locally; focused CI tests for renderer owner, idle, media variant and pause.",
       "evidence": ""
     },
     "commands": [],
     "security": {
-      "notes": "No new external resources or dependencies.",
+      "notes": "Only local same-origin media, no external video service or new package.",
       "evidence": ""
     },
     "deployment": {
       "target": "",
-      "authorization": "Existing main auto delivery only.",
-      "rollbackTarget": "881efb5f029042740efb36edb1d7d61bce7ea952",
-      "smokePlan": "Review CI and live route."
+      "authorization": "Existing main automatic delivery only.",
+      "rollbackTarget": "9ff709a99b70e4977c0f7c58d064249022cc0f43",
+      "smokePlan": "Inspect CI, live route and actual mobile/desktop before release approval."
     }
   }
 }

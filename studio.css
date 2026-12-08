@@ -311,3 +311,24 @@
  #hero .hero-actions{gap:8px 15px}
 }
 @media(prefers-reduced-motion:reduce){#hero .light-field{transform:none}}
+
+/* ACT V — one living painting, one reusable portal core, existing copy in ordinary flow. */
+#closing.closing{padding:0;background:#151329}
+#closing .closing-grid{width:100%;max-width:none;display:flex;flex-direction:column;align-items:stretch;gap:0;padding:0;border:0}
+#closing .closing-art{order:-1;width:100%;margin:0}
+#closing .closing-field{position:relative;aspect-ratio:16/9;background:#151329;border:0;overflow:hidden;display:block}
+#closing .closing-world{position:absolute;inset:0;transform-origin:50% 45%;animation:closing-camera 10s ease-in-out infinite alternate;animation-play-state:paused}
+#closing[data-closing-live] .closing-world{animation-play-state:running}
+@keyframes closing-camera{from{transform:scale(1)}to{transform:scale(1.035)}}
+#closing .closing-poster,#closing .closing-poster img,#closing #closing-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:fill;pointer-events:none}
+#closing #closing-video[hidden]{display:none}
+#closing .closing-core-host{position:absolute;left:50%;top:45%;width:clamp(76px,14%,210px);aspect-ratio:1;transform:translate(-50%,-50%);display:grid;place-items:center;pointer-events:none}
+#closing .closing-core-host canvas{filter:none}
+#closing .closing-core-host.webgl-ready #closing-core,#closing .closing-core-host.webgl-ready .closing-static{opacity:0}
+#closing .closing-copy{width:min(calc(100% - 2 * var(--g)),1120px);margin-inline:auto;padding-block:clamp(28px,5vw,72px) 42px;justify-items:start}
+#closing .closing-copy h2{font-size:clamp(2.65rem,6.2vw,6.5rem)}
+#closing .closing-art figcaption{border:0;margin:0 auto;width:min(calc(100% - 2 * var(--g)),1120px)}
+#closing .closing-motion-toggle{appearance:none;background:none;border:0;color:#bdb5d3;padding:6px 0;font:inherit;font-size:.8rem;text-decoration:underline;text-underline-offset:3px;cursor:pointer}
+#closing .closing-motion-toggle[hidden]{display:none}
+@media(max-width:640px){#closing .closing-field{aspect-ratio:9/16}#closing .closing-core-host{width:35%}#closing .closing-copy h2{font-size:clamp(2.6rem,11vw,5rem)}}
+@media(prefers-reduced-motion:reduce){#closing .closing-world{animation:none}#closing #closing-video{display:none}}
