@@ -281,3 +281,37 @@
 @media(max-width:640px){#hero{background-image:linear-gradient(180deg,#171626 0 38%,#171626e0 58%,transparent),url("./assets/brand/atelier-room.svg");background-position:center,bottom right}}
 
 #transformasi .story-visual{background:#171626 url('./assets/brand/atelier-room.svg') 70% center/cover no-repeat}
+
+
+/* Living Atelier / Threshold — dedicated illustrated environment, hero only.
+   The existing transparent renderer owns the real Threshold; no painted logo. */
+#hero{--atelier-night:#201c40;isolation:isolate;background:var(--atelier-night);overflow:hidden}
+#hero::before{content:"";position:absolute;inset:0;z-index:-2;pointer-events:none;background:url("./assets/world/hero/hero-desktop.webp") center center/cover no-repeat}
+#hero::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:linear-gradient(90deg,rgba(25,21,51,.36),rgba(25,21,51,.09) 37%,transparent 54%),linear-gradient(0deg,#151329 0%,rgba(21,19,41,.23) 7%,transparent 19%)}
+#hero .hero-stage{position:static;grid-template-columns:minmax(0,1fr);min-height:clamp(540px,54vw,920px)}
+#hero .hero-copy{position:relative;width:min(47%,620px);padding-block:clamp(48px,6vw,96px);z-index:3}
+#hero .hero-copy h1{font-size:clamp(3.3rem,6.2vw,7rem);line-height:1.02;letter-spacing:-.073em}
+#hero .hero-copy .studio-index{color:#ede6ff}
+#hero .hero-copy>p:not(.studio-index){color:#f0edf9;text-shadow:0 1px 7px #201c40;max-width:36ch}
+#hero .hero-art{position:absolute;left:57%;right:17%;top:20%;bottom:29%;height:auto;min-height:0;margin:0;z-index:1}
+#hero #rebirth-core{position:relative;width:100%;height:100%;min-height:0}
+#hero .light-field{background:radial-gradient(ellipse 46% 9% at 53% 85%,#120f2f66,transparent);inset:0}
+#hero .hero-actions .btn{box-shadow:0 3px 18px #100d2833}
+#hero .hero-actions .text-link{color:#f1edff}
+@media(max-width:950px){
+ #hero::before,#hero::after{display:none}
+ #hero .hero-stage{grid-template-columns:minmax(0,1fr);min-height:0;align-items:start}
+ #hero .hero-copy{width:100%;max-width:620px;padding-block:clamp(32px,6vw,56px) 24px;gap:16px}
+ #hero .hero-copy h1{font-size:clamp(2.8rem,9.2vw,5.8rem);max-width:14ch}
+ #hero .hero-art{position:relative;inset:auto;width:min(calc(100% + 2 * var(--g)),620px);height:auto;aspect-ratio:800/925;min-height:0;margin:0 auto;display:block;overflow:hidden;background:url("./assets/world/hero/hero-mobile.webp") center/100% 100% no-repeat;flex:none}
+ #hero .hero-art::after{content:"";position:absolute;inset:0;z-index:2;pointer-events:none;background:linear-gradient(180deg,#201c40 0%,transparent 11%),linear-gradient(0deg,#151329 0%,transparent 13%)}
+ #hero #rebirth-core{position:absolute;left:25%;right:33%;top:25%;bottom:27%;width:auto;height:auto}
+}
+@media(max-width:640px){
+ #hero .hero-copy{padding-top:29px;gap:12px}
+ #hero .hero-copy h1{font-size:clamp(2.65rem,10.5vw,4.6rem)}
+ #hero .hero-copy>p:not(.studio-index){font-size:1rem}
+ #hero .hero-art{width:calc(100% + 2 * var(--g));margin-inline:calc(-1 * var(--g))}
+ #hero .hero-actions{gap:8px 15px}
+}
+@media(prefers-reduced-motion:reduce){#hero .light-field{transform:none}}

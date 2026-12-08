@@ -1,0 +1,7 @@
+# Living Atelier — Threshold hero, candidate R1
+
+Scope: owner approved hero-only implementation; preview branch, not production publication. Baseline b88b07a419092fbd40284fa29339977a12aea88c; Design OS main cacef5a60ecea38914084dce758e61fa4b8dc7f2 read via GitHub. The original commercial content, seven catalogue entries, navigation and existing WebGL renderer remain unchanged. No additional animation system or runtime dependency.
+
+Art: newly generated dedicated ink/watercolor city environment, 1536×1024 desktop (311,758 bytes); independently composed crop 800×925 mobile (179,056 bytes). No painted logo, text or QR. Existing transparent Threshold is positioned inside the arch. Dark reading space, separate in-flow mobile composition. Original core and catalogue budgets remain enforced; hero image group separately capped at 550,000 bytes and each asset at 400,000 bytes. No JS additions. This first composition intentionally uses a single static image per breakpoint, not the complete proposed multi-layer world.
+
+Acceptance pending: actual browser capture of integrated WebGL, 320/390/640/768/1024/1440 widths, reduced motion, startup and cross-route regression, 200% text, short viewport. Git CLI network unavailable in the current environment; full checkout, official plan/release gate and real-device QA not performed. Do not claim release readiness. Rollback: abandon this branch or revert candidate commit if later promoted, no data migration. Prior Marketplace Lock removal is outside this scope.
