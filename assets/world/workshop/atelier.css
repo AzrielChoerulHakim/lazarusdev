@@ -44,7 +44,7 @@
 /* Workshop R11: one painting, one sticky stage, one reading frame. */
 #transformasi{
  --work-art:url("./workshop-desktop.webp");--work-floor:url("./workshop-floor.webp");--ratio:1.77777778;
- --pin-top:0px;--pin-h:100svh;--art-w:min(100vw,calc(var(--pin-h)*var(--ratio)));--art-h:calc(var(--art-w)/var(--ratio));
+ --pin-top:0px;--pin-h:100svh;--art-w:min(100vw,calc(var(--pin-h)*var(--ratio)));--art-h:calc(var(--art-w)/var(--ratio));--art-y:0px;
  --portal-x:.50;--portal-w:.35;--portal-y:.29;--portal-h:.34;
  position:relative;isolation:isolate;overflow:clip;padding:0;background:#302443 var(--work-floor) center top/100% auto repeat-y;color:#f4e9d8;
 }
@@ -71,7 +71,7 @@
  background:var(--work-floor) center bottom/100% max(0px,calc(var(--pin-h) - var(--art-h))) no-repeat,var(--work-floor) center top/100% auto repeat-y,#302443;
 }
 :is(.scroll-enhanced,.birth-pinned):not(.birth-static) #transformasi .atelier-workshop-world{
- position:absolute;top:0;left:50%;transform:translateX(-50%);width:var(--art-w);height:var(--art-h);pointer-events:none;
+ position:absolute;top:var(--art-y);left:50%;transform:translateX(-50%);width:var(--art-w);height:var(--art-h);pointer-events:none;
 }
 :is(.scroll-enhanced,.birth-pinned):not(.birth-static) #transformasi>.wrap{
  width:100%;max-width:none;margin-top:calc(-1*var(--pin-h));padding:0 0 calc(var(--pin-h)*.42);
@@ -86,7 +86,7 @@
 }
 :is(.scroll-enhanced,.birth-pinned):not(.birth-static) #transformasi .story-screen{
  position:absolute;left:calc((100% - var(--art-w))/2 + var(--art-w)*var(--portal-x));width:calc(var(--art-w)*var(--portal-w));
- top:calc(var(--art-h)*var(--portal-y));height:calc(var(--art-h)*var(--portal-h));aspect-ratio:auto;
+ top:calc(var(--art-y) + var(--art-h)*var(--portal-y));height:calc(var(--art-h)*var(--portal-h));aspect-ratio:auto;
 }
 :is(.scroll-enhanced,.birth-pinned):not(.birth-static) #transformasi .workshop-reading{
  --arch-rise:clamp(25px,4vw,56px);position:absolute;z-index:2;display:grid;align-items:center;
@@ -105,7 +105,7 @@
 #transformasi .workshop-reading h3{font-size:clamp(1.45rem,2.45vw,2.85rem);line-height:1.1}
 #transformasi .workshop-reading span{color:var(--mint);font-size:.75rem;font-weight:700;letter-spacing:.055em}
 #transformasi .workshop-reading p{font-size:clamp(.9rem,1.2vw,1.06rem);line-height:1.55;color:#efe7f4}
-.scroll-enhanced:not(.birth-static) #transformasi{--pin-top:var(--header);--pin-h:calc(100svh - var(--header))}
+.scroll-enhanced:not(.birth-static) #transformasi{--pin-top:var(--header);--pin-h:calc(100svh - var(--header));--art-w:var(--world-w,100vw);--art-y:min(0px,calc((var(--pin-h) - var(--art-h)) / 2));--reading-y:max(12px,calc(var(--art-y) + var(--art-h)*.16))}
 .birth-pinned:not(.birth-static) #transformasi{--art-w:100vw;--pin-h:100lvh;--work-intro:.85;--work-beat:.38;--work-tail:.20}
 .birth-pinned:not(.birth-static) #transformasi>.wrap{padding-bottom:calc(var(--pin-h)*var(--work-tail))}
 .birth-pinned:not(.birth-static) #transformasi .story-intro{height:calc(var(--pin-h)*var(--work-intro))}
@@ -130,3 +130,8 @@
 .scroll-enhanced:not(.birth-static) #transformasi .story-beat:nth-child(2){height:calc(var(--pin-h)*var(--work-second))}
 .scroll-enhanced:not(.birth-static) #transformasi .story-beat:nth-child(3){height:calc(var(--pin-h)*var(--work-third))}
 #hero .rebirth-field .light-field{background:radial-gradient(ellipse at 50% 67%,#e0af6540,transparent 68%)}
+
+/* R34: full-width painted stage and a common vertical crop for portal/reading anchors. */
+.scroll-enhanced:not(.birth-static) #transformasi .workshop-reading{top:var(--reading-y);min-height:min(calc(var(--art-h)*.45),calc(var(--pin-h) - var(--reading-y) - 12px))}
+.scroll-enhanced:not(.birth-static) #transformasi .workshop-reading h2{font-size:clamp(1.8rem,min(3vw,5.5vh),4rem)}
+.scroll-enhanced:not(.birth-static) #transformasi .workshop-reading h3{font-size:clamp(1.45rem,min(2.45vw,4.6vh),2.85rem)}

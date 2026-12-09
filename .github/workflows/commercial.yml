@@ -1,7 +1,7 @@
 name: Lazarus Commercial - source and responsive browser QA
 on:
   push:
-    branches: [main, 'codex/marketplace-refinement']
+    branches: [main, 'codex/marketplace-refinement', 'codex/r34-coverage']
     paths:
       - 'index.html'
       - 'layanan.html'
@@ -67,6 +67,9 @@ jobs:
       - name: Cold-start hero before window load (no scroll)
         if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
         run: node scripts/commercial-hero-startup.mjs
+      - name: Responsive environment coverage (short desktop and ultrawide)
+        if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
+        run: node scripts/commercial-coverage.mjs
       - name: Full responsive and cross-route regression
         if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
         run: node scripts/commercial-browser.mjs

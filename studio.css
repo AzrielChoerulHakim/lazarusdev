@@ -318,7 +318,7 @@
 #closing .closing-world{position:absolute;inset:0;height:100%;aspect-ratio:auto;transform-origin:50% 45%;animation:closing-camera 18s ease-in-out infinite alternate;animation-play-state:paused;pointer-events:none}
 #closing[data-closing-live] .closing-world{animation-play-state:running}
 @keyframes closing-camera{from{transform:scale(1)}to{transform:scale(1.006)}}
-#closing .closing-poster,#closing .closing-poster img,#closing #closing-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
+#closing .closing-poster,#closing .closing-poster img,#closing #closing-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center 45%;pointer-events:none}
 #closing #closing-video[hidden]{display:none}
 #closing .closing-field::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,#151329 0%,#151329a6 7%,transparent 30%),linear-gradient(65deg,#15132970 0%,transparent 43%)}
 #closing .closing-actions{grid-row:2;position:relative;z-index:2;align-self:end;justify-self:start;display:grid;justify-items:start;gap:clamp(4px,1vw,12px);min-width:0;max-width:100%;padding:clamp(12px,2vw,28px) clamp(20px,5vw,80px) max(clamp(12px,2.3vw,30px),env(safe-area-inset-bottom))}

@@ -229,3 +229,8 @@ assert.ok(continuityCss.includes('min-height:100dvh;aspect-ratio:16/9')&&continu
 assert.ok(readFileSync('assets/world/gallery/gallery.css','utf8').includes('[data-wrap-jump]')&&html.includes('link.tabIndex=j===exhibit?0:-1'));
 assert.ok(html.includes('closingLive=visible&&motion.matches&&!document.hidden&&!lab.open')&&html.includes('deskCloudVisible&&!document.hidden&&!lab.open'));
 console.log('R31–33 pacing, desktop coverage and interaction source contracts passed');
+
+// R34: actual perspective plane spans the pin at every progress, not only its center.
+for(const [w,h] of [[1024,600],[1366,600],[1366,650],[1366,702],[1440,832],[1920,1012],[2560,1012],[3440,1372],[768,1024],[390,844],[430,932]]){const mobile=w<=950,ratio=mobile?2/3:16/9,aw=Math.min(w,h*ratio),ah=aw/ratio,horizon=ah*(mobile?.366:.527),edge=ah*(mobile?.89:.865),g={w,h,aw,ah,horizon,edge,depth:edge-horizon,mobile,openTop:Math.max(w,aw)*(mobile?1.12:1.45),openBottom:Math.max(w,aw)*(mobile?1.05:1.34)};for(let j=0;j<=100;j++){const m=r19Model.deskCamera(j/100,g),a=r19Model.deskProject(m,0,0),b=r19Model.deskProject(m,aw,0),l=r19Model.deskProject(m,0,ah-horizon),r=r19Model.deskProject(m,aw,ah-horizon);assert.ok(a.x<=1&&b.x>=w-1&&l.x<=1&&r.x>=w-1&&m.e-horizon*m.a<=1,'full width '+w+'x'+h+' progress '+j);const v=r19Model.deskProject(m,aw*.5,g.depth*.5),inv=r19Model.deskUnproject(m,v.x,v.y);assert.ok(Math.abs(inv.x-aw*.5)<1e-6&&Math.abs(inv.y-g.depth*.5)<1e-6);}}
+assert.ok(workshopR30.includes('--art-w:var(--world-w,100vw)')&&workshopR30.includes('top:var(--art-y)')&&workshopR30.includes('var(--art-y) + var(--art-h)*var(--portal-y)'));
+console.log('R34 1111 projected coverage and inverse samples passed');

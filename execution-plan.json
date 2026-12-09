@@ -3,12 +3,12 @@
   "orchestrationVersion": 1,
   "project": {
     "repository": "AzrielChoerulHakim/lazarusdev",
-    "baseCommit": "dcd1ab2f6012b9d78fd15d432ddb8e09f7b040bf",
+    "baseCommit": "4ec1e15b71d4aef255b6bec06e6f42c74e02e473",
     "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
   },
   "task": {
     "type": "visual-revision",
-    "objective": "R31–R33: desktop pacing, environmental seams and interaction stabilization; preserve R30 art and mobile track.",
+    "objective": "R34: full-width camera coverage on short desktop and ultrawide; verify all five environments.",
     "surfaces": [
       "ui",
       "motion",
@@ -18,30 +18,28 @@
       "index.html",
       "studio.css",
       "assets/world/workshop/atelier.css",
-      "assets/world/gallery/gallery.css",
       "assets/world/desk/desk.css",
       "scripts/commercial-smoke.mjs",
-      "scripts/commercial-browser.mjs",
-      "scripts/commercial-desk.mjs",
-      ".github/workflows/print-proposal-qa.yml",
+      "scripts/commercial-coverage.mjs",
+      ".github/workflows/commercial.yml",
       "execution-plan.json",
       "scroll-plan.json",
       "reference-engineering-plan.json"
     ],
     "preserve": [
-      "All existing artworks, videos, seven catalogue entries, service destinations and the single renderer/scheduler. R30 mobile Workshop track; no new dependencies or media."
+      "All artwork, video, QR demonstrators, native timeline, catalogue, links and mobile composition; no additional media or runtime dependencies."
     ],
     "acceptance": [
-      "Desktop Workshop 2.65 pin heights with weighted chapters; all three centers reachable; Desk 16/42/12/18/12 beat, shorter desktop track, continuous QR and reverse.",
-      "Closing minimum dynamic viewport height, desktop centered CTA and shared cover framing; Desk cloud overlap and seam reuse existing art.",
-      "Gallery wrap without crossing, active focus, lab lifecycle pause; browser DPR test matches existing source budget."
+      "Desk plane and window span actual pin width across entire forward and reverse camera travel. Uniform final artwork scale, vertical crop anchored to bottom.",
+      "Workshop painted stage spans full pin width; portal and reading share crop offset, remain contained. Hero/gallery checked without unrelated restyling.",
+      "Closing poster and video cover all orientation variants. Real browser coverage matrix; no new page errors or horizontal overflow."
     ]
   },
   "visual": {
     "directionId": "existing",
     "existingIdentity": "Living Atelier / original watercolor surrealist Writing Desk",
     "priorDirectionId": "existing",
-    "rationale": "Preserve watercolor paintings; adjust compositing and pacing only. Hero art retains native framing, progress completes by visible host exit. Desktop shortfalls addressed without modifying portrait assets.",
+    "rationale": "Fix measured width containment instead of cosmetic background blur. Uniform Desk final scale and vertical crop, preserve projective paper coordinates and existing content fit; center crop Workshop with shared offset. Preserve Hero and gallery full-width artwork.",
     "changeAuthorization": "",
     "designContract": "",
     "conceptMap": []
@@ -52,7 +50,7 @@
       "role": "orchestration",
       "status": "manual",
       "reason": "Apply current SOP",
-      "basis": "R31–33 actual OS and source baseline, R30 screenshot and CI evidence, scoped connector edits.",
+      "basis": "R34 source and photo reproduction, current OS and scoped regression checks.",
       "actions": [
         {
           "kind": "read",
@@ -65,7 +63,7 @@
       "role": "engineering",
       "status": "loaded",
       "reason": "Scoped implementation and regression tests",
-      "basis": "R31–33 actual OS and source baseline, R30 screenshot and CI evidence, scoped connector edits.",
+      "basis": "R34 source and photo reproduction, current OS and scoped regression checks.",
       "actions": [
         {
           "kind": "read",
@@ -78,7 +76,7 @@
       "role": "verification",
       "status": "manual",
       "reason": "Inspect actual CI and browser artifacts, disclose failures",
-      "basis": "R31–33 actual OS and source baseline, R30 screenshot and CI evidence, scoped connector edits.",
+      "basis": "R34 source and photo reproduction, current OS and scoped regression checks.",
       "actions": [
         {
           "kind": "read",
@@ -91,7 +89,7 @@
       "role": "repository",
       "status": "loaded",
       "reason": "Authorized direct main publication",
-      "basis": "R31–33 actual OS and source baseline, R30 screenshot and CI evidence, scoped connector edits.",
+      "basis": "R34 source and photo reproduction, current OS and scoped regression checks.",
       "actions": [
         {
           "kind": "read",
@@ -100,7 +98,7 @@
         {
           "kind": "repo-write",
           "target": "AzrielChoerulHakim/lazarusdev",
-          "authorization": "Owner requested R31–R33 execution directly on existing main."
+          "authorization": "Owner requested R34 implementation and self-testing before main; scoped candidate branch for browser QA, no independent deployment."
         }
       ]
     },
@@ -109,7 +107,7 @@
       "role": "visual-review",
       "status": "manual",
       "reason": "Avoid skeleton artwork and use real captures",
-      "basis": "R31–33 actual OS and source baseline, R30 screenshot and CI evidence, scoped connector edits.",
+      "basis": "R34 source and photo reproduction, current OS and scoped regression checks.",
       "actions": [
         {
           "kind": "read",
@@ -122,7 +120,7 @@
       "role": "mobile",
       "status": "manual",
       "reason": "Preserve native mobile composition and verify geometry",
-      "basis": "R31–33 actual OS and source baseline, R30 screenshot and CI evidence, scoped connector edits.",
+      "basis": "R34 source and photo reproduction, current OS and scoped regression checks.",
       "actions": [
         {
           "kind": "read",
@@ -135,7 +133,7 @@
       "role": "typography",
       "status": "manual",
       "reason": "Keep approved Manrope, refine miniature type",
-      "basis": "R31–33 actual OS and source baseline, R30 screenshot and CI evidence, scoped connector edits.",
+      "basis": "R34 source and photo reproduction, current OS and scoped regression checks.",
       "actions": [
         {
           "kind": "read",
@@ -148,7 +146,7 @@
       "role": "scroll",
       "status": "manual",
       "reason": "Refine object continuity within existing three steps",
-      "basis": "R31–33 actual OS and source baseline, R30 screenshot and CI evidence, scoped connector edits.",
+      "basis": "R34 source and photo reproduction, current OS and scoped regression checks.",
       "actions": [
         {
           "kind": "read",
@@ -161,7 +159,7 @@
       "role": "reference",
       "status": "manual",
       "reason": "Retain existing mechanism budget",
-      "basis": "R31–33 actual OS and source baseline, R30 screenshot and CI evidence, scoped connector edits.",
+      "basis": "R34 source and photo reproduction, current OS and scoped regression checks.",
       "actions": [
         {
           "kind": "read",
@@ -172,49 +170,49 @@
   ],
   "delivery": {
     "mode": "direct-main",
-    "authorization": "Owner requested R31–R33 execution directly on existing main."
+    "authorization": "Owner requested R34 implementation and self-testing before main; scoped candidate branch for browser QA, no independent deployment."
   },
   "qa": {
     "commit": "",
-    "environment": "Connector source model red/green and JS compilation; full local checkout unavailable (DNS), browser CI and official Design OS gate not verified",
+    "environment": "Connector exact source red-green model; GitHub candidate branch browser coverage and CI pending",
     "checks": [],
     "limitations": [
-      "No fresh rendered candidate screenshots or physical device tests before source commit. Existing DPR policy unchanged; browser QA now checks computed ratio and 700k pixel cap. Visual improvements are candidate calibrations pending render review."
+      "Local git DNS unavailable. Browser coverage and official execution gates must be verified before release-ready claim; native short-height fallback retained."
     ]
   },
   "engineering": {
     "version": 1,
     "risks": [
       {
-        "risk": "Pacing or crop differs on wide displays",
-        "mitigation": "Keep native artwork and test exact chapter centers, cover geometry and reverse."
+        "risk": "Vertical crop at extreme wide aspect",
+        "mitigation": "Preserve uniform scale, check content bounds and actual render; retain static fallback for short height."
       },
       {
-        "risk": "Reparent/resize and gallery focus regressions",
-        "mitigation": "Dedicated existing desk and commercial browser assertions; preserve one scheduler."
+        "risk": "Unexpected new overlap or crop",
+        "mitigation": "Dedicated browser matrix on candidate branch; no forced main update."
       }
     ],
     "rollback": {
-      "sourceCommit": "dcd1ab2f6012b9d78fd15d432ddb8e09f7b040bf",
-      "procedure": "Revert atomic source commit",
-      "trigger": "Geometry, handoff, navigation or playback regression",
+      "sourceCommit": "4ec1e15b71d4aef255b6bec06e6f42c74e02e473",
+      "procedure": "Revert atomic R34 commit",
+      "trigger": "Coverage, crop or content regression",
       "dataRecovery": "No user data changes"
     },
     "regression": {
       "mode": "red-green",
-      "reason": "Source baseline predicates and candidate deterministic timing models; fresh CI required for rendered behavior.",
+      "reason": "1111 projective camera samples baseline fails and candidate passes; actual browser QA required.",
       "evidence": ""
     },
     "commands": [],
     "security": {
-      "notes": "No destination or dependency changes.",
+      "notes": "No external data, new dependency or destination.",
       "evidence": ""
     },
     "deployment": {
       "target": "",
-      "authorization": "Existing automatic main delivery only",
-      "rollbackTarget": "dcd1ab2f6012b9d78fd15d432ddb8e09f7b040bf",
-      "smokePlan": "Inspect fresh CI and production route."
+      "authorization": "Existing automatic main delivery only, after candidate checks",
+      "rollbackTarget": "4ec1e15b71d4aef255b6bec06e6f42c74e02e473",
+      "smokePlan": "Observe source/build and browser candidate results, inspect screenshots."
     }
   }
 }

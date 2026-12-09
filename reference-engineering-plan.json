@@ -12,7 +12,7 @@
   },
   "evidence": [],
   "selections": [],
-  "noMechanismReason": "R19 refines the existing sticky-evidence exchange inside the current native scroll coordinator; original painted assets and DOM only, no additional reference mechanism/library. R20 is a scoped pacing/copy revision with no additional mechanism. R21 removes navigation and reuses Workshop reading-frame grammar without adding motion. R23 replaces scroll-linked clouds with decorative CSS idle motion using owned art; no new high-salience mechanism. R25 same-world recomposition and native video, no new reference mechanism or Closing renderer. R26 is a viewport and UI cleanup; no new reference or inter-act transition mechanism implemented. R27 original owned art re-paint; R28 restrained decorative seam derived from existing native scroll choreography, no additional high-salience reference mechanism. R29 repairs asset provenance and local motion in existing native video/CSS atmosphere; no new reference mechanism. R30 dedicated original cloud bank, recentered portrait, shorter existing Workshop travel; no additional high-salience mechanism. R31–R33 calibrates existing choreography and artwork compositing; no additional mechanism.",
+  "noMechanismReason": "R19 refines the existing sticky-evidence exchange inside the current native scroll coordinator; original painted assets and DOM only, no additional reference mechanism/library. R20 is a scoped pacing/copy revision with no additional mechanism. R21 removes navigation and reuses Workshop reading-frame grammar without adding motion. R23 replaces scroll-linked clouds with decorative CSS idle motion using owned art; no new high-salience mechanism. R25 same-world recomposition and native video, no new reference mechanism or Closing renderer. R26 is a viewport and UI cleanup; no new reference or inter-act transition mechanism implemented. R27 original owned art re-paint; R28 restrained decorative seam derived from existing native scroll choreography, no additional high-salience reference mechanism. R29 repairs asset provenance and local motion in existing native video/CSS atmosphere; no new reference mechanism. R30 dedicated original cloud bank, recentered portrait, shorter existing Workshop travel; no additional high-salience mechanism. R31–R33 calibrates existing choreography and artwork compositing; no additional mechanism. R34 fixes existing viewport geometry without additional visual mechanism.",
   "rejectedAlternatives": [
     {
       "mechanismId": "progressive-chapter",
@@ -21,7 +21,7 @@
   ],
   "qa": {
     "reviewedCommit": "",
-    "environment": "R31–R33 rendered review pending",
+    "environment": "R34 browser review pending",
     "checks": []
   }
 }
