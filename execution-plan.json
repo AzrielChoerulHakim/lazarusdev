@@ -213,11 +213,6 @@
       "notes": "No external data, new dependency or destination.",
       "evidence": ""
     },
-    "deployment": {
-      "target": "",
-      "authorization": "",
-      "rollbackTarget": "",
-      "smokePlan": ""
-    }
+    "deployment": null
   }
 }
