@@ -3,12 +3,12 @@
   "orchestrationVersion": 1,
   "project": {
     "repository": "AzrielChoerulHakim/lazarusdev",
-    "baseCommit": "10335bd43924c1cb40e67f1d21d48926c5118d0a",
+    "baseCommit": "73d3c7a5e491dd5e3072837dd55c333a6b2c786d",
     "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
   },
   "task": {
     "type": "visual-revision",
-    "objective": "R27 align Last Gate with established architectural watercolor art direction; R28 add four bounded reversible painted match cuts, without changing document scroll or existing scene motion.",
+    "objective": "R29: align Desk cloud artwork and strengthen independently animated Closing environment.",
     "surfaces": [
       "ui",
       "motion",
@@ -17,31 +17,30 @@
     "paths": [
       "index.html",
       "studio.css",
+      "assets/world/desk/desk.css",
       "scripts/commercial-smoke.mjs",
       ".github/workflows/print-proposal-qa.yml",
       "execution-plan.json",
       "scroll-plan.json",
       "reference-engineering-plan.json",
-      "assets/world/closing/closing-desktop.webp",
-      "assets/world/closing/closing-mobile.webp",
       "assets/world/closing/closing-desktop.mp4",
       "assets/world/closing/closing-mobile.mp4"
     ],
     "preserve": [
-      "All four original environment artworks and choreography, existing gallery and service links, R26 portrait full-height and four Closing links, no Closing WebGL or footer.",
-      "One scheduler, native scrolling, no new runtime dependencies or standalone plan; replace exactly the four Closing media files."
+      "Desk camera, proof timeline, QR examples, R28 reversible seams and other artworks; no new scheduler, dependencies or media files.",
+      "Closing master posters, full-height portrait, four links, no WebGL/footer/manual pause."
     ],
     "acceptance": [
-      "Closing reuses existing city, stone/amber palette, full moon and watercolor grammar; portrait preserves new master central pixels with atmospheric extension; local H264 loops, under existing asset limits.",
-      "Four boundary cues derived from same scroll snapshot; bounded alpha, pointer-events:none, no new scroll distance, reversible, disabled for reduced motion and dialog.",
-      "Poster fallback, lazy media, existing actions and full-height geometry maintained; playback QA uses codec-capable Chrome."
+      "Desk atmosphere and seam use actual Desk artwork; no saturation filter or inverted clouds; visible recess fit and idle drift.",
+      "Desktop/mobile H264 loops contain local cape/cloud motion independent of camera; architecture protected, existing lazy lifecycle and limits.",
+      "Camera only activates after playback, reduced amplitude; fixed-camera decoded-frame QA."
     ]
   },
   "visual": {
     "directionId": "existing",
     "existingIdentity": "Living Atelier / original watercolor surrealist Writing Desk",
     "priorDirectionId": "existing",
-    "rationale": "Architectural watercolor re-paint: lavender masonry, amber lanterns, sun emblem, vines, full moon, distant city and cloaked stationary traveler. Portrait recomposes central master and regrades atmospheric plates from owned R25; no new layout. Match cuts reuse existing paper, floor and sky textures; restrained seam, not a new narrative mechanism.",
+    "rationale": "Direct Desk window crops, distinct desktop/portrait coordinates. Stronger localized cloth/cloud displacement and local light, camera only 0.6% over 18s. Existing Closing posters retained.",
     "changeAuthorization": "",
     "designContract": "",
     "conceptMap": []
@@ -52,7 +51,7 @@
       "role": "orchestration",
       "status": "manual",
       "reason": "Apply current SOP",
-      "basis": "R27/R28 current OS and actual repository/artwork, media inspection and bounded source regression.",
+      "basis": "R29 scoped source and media inspection; rendered review pending.",
       "actions": [
         {
           "kind": "read",
@@ -65,7 +64,7 @@
       "role": "engineering",
       "status": "loaded",
       "reason": "Scoped implementation and regression tests",
-      "basis": "R27/R28 current OS and actual repository/artwork, media inspection and bounded source regression.",
+      "basis": "R29 scoped source and media inspection; rendered review pending.",
       "actions": [
         {
           "kind": "read",
@@ -78,7 +77,7 @@
       "role": "verification",
       "status": "manual",
       "reason": "Inspect actual CI and browser artifacts, disclose failures",
-      "basis": "R27/R28 current OS and actual repository/artwork, media inspection and bounded source regression.",
+      "basis": "R29 scoped source and media inspection; rendered review pending.",
       "actions": [
         {
           "kind": "read",
@@ -91,7 +90,7 @@
       "role": "repository",
       "status": "loaded",
       "reason": "Authorized direct main publication",
-      "basis": "R27/R28 current OS and actual repository/artwork, media inspection and bounded source regression.",
+      "basis": "R29 scoped source and media inspection; rendered review pending.",
       "actions": [
         {
           "kind": "read",
@@ -100,7 +99,7 @@
         {
           "kind": "repo-write",
           "target": "AzrielChoerulHakim/lazarusdev",
-          "authorization": "Owner approved execution of all R27 artistic unification and R28 continuity plans; direct-main continuation."
+          "authorization": "Owner authorized execution of R29 direct main."
         }
       ]
     },
@@ -109,7 +108,7 @@
       "role": "visual-review",
       "status": "manual",
       "reason": "Avoid skeleton artwork and use real captures",
-      "basis": "R27/R28 current OS and actual repository/artwork, media inspection and bounded source regression.",
+      "basis": "R29 scoped source and media inspection; rendered review pending.",
       "actions": [
         {
           "kind": "read",
@@ -122,7 +121,7 @@
       "role": "mobile",
       "status": "manual",
       "reason": "Preserve native mobile composition and verify geometry",
-      "basis": "R27/R28 current OS and actual repository/artwork, media inspection and bounded source regression.",
+      "basis": "R29 scoped source and media inspection; rendered review pending.",
       "actions": [
         {
           "kind": "read",
@@ -135,7 +134,7 @@
       "role": "typography",
       "status": "manual",
       "reason": "Keep approved Manrope, refine miniature type",
-      "basis": "R27/R28 current OS and actual repository/artwork, media inspection and bounded source regression.",
+      "basis": "R29 scoped source and media inspection; rendered review pending.",
       "actions": [
         {
           "kind": "read",
@@ -148,7 +147,7 @@
       "role": "scroll",
       "status": "manual",
       "reason": "Refine object continuity within existing three steps",
-      "basis": "R27/R28 current OS and actual repository/artwork, media inspection and bounded source regression.",
+      "basis": "R29 scoped source and media inspection; rendered review pending.",
       "actions": [
         {
           "kind": "read",
@@ -161,7 +160,7 @@
       "role": "reference",
       "status": "manual",
       "reason": "Retain existing mechanism budget",
-      "basis": "R27/R28 current OS and actual repository/artwork, media inspection and bounded source regression.",
+      "basis": "R29 scoped source and media inspection; rendered review pending.",
       "actions": [
         {
           "kind": "read",
@@ -172,55 +171,50 @@
   ],
   "delivery": {
     "mode": "direct-main",
-    "authorization": "Owner approved execution of all R27 artistic unification and R28 continuity plans; direct-main continuation."
+    "authorization": "Owner authorized execution of R29 direct main."
   },
   "qa": {
     "commit": "",
-    "environment": "Actual master and portrait inspected, ffprobe H264 dimensions/duration/format and Git blob hashes verified; source predicates and deterministic seam arithmetic tested; full browser/release gate pending",
+    "environment": "Local FFmpeg/OpenCV decoded samples, Git blob hash match; source predicates and syntax; full CI and rendered mobile review pending.",
     "checks": [],
     "limitations": [
-      "Portrait atmospheric extensions are regraded from prior owned R25 artwork and composited, not a generative outpaint; peripheral texture not perfectly identical to watercolor core. Local motion uses displacement, not generative video.",
-      "Full local Git checkout unavailable (DNS); no full npm/browser/official gate run. Previous R26 scoped Chromium lacked H264 (DEMUXER_ERROR_NO_SUPPORTED_STREAMS); Chrome QA now chosen. Previous commercial QA also reports story too long, unchanged and not resolved by this scoped revision.",
-      "Actual live transition aesthetics and device motion pending; duration is scroll-distance dependent, not fixed 350–650ms."
+      "Actual phone and final Desk bank rendering not inspected in this session. Local displacement rather than generative video. Loop pixel differences not zero.",
+      "R28 Print QA and Pages passed; Commercial QA story length failure pre-existing. No full local checkout/build/official release gate due DNS."
     ]
   },
   "engineering": {
     "version": 1,
     "risks": [
       {
-        "risk": "Portrait texture seam or focal crop",
-        "mitigation": "Preserve core source pixels; feather atmospheric edges; inspect both assets and browser at narrow widths."
+        "risk": "Desk crop could remain visually conspicuous",
+        "mitigation": "Owned Desk texture, no filter/inversion, bounded bank, inspect mobile render."
       },
       {
-        "risk": "Inter-act decorative overlay",
-        "mitigation": "One pointer-inert seam, bounded 0.28 opacity, native coordinates, hidden outside band/reduced motion/dialog; no layout mutation."
-      },
-      {
-        "risk": "Codec availability",
-        "mitigation": "Keep poster fallback; use existing installed Chrome for H264 playback QA."
+        "risk": "Compression or mask damages architecture",
+        "mitigation": "Local decoded-frame metrics and existing browser QA, H264 only with poster fallback."
       }
     ],
     "rollback": {
-      "sourceCommit": "10335bd43924c1cb40e67f1d21d48926c5118d0a",
-      "procedure": "Revert atomic R27/R28 commit",
-      "trigger": "Art mismatch, visual or scrolling regression",
+      "sourceCommit": "73d3c7a5e491dd5e3072837dd55c333a6b2c786d",
+      "procedure": "Revert R29 atomic commit.",
+      "trigger": "Motion, playback or visual regression",
       "dataRecovery": "No user data changes"
     },
     "regression": {
       "mode": "red-green",
-      "reason": "New source predicates absent in baseline; exact seam function evaluated across five viewport heights, four boundaries, forward/reverse 41 samples; actual media encoded and hash-matched; browser assertions added.",
+      "reason": "Old vs new >8 changed pixels: desktop cape 20.98 to 45.68%, cloud 18.39 to 45.05%; mobile cape 28.41 to 45.53%, cloud 2.10 to 15.92%; stone MAD 0.83/1.07, loop 1.569/1.195. Source predicates and browser frame checks.",
       "evidence": ""
     },
     "commands": [],
     "security": {
-      "notes": "Existing same-origin artwork and links only; no new dependency, external runtime or privileged data.",
+      "notes": "Same-origin owned artwork only, no new dependencies.",
       "evidence": ""
     },
     "deployment": {
       "target": "",
       "authorization": "Existing main auto delivery only",
-      "rollbackTarget": "10335bd43924c1cb40e67f1d21d48926c5118d0a",
-      "smokePlan": "Observe CI and inspect live site."
+      "rollbackTarget": "73d3c7a5e491dd5e3072837dd55c333a6b2c786d",
+      "smokePlan": "Inspect source/build/browser QA and live route."
     }
   }
 }

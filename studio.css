@@ -315,9 +315,9 @@
 /* ACT V — Unified World: actions directly on the painted cloud field. */
 #closing.closing{position:relative;isolation:isolate;padding:0;margin:0;border:0;background:#151329;color:#f9efde;overflow:hidden}
 #closing .closing-field{position:relative;isolation:isolate;display:grid;grid-template-rows:minmax(clamp(110px,30vw,430px),1fr) auto;aspect-ratio:16/9;background:#151329;border:0;overflow:hidden}
-#closing .closing-world{position:absolute;inset:0 0 auto;height:auto;aspect-ratio:16/9;transform-origin:50% 45%;animation:closing-camera 10s ease-in-out infinite alternate;animation-play-state:paused;pointer-events:none}
+#closing .closing-world{position:absolute;inset:0 0 auto;height:auto;aspect-ratio:16/9;transform-origin:50% 45%;animation:closing-camera 18s ease-in-out infinite alternate;animation-play-state:paused;pointer-events:none}
 #closing[data-closing-live] .closing-world{animation-play-state:running}
-@keyframes closing-camera{from{transform:scale(1)}to{transform:scale(1.018)}}
+@keyframes closing-camera{from{transform:scale(1)}to{transform:scale(1.006)}}
 #closing .closing-poster,#closing .closing-poster img,#closing #closing-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
 #closing #closing-video[hidden]{display:none}
 #closing .closing-field::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,#151329 0%,#151329a6 7%,transparent 30%),linear-gradient(65deg,#15132970 0%,transparent 43%)}
@@ -344,6 +344,6 @@
 #act-seam[data-act-cut="lantern"]::before{background:linear-gradient(110deg,transparent 18%,#ad784428 34%,#e2b97a 49%,#f2cf9640 58%,transparent 77%);transform:translate3d(var(--cut-x,0%),0,0) skewX(-18deg)}
 #act-seam[data-act-cut="paper"]::before{background:linear-gradient(95deg,#d4ae7855,#e5c59b66 45%,#50375122),url("./assets/brand/print-paper.webp") center/auto 100%;clip-path:polygon(0 26%,100% 0,100% 72%,0 100%);transform:translate3d(var(--cut-x,0%),0,0) rotate(-3deg)}
 #act-seam[data-act-cut="floor"]::before{background:url("./assets/world/gallery/gallery-floor.webp") center/100% auto;transform:translate3d(0,0,0) scale(var(--cut-scale,1));mask-image:linear-gradient(90deg,transparent,#000 25% 75%,transparent)}
-#act-seam[data-act-cut="cloud"]::before{background:url("./assets/world/hero/hero-desktop-sky.webp") center 60%/cover;transform:translate3d(var(--cut-x,0%),0,0) scale(var(--cut-scale,1));mask-image:radial-gradient(ellipse at 50% 52%,#000 35%,transparent 77%)}
-@media(max-width:950px) and (orientation:portrait){#act-seam[data-act-cut="cloud"]::before{background-image:url("./assets/world/hero/hero-mobile-sky.webp")}}
+#act-seam[data-act-cut="cloud"]::before{background-image:url("./assets/world/desk/desk-desktop.webp");background-position:50.847% 11.511%;background-size:553.846% auto;transform:translate3d(var(--cut-x,0%),0,0) scale(var(--cut-scale,1));mask-image:radial-gradient(ellipse at 50% 52%,#000 35%,transparent 77%)}
+@media(max-width:950px) and (orientation:portrait){#act-seam[data-act-cut="cloud"]::before{background-image:url("./assets/world/desk/desk-mobile.webp");background-size:508.235% auto;background-position:42.507% 12.003%}}
 @media(prefers-reduced-motion:reduce){#act-seam{display:none}}

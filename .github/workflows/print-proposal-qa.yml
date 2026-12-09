@@ -58,7 +58,7 @@ jobs:
                   }else{await item.locator('.print-scene').screenshot({path:'artifacts/print/'+width+'-'+height+'-'+mode+'-'+key+'.png'});}
 
                 }
-                const deskState=()=>page.evaluate(()=>{const run=document.querySelector('.desk-run'),pin=run.querySelector('.desk-pin'),cloud=pin.querySelector('.desk-atmosphere'),plane=pin.querySelector('.desk-plane'),section=document.querySelector('#dari-cetak'),closing=document.querySelector('#closing'),active=run.querySelector('[data-desk-active]'),b=e=>e.getBoundingClientRect(),rect=e=>e?[b(e).x,b(e).y,b(e).width,b(e).height]:null;return{mode:run.dataset.desk||'static',offset:run.dataset.deskOffset,scroll:scrollY,y:b(cloud).top-b(pin).top,planeBottom:b(plane).bottom-b(pin).top,h:b(pin).height,gap:b(closing).top-b(section).bottom,progress:active?.style.getPropertyValue('--print-progress'),scene:rect(active?.querySelector('.print-scene')),copy:rect(active?.querySelector('.print-copy')),cloudVisible:!!cloud.getClientRects().length,motion:['::before','::after'].map(p=>{const s=getComputedStyle(cloud,p);return {transform:s.transform,play:s.animationPlayState,name:s.animationName}})};});
+                const deskState=()=>page.evaluate(()=>{const run=document.querySelector('.desk-run'),pin=run.querySelector('.desk-pin'),cloud=pin.querySelector('.desk-atmosphere'),plane=pin.querySelector('.desk-plane'),section=document.querySelector('#dari-cetak'),closing=document.querySelector('#closing'),active=run.querySelector('[data-desk-active]'),b=e=>e.getBoundingClientRect(),rect=e=>e?[b(e).x,b(e).y,b(e).width,b(e).height]:null;return{mode:run.dataset.desk||'static',offset:run.dataset.deskOffset,scroll:scrollY,y:b(cloud).top-b(pin).top,planeBottom:b(plane).bottom-b(pin).top,h:b(pin).height,gap:b(closing).top-b(section).bottom,progress:active?.style.getPropertyValue('--print-progress'),scene:rect(active?.querySelector('.print-scene')),copy:rect(active?.querySelector('.print-copy')),cloudVisible:!!cloud.getClientRects().length,motion:['::before','::after'].map(p=>{const s=getComputedStyle(cloud,p);return {transform:s.transform,play:s.animationPlayState,name:s.animationName,source:s.backgroundImage}})};});
                 const state=await deskState();assert.ok(Math.abs(state.gap)<=2,'no structural gap before Closing');
                 if(state.mode==='on'){
                   const end=await page.evaluate(()=>{const run=document.querySelector('.desk-run'),pin=run.querySelector('.desk-pin');return scrollY+run.getBoundingClientRect().top-(parseFloat(getComputedStyle(pin).top)||0)+run.offsetHeight-pin.offsetHeight;});
@@ -67,7 +67,7 @@ jobs:
                   const before=await deskState();assert.ok(Math.abs(before.y-Math.max(0,Math.min(before.planeBottom-12,before.h-Math.min(96,before.h*.12))))<=2,'painted apron anchor');
                   await page.waitForTimeout(850);const after=await deskState();
                   assert.equal(after.scroll,before.scroll);assert.equal(after.offset,before.offset);assert.equal(after.progress,before.progress);assert.deepEqual(after.scene,before.scene);assert.deepEqual(after.copy,before.copy);
-                  assert.ok(before.motion.every((x,i)=>x.play==='running'&&x.transform!==after.motion[i].transform),'cloud motion without scroll');await page.screenshot({path:'artifacts/print/'+width+'-'+height+'-idle-cloud.png'});
+                  assert.ok(before.motion.every((x,i)=>x.play==='running'&&x.transform!==after.motion[i].transform&&/desk-(desktop|mobile)\.webp/.test(x.source)),'Desk-sourced clouds move without scroll');await page.screenshot({path:'artifacts/print/'+width+'-'+height+'-idle-cloud.png'});
                   if(width===390){
                     await seek(0);await page.waitForFunction(()=>!document.querySelector('.desk-run').hasAttribute('data-cloud-live'));const paused=await deskState();await page.waitForTimeout(250);const still=await deskState();assert.ok(paused.motion.every((x,i)=>x.play==='paused'&&x.transform===still.motion[i].transform),'offscreen pause');
                     await seek(end);await page.waitForFunction(()=>document.querySelector('.desk-run').hasAttribute('data-cloud-live')&&Number(document.querySelector('.desk-run').dataset.deskOffset)>3.795);const resumed=await deskState();await page.waitForTimeout(500);const later=await deskState();assert.ok(resumed.motion.every((x,i)=>x.play==='running'&&x.transform!==later.motion[i].transform),'resume');assert.ok(Math.abs(resumed.y-before.y)<=2,'reverse restores anchor');
@@ -95,8 +95,26 @@ jobs:
                 assert.ok(endState.noMotionControl&&endState.fieldWidth<=endState.viewportWidth+1,JSON.stringify(endState));if(width<=950&&height>width)assert.ok(endState.height>=endState.viewport-1,'Closing fills portrait viewport');
                 if(mode==='no-preference'){
                   await page.waitForFunction(()=>{const v=document.querySelector('#closing-video');return v.readyState>=2&&!v.paused},null,{timeout:20000}).catch(async error=>{console.error('CLOSING MEDIA DIAGNOSTIC',await page.evaluate(()=>{const v=document.querySelector('#closing-video');return{src:v.currentSrc,ready:v.readyState,network:v.networkState,paused:v.paused,muted:v.muted,error:v.error?.message||document.querySelector('#closing').dataset.mediaError,codec:v.canPlayType('video/mp4; codecs="avc1.64001f"')}}));throw error});
-                  const mobile=width<=950&&height>width;assert.equal(await page.locator('#closing-video').evaluate(v=>v.getAttribute('src')),'./assets/world/closing/closing-'+(mobile?'mobile':'desktop')+'.mp4?v=r27');
+                  const mobile=width<=950&&height>width;assert.equal(await page.locator('#closing-video').evaluate(v=>v.getAttribute('src')),'./assets/world/closing/closing-'+(mobile?'mobile':'desktop')+'.mp4?v=r29');
                   const before=await page.evaluate(()=>({y:scrollY,t:document.querySelector('#closing-video').currentTime}));await page.waitForFunction(t=>Math.abs(document.querySelector('#closing-video').currentTime-t)>.15,before.t);assert.equal(await page.evaluate(()=>scrollY),before.y);
+                  // Fixed-camera sampling verifies actual decoded local motion.
+                  const organic=await page.evaluate(async mobile=>{
+                    const actual=document.querySelector('#closing-video'),world=document.querySelector('#closing .closing-world');
+                    world.style.animation='none';const fixed=getComputedStyle(world).transform==='none';
+                    const probe=document.createElement('video');probe.muted=true;probe.preload='auto';probe.playsInline=true;
+                    const loaded=new Promise((resolve,reject)=>{probe.addEventListener('loadeddata',resolve,{once:true});probe.addEventListener('error',reject,{once:true});});
+                    probe.src=actual.currentSrc;probe.load();await loaded;
+                    const canvas=document.createElement('canvas');canvas.width=probe.videoWidth;canvas.height=probe.videoHeight;
+                    const ctx=canvas.getContext('2d',{willReadFrequently:true}),w=canvas.width,h=canvas.height;
+                    const read=async t=>{if(Math.abs(probe.currentTime-t)>.0001){const seek=new Promise(resolve=>probe.addEventListener('seeked',resolve,{once:true}));probe.currentTime=t;await seek;}ctx.drawImage(probe,0,0,w,h);return ctx.getImageData(0,0,w,h).data;};
+                    const first=await read(0),samples=[];for(const t of [2.5,5,7.5])samples.push(await read(t));const last=await read(probe.duration-1/24);
+                    const regs=mobile?{cape:[.34,.35,.51,.44],cloud:[.02,.52,.94,.86],stone:[.15,.20,.28,.37]}:{cape:[.39,.58,.52,.75],cloud:[.02,.80,.94,.97],stone:[.24,.20,.32,.62]};
+                    function diff(a,b,r){let sum=0,n=0,changed=0;for(let y=Math.floor(r[1]*h);y<Math.floor(r[3]*h);y+=2)for(let x=Math.floor(r[0]*w);x<Math.floor(r[2]*w);x+=2){const i=(y*w+x)*4,k=(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]))/3;sum+=k;changed+=k>8?1:0;n++;}return {mad:sum/n,changed:changed/n};}
+                    const result={fixed,loop:diff(first,last,[0,0,1,1]).mad};for(const [name,region] of Object.entries(regs)){const v=samples.map(f=>diff(first,f,region));result[name]={mad:Math.max(...v.map(x=>x.mad)),changed:Math.max(...v.map(x=>x.changed))};}
+                    probe.removeAttribute('src');probe.load();world.style.removeProperty('animation');return result;
+                  },mobile);
+                  console.log('ORGANIC MOTION',width,height,JSON.stringify(organic));
+                  assert.ok(organic.fixed&&organic.cape.changed>.35&&organic.cloud.changed>(mobile?.09:.28)&&organic.stone.mad<3&&organic.loop<3.5,JSON.stringify(organic));
                   await page.screenshot({path:'artifacts/print/'+width+'-unified-world.png'});
                   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.waitForFunction(()=>document.querySelector('#closing-video').paused);
                 }else{assert.ok(await page.locator('#closing-video').evaluate(v=>v.paused&&!v.getAttribute('src')));assert.equal(await page.locator('#closing button').count(),0);}
