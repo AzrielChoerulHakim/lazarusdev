@@ -30,7 +30,7 @@ jobs:
           node <<'NODE'
           const {chromium}=require('/tmp/print-qa/node_modules/playwright');
           const assert=require('node:assert/strict');
-          (async()=>{const browser=await chromium.launch({headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+          (async()=>{const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
           try{
             for(const [width,height] of [[320,720],[390,844],[1440,900],[844,390]]){
               for(const mode of ['reduce','no-preference']){
@@ -74,6 +74,20 @@ jobs:
                   }
                   console.log('IDLE CLOUD PASS',width,height);
                 }else{assert.equal(state.cloudVisible,true,'static cloud bank');assert.ok(state.motion.every(x=>mode==='reduce'?x.name==='none':x.play==='paused'),'static fallback no animation');}
+                // Match cuts remain reversible, decorative, and absent in reduced motion.
+                if(mode==='no-preference'&&(width===390||width===1440)){
+                  const seekCut=async(id,delta=0)=>page.evaluate(({id,delta})=>{const root=document.documentElement,head=root.classList.contains('scroll-enhanced')?document.querySelector('.mast').getBoundingClientRect().height:0,line=head+(innerHeight-head)*.54;const y=document.getElementById(id).getBoundingClientRect().top;scrollTo({top:Math.round(scrollY+y-line+delta),behavior:'instant'});},{id,delta});
+                  for(const [id,kind] of [['transformasi','lantern'],['desain','paper'],['dari-cetak','floor'],['closing','cloud']]){
+                    await seekCut(id);await page.waitForFunction(kind=>document.getElementById('act-seam').dataset.actCut===kind&&!document.getElementById('act-seam').hidden,kind);
+                    const pose=()=>page.evaluate(()=>{const e=document.getElementById('act-seam');return{cut:e.dataset.actCut,y:parseFloat(e.style.getPropertyValue('--cut-y')),alpha:parseFloat(e.style.getPropertyValue('--cut-alpha')),x:parseFloat(e.style.getPropertyValue('--cut-x')),pointer:getComputedStyle(e).pointerEvents};});
+                    const first=await pose();assert.equal(first.pointer,'none');assert.ok(first.alpha>.22&&first.alpha<=.281,JSON.stringify(first));
+                    await seekCut(id,40);await page.waitForFunction(x=>Math.abs(parseFloat(document.getElementById('act-seam').style.getPropertyValue('--cut-x'))-x)>1,first.x);
+                    await seekCut(id);await page.waitForFunction(x=>Math.abs(parseFloat(document.getElementById('act-seam').style.getPropertyValue('--cut-x'))-x)<.4,first.x);
+                    const reverse=await pose();assert.ok(Math.abs(reverse.y-first.y)<=2&&Math.abs(reverse.alpha-first.alpha)<=.01,'reverse restores seam');
+                    await page.screenshot({path:'artifacts/print/'+width+'-cut-'+kind+'.png'});
+                  }
+                  console.log('MATCH CUT PASS',width,height);
+                }else if(mode==='reduce'){assert.equal(await page.locator('#act-seam').isVisible(),false);}
                 await page.locator('.closing-actions').scrollIntoViewIfNeeded();
                 const endState=await page.evaluate(()=>{const e=document.querySelector('#closing'),f=e.querySelector('.closing-field'),actions=e.querySelector('.closing-actions'),b=x=>x.getBoundingClientRect(),r=b(actions),p=b(f);return {noCore:!e.querySelector('canvas,h2,p'),noFooter:!document.querySelector('body>.footer'),last:e===document.querySelector('main').lastElementChild,links:[...actions.querySelectorAll('a')].map(a=>a.getAttribute('href')),within:r.top>=p.top-1&&r.bottom<=p.bottom+1&&r.left>=p.left-1&&r.right<=p.right+1,height:p.height,viewport:innerHeight,fieldWidth:p.width,viewportWidth:innerWidth,noMotionControl:!e.querySelector('button'),remaining:document.documentElement.scrollHeight-(scrollY+b(e).bottom),overflow:document.documentElement.scrollWidth>innerWidth+1};});
                 assert.ok(endState.noCore&&endState.noFooter&&endState.last&&endState.within&&!endState.overflow&&Math.abs(endState.remaining)<=2,JSON.stringify(endState));
@@ -81,7 +95,7 @@ jobs:
                 assert.ok(endState.noMotionControl&&endState.fieldWidth<=endState.viewportWidth+1,JSON.stringify(endState));if(width<=950&&height>width)assert.ok(endState.height>=endState.viewport-1,'Closing fills portrait viewport');
                 if(mode==='no-preference'){
                   await page.waitForFunction(()=>{const v=document.querySelector('#closing-video');return v.readyState>=2&&!v.paused},null,{timeout:20000}).catch(async error=>{console.error('CLOSING MEDIA DIAGNOSTIC',await page.evaluate(()=>{const v=document.querySelector('#closing-video');return{src:v.currentSrc,ready:v.readyState,network:v.networkState,paused:v.paused,muted:v.muted,error:v.error?.message||document.querySelector('#closing').dataset.mediaError,codec:v.canPlayType('video/mp4; codecs="avc1.64001f"')}}));throw error});
-                  const mobile=width<=950&&height>width;assert.equal(await page.locator('#closing-video').evaluate(v=>v.getAttribute('src')),'./assets/world/closing/closing-'+(mobile?'mobile.mp4?v=r25':'desktop.mp4'));
+                  const mobile=width<=950&&height>width;assert.equal(await page.locator('#closing-video').evaluate(v=>v.getAttribute('src')),'./assets/world/closing/closing-'+(mobile?'mobile':'desktop')+'.mp4?v=r27');
                   const before=await page.evaluate(()=>({y:scrollY,t:document.querySelector('#closing-video').currentTime}));await page.waitForFunction(t=>Math.abs(document.querySelector('#closing-video').currentTime-t)>.15,before.t);assert.equal(await page.evaluate(()=>scrollY),before.y);
                   await page.screenshot({path:'artifacts/print/'+width+'-unified-world.png'});
                   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.waitForFunction(()=>document.querySelector('#closing-video').paused);

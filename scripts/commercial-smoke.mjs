@@ -175,12 +175,12 @@ const ending=html.match(/<section[^>]*id="closing"[\s\S]*?<\/section>/)[0];
 assert.ok(!/<h[1-6]\b|<p\b|<canvas\b|closing-core|closing-specimen/.test(ending));
 assert.ok(!/<footer class="footer"/.test(html)&&/<footer class="footer"/.test(service));
 assert.deepEqual([...ending.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),['./layanan.html#pesan','./layanan.html#kontak','https://www.instagram.com/lazarus_dev/','https://www.tiktok.com/@lazarus.dev']);
-assert.ok(ending.includes('class="closing-actions"')&&ending.includes('muted playsinline loop preload="none"')&&ending.includes('closing-mobile.webp?v=r25'));
+assert.ok(ending.includes('class="closing-actions"')&&ending.includes('muted playsinline loop preload="none"')&&ending.includes('closing-mobile.webp?v=r27'));
 assert.ok(!/\b(?:closingIdleTimer|paintClosing|closingOwner|closingOwns|closingCanvas|closingHost|drawGate|restoreMaterial|layoutDirty)\b/.test(html));
 assert.ok(!ascension.includes("mode==='closing'")&&continuityCss.includes('@keyframes closing-camera')&&continuityCss.includes('#closing .closing-world{animation:none}'));
 assert.ok(continuityCss.includes('object-fit:contain')&&html.includes("closingPortrait=matchMedia('(max-width:950px) and (orientation:portrait)')"));
 for(const [name,limit,magic] of [['closing-desktop.mp4',1500000,'ftyp'],['closing-mobile.mp4',800000,'ftyp'],['closing-desktop.webp',150000,'WEBP'],['closing-mobile.webp',150000,'WEBP']]){const bytes=readFileSync('assets/world/closing/'+name);assert.ok(bytes.length>1024&&bytes.length<=limit);assert.equal(bytes.toString('ascii',magic==='ftyp'?4:8,magic==='ftyp'?8:12),magic);}
-assert.ok(readFileSync('assets/world/closing/closing-mobile.webp').length===138028&&readFileSync('assets/world/closing/closing-mobile.mp4').length===499501,'recomposed portrait assets');
+for(const [name,size] of [['closing-desktop.webp',147630],['closing-mobile.webp',145854],['closing-desktop.mp4',393157],['closing-mobile.mp4',215476]])assert.equal(readFileSync('assets/world/closing/'+name).length,size,'R27 artwork and loop '+name);
 console.log('R25 Unified World source, media and navigation contract passed');
 
 // R26: mobile final field fills the dynamic viewport, no visible/manual motion control.
@@ -189,3 +189,12 @@ assert.ok(continuityCss.includes('width:100%;max-width:100%;min-height:100svh;mi
 assert.ok(html.includes('closingVideo.muted=true')&&html.includes("closingVideo.addEventListener('canplay',schedule)")&&html.includes('closing.dataset.mediaError'));
 assert.ok(html.includes("window.addEventListener('pagehide',stopClosingMedia)"));
 console.log('R26 viewport and media lifecycle source contract passed');
+
+// R27/R28: four owned-art seams, deterministic forward/reverse, no new scroll loop.
+assert.ok(html.includes('closing-desktop.webp?v=r27')&&html.includes("variant+'.mp4?v=r27'"));
+assert.ok(html.includes('id="act-seam" aria-hidden="true" hidden')&&continuityCss.includes('#act-seam[hidden]{display:none}'));
+for(const kind of ['lantern','paper','floor','cloud'])assert.ok(continuityCss.includes('#act-seam[data-act-cut="'+kind+'"]'));
+assert.ok(continuityCss.includes('@media(prefers-reduced-motion:reduce){#act-seam{display:none}}')&&html.includes("!root.classList.contains('lab-open')?actSeamFrame"));
+const seamSource=html.match(/function actSeamFrame\([^\n]+\)\{[\s\S]*?\n\}/)[0],seamFrame=vm.runInNewContext(seamSource+';actSeamFrame');
+for(const [height,head] of [[390,0],[568,0],[720,0],[844,0],[900,70]]){const line=head+(height-head)*.54,radius=Math.min(160,Math.max(52,(height-head)*.17));for(let k=0;k<4;k++){const tops=[-3000,-2000,2000,3000];tops[k]=line;const center=seamFrame(tops,height,head);assert.equal(center.index,k);assert.ok(Math.abs(center.alpha-.28)<1e-9&&Math.abs(center.shift)<1e-9);const states=[];for(let i=0;i<=40;i++){tops[k]=line+radius*1.05*(1-i/20);const state=seamFrame(tops,height,head);if(state){assert.ok(Number.isFinite(state.y)&&state.alpha>=0&&state.alpha<=.280001&&Math.abs(state.shift)<=15.0001&&state.scale>=1&&state.scale<=1.070001);}states.push(JSON.stringify(state));}for(let i=40;i>=0;i--){tops[k]=line+radius*1.05*(1-i/20);assert.equal(JSON.stringify(seamFrame(tops,height,head)),states[i]);}assert.equal(states[0],'null');assert.equal(states[40],'null');}}
+console.log('R28 four match-cut seams and reversible geometry contract passed');

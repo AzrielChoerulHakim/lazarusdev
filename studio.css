@@ -336,3 +336,14 @@
  #closing .closing-links{justify-content:center;gap:0 18px}
 }
 @media(prefers-reduced-motion:reduce){#closing .closing-world{animation:none}#closing #closing-video{display:none}}
+
+/* R28: four painted match cuts, one bounded seam; native scroll remains the only progress source. */
+#act-seam{position:fixed;z-index:8;top:0;left:0;width:100%;height:clamp(100px,25vh,220px);overflow:hidden;pointer-events:none;opacity:var(--cut-alpha,0);transform:translate3d(0,var(--cut-y,0px),0) translateY(-50%);mask-image:linear-gradient(to bottom,transparent,#000 30%,#000 70%,transparent)}
+#act-seam[hidden]{display:none}
+#act-seam::before{content:"";position:absolute;inset:-12% -22%;background-repeat:no-repeat;pointer-events:none;transform:translate3d(var(--cut-x,0%),0,0) scale(var(--cut-scale,1))}
+#act-seam[data-act-cut="lantern"]::before{background:linear-gradient(110deg,transparent 18%,#ad784428 34%,#e2b97a 49%,#f2cf9640 58%,transparent 77%);transform:translate3d(var(--cut-x,0%),0,0) skewX(-18deg)}
+#act-seam[data-act-cut="paper"]::before{background:linear-gradient(95deg,#d4ae7855,#e5c59b66 45%,#50375122),url("./assets/brand/print-paper.webp") center/auto 100%;clip-path:polygon(0 26%,100% 0,100% 72%,0 100%);transform:translate3d(var(--cut-x,0%),0,0) rotate(-3deg)}
+#act-seam[data-act-cut="floor"]::before{background:url("./assets/world/gallery/gallery-floor.webp") center/100% auto;transform:translate3d(0,0,0) scale(var(--cut-scale,1));mask-image:linear-gradient(90deg,transparent,#000 25% 75%,transparent)}
+#act-seam[data-act-cut="cloud"]::before{background:url("./assets/world/hero/hero-desktop-sky.webp") center 60%/cover;transform:translate3d(var(--cut-x,0%),0,0) scale(var(--cut-scale,1));mask-image:radial-gradient(ellipse at 50% 52%,#000 35%,transparent 77%)}
+@media(max-width:950px) and (orientation:portrait){#act-seam[data-act-cut="cloud"]::before{background-image:url("./assets/world/hero/hero-mobile-sky.webp")}}
+@media(prefers-reduced-motion:reduce){#act-seam{display:none}}
