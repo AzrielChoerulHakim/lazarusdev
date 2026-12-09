@@ -18,6 +18,7 @@ on:
       - 'scripts/build-static.mjs'
       - 'sitemap.xml'
       - 'scroll-plan.json'
+      - 'execution-plan.json'
       - 'scripts/commercial-*.mjs'
       - 'contoh/**'
       - '.github/workflows/commercial.yml'

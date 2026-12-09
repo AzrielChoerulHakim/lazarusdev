@@ -79,9 +79,9 @@
     {
       "name": "verification-before-completion",
       "role": "verification",
-      "status": "manual",
+      "status": "loaded",
       "reason": "Inspect actual CI and browser artifacts, disclose failures",
-      "basis": "R34 pinned source, actual continuous audit and current Design OS; scoped R35–R39.",
+      "basis": "Read installed skillquiver verification-before-completion skill; inspect actual CI logs and browser captures.",
       "actions": [
         {
           "kind": "read",
@@ -215,9 +215,9 @@
     },
     "deployment": {
       "target": "",
-      "authorization": "Existing automatic main delivery after candidate QA",
-      "rollbackTarget": "9f63e68f2591c221eab1dad344c22f390a99150a",
-      "smokePlan": "Verify source, build, commercial/print and scroll candidate runs; inspect actual screenshots."
+      "authorization": "",
+      "rollbackTarget": "",
+      "smokePlan": ""
     }
   }
 }
