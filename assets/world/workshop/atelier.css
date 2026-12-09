@@ -106,7 +106,10 @@
 #transformasi .workshop-reading span{color:var(--mint);font-size:.75rem;font-weight:700;letter-spacing:.055em}
 #transformasi .workshop-reading p{font-size:clamp(.9rem,1.2vw,1.06rem);line-height:1.55;color:#efe7f4}
 .scroll-enhanced:not(.birth-static) #transformasi{--pin-top:var(--header);--pin-h:calc(100svh - var(--header))}
-.birth-pinned:not(.birth-static) #transformasi{--art-w:100vw;--pin-h:100lvh}
+.birth-pinned:not(.birth-static) #transformasi{--art-w:100vw;--pin-h:100lvh;--work-intro:.85;--work-beat:.38;--work-tail:.20}
+.birth-pinned:not(.birth-static) #transformasi>.wrap{padding-bottom:calc(var(--pin-h)*var(--work-tail))}
+.birth-pinned:not(.birth-static) #transformasi .story-intro{height:calc(var(--pin-h)*var(--work-intro))}
+.birth-pinned:not(.birth-static) #transformasi .story-beat{height:calc(var(--pin-h)*var(--work-beat))}
 .birth-pinned:not(.birth-static) #transformasi .story-stage{height:calc(var(--art-h)*.67)}
 .birth-pinned:not(.birth-static) #transformasi .workshop-reading{
  --arch-rise:25px;left:50%;transform:translateX(-50%);width:min(calc(100% - 2*var(--g)),620px);

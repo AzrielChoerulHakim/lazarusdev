@@ -3,12 +3,12 @@
   "orchestrationVersion": 1,
   "project": {
     "repository": "AzrielChoerulHakim/lazarusdev",
-    "baseCommit": "73d3c7a5e491dd5e3072837dd55c333a6b2c786d",
+    "baseCommit": "6172e568c84819952051c13283d48ea8ba092d12",
     "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
   },
   "task": {
     "type": "visual-revision",
-    "objective": "R29: align Desk cloud artwork and strengthen independently animated Closing environment.",
+    "objective": "R30: continuous watercolor cloud bank, recompose portrait Closing around measured gate axis, compact mobile Workshop travel.",
     "surfaces": [
       "ui",
       "motion",
@@ -18,29 +18,32 @@
       "index.html",
       "studio.css",
       "assets/world/desk/desk.css",
+      "assets/world/workshop/atelier.css",
       "scripts/commercial-smoke.mjs",
       ".github/workflows/print-proposal-qa.yml",
       "execution-plan.json",
       "scroll-plan.json",
       "reference-engineering-plan.json",
-      "assets/world/closing/closing-desktop.mp4",
+      "assets/world/desk/desk-cloud-bank.webp",
+      "assets/world/closing/closing-mobile.webp",
       "assets/world/closing/closing-mobile.mp4"
     ],
     "preserve": [
-      "Desk camera, proof timeline, QR examples, R28 reversible seams and other artworks; no new scheduler, dependencies or media files.",
-      "Closing master posters, full-height portrait, four links, no WebGL/footer/manual pause."
+      "Desk original artworks, projective camera and proof stages, native scroll and lifecycle, R28 seams, R29 Closing desktop bytes, four links and no footer/Closing WebGL.",
+      "One scheduler and renderer, existing build budgets, no new planning file."
     ],
     "acceptance": [
-      "Desk atmosphere and seam use actual Desk artwork; no saturation filter or inverted clouds; visible recess fit and idle drift.",
-      "Desktop/mobile H264 loops contain local cape/cloud motion independent of camera; architecture protected, existing lazy lifecycle and limits.",
-      "Camera only activates after playback, reduced amplitude; fixed-camera decoded-frame QA."
+      "Overscanned cloud bank covers apron and drifts autonomously; same source in outgoing seam.",
+      "Portrait gate and traveller translated down 15%, same poster/video mapping and cover focus, full viewport and CTA.",
+      "Workshop .85 intro, three .38 beats and .20 tail, nominal 2.19 pin heights; chapter centers reachable, strict browser test unchanged.",
+      "Existing R29 motion thresholds, total Closing <=1MB."
     ]
   },
   "visual": {
     "directionId": "existing",
     "existingIdentity": "Living Atelier / original watercolor surrealist Writing Desk",
     "priorDirectionId": "existing",
-    "rationale": "Direct Desk window crops, distinct desktop/portrait coordinates. Stronger localized cloth/cloud displacement and local light, camera only 0.6% over 18s. Existing Closing posters retained.",
+    "rationale": "New generated watercolor bank guided by Desk palette/grain, not exact pixel extraction; continuous overscan and non-elliptical masks. Retain gate/character pixels via vertical translation, reflected/blended sky and compressed lower cloud field. Desktop unchanged; existing motion preserved.",
     "changeAuthorization": "",
     "designContract": "",
     "conceptMap": []
@@ -51,7 +54,7 @@
       "role": "orchestration",
       "status": "manual",
       "reason": "Apply current SOP",
-      "basis": "R29 scoped source and media inspection; rendered review pending.",
+      "basis": "Current OS and R29 source, actual CI and local media inspected; full rendered approval pending.",
       "actions": [
         {
           "kind": "read",
@@ -64,7 +67,7 @@
       "role": "engineering",
       "status": "loaded",
       "reason": "Scoped implementation and regression tests",
-      "basis": "R29 scoped source and media inspection; rendered review pending.",
+      "basis": "Current OS and R29 source, actual CI and local media inspected; full rendered approval pending.",
       "actions": [
         {
           "kind": "read",
@@ -77,7 +80,7 @@
       "role": "verification",
       "status": "manual",
       "reason": "Inspect actual CI and browser artifacts, disclose failures",
-      "basis": "R29 scoped source and media inspection; rendered review pending.",
+      "basis": "Current OS and R29 source, actual CI and local media inspected; full rendered approval pending.",
       "actions": [
         {
           "kind": "read",
@@ -90,7 +93,7 @@
       "role": "repository",
       "status": "loaded",
       "reason": "Authorized direct main publication",
-      "basis": "R29 scoped source and media inspection; rendered review pending.",
+      "basis": "Current OS and R29 source, actual CI and local media inspected; full rendered approval pending.",
       "actions": [
         {
           "kind": "read",
@@ -99,7 +102,7 @@
         {
           "kind": "repo-write",
           "target": "AzrielChoerulHakim/lazarusdev",
-          "authorization": "Owner authorized execution of R29 direct main."
+          "authorization": "Owner explicitly approved R30 direct-main execution."
         }
       ]
     },
@@ -108,7 +111,7 @@
       "role": "visual-review",
       "status": "manual",
       "reason": "Avoid skeleton artwork and use real captures",
-      "basis": "R29 scoped source and media inspection; rendered review pending.",
+      "basis": "Current OS and R29 source, actual CI and local media inspected; full rendered approval pending.",
       "actions": [
         {
           "kind": "read",
@@ -121,7 +124,7 @@
       "role": "mobile",
       "status": "manual",
       "reason": "Preserve native mobile composition and verify geometry",
-      "basis": "R29 scoped source and media inspection; rendered review pending.",
+      "basis": "Current OS and R29 source, actual CI and local media inspected; full rendered approval pending.",
       "actions": [
         {
           "kind": "read",
@@ -134,7 +137,7 @@
       "role": "typography",
       "status": "manual",
       "reason": "Keep approved Manrope, refine miniature type",
-      "basis": "R29 scoped source and media inspection; rendered review pending.",
+      "basis": "Current OS and R29 source, actual CI and local media inspected; full rendered approval pending.",
       "actions": [
         {
           "kind": "read",
@@ -147,7 +150,7 @@
       "role": "scroll",
       "status": "manual",
       "reason": "Refine object continuity within existing three steps",
-      "basis": "R29 scoped source and media inspection; rendered review pending.",
+      "basis": "Current OS and R29 source, actual CI and local media inspected; full rendered approval pending.",
       "actions": [
         {
           "kind": "read",
@@ -160,7 +163,7 @@
       "role": "reference",
       "status": "manual",
       "reason": "Retain existing mechanism budget",
-      "basis": "R29 scoped source and media inspection; rendered review pending.",
+      "basis": "Current OS and R29 source, actual CI and local media inspected; full rendered approval pending.",
       "actions": [
         {
           "kind": "read",
@@ -171,50 +174,50 @@
   ],
   "delivery": {
     "mode": "direct-main",
-    "authorization": "Owner authorized execution of R29 direct main."
+    "authorization": "Owner explicitly approved R30 direct-main execution."
   },
   "qa": {
     "commit": "",
-    "environment": "Local FFmpeg/OpenCV decoded samples, Git blob hash match; source predicates and syntax; full CI and rendered mobile review pending.",
+    "environment": "Local decoded 240-frame H264, portrait preview and Git hash match; source predicates and geometry checks, CI pending.",
     "checks": [],
     "limitations": [
-      "Actual phone and final Desk bank rendering not inspected in this session. Local displacement rather than generative video. Loop pixel differences not zero.",
-      "R28 Print QA and Pages passed; Commercial QA story length failure pre-existing. No full local checkout/build/official release gate due DNS."
+      "Local full checkout unavailable (DNS), npm/browser/official gates not run locally. No physical-device or full-page artistic approval.",
+      "Cloud bank is newly generated reference-matched art, not literal Desk pixels. Upper sky is reflected/blended; repeated motifs possible. R29 Print QA/Pages passed, commercial failed Workshop length. No claim of R30 browser pass yet."
     ]
   },
   "engineering": {
     "version": 1,
     "risks": [
       {
-        "risk": "Desk crop could remain visually conspicuous",
-        "mitigation": "Owned Desk texture, no filter/inversion, bounded bank, inspect mobile render."
+        "risk": "Cloud bank art cohesion or coverage",
+        "mitigation": "Continuous watercolor source and 12% overscan; reuse in seam; browser review pending."
       },
       {
-        "risk": "Compression or mask damages architecture",
-        "mitigation": "Local decoded-frame metrics and existing browser QA, H264 only with poster fallback."
+        "risk": "Shortened Workshop skips beats or crop misaligns",
+        "mitigation": "Keep chapter-center algorithm; source model verifies centers and focal alignment; existing strict browser assertions unchanged."
       }
     ],
     "rollback": {
-      "sourceCommit": "73d3c7a5e491dd5e3072837dd55c333a6b2c786d",
-      "procedure": "Revert R29 atomic commit.",
-      "trigger": "Motion, playback or visual regression",
-      "dataRecovery": "No user data changes"
+      "sourceCommit": "6172e568c84819952051c13283d48ea8ba092d12",
+      "procedure": "Revert atomic R30 commit",
+      "trigger": "Geometry, timing or visual regression",
+      "dataRecovery": "No data changes"
     },
     "regression": {
       "mode": "red-green",
-      "reason": "Old vs new >8 changed pixels: desktop cape 20.98 to 45.68%, cloud 18.39 to 45.05%; mobile cape 28.41 to 45.53%, cloud 2.10 to 15.92%; stone MAD 0.83/1.07, loop 1.569/1.195. Source predicates and browser frame checks.",
+      "reason": "R29 browser reproduces 2426px travel; model rejects old 3.37H/80% framing and accepts 2.19H/new focal. Local decoded media sampled; actual full CI pending.",
       "evidence": ""
     },
     "commands": [],
     "security": {
-      "notes": "Same-origin owned artwork only, no new dependencies.",
+      "notes": "Same-origin resources, no new dependency.",
       "evidence": ""
     },
     "deployment": {
       "target": "",
-      "authorization": "Existing main auto delivery only",
-      "rollbackTarget": "73d3c7a5e491dd5e3072837dd55c333a6b2c786d",
-      "smokePlan": "Inspect source/build/browser QA and live route."
+      "authorization": "Existing main automatic delivery only",
+      "rollbackTarget": "6172e568c84819952051c13283d48ea8ba092d12",
+      "smokePlan": "Review CI and production; no release-ready claim before gates."
     }
   }
 }

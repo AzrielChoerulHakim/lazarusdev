@@ -160,7 +160,7 @@ console.log('R21 visual-only Writing Desk source contract passed');
 
 // R23: autonomous cloud drift with a bounded geometric anchor.
 assert.ok(deskSection.includes('class="desk-atmosphere"')&&!deskCss.includes('desk-tail.webp'));
-assert.ok(deskCss.includes('--cloud-source:var(--desk-art)')&&!deskCss.includes('../hero/hero-')&&deskCss.includes('3.8*var(--desk-travel)'));
+assert.ok(deskCss.includes('--cloud-source:url("./desk-cloud-bank.webp")')&&!deskCss.includes('../hero/hero-')&&deskCss.includes('3.8*var(--desk-travel)'));
 assert.ok(!existsSync('assets/world/desk/desk-tail.webp')&&!existsSync('docs/atelier/ATMOSPHERIC_DESCENT_PLAN.md'));
 assert.ok(!/deskAtmosphereFrame|deskExit|desk-cloud-drift/.test(html),'no scroll-linked cloud motion');
 assert.ok(deskCss.includes('@keyframes desk-cloud-near')&&deskCss.includes('@keyframes desk-cloud-far')&&deskCss.includes('22s ease-in-out infinite alternate')&&deskCss.includes('36s ease-in-out infinite alternate'));
@@ -175,23 +175,23 @@ const ending=html.match(/<section[^>]*id="closing"[\s\S]*?<\/section>/)[0];
 assert.ok(!/<h[1-6]\b|<p\b|<canvas\b|closing-core|closing-specimen/.test(ending));
 assert.ok(!/<footer class="footer"/.test(html)&&/<footer class="footer"/.test(service));
 assert.deepEqual([...ending.matchAll(/href="([^"]+)"/g)].map(m=>m[1]),['./layanan.html#pesan','./layanan.html#kontak','https://www.instagram.com/lazarus_dev/','https://www.tiktok.com/@lazarus.dev']);
-assert.ok(ending.includes('class="closing-actions"')&&ending.includes('muted playsinline loop preload="none"')&&ending.includes('closing-mobile.webp?v=r27'));
+assert.ok(ending.includes('class="closing-actions"')&&ending.includes('muted playsinline loop preload="none"')&&ending.includes('closing-mobile.webp?v=r30'));
 assert.ok(!/\b(?:closingIdleTimer|paintClosing|closingOwner|closingOwns|closingCanvas|closingHost|drawGate|restoreMaterial|layoutDirty)\b/.test(html));
 assert.ok(!ascension.includes("mode==='closing'")&&continuityCss.includes('@keyframes closing-camera')&&continuityCss.includes('#closing .closing-world{animation:none}'));
 assert.ok(continuityCss.includes('object-fit:contain')&&html.includes("closingPortrait=matchMedia('(max-width:950px) and (orientation:portrait)')"));
 for(const [name,limit,magic] of [['closing-desktop.mp4',1500000,'ftyp'],['closing-mobile.mp4',800000,'ftyp'],['closing-desktop.webp',150000,'WEBP'],['closing-mobile.webp',150000,'WEBP']]){const bytes=readFileSync('assets/world/closing/'+name);assert.ok(bytes.length>1024&&bytes.length<=limit);assert.equal(bytes.toString('ascii',magic==='ftyp'?4:8,magic==='ftyp'?8:12),magic);}
-for(const [name,size] of [['closing-desktop.webp',147630],['closing-mobile.webp',145854],['closing-desktop.mp4',380103],['closing-mobile.mp4',229488]])assert.equal(readFileSync('assets/world/closing/'+name).length,size,'R29 retained artwork and replacement organic loop '+name);
+for(const [name,size] of [['closing-desktop.webp',147630],['closing-mobile.webp',145506],['closing-desktop.mp4',380103],['closing-mobile.mp4',308441]])assert.equal(readFileSync('assets/world/closing/'+name).length,size,'R30 retained desktop and recomposed portrait loop '+name);
 console.log('R25 Unified World source, media and navigation contract passed');
 
 // R26: mobile final field fills the dynamic viewport, no visible/manual motion control.
 assert.ok(!/closingMotionPaused|closingMotionButton|closing-motion-toggle/.test(html+continuityCss));
-assert.ok(continuityCss.includes('width:100%;max-width:100%;min-height:100svh;min-height:100dvh')&&continuityCss.includes('inset:0;height:100%;aspect-ratio:auto')&&continuityCss.includes('object-fit:cover;object-position:80% center'));
+assert.ok(continuityCss.includes('width:100%;max-width:100%;min-height:100svh;min-height:100dvh')&&continuityCss.includes('inset:0;height:100%;aspect-ratio:auto')&&continuityCss.includes('object-fit:cover;object-position:var(--closing-focus-x,40%) center'));
 assert.ok(html.includes('closingVideo.muted=true')&&html.includes("closingVideo.addEventListener('canplay',schedule)")&&html.includes('closing.dataset.mediaError'));
 assert.ok(html.includes("window.addEventListener('pagehide',stopClosingMedia)"));
 console.log('R26 viewport and media lifecycle source contract passed');
 
 // R27/R28: four owned-art seams, deterministic forward/reverse, no new scroll loop.
-assert.ok(html.includes('closing-desktop.webp?v=r27')&&html.includes("variant+'.mp4?v=r29'"));
+assert.ok(html.includes('closing-desktop.webp?v=r27')&&html.includes("variant+'.mp4?v=r30'"));
 assert.ok(html.includes('id="act-seam" aria-hidden="true" hidden')&&continuityCss.includes('#act-seam[hidden]{display:none}'));
 for(const kind of ['lantern','paper','floor','cloud'])assert.ok(continuityCss.includes('#act-seam[data-act-cut="'+kind+'"]'));
 assert.ok(continuityCss.includes('@media(prefers-reduced-motion:reduce){#act-seam{display:none}}')&&html.includes("!root.classList.contains('lab-open')?actSeamFrame"));
@@ -202,6 +202,20 @@ console.log('R28 four match-cut seams and reversible geometry contract passed');
 // R29: cloud texture provenance, bounded bank, and playback-confirmed camera.
 assert.ok(!/filter:saturate|rotate\(180deg\)/.test(deskCss),'Desk cloud crops are unrotated, original watercolor colors');
 assert.ok(deskCss.includes('height:max(0px,calc(100% - var(--desk-cloud-y,100%)))'),'bank height follows visible recess');
-assert.ok(continuityCss.includes('url("./assets/world/desk/desk-desktop.webp")')&&continuityCss.includes('url("./assets/world/desk/desk-mobile.webp")'));
+assert.ok(continuityCss.includes('url("./assets/world/desk/desk-cloud-bank.webp")'));
 assert.ok(html.includes('closingPlayPending=attempt')&&html.includes('closingLive&&!closingVideo.hidden&&!closingVideo.paused&&!closingPlayPending')&&continuityCss.includes('scale(1.006)'));
 console.log('R29 atmospheric provenance and playback lifecycle source contract passed');
+
+// R30: continuous bank, focal cover model and compact native Workshop travel.
+const bankR30=readFileSync('assets/world/desk/desk-cloud-bank.webp');assert.equal(bankR30.length,14214);assert.equal(bankR30.toString('ascii',8,12),'WEBP');
+assert.ok(!/--cloud-near-size|--cloud-far-size|filter:saturate|rotate\(180deg\)/.test(deskCss)&&deskCss.includes('inset:-8% -12%')&&deskCss.includes('background:var(--cloud-source) center/cover no-repeat'));
+const focalR30=vm.runInNewContext(html.match(/function closingFocalPosition\([^\n]+\)\{[\s\S]*?\n\}/)[0]+';closingFocalPosition');
+for(const [w,ht] of [[320,568],[320,720],[390,844],[390,680],[430,932],[640,960],[768,1024],[1440,900]]){
+ const p=focalR30(w,ht),art=Math.max(w,ht*9/16),oldError=Math.abs(.475*art-.8*(art-w)-w/2),error=Math.abs(.475*art-p/100*(art-w)-w/2);
+ assert.ok(Number.isFinite(p)&&p>=0&&p<=100&&error<=oldError+1e-7);
+ if(art-w>20)assert.ok(error<1,'focal axis centered');
+}
+const workshopR30=readFileSync('assets/world/workshop/atelier.css','utf8');assert.ok(workshopR30.includes('--work-intro:.85;--work-beat:.38;--work-tail:.20')&&workshopR30.includes('calc(var(--pin-h)*var(--work-beat))'));
+for(const [w,h] of [[320,720],[390,844],[390,680],[430,932]]){const line=.46+.54*(w*1.005/h),intro=.85,beat=.38,travel=intro+beat*3+.20;assert.ok(travel<2.3&&line<intro&&travel-1+line>=intro+beat*2.5,'all three chapter centers reachable in sticky interval');}
+assert.ok(147630+380103+145506+308441<=1000000);
+console.log('R30 cloud bank, portrait focal model and compact Workshop source contract passed');
