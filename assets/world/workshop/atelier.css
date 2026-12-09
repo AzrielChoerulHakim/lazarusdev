@@ -20,7 +20,7 @@
 :root:has(#hero){--hero-mast-h:var(--header,0px)}
 :root.js:has(#hero) .mast{margin-bottom:calc(-1 * var(--hero-mast-h));background:transparent;border:0;box-shadow:none;position:relative;z-index:20}
 :root.js.scroll-enhanced:has(#hero) .mast{position:sticky;top:0}
-:root.js.hero-mast-past:has(#hero) .mast{background:#202052f5}
+:root.js.hero-mast-past:has(#hero) .mast{background:linear-gradient(180deg,#202052fa,#202052e8 78%,#202052b8)}
 @media(max-width:950px){
  :root:has(#hero) .nav{border-top:0}
  :root:has(#hero) .mast:has(.menu-toggle[aria-expanded=true]){background:#202052f7}
@@ -121,3 +121,12 @@
 @media(max-width:640px) and (max-aspect-ratio:2/3){
  #transformasi{--work-art:url("./workshop-mobile.webp");--ratio:.666666667;--portal-x:.39;--portal-w:.45;--portal-y:.38;--portal-h:.27}
 }
+
+/* R31 desktop travel; portrait keeps the independently verified R30 track. */
+.scroll-enhanced:not(.birth-static) #transformasi{--work-intro:.70;--work-first:.45;--work-second:.55;--work-third:.70;--work-tail:.25}
+.scroll-enhanced:not(.birth-static) #transformasi>.wrap{padding-bottom:calc(var(--pin-h)*var(--work-tail))}
+.scroll-enhanced:not(.birth-static) #transformasi .story-intro{height:calc(var(--pin-h)*var(--work-intro))}
+.scroll-enhanced:not(.birth-static) #transformasi .story-beat:nth-child(1){height:calc(var(--pin-h)*var(--work-first))}
+.scroll-enhanced:not(.birth-static) #transformasi .story-beat:nth-child(2){height:calc(var(--pin-h)*var(--work-second))}
+.scroll-enhanced:not(.birth-static) #transformasi .story-beat:nth-child(3){height:calc(var(--pin-h)*var(--work-third))}
+#hero .rebirth-field .light-field{background:radial-gradient(ellipse at 50% 67%,#e0af6540,transparent 68%)}

@@ -314,8 +314,8 @@
 
 /* ACT V — Unified World: actions directly on the painted cloud field. */
 #closing.closing{position:relative;isolation:isolate;padding:0;margin:0;border:0;background:#151329;color:#f9efde;overflow:hidden}
-#closing .closing-field{position:relative;isolation:isolate;display:grid;grid-template-rows:minmax(clamp(110px,30vw,430px),1fr) auto;aspect-ratio:16/9;background:#151329;border:0;overflow:hidden}
-#closing .closing-world{position:absolute;inset:0 0 auto;height:auto;aspect-ratio:16/9;transform-origin:50% 45%;animation:closing-camera 18s ease-in-out infinite alternate;animation-play-state:paused;pointer-events:none}
+#closing .closing-field{position:relative;isolation:isolate;display:grid;grid-template-rows:minmax(clamp(110px,30vw,430px),1fr) auto;width:100%;max-width:100%;min-height:100svh;min-height:100dvh;aspect-ratio:16/9;background:#151329;border:0;overflow:hidden}
+#closing .closing-world{position:absolute;inset:0;height:100%;aspect-ratio:auto;transform-origin:50% 45%;animation:closing-camera 18s ease-in-out infinite alternate;animation-play-state:paused;pointer-events:none}
 #closing[data-closing-live] .closing-world{animation-play-state:running}
 @keyframes closing-camera{from{transform:scale(1)}to{transform:scale(1.006)}}
 #closing .closing-poster,#closing .closing-poster img,#closing #closing-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:contain;pointer-events:none}
@@ -335,10 +335,11 @@
  #closing .closing-actions{justify-self:stretch;justify-items:center;text-align:center;padding-inline:16px}
  #closing .closing-links{justify-content:center;gap:0 18px}
 }
+@media(min-width:951px){#closing .closing-poster img,#closing #closing-video{object-fit:cover;object-position:center 45%}#closing .closing-actions{justify-self:center;justify-items:center;text-align:center}#closing .closing-links{justify-content:center}#closing .closing-field::after{background:linear-gradient(0deg,#151329 0%,#151329a6 7%,transparent 30%)}}
 @media(prefers-reduced-motion:reduce){#closing .closing-world{animation:none}#closing #closing-video{display:none}}
 
 /* R28: four painted match cuts, one bounded seam; native scroll remains the only progress source. */
-#act-seam{position:fixed;z-index:8;top:0;left:0;width:100%;height:clamp(100px,25vh,220px);overflow:hidden;pointer-events:none;opacity:var(--cut-alpha,0);transform:translate3d(0,var(--cut-y,0px),0) translateY(-50%);mask-image:linear-gradient(to bottom,transparent,#000 30%,#000 70%,transparent)}
+#act-seam{position:fixed;z-index:8;top:0;left:0;width:100%;height:clamp(100px,28vh,255px);overflow:hidden;pointer-events:none;opacity:var(--cut-alpha,0);transform:translate3d(0,var(--cut-y,0px),0) translateY(-50%);mask-image:linear-gradient(to bottom,transparent,#000 30%,#000 70%,transparent)}
 #act-seam[hidden]{display:none}
 #act-seam::before{content:"";position:absolute;inset:-12% -22%;background-repeat:no-repeat;pointer-events:none;transform:translate3d(var(--cut-x,0%),0,0) scale(var(--cut-scale,1))}
 #act-seam[data-act-cut="lantern"]::before{background:linear-gradient(110deg,transparent 18%,#ad784428 34%,#e2b97a 49%,#f2cf9640 58%,transparent 77%);transform:translate3d(var(--cut-x,0%),0,0) skewX(-18deg)}

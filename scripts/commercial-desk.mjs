@@ -37,14 +37,14 @@ for(const [w,h,dpr,mobile] of cases){
    check(begin.active===name&&begin.parked===3,w+' begins lift '+name);
    check(before.papers[i].parked&&after.papers[i].parked===false,w+' single original figure handoff '+name);
    const jump=dist(before.papers[i].paper,after.papers[i].paper);console.log('R19 HANDOFF '+JSON.stringify({w,name,before:before.offset,after:after.offset,jump,from:before.papers[i].paper,to:after.papers[i].paper}));check(jump<12,w+' no teleport '+name+' '+jump.toFixed(2));
-   for(const [label,t,phase] of [['start',.18,'0'],['zoom',.45,'1'],['end',i===2?.95:.80,'3']]){
+   for(const [label,t,phase] of [['start',.18,'0'],['zoom',.34,'1'],['end',i===2?.95:.65,'3']]){
     d=await scroll(.8+i+t);check(d.view==='demo'&&d.active===name&&d.activeCount===1,w+' active '+name+' '+t);check(d.phase===phase,w+' phase '+name+' '+t+' '+d.phase);check(d.parked===2,w+' other objects stay parked');check(d.copyFits,w+' copy fits');check(d.stage[5]<=d.pin[5]+1,w+' stage fits');check(d.frame[4]<=w+1&&d.frame[5]<=d.pin[5]+1,w+' frame fits');check(d.frame[4]<=d.scene[0]+1||d.frame[0]>=d.scene[4]-1||d.frame[1]>=d.scene[5]-1||d.frame[5]<=d.scene[1]+1,w+' text/scene not overlap');check(d.papers.filter(x=>!x.copyInert).length===1,w+' active accessible copy only');
     if(i===0&&label==='end')await shot(p,w+'-demo0');if(i===1&&label==='zoom')await shot(p,w+'-mid1');
     console.log('R19 DEMO '+JSON.stringify({w,h,i,t,phase:d.phase,parked:d.parked,scene:d.scene,frame:d.frame,copyFits:d.copyFits}));
    }
   }
   const rest=await scroll(3.8);check(Math.abs(rest.section[5]-rest.closing[1])<=2,w+' contiguous desk and Closing');
-  check(Math.abs(rest.cloud[1]-rest.pin[1]-Math.max(0,Math.min(rest.planeBounds[5]-rest.pin[1]-12,rest.pin[3]-Math.min(96,rest.pin[3]*.12))))<=2,w+' cloud anchor at painted apron');
+  check(Math.abs(rest.cloud[1]-rest.pin[1]-Math.max(0,Math.min(rest.planeBounds[5]-rest.pin[1]-36,rest.pin[3]-Math.min(96,rest.pin[3]*.12))))<=2,w+' cloud anchor at painted apron');
   if(w===390){
    await p.waitForFunction(()=>document.querySelector('.desk-run').hasAttribute('data-cloud-live'));
    const before=await measure(p);await p.waitForTimeout(850);const after=await measure(p);

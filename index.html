@@ -1,4 +1,4 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#151329"><meta name="description" content="Lazarus Dev — studio pembuatan website portofolio dan usaha kecil. Portofolio mulai Rp179.000, bisnis mulai Rp899.000."><link rel="canonical" href="https://lazarusdev.vercel.app/"><meta property="og:title" content="Lazarus Dev — Studio website independen"><meta property="og:description" content="Portofolio mulai Rp179.000. Website bisnis mulai Rp899.000."><meta property="og:type" content="website"><meta property="og:url" content="https://lazarusdev.vercel.app/"><meta property="og:image" content="https://lazarusdev.vercel.app/assets/brand/favicon.svg"><title>Lazarus Dev — Studio website independen</title><link rel="icon" type="image/svg+xml" href="./assets/brand/favicon.svg"><link rel="preload" href="./assets/fonts/Manrope.ttf" as="font" type="font/ttf" crossorigin><script>const oldAnchor=["#personal","#business","#addons","#alur","#ketentuan","#kontak","#pesan","#design-finder"];const redirect=oldAnchor.includes(location.hash)||new URLSearchParams(location.search).has("design");if(redirect)location.replace("./layanan.html"+location.search+(oldAnchor.includes(location.hash)?location.hash:"#pesan"));document.documentElement.classList.add("js");if(!redirect&&(!location.hash||["#top","#hero","#main"].includes(location.hash))){for(const href of ["./assets/vendor/three.min.js","./assets/ascension.js?v=hero-framing-8-r25"]){const link=document.createElement("link");link.rel="preload";link.as="script";link.href=href;document.head.append(link)}}</script><link rel="stylesheet" href="./studio.css?v=r30"><link rel="stylesheet" href="./assets/world/workshop/atelier.css?v=r30"><link rel="stylesheet" href="./assets/world/gallery/gallery.css?v=r17"><link rel="stylesheet" href="./assets/world/desk/desk.css?v=r30"></head>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#151329"><meta name="description" content="Lazarus Dev — studio pembuatan website portofolio dan usaha kecil. Portofolio mulai Rp179.000, bisnis mulai Rp899.000."><link rel="canonical" href="https://lazarusdev.vercel.app/"><meta property="og:title" content="Lazarus Dev — Studio website independen"><meta property="og:description" content="Portofolio mulai Rp179.000. Website bisnis mulai Rp899.000."><meta property="og:type" content="website"><meta property="og:url" content="https://lazarusdev.vercel.app/"><meta property="og:image" content="https://lazarusdev.vercel.app/assets/brand/favicon.svg"><title>Lazarus Dev — Studio website independen</title><link rel="icon" type="image/svg+xml" href="./assets/brand/favicon.svg"><link rel="preload" href="./assets/fonts/Manrope.ttf" as="font" type="font/ttf" crossorigin><script>const oldAnchor=["#personal","#business","#addons","#alur","#ketentuan","#kontak","#pesan","#design-finder"];const redirect=oldAnchor.includes(location.hash)||new URLSearchParams(location.search).has("design");if(redirect)location.replace("./layanan.html"+location.search+(oldAnchor.includes(location.hash)?location.hash:"#pesan"));document.documentElement.classList.add("js");if(!redirect&&(!location.hash||["#top","#hero","#main"].includes(location.hash))){for(const href of ["./assets/vendor/three.min.js","./assets/ascension.js?v=hero-framing-8-r25"]){const link=document.createElement("link");link.rel="preload";link.as="script";link.href=href;document.head.append(link)}}</script><link rel="stylesheet" href="./studio.css?v=r33"><link rel="stylesheet" href="./assets/world/workshop/atelier.css?v=r33"><link rel="stylesheet" href="./assets/world/gallery/gallery.css?v=r33"><link rel="stylesheet" href="./assets/world/desk/desk.css?v=r33"></head>
 <body><a class="skip" href="#main">Lewati ke konten</a>
 <header class="mast" id="top"><div class="mast-inner"><a class="wordmark" href="#top" aria-label="Lazarus Dev"><span class="brand-symbol" aria-hidden="true"></span><span class="brand-name">lazarus<span>dev</span></span></a><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav id="site-nav" class="nav" aria-label="Navigasi utama"><a href="#desain">Desain</a><a href="#dari-cetak">Contoh penggunaan</a><a href="./layanan.html#personal">Paket &amp; harga</a><a href="./layanan.html#alur">Cara pesan</a><a class="nav-contact" href="./layanan.html#kontak">Mulai proyek</a></nav></div></header>
 <main id="main">
@@ -38,8 +38,8 @@ function syncClosingMedia(bounds){
  const variant=closingPortrait.matches?'mobile':'desktop';
  const focus=(variant==='mobile'?closingFocalPosition(bounds.width,bounds.height):50).toFixed(3)+'%';
  if(closingField.style.getPropertyValue('--closing-focus-x')!==focus)closingField.style.setProperty('--closing-focus-x',focus);
- closingLive=visible&&motion.matches&&!document.hidden;
- if(near&&motion.matches&&!document.hidden){
+ closingLive=visible&&motion.matches&&!document.hidden&&!lab.open;
+ if(near&&motion.matches&&!document.hidden&&!lab.open){
   if(variant!==closingVariant){closingVariant=variant;closingMediaFailed=false;closingPlayPending=null;delete closing.dataset.mediaError;closingVideo.hidden=true;closingVideo.pause();closingVideo.src='./assets/world/closing/closing-'+variant+'.mp4?v=r30';closingVideo.preload='auto';closingVideo.load();}
  }
  closingVideo.hidden=!motion.matches||closingMediaFailed||closingVariant!==variant||closingVideo.readyState<2;
@@ -51,7 +51,7 @@ closingVideo.addEventListener('error',()=>{closingPlayPending=null;closing.datas
 closingPortrait.addEventListener('change',schedule);
 const actSeam=document.getElementById('act-seam'),workshopBoundary=document.getElementById('transformasi'),actCuts=['lantern','paper','floor','cloud'];
 function actSeamFrame(tops,height,header){
- const available=Math.max(1,height-header),line=header+available*.54,radius=Math.min(160,Math.max(52,available*.17));
+ const available=Math.max(1,height-header),line=header+available*.54,radius=Math.min(225,Math.max(52,available*(header>0&&height>=720?.25:.19)));
  let chosen=-1,best=radius;
  for(let i=0;i<tops.length;i++){const d=Math.abs(tops[i]-line);if(d<best){best=d;chosen=i;}}
  if(chosen<0)return null;
@@ -72,6 +72,7 @@ function paintHeroWebGL(p){
  heroHost.dataset.engine=ready?'webgl':rendererState==='unavailable'||renderer?.available===false?'unavailable':'waiting';
  return ready;
 }
+function heroDeparture(top,height,hostBottom,header){const span=Math.max(1,Math.min(height,hostBottom-top-header));return Math.max(0,Math.min(1,-top/span));}
 function heroEntryAllowed(deep,settled,origin,current,state){return !deep||state==='ready'||(settled&&(state!=='idle'||current<=1||origin!==null&&current<origin-12));}
 function sceneOwner(heroVisible,storyVisible,heroNear,heroAllowed){return heroAllowed&&heroVisible>0?'hero':storyVisible?'story':heroAllowed&&heroNear?'hero':'none'}
 function heroNearViewport(){
@@ -88,11 +89,11 @@ const printAtlas=new Image();window.lazarusPrintAtlas=printAtlas;printAtlas.src=
 const desk=document.querySelector('.desk-run'),deskPin=desk.querySelector('.desk-pin');
 const deskWorld=deskPin.querySelector('.desk-world'),deskWindow=deskWorld.querySelector('.desk-window'),deskPlane=deskWorld.querySelector('.desk-plane'),deskAtmosphere=deskPin.querySelector('.desk-atmosphere');
 let deskCloudVisible=false;
-function syncDeskCloud(){desk.toggleAttribute('data-cloud-live',deskCloudVisible&&!document.hidden);}
+function syncDeskCloud(){desk.toggleAttribute('data-cloud-live',deskCloudVisible&&!document.hidden&&!lab.open);}
 if('IntersectionObserver'in window)new IntersectionObserver(([entry])=>{deskCloudVisible=entry.isIntersecting;syncDeskCloud()}).observe(deskPin);
 const printCases=[...desk.querySelectorAll('[data-print-case]')].map(el=>({el,scene:el.querySelector('.print-scene'),figure:el.querySelector('.print-physical'),paper:el.querySelector('.print-physical').firstElementChild,qr:el.querySelector('.print-qr'),copy:el.querySelector('.print-copy'),track:el.querySelector('.print-stage-track'),geometry:null,phase:-1}));
 const printMedia=matchMedia('(min-width:320px) and (min-height:660px) and (prefers-reduced-motion:no-preference)');
-let deskActive=-2,deskGeometry=null;
+let deskActive=-2,deskGeometry=null,deskLayoutKey='';
 function restorePaper(c){
  if(c.figure.parentElement!==c.scene)c.scene.prepend(c.figure);
  delete c.el.dataset.parked;c.figure.style.removeProperty('transform');
@@ -118,10 +119,10 @@ function deskRestRect(g,m,i,w,h){
  return{x:mid-ww/2,y:a.y,w:ww,h:b.y-a.y};
 }
 function deskTimeline(offset,travel,count){const u=clamp(offset/Math.max(1,travel),0,count+.8);if(u<.8)return{view:'intro',intro:clamp(u/.8),i:-1,p:0};const v=deskProgress((u-.8)*travel,travel,count);return{view:'demo',intro:1,i:v.i,p:v.p};}
-function deskBeat(t,last){const lift=.16,finish=last?.90:.74;if(t<lift)return{lift:ease(clamp(t/lift)),p:0,scene:false};if(t<=finish)return{lift:1,p:clamp((t-lift)/(finish-lift)),scene:true};if(last||t<.84)return{lift:1,p:1,scene:true};if(t<.94)return{lift:1,p:1-ease((t-.84)/.10),scene:true};return{lift:1-ease(clamp((t-.94)/.06)),p:0,scene:false};}
+function deskBeat(t,last){const lift=.16,finish=last?.86:.58;if(t<lift)return{lift:ease(clamp(t/lift)),p:0,scene:false};if(t<=finish)return{lift:1,p:clamp((t-lift)/(finish-lift)),scene:true};if(last||t<.70)return{lift:1,p:1,scene:true};if(t<.88)return{lift:1,p:1-ease((t-.70)/.18),scene:true};return{lift:1-ease(clamp((t-.88)/.12)),p:0,scene:false};}
 function deskCloudAnchor(artBottom,height){
  const h=Math.max(1,height),band=Math.min(96,h*.12);
- return Math.max(0,Math.min(artBottom-12,h-band));
+ return Math.max(0,Math.min(artBottom-36,h-band));
 }
 function deskCSSMatrix(m){return 'matrix3d('+m.map(n=>Number(n.toFixed(8))).join(',')+')';}
 function parkPaper(c,m,lift=0){
@@ -134,8 +135,9 @@ function resetDesk(){
  for(const c of printCases)resetPrint(c);
 }
 function configurePrint(){
- const enabled=printMedia.matches&&parseFloat(getComputedStyle(root).fontSize)<=22;
- resetDesk();if(!enabled)return;
+ const font=parseFloat(getComputedStyle(root).fontSize),enabled=printMedia.matches&&font<=22;
+ const key=[enabled,innerWidth,innerHeight,root.clientWidth,header,font,document.fonts?.status].join(':');
+ if(key===deskLayoutKey)return;deskLayoutKey=key;resetDesk();if(!enabled)return;
  desk.dataset.desk='on';deskWorld.hidden=false;let fits=true;
  const pin=deskPin.getBoundingClientRect(),aw=deskPlane.offsetWidth,ah=deskPlane.offsetHeight+deskWindow.offsetHeight,style=getComputedStyle(desk),horizon=deskWindow.offsetHeight,edge=ah*Number(style.getPropertyValue('--desk-edge')),mobile=matchMedia('(max-width:950px)').matches;
  if(!aw||!ah||edge<=horizon||!pin.width||!pin.height){resetDesk();return;}
@@ -155,9 +157,9 @@ function configurePrint(){
  deskGeometry=world;paintPrint(true);
 }
 function printFrame(p,g){
- const zoom=ease(clamp((p-.12)/.30)),s=mix(1,g.scale,zoom);
- const reveal=ease(clamp((p-.60)/.25));
- return {x:g.x*s*zoom,y:g.y*s*zoom,s,r:g.radius*reveal,phase:p<.12?0:p<.60?1:p<.85?2:3};
+ const zoom=ease(clamp((p-.12)/.34)),s=mix(1,g.scale,zoom);
+ const reveal=ease(clamp((p-.55)/.30));
+ return {x:g.x*s*zoom,y:g.y*s*zoom,s,r:g.radius*reveal,phase:p<.12?0:p<.55?1:p<.85?2:3};
 }
 function deskProgress(offset,travel,count){const u=clamp(offset/Math.max(1,travel),0,count),i=Math.min(count-1,Math.floor(u));return {i,p:u-i};}
 function paintPrint(force=false){
@@ -189,7 +191,8 @@ function update(){frame=0;if(document.hidden)return;root.classList.toggle('hero-
 
  const closingBounds=closingField.getBoundingClientRect();syncClosingMedia(closingBounds);
  syncActSeam([workshopBoundary.getBoundingClientRect().top,navRects[0].top,navRects[1].top,closingBounds.top]);
- const hr=hero.getBoundingClientRect(),ar=heroHost.getBoundingClientRect(),sr=journey.getBoundingClientRect(),hp=motion.matches?clamp(-hr.top/Math.max(1,hr.height)):0;
+ if(lab.open)return;
+ const hr=hero.getBoundingClientRect(),ar=heroHost.getBoundingClientRect(),sr=journey.getBoundingClientRect(),hp=motion.matches?heroDeparture(hr.top,hr.height,ar.bottom,header):0;
  const visible=b=>b.width>0?Math.max(0,Math.min(b.bottom,innerHeight)-Math.max(b.top,header))/Math.max(1,b.height):0;
  if(!anchorSettled){const b=initialTarget.getBoundingClientRect();anchorSettled=scrollY>0&&b.top<innerHeight&&b.bottom>0;if(anchorSettled)anchorScroll=scrollY;}
  const wide=root.classList.contains('scroll-enhanced')&&!root.classList.contains('birth-static'),mobilePin=root.classList.contains('birth-pinned'),pinned=wide||mobilePin,readingTop=mobilePin?Math.min(sr.height,Math.max(0,sr.bottom),innerHeight):header,storyLine=readingTop+(innerHeight-readingTop)*.46,viewRects=pinned?[]:storyViews.map(el=>el.getBoundingClientRect()),viewIndex=pinned?-1:birthView(viewRects,storyLine,innerHeight,header),storyTarget=motion.matches&&!root.classList.contains('birth-static')?(pinned?(visible(story.getBoundingClientRect())>0?story:null):(viewIndex<0?null:storyViews[viewIndex])):null;
@@ -201,7 +204,7 @@ function update(){frame=0;if(document.hidden)return;root.classList.toggle('hero-
  const rects=chapters.map(el=>el.getBoundingClientRect()),centers=(pinned?rects:viewRects).map(r=>(r.top+r.bottom)/2);
  let c=0;for(let i=1;i<centers.length;i++)if(storyLine>=(centers[i-1]+centers[i])/2)c=i;
  if(c!==chapter){chapter=c;chapters.forEach((el,i)=>{if(i===c)el.dataset.active='true';else delete el.dataset.active})}
- if(pinned){const phase=String(storyLine<rects[0].top?0:c+1),prev=Number(workshopReading.dataset.phase||0);if(workshopReading.dataset.phase!==phase){workshopReading.dataset.phase=phase;const shift=Number(phase)>prev?5:-5;workshopCopies.forEach((el,i)=>{const active=i===Number(phase),style=getComputedStyle(el),alpha=style.visibility==='visible'?Number(style.opacity):0,pose=style.transform;el.getAnimations?.().forEach(a=>a.cancel());el.toggleAttribute('data-current',active);if(!motion.matches||!el.animate||prev===Number(phase))return;if(active){el.animate([{opacity:alpha,transform:alpha?pose:'translateY('+shift+'px)'},{opacity:1,transform:'none'}],{duration:260,delay:alpha?0:140,easing:'cubic-bezier(.2,.65,.3,1)',fill:'backwards'})}else if(alpha>0){el.animate([{visibility:'visible',opacity:alpha,transform:pose},{visibility:'visible',opacity:0,transform:'translateY('+(-shift)+'px)'}],{duration:140,easing:'ease-in'})}})}}
+ if(pinned){const phase=String(storyLine<rects[0].top?0:c+1);if(workshopReading.dataset.phase!==phase){workshopReading.dataset.phase=phase;workshopCopies.forEach((el,i)=>{el.getAnimations?.().forEach(a=>a.cancel());el.toggleAttribute('data-current',i===Number(phase));});}}
  const p=motion.matches?birthProgress(centers,storyLine):0;
  if(storyOwns&&renderer){let ready=false;try{ready=renderer.render(storyTarget,p,0,0,'story')}catch{}if(!ready)renderer.hide(storyTarget);else if(heroHost.dataset.engine==='webgl')heroHost.dataset.engine='waiting';}
  else if(!heroOwns){renderer?.hide(story);storyViews.forEach(view=>renderer?.hide(view));}
@@ -211,17 +214,17 @@ function update(){frame=0;if(document.hidden)return;root.classList.toggle('hero-
 
 }
 // Load a real demonstration only when requested. The dialog owns exactly one frame.
-let labSession=0;function closeLab(restore=true){if(!lab.open)return;++labSession;labHost.replaceChildren();labLoading.hidden=true;root.classList.remove('lab-open');lab.close();if(restore)openLab.focus({preventScroll:true});}
+let labSession=0;function closeLab(restore=true){if(!lab.open)return;++labSession;labHost.replaceChildren();labLoading.hidden=true;root.classList.remove('lab-open');lab.close();syncDeskCloud();schedule();if(restore)openLab.focus({preventScroll:true});}
 function loadLab(slug){if(!lab.open)return;const session=++labSession;const tile=tiles.find(el=>el.dataset.direction===slug);if(!tile)return;lab.querySelector('.lab-shell').dataset.materialDirection=slug;const link=tile.querySelector('.design-preview'),url=new URL(link.dataset.localPreview,location.href);document.getElementById('lab-title').textContent=tile.querySelector('h3').textContent;document.getElementById('lab-standalone').href=link.href;url.searchParams.set('embed','1');labLoading.hidden=false;const iframe=document.createElement('iframe');iframe.title='Demonstrasi '+document.getElementById('lab-title').textContent;iframe.addEventListener('load',()=>{if(session===labSession&&iframe.isConnected)labLoading.hidden=true},{once:true});iframe.src=url.href;labHost.replaceChildren(iframe);iframe.addEventListener('load',()=>{try{iframe.contentDocument.addEventListener('keydown',e=>{if(e.key==='Escape'&&lab.open&&!e.defaultPrevented){e.preventDefault();closeLab();}})}catch{}},{once:true});}
-openLab.addEventListener('click',()=>{labDirection.value=tiles[exhibit].dataset.direction;lab.showModal();root.classList.add('lab-open');loadLab(labDirection.value);document.getElementById('lab-close').focus()});
+openLab.addEventListener('click',()=>{labDirection.value=tiles[exhibit].dataset.direction;lab.showModal();root.classList.add('lab-open');syncDeskCloud();stopClosingMedia();schedule();loadLab(labDirection.value);document.getElementById('lab-close').focus()});
 document.getElementById('lab-close').addEventListener('click',()=>closeLab());
 lab.addEventListener('cancel',e=>{e.preventDefault();closeLab()});
-lab.addEventListener('close',()=>{if(lab.open)return;labHost.replaceChildren();root.classList.remove('lab-open');});
+lab.addEventListener('close',()=>{if(lab.open)return;labHost.replaceChildren();root.classList.remove('lab-open');syncDeskCloud();schedule();});
 labDirection.addEventListener('change',()=>loadLab(labDirection.value));
 document.querySelectorAll('[data-lab-device]').forEach(button=>button.addEventListener('click',()=>{labViewport.dataset.device=button.dataset.labDevice;document.querySelectorAll('[data-lab-device]').forEach(el=>el.setAttribute('aria-pressed',String(el===button)))}));
 document.getElementById('lab-choose').addEventListener('click',()=>{const slug=labDirection.value;closeLab(false);location.href='./layanan.html?design='+encodeURIComponent(slug)+'#pesan'});
 
-function go(i){exhibit=(i+tiles.length)%tiles.length;track.parentElement.dataset.exhibit=tiles[exhibit].dataset.direction;tiles.forEach((tile,j)=>{tile.dataset.slot=String((j-exhibit+10)%7-3);tile.querySelector('a').setAttribute('aria-current',String(j===exhibit))});document.getElementById('exhibit-number').textContent=String(exhibit+1).padStart(2,'0')+' / 07';document.getElementById('exhibit-name').textContent=names[exhibit];document.getElementById('exhibit-character').textContent=exhibitCharacters[exhibit];document.getElementById('exhibit-description').textContent=tiles[exhibit].querySelector('p').textContent;document.getElementById('exhibit-open').href=tiles[exhibit].querySelector('a').href;indexButtons.forEach((button,j)=>button.setAttribute('aria-pressed',String(j===exhibit)));schedule()}
+function go(i){exhibit=(i+tiles.length)%tiles.length;track.parentElement.dataset.exhibit=tiles[exhibit].dataset.direction;const focused=tiles.some(tile=>tile.contains(document.activeElement));tiles.forEach((tile,j)=>{const slot=(j-exhibit+10)%7-3,previous=Number(tile.dataset.slot),link=tile.querySelector('a');tile.toggleAttribute('data-wrap-jump',Number.isFinite(previous)&&Math.abs(previous-slot)>3);tile.dataset.slot=String(slot);link.setAttribute('aria-current',String(j===exhibit));link.tabIndex=j===exhibit?0:-1;});if(focused)tiles[exhibit].querySelector('a').focus({preventScroll:true});document.getElementById('exhibit-number').textContent=String(exhibit+1).padStart(2,'0')+' / 07';document.getElementById('exhibit-name').textContent=names[exhibit];document.getElementById('exhibit-character').textContent=exhibitCharacters[exhibit];document.getElementById('exhibit-description').textContent=tiles[exhibit].querySelector('p').textContent;document.getElementById('exhibit-open').href=tiles[exhibit].querySelector('a').href;indexButtons.forEach((button,j)=>button.setAttribute('aria-pressed',String(j===exhibit)));schedule()}
 prev.addEventListener('click',()=>go(exhibit-1));nextButton.addEventListener('click',()=>go(exhibit+1));indexButtons.forEach((button,i)=>button.addEventListener('click',()=>go(i)));track.addEventListener('keydown',e=>{if(e.key==='ArrowLeft'||e.key==='ArrowRight'){e.preventDefault();go(exhibit+(e.key==='ArrowRight'?1:-1))}});let gesture=null,swiped=false;track.addEventListener('pointerdown',e=>{if(!e.isPrimary||e.button!==0)return;gesture=[e.clientX,e.clientY];swiped=false});track.addEventListener('pointercancel',()=>{gesture=null});track.addEventListener('pointerup',e=>{if(!gesture)return;const dx=e.clientX-gesture[0],dy=e.clientY-gesture[1];gesture=null;if(Math.abs(dx)>45&&Math.abs(dx)>Math.abs(dy)*1.3){swiped=true;go(exhibit+(dx<0?1:-1))}});track.addEventListener('click',e=>{if(swiped){e.preventDefault();swiped=false}},true);go(0);track.dataset.theatre='ready';
 if(motion.matches&&matchMedia('(hover:hover) and (pointer:fine)').matches){document.querySelectorAll('.hero-actions .btn,.nav-contact').forEach(el=>{el.addEventListener('pointermove',e=>{if(!motion.matches)return;const r=el.getBoundingClientRect();el.style.setProperty('--mag-x',((e.clientX-r.left-r.width/2)*.075).toFixed(2)+'px');el.style.setProperty('--mag-y',((e.clientY-r.top-r.height/2)*.12).toFixed(2)+'px')});el.addEventListener('pointerleave',()=>{el.style.removeProperty('--mag-x');el.style.removeProperty('--mag-y')})});}
 function loadRenderer(){
