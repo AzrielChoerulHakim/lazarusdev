@@ -222,7 +222,7 @@ console.log('R30 cloud bank, portrait focal model and compact Workshop source co
 
 // R31–33: balanced demonstration beats, viewport closing, and stable lifecycle.
 for(let i=0;i<=1000;i++){const p=i/1000,b=r19Model.deskBeat(p,false),last=r19Model.deskBeat(p,true);assert.ok([b,last].every(x=>Number.isFinite(x.p)&&x.p>=0&&x.p<=1&&x.lift>=0&&x.lift<=1));}
-assert.equal(r19Model.deskBeat(.58,false).p,1);assert.equal(r19Model.deskBeat(.69,false).p,1);assert.equal(r19Model.deskBeat(.88,false).p,0);assert.equal(r19Model.deskBeat(.88,false).lift,1);
+assert.equal(r19Model.deskBeat(.58,false).p,1);assert.equal(r19Model.deskBeat(.61,false).p,1);assert.ok(r19Model.deskBeat(.69,false).p<1);assert.equal(r19Model.deskBeat(.88,false).p,0);assert.equal(r19Model.deskBeat(.88,false).lift,1);
 assert.ok(deskCss.includes('clamp(475px,67svh,650px)')&&deskCss.includes('#000 42px')&&html.includes('if(key===deskLayoutKey)return'));
 assert.ok(workshopR30.includes('--work-intro:.70;--work-first:.45;--work-second:.55;--work-third:.70;--work-tail:.25'));
 assert.ok(continuityCss.includes('min-height:100dvh;aspect-ratio:16/9')&&continuityCss.includes('object-position:center 45%'));

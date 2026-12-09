@@ -1,0 +1,42 @@
+name: Commercial continuous scroll integrity
+on:
+  workflow_dispatch:
+  push:
+    branches: [main, 'codex/r35-r39-stability']
+    paths: ['index.html','studio.css','assets/world/**','assets/ascension.js','scripts/commercial-*.mjs','.github/workflows/qa-scroll-integrity.yml']
+permissions:
+  contents: read
+jobs:
+  scroll:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport: ['320x720','390x844','1440x900','2560x1080']
+    env:
+      VIEWPORT: ${{ matrix.viewport }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Install isolated browser QA
+        run: npm install --no-save --no-audit --no-fund playwright@1.56.1 sharp@0.34.3
+      - name: Motion model regression
+        run: node scripts/commercial-motion-model.mjs
+      - name: Serve exact runtime source
+        run: |
+          mkdir -p /tmp/lazarus-qa-site
+          ln -s "$GITHUB_WORKSPACE" /tmp/lazarus-qa-site/lazarusdev
+          python3 -m http.server 4186 --bind 127.0.0.1 --directory /tmp/lazarus-qa-site >/tmp/scroll-server.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4186/lazarusdev/ >/dev/null && exit 0; sleep 1; done
+          exit 1
+      - name: Continuous forward and reverse scroll; capture actual pixels
+        run: node scripts/commercial-scroll-integrity.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: scroll-${{ matrix.viewport }}
+          path: artifacts/scroll
+          if-no-files-found: warn

@@ -347,3 +347,6 @@
 #act-seam[data-act-cut="floor"]::before{background:url("./assets/world/gallery/gallery-floor.webp") center/100% auto;transform:translate3d(0,0,0) scale(var(--cut-scale,1));mask-image:linear-gradient(90deg,transparent,#000 25% 75%,transparent)}
 #act-seam[data-act-cut="cloud"]::before{background:url("./assets/world/desk/desk-cloud-bank.webp") center/cover no-repeat;transform:translate3d(var(--cut-x,0%),0,0) scale(var(--cut-scale,1));mask-image:radial-gradient(ellipse at 50% 52%,#000 35%,transparent 77%)}
 @media(prefers-reduced-motion:reduce){#act-seam{display:none}}
+
+/* R38: feather only the two painted surface joins, preserving native scroll and original artwork. */
+#act-seam:is([data-act-cut="floor"],[data-act-cut="cloud"]){height:clamp(120px,36vh,330px);mask-image:linear-gradient(to bottom,transparent,#000 39%,#000 61%,transparent)}

@@ -93,7 +93,7 @@ function syncDeskCloud(){desk.toggleAttribute('data-cloud-live',deskCloudVisible
 if('IntersectionObserver'in window)new IntersectionObserver(([entry])=>{deskCloudVisible=entry.isIntersecting;syncDeskCloud()}).observe(deskPin);
 const printCases=[...desk.querySelectorAll('[data-print-case]')].map(el=>({el,scene:el.querySelector('.print-scene'),figure:el.querySelector('.print-physical'),paper:el.querySelector('.print-physical').firstElementChild,qr:el.querySelector('.print-qr'),copy:el.querySelector('.print-copy'),track:el.querySelector('.print-stage-track'),geometry:null,phase:-1}));
 const printMedia=matchMedia('(min-width:320px) and (min-height:660px) and (prefers-reduced-motion:no-preference)');
-let deskActive=-2,deskGeometry=null,deskLayoutKey='';
+let deskActive=-2,deskGeometry=null,deskLayoutKey='',deskPose=null,deskPaintOffset=null;
 function restorePaper(c){
  if(c.figure.parentElement!==c.scene)c.scene.prepend(c.figure);
  delete c.el.dataset.parked;c.figure.style.removeProperty('transform');
@@ -119,7 +119,7 @@ function deskRestRect(g,m,i,w,h){
  return{x:mid-ww/2,y:a.y,w:ww,h:b.y-a.y};
 }
 function deskTimeline(offset,travel,count){const u=clamp(offset/Math.max(1,travel),0,count+.8);if(u<.8)return{view:'intro',intro:clamp(u/.8),i:-1,p:0};const v=deskProgress((u-.8)*travel,travel,count);return{view:'demo',intro:1,i:v.i,p:v.p};}
-function deskBeat(t,last){const lift=.16,finish=last?.86:.58;if(t<lift)return{lift:ease(clamp(t/lift)),p:0,scene:false};if(t<=finish)return{lift:1,p:clamp((t-lift)/(finish-lift)),scene:true};if(last||t<.70)return{lift:1,p:1,scene:true};if(t<.88)return{lift:1,p:1-ease((t-.70)/.18),scene:true};return{lift:1-ease(clamp((t-.88)/.12)),p:0,scene:false};}
+function deskBeat(t,last){const lift=.16,finish=last?.86:.58;if(t<lift)return{lift:ease(clamp(t/lift)),p:0,scene:false};if(t<=finish)return{lift:1,p:clamp((t-lift)/(finish-lift)),scene:true};if(last||t<.62)return{lift:1,p:1,scene:true};if(t<.88)return{lift:1,p:clamp(1-(t-.62)/.26),scene:true};return{lift:1-ease(clamp((t-.88)/.12)),p:0,scene:false};}
 function deskCloudAnchor(artBottom,height){
  const h=Math.max(1,height),band=Math.min(96,h*.12);
  return Math.max(0,Math.min(artBottom-36,h-band));
@@ -131,11 +131,12 @@ function parkPaper(c,m,lift=0){
  c.figure.style.transform=deskCSSMatrix(from.map((v,i)=>mix(v,to[i],lift)));
 }
 function resetDesk(){
- deskActive=-2;deskGeometry=null;delete desk.dataset.desk;delete desk.dataset.deskView;delete desk.dataset.deskProgress;delete desk.dataset.deskOffset;deskAtmosphere.removeAttribute('style');deskWorld.hidden=true;deskWindow.style.removeProperty('transform');deskPlane.style.removeProperty('transform');
+ deskActive=-2;deskGeometry=null;deskPose=null;deskPaintOffset=null;delete desk.dataset.desk;delete desk.dataset.deskView;delete desk.dataset.deskProgress;delete desk.dataset.deskOffset;deskAtmosphere.removeAttribute('style');deskWorld.hidden=true;deskWindow.style.removeProperty('transform');deskPlane.style.removeProperty('transform');
  for(const c of printCases)resetPrint(c);
 }
+function deskResizeAnchor(pose,width,height,motionOn){return pose&&motionOn&&width<=950&&width===pose.width&&height>=600&&height!==pose.height&&Math.abs(height-pose.height)<=100&&height>=pose.baseHeight-100&&pose.offset>0&&pose.offset<3.8?pose:null;}
 function configurePrint(){
- const font=parseFloat(getComputedStyle(root).fontSize),enabled=printMedia.matches&&font<=22;
+ const font=parseFloat(getComputedStyle(root).fontSize),bounds=desk.getBoundingClientRect(),preserve=bounds.bottom>0&&bounds.top<innerHeight?deskResizeAnchor(deskPose,innerWidth,innerHeight,motion.matches):null,held=deskPose&&motion.matches&&innerWidth===deskPose.width&&innerWidth<=950&&innerHeight>=600&&innerHeight>=deskPose.baseHeight-100&&Math.abs(innerHeight-deskPose.baseHeight)<=100,enabled=(printMedia.matches||!!preserve||!!held)&&font<=22;
  const key=[enabled,innerWidth,innerHeight,root.clientWidth,header,font,document.fonts?.status].join(':');
  if(key===deskLayoutKey)return;deskLayoutKey=key;resetDesk();if(!enabled)return;
  desk.dataset.desk='on';deskWorld.hidden=false;let fits=true;
@@ -154,7 +155,7 @@ function configurePrint(){
   c.el.style.setProperty('--paper-w',w+'px');c.el.style.setProperty('--paper-h',h+'px');
  }
  if(!fits){resetDesk();return;}
- deskGeometry=world;paintPrint(true);
+ deskGeometry=world;if(preserve){const travel=(desk.offsetHeight-deskPin.offsetHeight)/3.8,top=parseFloat(getComputedStyle(deskPin).top)||0,start=scrollY+desk.getBoundingClientRect().top-top;scrollTo({top:Math.round(start+preserve.offset*travel),behavior:'instant'});}paintPrint(true);if(preserve&&deskPose)deskPose.baseHeight=preserve.baseHeight;
 }
 function printFrame(p,g){
  const zoom=ease(clamp((p-.12)/.34)),s=mix(1,g.scale,zoom);
@@ -164,8 +165,10 @@ function printFrame(p,g){
 function deskProgress(offset,travel,count){const u=clamp(offset/Math.max(1,travel),0,count),i=Math.min(count-1,Math.floor(u));return {i,p:u-i};}
 function paintPrint(force=false){
  if(desk.dataset.desk!=='on'||!deskGeometry)return;
- const r=desk.getBoundingClientRect();if(!force&&(r.bottom<0||r.top>innerHeight))return;
- const top=parseFloat(getComputedStyle(deskPin).top)||0,travel=(desk.offsetHeight-deskPin.offsetHeight)/(printCases.length+.8),state=deskTimeline(top-r.top,travel,printCases.length),m=deskCamera(state.intro,deskGeometry);
+ const r=desk.getBoundingClientRect();if(!force&&(r.bottom<0||r.top>innerHeight)){deskPose=null;return;}
+ const top=parseFloat(getComputedStyle(deskPin).top)||0,travel=(desk.offsetHeight-deskPin.offsetHeight)/(printCases.length+.8),offset=clamp((top-r.top)/Math.max(1,travel),0,printCases.length+.8),state=deskTimeline(top-r.top,travel,printCases.length);
+ const baseHeight=deskPose?.baseHeight||innerHeight;deskPose=offset>0&&offset<3.8?{width:innerWidth,height:innerHeight,baseHeight,offset}:null;
+ if(!force&&deskPaintOffset===offset)return;deskPaintOffset=offset;const m=deskCamera(state.intro,deskGeometry);
  desk.dataset.deskView=state.view;desk.dataset.deskProgress=state.intro.toFixed(4);desk.dataset.deskOffset=(state.view==='intro'?.8*state.intro:.8+state.i+state.p).toFixed(5);
  deskPlane.style.transform=deskCSSMatrix(deskMatrix(m));
  deskWindow.style.transform='translate3d('+m.c+'px,'+(m.e-deskGeometry.horizon*m.a)+'px,0) scale('+m.a+')';

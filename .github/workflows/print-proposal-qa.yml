@@ -1,7 +1,7 @@
 name: Print artwork proposal QA
 on:
   push:
-    branches: [main, enhance/print-material-artwork]
+    branches: [main, enhance/print-material-artwork, 'codex/r35-r39-stability']
   workflow_dispatch:
 permissions:
   contents: read

@@ -21,7 +21,7 @@
   ],
   "qa": {
     "reviewedCommit": "",
-    "environment": "R34 browser review pending",
+    "environment": "R35–R39 scoped repair, no additional reference mechanism, browser review pending",
     "checks": []
   }
 }

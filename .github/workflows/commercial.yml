@@ -1,7 +1,7 @@
 name: Lazarus Commercial - source and responsive browser QA
 on:
   push:
-    branches: [main, 'codex/marketplace-refinement', 'codex/r34-coverage']
+    branches: [main, 'codex/marketplace-refinement', 'codex/r34-coverage', 'codex/r35-r39-stability']
     paths:
       - 'index.html'
       - 'layanan.html'
@@ -9,6 +9,7 @@ on:
       - 'assets/brand/**'
       - 'assets/vendor/**'
       - 'assets/ascension.js'
+      - 'assets/world/**'
       - 'assets/fonts/**'
       - 'playground/**'
       - 'desain/**'
@@ -35,7 +36,7 @@ jobs:
       - name: Check Design OS scroll decision against pinned registry
         run: |
           git clone --quiet https://github.com/AzrielChoerulHakim/lazarus-design-os.git /tmp/lazarus-design-os
-          if [ "$GITHUB_REF" = "refs/heads/codex/marketplace-refinement" ]; then
+          if [ "$GITHUB_REF" = "refs/heads/codex/marketplace-refinement" ] || [ "$GITHUB_REF" = "refs/heads/codex/r35-r39-stability" ]; then
             git -C /tmp/lazarus-design-os checkout --quiet cacef5a60ecea38914084dce758e61fa4b8dc7f2
             node /tmp/lazarus-design-os/scripts/execution-gate.mjs check "$GITHUB_WORKSPACE/execution-plan.json" --stage plan
           else
@@ -43,6 +44,7 @@ jobs:
             node /tmp/lazarus-design-os/scripts/scroll-director.mjs check "$GITHUB_WORKSPACE/scroll-plan.json" --stage decision
           fi
       - run: node scripts/commercial-smoke.mjs
+      - run: node scripts/commercial-motion-model.mjs
       - name: Verify production-only static build
         run: node scripts/build-static.mjs
       - name: Install isolated browser QA dependencies
