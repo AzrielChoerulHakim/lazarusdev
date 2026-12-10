@@ -46,7 +46,7 @@ for(const [w,h,dpr,mobile] of cases){
   const rest=await scroll(3.8);check(Math.abs(rest.section[5]-rest.closing[1])<=2,w+' contiguous desk and Closing');
   check(Math.abs(rest.cloud[1]-rest.pin[1]-Math.max(0,Math.min(rest.planeBounds[5]-rest.pin[1],rest.pin[3]-Math.min(96,rest.pin[3]*.12))))<=2,w+' cloud anchor at painted apron');
   if(w===390){
-   await p.waitForFunction(()=>document.querySelector('.desk-run').hasAttribute('data-cloud-live'));
+   try{await p.waitForFunction(()=>document.querySelector('.desk-run').hasAttribute('data-cloud-live'));}catch(e){const state=await p.evaluate(()=>{const run=document.querySelector('.desk-run'),pin=run.querySelector('.desk-pin'),cloud=pin.querySelector('.desk-atmosphere');const rect=el=>el.getBoundingClientRect().toJSON();return{scroll:scrollY,viewport:innerHeight,run:rect(run),pin:rect(pin),cloud:rect(cloud),desk:run.dataset.desk,offset:run.dataset.deskOffset,live:run.hasAttribute('data-cloud-live'),hidden:document.hidden,lab:document.getElementById('design-lab').open,closing:rect(document.getElementById('closing')),cloudPlay:getComputedStyle(cloud,'::before').animationPlayState};});console.log('CLOUD_FINAL_TIMEOUT '+JSON.stringify(state));throw e;}
    const before=await measure(p);await p.waitForTimeout(850);const after=await measure(p);
    check(before.scroll===after.scroll&&before.offset===after.offset&&before.demoProgress===after.demoProgress&&dist(before.scene,after.scene)<.5&&dist(before.frame,after.frame)<.5,w+' stationary demo geometry');
    check(before.cloudMotion.every((x,i)=>x.play==='running'&&x.transform!==after.cloudMotion[i].transform),w+' both clouds move at rest');await shot(p,w+'-idle-cloud');

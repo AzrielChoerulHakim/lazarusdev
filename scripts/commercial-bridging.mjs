@@ -21,7 +21,14 @@ await fs.mkdir(dir,{recursive:true});
 const browser = await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const results = [], failures=[];
 const check = (condition, detail) => { if (!condition) failures.push(detail); };
-const settle = async p => { await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))); };
+// JS-disabled Chromium permits synchronous DevTools evaluation but page-owned
+// RAF/timer callbacks never fire. Use the driver clock for that static case.
+const settle = async (p,mode) => {
+ if(mode==='nojs'){await p.waitForTimeout(80);return;}
+ await p.evaluate(()=>Promise.race([new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))),new Promise(r=>setTimeout(r,250))]));
+};
+const setStyle = (p,id,css) => p.evaluate(({id,css})=>{const node=document.createElement('style');node.id=id;node.textContent=css;document.head.append(node);},{id,css});
+const removeStyle = (p,id) => p.evaluate(id=>document.getElementById(id)?.remove(),id);
 const geometry = p => p.evaluate(()=>{
  const ids=['hero','transformasi','desain','dari-cetak','closing'];
  const rect=e=>{const r=e.getBoundingClientRect();return [r.left,r.top,r.width,r.height].map(n=>Math.round(n*100)/100);};
@@ -35,7 +42,7 @@ const layer = (p,sel,pseudo) => p.evaluate(({sel,pseudo})=>{
 },{sel,pseudo});
 const visibleLayer = s => s && s.display!=='none' && s.content!=='none' && s.content!=='normal' && s.position==='absolute' && s.pointer==='none' && s.height>0 && s.height<=112 && s.background!=='none';
 async function layers(p,mode,label){
- const desk=await p.locator('.desk-run').getAttribute('data-desk');
+ const desk=await p.evaluate(()=>document.querySelector('.desk-run').getAttribute('data-desk'));
  const specs=[['#hero','::after'],['#transformasi','::before'],['#desain','::before'],['#desain','::after'],[desk==='on'?'#dari-cetak':'.desk-pin','::before'],['.closing-field','::before']];
  for(const [sel,pseudo] of specs){const state=await layer(p,sel,pseudo);check(visibleLayer(state),label+' invisible or nonlocal '+sel+pseudo+' '+JSON.stringify(state));}
  const g=await layer(p,'#desain','::before'),g2=await layer(p,'#desain','::after');
@@ -78,25 +85,25 @@ async function run(size,mode='normal'){
  try{
   await p.goto(origin,{waitUntil:'load'});await p.evaluate(()=>document.fonts.ready);
   if(mode==='normal')await p.waitForFunction(()=>['webgl','unavailable'].includes(document.querySelector('#rebirth-core').dataset.engine),{},{timeout:15000}).catch(()=>{});
-  await settle(p);await layers(p,mode,label);
-  await p.addStyleTag({content:freezeCSS});
+  await settle(p,mode);await layers(p,mode,label);
+  await setStyle(p,'bridge-qa-freeze',freezeCSS);
   for(const id of ['transformasi','desain','dari-cetak','closing']){
    const pos=await p.evaluate(id=>Math.max(0,Math.min(document.documentElement.scrollHeight-innerHeight,scrollY+document.getElementById(id).getBoundingClientRect().top-innerHeight*.5)),id);
-   await p.evaluate(pos=>scrollTo({top:pos,behavior:'instant'}),pos);await settle(p);await p.waitForTimeout(120);
-   const y=await p.locator('#'+id).evaluate(e=>e.getBoundingClientRect().top);
+   await p.evaluate(pos=>scrollTo({top:pos,behavior:'instant'}),pos);await settle(p,mode);await p.waitForTimeout(120);
+   const y=await p.evaluate(id=>document.getElementById(id).getBoundingClientRect().top,id);
    check(y>3&&y<height-3,label+' seam outside measurable viewport '+id+' '+y);
-   const before=await geometry(p),candidate=await p.screenshot({scale:'css'});
-   const control=await p.addStyleTag({content:baseCSS});await settle(p);
-   const baseline=await geometry(p),original=await p.screenshot({scale:'css'});
-   await control.evaluate(e=>e.remove());await settle(p);
+   const before=await geometry(p),candidate=await p.screenshot({scale:'css',timeout:15000});
+   await setStyle(p,'bridge-qa-control',baseCSS);await settle(p,mode);
+   const baseline=await geometry(p),original=await p.screenshot({scale:'css',timeout:15000});
+   await removeStyle(p,'bridge-qa-control');await settle(p,mode);
    const restored=await geometry(p);
    check(JSON.stringify(before)===JSON.stringify(baseline)&&JSON.stringify(before)===JSON.stringify(restored),label+' geometry changed '+id);
    check(before.width-width<=1,label+' horizontal overflow '+id+' '+before.width);
    if(y>3&&y<height-3){const stats=await pixelStats(original,candidate,y);check(stats.edgeChanged>0,label+' edge treatment did not affect actual pixels '+id);check(stats.candidateJump<=stats.controlJump+1.5,label+' boundary contrast regressed '+id+' '+JSON.stringify(stats));check(stats.outsideChanged<=Math.max(10,Math.ceil(width*height/100000)),label+' unexpected changes outside bounded edge '+id+' '+JSON.stringify(stats));results.push({label,id,y,...stats});await proof(original,candidate,y,label+'-'+id);}
    // No fixed veil may be introduced across Gallery, Desk or Closing.
-   if(id!=='transformasi'){const veil=await p.locator('#act-seam').evaluate(e=>e.hidden&&getComputedStyle(e).display==='none');check(veil,label+' fixed veil '+id);}
+   if(id!=='transformasi'){const veil=await p.evaluate(()=>{const e=document.getElementById('act-seam');return e.hidden&&getComputedStyle(e).display==='none';});check(veil,label+' fixed veil '+id);}
   }
-  check(!errors.length,label+' runtime '+errors.join(','));check(!missing.length,label+' artwork '+missing.join(','));
+  check(!errors.length,label+' runtime '+errors.join(','));check(!missing.length,label+' artwork '+missing.join(','));console.log('BRIDGE_VIEWPORT '+JSON.stringify({label,results:results.filter(x=>x.label===label),failures:failures.filter(x=>x.startsWith(label))}));
  }finally{await p.close();}
 }
 try{

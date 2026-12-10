@@ -30,7 +30,8 @@
       "docs/atelier/ENVIRONMENTAL_BRIDGING_2026-12-10.md",
       "qa/environmental-bridging-baseline.md",
       "qa/anti-generic.json",
-      "qa/environmental-bridging-review.md"
+      "qa/environmental-bridging-review.md",
+      "scripts/commercial-desk.mjs"
     ],
     "preserve": [
       "All five existing environments, original artwork bytes and existing typography and copy.",
@@ -184,7 +185,7 @@
   },
   "qa": {
     "commit": "",
-    "environment": "Baseline exact SHA CI scroll 48494610492 passed all four widths; actual 390/1440 contact sheets inspected. Commercial baseline 48494610498 failed R41 Desk composition and motion regression. Candidate branch browser QA pending. First candidate A/B 320/1440/2560 passes geometry, but B04 contrast worsened; R2 correction pending exact-source verification.",
+    "environment": "Baseline exact SHA CI scroll 48494610492 passed all four widths; actual 390/1440 contact sheets inspected. Commercial baseline 48494610498 failed R41 Desk composition and motion regression. Candidate branch browser QA pending. First candidate A/B 320/1440/2560 passes geometry, but B04 contrast worsened; R2 correction pending exact-source verification. R2 320 and 1440 groups passed stricter contrast and geometry checks; local Chromium no-JS callback hang isolated and corrected in the test harness. Existing Desk lifecycle failure instrumented without changing assertion or production code.",
     "checks": [],
     "limitations": [
       "Local GitHub clone could not resolve host; no local checkout or executable OS plan gate before the source-only candidate. Candidate CI must execute the gate and regressions.",
