@@ -14,6 +14,8 @@
 #dari-cetak .desk-run[data-desk=on]{height:calc(var(--desk-h) + 3.8*var(--desk-travel));overflow-anchor:none}
 #dari-cetak [data-desk=on] .desk-pin{position:sticky;top:var(--desk-top);height:var(--desk-h);padding:0;overflow:hidden;background:#151329}
 #dari-cetak .desk-world{display:none}
+/* Resolve the two independently painted skies to the same ink exactly at their shared edge. */
+#dari-cetak .desk-run[data-desk=on]::after{content:"";position:absolute;inset:auto 0 0;height:clamp(48px,10vw,128px);z-index:3;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--closing-seam-ink))}
 /* R38: document-anchored carryover of the preceding painted floor. It scrolls away, never follows the sticky camera. */
 #dari-cetak .desk-run[data-desk=on]::before{content:"";position:absolute;inset:0 0 auto;height:clamp(38px,8vw,106px);z-index:3;pointer-events:none;background:url("../gallery/gallery-floor.webp") center bottom/100% auto no-repeat;mask-image:linear-gradient(to bottom,#000,transparent)}
 /* R30: continuous watercolor bank, with overscan and independent idle drift. */
