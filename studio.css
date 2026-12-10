@@ -320,6 +320,8 @@
 @keyframes closing-camera{from{transform:scale(1)}to{transform:scale(1.006)}}
 #closing .closing-poster,#closing .closing-poster img,#closing #closing-video{position:absolute;inset:0;width:100%;height:100%;display:block;object-fit:cover;object-position:center 45%;pointer-events:none}
 #closing #closing-video[hidden]{display:none}
+/* R38: reuse the outgoing watercolor bank at the actual section edge, with no second timeline or layout growth. */
+#closing .closing-field::before{content:"";position:absolute;inset:0 0 auto;height:clamp(60px,12vw,160px);z-index:1;pointer-events:none;background:url("./assets/world/desk/desk-cloud-bank.webp") center bottom/cover no-repeat;mask-image:linear-gradient(to bottom,#000,transparent)}
 #closing .closing-field::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(0deg,#151329 0%,#151329a6 7%,transparent 30%),linear-gradient(65deg,#15132970 0%,transparent 43%)}
 #closing .closing-actions{grid-row:2;position:relative;z-index:2;align-self:end;justify-self:start;display:grid;justify-items:start;gap:clamp(4px,1vw,12px);min-width:0;max-width:100%;padding:clamp(12px,2vw,28px) clamp(20px,5vw,80px) max(clamp(12px,2.3vw,30px),env(safe-area-inset-bottom))}
 #closing .closing-actions .btn{max-width:100%;white-space:normal;background:#efd3a0;color:#2b2139;border:1px solid #f7e0b5;border-radius:3px;font-weight:700;min-height:44px;padding:10px 20px;line-height:1.35;box-shadow:none}

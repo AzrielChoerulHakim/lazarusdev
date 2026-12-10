@@ -8,7 +8,7 @@
   },
   "task": {
     "type": "visual-revision",
-    "objective": "R35-R39 scoped stabilization: restore CI, bound Writing Desk zoom velocity and preserve portrait resize progress; audit remaining catalogue, seams, renderer and release.",
+    "objective": "R38: refine the two actual painted section edges and verify Closing loop deterministically; retain R35-R37 stability.",
     "surfaces": [
       "ui",
       "motion",
@@ -30,7 +30,8 @@
       "assets/world/workshop/atelier.css",
       "assets/world/desk/desk.css",
       "assets/ascension.js",
-      "scripts/commercial-coverage.mjs"
+      "scripts/commercial-coverage.mjs",
+      "scripts/commercial-closing-media.mjs"
     ],
     "preserve": [
       "Five Living Atelier environments, original artwork, seven catalogue IDs and existing routes, commercial and order flow, static QR demonstration, reduced motion, no new runtime dependencies."
@@ -39,7 +40,9 @@
       "Full commercial regression and scroll matrix; no new JS errors or horizontal overflow.",
       "Desk normalized camera zoom-rate <=12 per normalized beat; actual paper handoffs checked; forward/reverse deterministic.",
       "Same-width portrait height changes up to 120px preserve active progress if content fits; genuinely short or reduced-motion scenes retain accessible static fallback.",
-      "Actual render and mandatory OS release evidence before production promotion."
+      "Actual render and mandatory OS release evidence before production promotion.",
+      "Both painted edge blends are bounded, noninteractive and document-anchored; no new scroll geometry or animation.",
+      "Exact decoded first/last Closing video frame RGB MAD below existing threshold 3.5; retain browser playback, regional motion and offscreen pause checks."
     ]
   },
   "visual": {
@@ -105,7 +108,7 @@
         {
           "kind": "repo-write",
           "target": "AzrielChoerulHakim/lazarusdev",
-          "authorization": "Owner requested execution of R35-R39 without further confirmation; candidate fix/r35-r39-stability, no independent deployment or main promotion before evidence."
+          "authorization": "Owner requested next stabilization stages directly on main after testing; existing automatic hosting deployment only."
         }
       ]
     },
@@ -176,15 +179,16 @@
     }
   ],
   "delivery": {
-    "mode": "branch",
-    "authorization": "Owner requested execution of R35-R39 without further confirmation; candidate fix/r35-r39-stability, no independent deployment or main promotion before evidence."
+    "mode": "direct-main",
+    "authorization": "Owner requested next stabilization stages directly on main after testing; existing automatic hosting deployment only."
   },
   "qa": {
     "commit": "",
-    "environment": "Candidate verification pending; baseline CI 48465655360 reproduced 320/390 resize failures",
+    "environment": "R35-R37 evidence 48469743022 (4/4), 48469743111 commercial pass, 48469742969 Closing browser seek-dependent loop failure. R38 direct-main CI pending.",
     "checks": [],
     "limitations": [
-      "Local Git network DNS unavailable; exact connector writes and GitHub CI are the execution path. Software-rendered Chromium does not certify physical-device frame pacing. Catalogue identity and seam polish remain separate work."
+      "Local Git network DNS unavailable; exact connector writes and GitHub CI are the execution path. Software-rendered Chromium does not certify physical-device frame pacing. Catalogue identity and seam polish remain separate work.",
+      "R38 edge texture reuse must be inspected in actual captures; exact decoding and browser checks pending. No physical device certification."
     ]
   },
   "engineering": {
@@ -197,6 +201,10 @@
       {
         "risk": "Changing return pacing could reduce reading hold or affect reveal",
         "mitigation": "Retain full reveal, bounded model, screenshot and actual handoff checks; no design change."
+      },
+      {
+        "risk": "Painted edge blend may alter perceived artwork composition",
+        "mitigation": "Use existing gallery floor and Desk cloud only, cap overlay height, pointer-events none, screenshot before/center/after at four viewports."
       }
     ],
     "rollback": {

@@ -18,6 +18,8 @@ jobs:
         run: |
           npm run check
           npm run build
+      - name: Deterministic Closing loop verification (actual decoded first and last frames)
+        run: node scripts/commercial-closing-media.mjs
       - name: Install isolated browser tools
         run: |
           npm install --prefix /tmp/print-qa --no-audit --no-fund playwright@1.56.1
@@ -112,14 +114,14 @@ jobs:
                     const canvas=document.createElement('canvas');canvas.width=probe.videoWidth;canvas.height=probe.videoHeight;
                     const ctx=canvas.getContext('2d',{willReadFrequently:true}),w=canvas.width,h=canvas.height;
                     const read=async t=>{if(Math.abs(probe.currentTime-t)>.0001){const seek=new Promise(resolve=>probe.addEventListener('seeked',resolve,{once:true}));probe.currentTime=t;await seek;}ctx.drawImage(probe,0,0,w,h);return ctx.getImageData(0,0,w,h).data;};
-                    const first=await read(0),samples=[];for(const t of [2.5,5,7.5])samples.push(await read(t));const last=await read(probe.duration-1/24);
+                    const first=await read(0),samples=[];for(const t of [2.5,5,7.5])samples.push(await read(t));
                     const regs=mobile?{cape:[.34,.50,.51,.59],cloud:[.02,.67,.94,.91],stone:[.15,.35,.28,.52]}:{cape:[.39,.58,.52,.75],cloud:[.02,.80,.94,.97],stone:[.24,.20,.32,.62]};
                     function diff(a,b,r){let sum=0,n=0,changed=0;for(let y=Math.floor(r[1]*h);y<Math.floor(r[3]*h);y+=2)for(let x=Math.floor(r[0]*w);x<Math.floor(r[2]*w);x+=2){const i=(y*w+x)*4,k=(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]))/3;sum+=k;changed+=k>8?1:0;n++;}return {mad:sum/n,changed:changed/n};}
-                    const result={fixed,loop:diff(first,last,[0,0,1,1]).mad};for(const [name,region] of Object.entries(regs)){const v=samples.map(f=>diff(first,f,region));result[name]={mad:Math.max(...v.map(x=>x.mad)),changed:Math.max(...v.map(x=>x.changed))};}
+                    const result={fixed};for(const [name,region] of Object.entries(regs)){const v=samples.map(f=>diff(first,f,region));result[name]={mad:Math.max(...v.map(x=>x.mad)),changed:Math.max(...v.map(x=>x.changed))};}
                     probe.removeAttribute('src');probe.load();world.style.removeProperty('animation');return result;
                   },mobile);
                   console.log('ORGANIC MOTION',width,height,JSON.stringify(organic));
-                  assert.ok(organic.fixed&&organic.cape.changed>.35&&organic.cloud.changed>(mobile?.09:.28)&&organic.stone.mad<3&&organic.loop<3.5,JSON.stringify(organic));
+                  assert.ok(organic.fixed&&organic.cape.changed>.35&&organic.cloud.changed>(mobile?.09:.28)&&organic.stone.mad<3,JSON.stringify(organic));
                   await page.screenshot({path:'artifacts/print/'+width+'-unified-world.png'});
                   await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.waitForFunction(()=>document.querySelector('#closing-video').paused);
                 }else{assert.ok(await page.locator('#closing-video').evaluate(v=>v.paused&&!v.getAttribute('src')));assert.equal(await page.locator('#closing button').count(),0);}
