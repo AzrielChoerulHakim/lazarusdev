@@ -3,12 +3,12 @@
   "orchestrationVersion": 1,
   "project": {
     "repository": "AzrielChoerulHakim/lazarusdev",
-    "baseCommit": "9f63e68f2591c221eab1dad344c22f390a99150a",
+    "baseCommit": "0cd8a87347c539a88e936b1fab232d6dd3bcf102",
     "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
   },
   "task": {
     "type": "visual-revision",
-    "objective": "R40 reconstruct Seven Worlds environment as one complete painted room per orientation, remove tiled floor and Desk carryover; retain catalogue and native scroll.",
+    "objective": "R41: fix reproduced stale Desk resize scroll race, remove stacked Closing seam layers, place equal-sized original description panels below projected table artwork.",
     "surfaces": [
       "ui",
       "motion",
@@ -16,45 +16,34 @@
     ],
     "paths": [
       "index.html",
+      "studio.css",
+      "assets/world/desk/desk.css",
       "scripts/commercial-smoke.mjs",
-      ".github/workflows/qa-scroll-integrity.yml",
+      "scripts/commercial-scroll-integrity.mjs",
+      "scripts/commercial-desk.mjs",
+      "scripts/commercial-coverage.mjs",
+      ".github/workflows/print-proposal-qa.yml",
       ".github/workflows/commercial.yml",
       "execution-plan.json",
       "scroll-plan.json",
       "reference-engineering-plan.json",
-      ".github/workflows/print-proposal-qa.yml",
-      "scripts/commercial-browser.mjs",
-      "scripts/commercial-motion-model.mjs",
-      "scripts/commercial-scroll-integrity.mjs",
-      "studio.css",
-      "assets/world/workshop/atelier.css",
-      "assets/world/desk/desk.css",
-      "assets/ascension.js",
-      "scripts/commercial-coverage.mjs",
-      "scripts/commercial-closing-media.mjs",
-      "assets/world/gallery/gallery.css",
-      "scripts/commercial-gallery.mjs",
-      "assets/world/gallery/gallery-floor.webp"
+      "scripts/commercial-desk-handoff.mjs"
     ],
     "preserve": [
       "Five Living Atelier environments, original artwork, seven catalogue IDs and existing routes, commercial and order flow, static QR demonstration, reduced motion, no new runtime dependencies."
     ],
     "acceptance": [
-      "Full commercial regression and scroll matrix; no new JS errors or horizontal overflow.",
-      "Desk normalized camera zoom-rate <=12 per normalized beat; actual paper handoffs checked; forward/reverse deterministic.",
-      "Same-width portrait height changes up to 120px preserve active progress if content fits; genuinely short or reduced-motion scenes retain accessible static fallback.",
-      "Actual render and mandatory OS release evidence before production promotion.",
-      "Both painted edge blends are bounded, noninteractive and document-anchored; no new scroll geometry or animation.",
-      "Exact decoded first/last Closing video frame RGB MAD below existing threshold 3.5; retain browser playback, regional motion and offscreen pause checks.",
-      "No fixed overlay at Gallery entry or exit in either scroll direction. Remaining lantern/cloud cuts and all seven catalogue interactions retained.",
-      "Only one full-cover original Gallery artwork per orientation, no floor repetition or Desk carryover; layout remains stable for all seven designs; 12-viewport visual QA."
+      "No auto scroll outside active sticky Desk, including rapid Closing/resize race and touch/wheel input; stable viewport-only resize.",
+      "One document anchored Closing seam, no fixed cloud overlay; poster/video retained.",
+      "All original descriptions visible below complete painted table, consistent panel dimensions, readable typography and static fallback.",
+      "Existing carousel, artwork, QR, native scroll, navigation and commercial regressions preserved; actual visual and release evidence required."
     ]
   },
   "visual": {
     "directionId": "existing",
     "existingIdentity": "Living Atelier / original watercolor surrealist Writing Desk",
     "priorDirectionId": "existing",
-    "rationale": "Retain existing approved visual identity and mechanism budget. Allocate more scroll distance to camera return instead of adding animation or modifying artwork; retain responsive fit checks.",
+    "rationale": "Same original architectural watercolor and Manrope, reduce plaque size and place it below the projective table; one document-owned seam, no new mechanism.",
     "changeAuthorization": "",
     "designContract": "",
     "conceptMap": []
@@ -65,7 +54,7 @@
       "role": "orchestration",
       "status": "manual",
       "reason": "Apply current SOP",
-      "basis": "R35-R37 current canonical OS read, GitHub source access, baseline CI failure, deterministic model and candidate browser evidence; release review pending.",
+      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
       "actions": [
         {
           "kind": "read",
@@ -78,7 +67,7 @@
       "role": "engineering",
       "status": "loaded",
       "reason": "Scoped red-green implementation; Engineering Suite Debug TDD skill loaded.",
-      "basis": "R35-R37 current canonical OS read, GitHub source access, baseline CI failure, deterministic model and candidate browser evidence; release review pending.",
+      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
       "actions": [
         {
           "kind": "read",
@@ -91,7 +80,7 @@
       "role": "verification",
       "status": "loaded",
       "reason": "Verification-before-completion skill loaded; inspect actual CI on exact SHA.",
-      "basis": "R35-R37 current canonical OS read, GitHub source access, baseline CI failure, deterministic model and candidate browser evidence; release review pending.",
+      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
       "actions": [
         {
           "kind": "read",
@@ -104,7 +93,7 @@
       "role": "repository",
       "status": "loaded",
       "reason": "Authorized scoped candidate branch publication",
-      "basis": "R35-R37 current canonical OS read, GitHub source access, baseline CI failure, deterministic model and candidate browser evidence; release review pending.",
+      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
       "actions": [
         {
           "kind": "read",
@@ -113,7 +102,7 @@
         {
           "kind": "repo-write",
           "target": "AzrielChoerulHakim/lazarusdev",
-          "authorization": "Owner requested next stabilization stages directly on main after testing; existing automatic hosting deployment only."
+          "authorization": "Owner explicitly requested execution of all R41 and established direct-main workflow; existing automatic hosting only."
         }
       ]
     },
@@ -122,7 +111,7 @@
       "role": "visual-review",
       "status": "manual",
       "reason": "Avoid skeleton artwork and use real captures",
-      "basis": "R35-R37 current canonical OS read, GitHub source access, baseline CI failure, deterministic model and candidate browser evidence; release review pending.",
+      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
       "actions": [
         {
           "kind": "read",
@@ -135,7 +124,7 @@
       "role": "mobile",
       "status": "manual",
       "reason": "Preserve native mobile composition and verify geometry",
-      "basis": "R35-R37 current canonical OS read, GitHub source access, baseline CI failure, deterministic model and candidate browser evidence; release review pending.",
+      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
       "actions": [
         {
           "kind": "read",
@@ -148,7 +137,7 @@
       "role": "typography",
       "status": "manual",
       "reason": "Keep approved Manrope, refine miniature type",
-      "basis": "R35-R37 current canonical OS read, GitHub source access, baseline CI failure, deterministic model and candidate browser evidence; release review pending.",
+      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
       "actions": [
         {
           "kind": "read",
@@ -161,7 +150,7 @@
       "role": "scroll",
       "status": "manual",
       "reason": "Refine object continuity within existing three steps",
-      "basis": "R35-R37 current canonical OS read, GitHub source access, baseline CI failure, deterministic model and candidate browser evidence; release review pending.",
+      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
       "actions": [
         {
           "kind": "read",
@@ -174,7 +163,7 @@
       "role": "reference",
       "status": "manual",
       "reason": "Retain existing mechanism budget",
-      "basis": "R35-R37 current canonical OS read, GitHub source access, baseline CI failure, deterministic model and candidate browser evidence; release review pending.",
+      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
       "actions": [
         {
           "kind": "read",
@@ -185,17 +174,14 @@
   ],
   "delivery": {
     "mode": "direct-main",
-    "authorization": "Owner requested next stabilization stages directly on main after testing; existing automatic hosting deployment only."
+    "authorization": "Owner explicitly requested execution of all R41 and established direct-main workflow; existing automatic hosting only."
   },
   "qa": {
     "commit": "",
-    "environment": "R40 source model reproduced repeated floor and nested artwork; original desktop 1440x810 and portrait 768x1152 are complete paintings. Reuse both original artworks rather than repaint; new exact browser QA pending.",
+    "environment": "R41 baseline diagnosis 48491786101. Candidate browser and release evidence pending.",
     "checks": [],
     "limitations": [
-      "Local Git network DNS unavailable; exact connector writes and GitHub CI are the execution path. Software-rendered Chromium does not certify physical-device frame pacing. Catalogue identity and seam polish remain separate work.",
-      "R38 edge texture reuse must be inspected in actual captures; exact decoding and browser checks pending. No physical device certification.",
-      "Actual phone compositor not accessible; reproduce from Chromium screenshot and source; exact new render verification pending.",
-      "Existing original art reused after direct inspection; no new painting. Full-cover crops on very wide and very tall screens must be visually reviewed. Physical-device verification unavailable."
+      "Physical Android browser/compositor unavailable. Browser CI uses software rendering and simulated viewport changes; direct main source commit not release approval."
     ]
   },
   "engineering": {
@@ -215,14 +201,14 @@
       }
     ],
     "rollback": {
-      "sourceCommit": "9f63e68f2591c221eab1dad344c22f390a99150a",
+      "sourceCommit": "0cd8a87347c539a88e936b1fab232d6dd3bcf102",
       "procedure": "Revert candidate change or keep main unchanged; no force push.",
       "trigger": "Any geometry, mobile, commerce, accessibility or visual regression.",
       "dataRecovery": "No user data changed."
     },
     "regression": {
       "mode": "red-green",
-      "reason": "CI 48465655360 reproduces 320 and 390 resize regression; connector model scan baseline peak 33.9027 > 12, candidate model 11.1607. Browser green pending.",
+      "reason": "R41 baseline diagnosis 48491786101 reproduces stale resize calls at Closing and isolates three overlays; candidate regression pending.",
       "evidence": ""
     },
     "commands": [],

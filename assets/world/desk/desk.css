@@ -3,19 +3,22 @@
 #dari-cetak>.wrap{width:100%;max-width:none;margin:0;padding:0}
 #dari-cetak .desk-pin{position:relative;isolation:isolate;background:url("./desk-desktop.webp") center top/100% auto no-repeat;padding:clamp(24px,6vw,80px) var(--g)}
 #dari-cetak .print-example{border:0;padding:20px 0}
+#dari-cetak .desk-safe-area{display:none}
+#dari-cetak [data-desk=on] .desk-safe-area{display:block;position:absolute;width:0;height:calc(100svh - var(--desk-top));visibility:hidden;pointer-events:none}
+#dari-cetak .desk-run:not([data-desk=on]) .print-shot{grid-template-columns:minmax(0,1fr);gap:14px;justify-items:center}
+#dari-cetak .desk-run:not([data-desk=on]) .print-stage-track{grid-row:1;width:min(100%,760px)}
+#dari-cetak .desk-run:not([data-desk=on]) .print-copy{grid-row:2;width:min(88%,680px)}
 /* Same architectural frame grammar as the preceding Workshop, using the desk painting as its border material. */
-#dari-cetak .print-copy{--arch-rise:clamp(18px,3vw,40px);color:#f4e9d8;border:5px solid transparent;border-radius:48% 52% 5px 5px/var(--arch-rise) var(--arch-rise) 5px 5px;background:linear-gradient(145deg,#211b38fa,#262348f7) padding-box,linear-gradient(135deg,#c0a78b40,#6c628b22) border-box,var(--desk-art) 45% 8%/220% auto border-box;box-shadow:0 0 0 1px #c6ad9366,inset 0 0 0 1px #b3a1c14d;padding:calc(var(--arch-rise)*.72 + 12px) clamp(16px,2vw,29px) clamp(14px,2vw,24px)}
-#dari-cetak .print-copy h3{font-size:clamp(1.45rem,2.25vw,2.65rem);line-height:1.1;max-width:24ch;margin:0 0 10px}
-#dari-cetak .print-copy p{color:#efe7f4;font-size:clamp(.86rem,1.1vw,1rem);line-height:1.5}
+#dari-cetak .print-copy{--arch-rise:14px;color:#f4e9d8;border:2px solid transparent;border-radius:48% 52% 5px 5px/var(--arch-rise) var(--arch-rise) 5px 5px;background:linear-gradient(145deg,#211b38fa,#262348f7) padding-box,linear-gradient(135deg,#c0a78b40,#6c628b22) border-box,var(--desk-art) 45% 8%/220% auto border-box;box-shadow:0 0 0 1px #c6ad9366,inset 0 0 0 1px #b3a1c14d;padding:18px clamp(18px,2vw,24px)}
+#dari-cetak .print-copy h3{font-size:clamp(1.5rem,2vw,1.875rem);line-height:1.16;max-width:none;margin:0 0 6px;letter-spacing:-.035em}
+#dari-cetak .print-copy p{color:#efe7f4;font-size:clamp(1rem,1.1vw,1.125rem);line-height:1.5;max-width:none}
 #dari-cetak .print-scene{background:#38293aaf;border:0;box-shadow:none}
 #dari-cetak :is(.print-qr,.print-phone){pointer-events:none;cursor:default}
-#dari-cetak .desk-run{--desk-top:0px;--desk-h:calc(100lvh - var(--desk-top));--desk-art-w:min(var(--world-w,100vw),calc(var(--desk-h)*16/9));--desk-art-h:calc(var(--desk-art-w)*9/16);--desk-art:url("./desk-desktop.webp");--desk-horizon:.527;--desk-edge:.865;--desk-travel:clamp(475px,81.25svh,788px);--desk-scene-top:calc(var(--desk-art-h)*.46);--desk-scene-h:calc(var(--desk-art-h)*.37);--copy-x:calc(50% - var(--desk-art-w)*.39);--copy-w:calc(var(--desk-art-w)*.28);--copy-y:var(--desk-scene-top);--copy-bottom:16px}
+#dari-cetak .desk-run{--desk-top:0px;--desk-h:calc(100lvh - var(--desk-top));--desk-art-w:min(var(--world-w,100vw),calc(var(--desk-h)*16/9));--desk-art-h:calc(var(--desk-art-w)*9/16);--desk-art:url("./desk-desktop.webp");--desk-horizon:.527;--desk-edge:.865;--desk-travel:clamp(475px,81.25svh,788px);--desk-scene-top:calc(var(--desk-art-h)*.46);--desk-scene-h:calc(var(--desk-art-h)*.37);--copy-w:min(88%,680px);--copy-x:calc((100% - var(--copy-w))/2);--copy-y:0px}
 .scroll-enhanced #dari-cetak .desk-run{--desk-top:var(--header);--desk-travel:clamp(475px,67svh,650px)}
 #dari-cetak .desk-run[data-desk=on]{height:calc(var(--desk-h) + 3.8*var(--desk-travel));overflow-anchor:none}
 #dari-cetak [data-desk=on] .desk-pin{position:sticky;top:var(--desk-top);height:var(--desk-h);padding:0;overflow:hidden;background:#151329}
 #dari-cetak .desk-world{display:none}
-/* Resolve the two independently painted skies to the same ink exactly at their shared edge. */
-#dari-cetak .desk-run[data-desk=on]::after{content:"";position:absolute;inset:auto 0 0;height:clamp(48px,10vw,128px);z-index:3;pointer-events:none;background:linear-gradient(to bottom,transparent,var(--closing-seam-ink))}
 /* R30: continuous watercolor bank, with overscan and independent idle drift. */
 #dari-cetak .desk-atmosphere{position:absolute;inset:auto 0 0;height:clamp(96px,16vh,180px);z-index:1;overflow:hidden;pointer-events:none;background:#332843;mask-image:linear-gradient(to bottom,transparent,#000 42px);--cloud-source:url("./desk-cloud-bank.webp")}
 #dari-cetak .desk-atmosphere::before,#dari-cetak .desk-atmosphere::after{content:"";position:absolute;background:var(--cloud-source) center/cover no-repeat;pointer-events:none}
@@ -39,17 +42,18 @@
 #dari-cetak [data-desk=on] .print-example[data-parked]>.print-physical figcaption{display:none}
 #dari-cetak [data-desk=on] .print-example[data-parked] .print-scene .print-digital{visibility:hidden;pointer-events:none}
 #dari-cetak [data-desk=on] .print-shot{display:contents}
-#dari-cetak [data-desk=on] .print-copy{position:absolute;z-index:4;left:var(--copy-x);width:var(--copy-w);top:var(--copy-y);max-height:calc(var(--desk-h) - var(--copy-y) - var(--copy-bottom));display:flex;flex-direction:column;justify-content:flex-start;overflow:auto;opacity:var(--desk-caption,0);pointer-events:none}
-#dari-cetak [data-desk=on] .print-stage-track{position:absolute;top:var(--desk-scene-top);left:calc(50% - var(--desk-art-w)*.07);width:calc(var(--desk-art-w)*.39);min-height:0}
+#dari-cetak [data-desk=on] .print-copy{position:absolute;z-index:4;left:var(--copy-x);width:var(--copy-w);top:var(--copy-y);height:var(--copy-height,auto);display:flex;flex-direction:column;justify-content:flex-start;overflow:visible;opacity:var(--desk-caption,0);pointer-events:none}
+#dari-cetak [data-desk=on] .print-stage-track{position:absolute;top:var(--desk-scene-top);left:50%;transform:translateX(-50%);width:min(46%,620px);min-height:0}
 #dari-cetak [data-desk=on] .print-stage{position:relative;width:100%}
 #dari-cetak [data-desk=on] .print-scene{display:block;position:relative;overflow:hidden;height:var(--desk-scene-h);width:100%;max-width:none;padding:0;background:none;border:0}
 #dari-cetak [data-desk=on] .print-digital{border:0;background:var(--spec-bg);box-shadow:0 8px 24px #26192680}
 @media(max-width:950px){
  #dari-cetak .desk-pin{background-image:url("./desk-mobile.webp")}
- #dari-cetak .desk-run{--desk-art:url("./desk-mobile.webp");--desk-horizon:.366;--desk-edge:.89;--desk-art-w:min(var(--world-w,100vw),calc(var(--desk-h)*2/3));--desk-art-h:calc(var(--desk-art-w)*1.5);--desk-scene-top:min(calc(var(--desk-art-h)*.36),calc(var(--desk-h)*.29));--desk-scene-h:min(calc(var(--desk-art-h)*.40),calc(var(--desk-h)*.34));--copy-x:max(16px,calc((100vw - 620px)/2));--copy-w:min(calc(100vw - 32px),620px);--copy-y:calc(var(--desk-scene-top) + var(--desk-scene-h) + 12px);--copy-bottom:calc(12px + 100lvh - 100svh)}
+ #dari-cetak .desk-run{--desk-art:url("./desk-mobile.webp");--desk-horizon:.366;--desk-edge:.89;--desk-art-w:min(var(--world-w,100vw),calc(var(--desk-h)*2/3));--desk-art-h:calc(var(--desk-art-w)*1.5);--desk-scene-top:min(calc(var(--desk-art-h)*.36),calc(var(--desk-h)*.29));--desk-scene-h:min(calc(var(--desk-art-h)*.40),calc(var(--desk-h)*.34));--copy-w:min(88%,620px);--copy-x:calc((100% - var(--copy-w))/2)}
  #dari-cetak [data-desk=on] .print-stage-track{left:50%;transform:translateX(-50%);width:min(calc(100% - 32px),calc(var(--desk-art-w)*.85),580px)}
- #dari-cetak .print-copy{--arch-rise:25px;padding:25px 18px 16px}
- #dari-cetak [data-desk=on] .print-copy h3{font-size:clamp(1.4rem,5.5vw,2.2rem)}
+ #dari-cetak .print-copy{--arch-rise:12px;padding:14px 16px}
+ #dari-cetak .print-copy h3{font-size:clamp(1.25rem,5.5vw,1.5rem)}
+ #dari-cetak .print-copy p{font-size:clamp(.9375rem,4vw,1rem)}
 }
 @media(max-width:950px) and (orientation:landscape){#dari-cetak .desk-run:not([data-desk]) .desk-pin{background-image:url("./desk-desktop.webp")}}
 

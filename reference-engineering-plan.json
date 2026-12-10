@@ -21,7 +21,7 @@
   ],
   "qa": {
     "reviewedCommit": "",
-    "environment": "R37 existing mechanisms unchanged; candidate visual review pending",
+    "environment": "R41 existing mechanisms retained, fixed Closing cue removed; exact render review pending",
     "checks": []
   }
 }

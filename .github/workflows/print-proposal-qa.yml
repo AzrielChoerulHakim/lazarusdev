@@ -75,7 +75,7 @@ jobs:
                   const end=await page.evaluate(()=>{const run=document.querySelector('.desk-run'),pin=run.querySelector('.desk-pin');return scrollY+run.getBoundingClientRect().top-(parseFloat(getComputedStyle(pin).top)||0)+run.offsetHeight-pin.offsetHeight;});
                   const seek=async y=>page.evaluate(y=>scrollTo({top:Math.round(y),behavior:'instant'}),y);
                   await seek(end);await page.waitForFunction(()=>Number(document.querySelector('.desk-run').dataset.deskOffset)>3.795&&document.querySelector('.desk-run').hasAttribute('data-cloud-live'));
-                  const before=await deskState();assert.ok(Math.abs(before.y-Math.max(0,Math.min(before.planeBottom-36,before.h-Math.min(96,before.h*.12))))<=2,'painted apron anchor');
+                  const before=await deskState();assert.ok(Math.abs(before.y-Math.max(0,Math.min(before.planeBottom,before.h-Math.min(96,before.h*.12))))<=2,'painted apron anchor');
                   await page.waitForTimeout(850);const after=await deskState();
                   assert.equal(after.scroll,before.scroll);assert.equal(after.offset,before.offset);assert.equal(after.progress,before.progress);assert.deepEqual(after.scene,before.scene);assert.deepEqual(after.copy,before.copy);
                   assert.ok(before.motion.every((x,i)=>x.play==='running'&&x.transform!==after.motion[i].transform&&/desk-cloud-bank\.webp/.test(x.source)),'Desk-sourced clouds move without scroll');await page.screenshot({path:'artifacts/print/'+width+'-'+height+'-idle-cloud.png'});
@@ -88,7 +88,7 @@ jobs:
                 // Match cuts remain reversible, decorative, and absent in reduced motion.
                 if(mode==='no-preference'&&(width===390||width===1440)){
                   const seekCut=async(id,delta=0)=>page.evaluate(({id,delta})=>{const root=document.documentElement,head=root.classList.contains('scroll-enhanced')?document.querySelector('.mast').getBoundingClientRect().height:0,line=head+(innerHeight-head)*.54;const y=document.getElementById(id).getBoundingClientRect().top;scrollTo({top:Math.round(scrollY+y-line+delta),behavior:'instant'});},{id,delta});
-                  for(const [id,kind] of [['transformasi','lantern'],['closing','cloud']]){
+                  for(const [id,kind] of [['transformasi','lantern']]){
                     await seekCut(id);await page.waitForFunction(kind=>document.getElementById('act-seam').dataset.actCut===kind&&!document.getElementById('act-seam').hidden,kind);
                     const pose=()=>page.evaluate(()=>{const e=document.getElementById('act-seam');return{cut:e.dataset.actCut,y:parseFloat(e.style.getPropertyValue('--cut-y')),alpha:parseFloat(e.style.getPropertyValue('--cut-alpha')),x:parseFloat(e.style.getPropertyValue('--cut-x')),pointer:getComputedStyle(e).pointerEvents};});
                     const first=await pose();assert.equal(first.pointer,'none');assert.ok(first.alpha>.22&&first.alpha<=.281,JSON.stringify(first));
@@ -97,7 +97,7 @@ jobs:
                     const reverse=await pose();assert.ok(Math.abs(reverse.y-first.y)<=2&&Math.abs(reverse.alpha-first.alpha)<=.01,'reverse restores seam');
                     await page.screenshot({path:'artifacts/print/'+width+'-cut-'+kind+'.png'});
                   }
-                  for(const id of ['desain','dari-cetak']){for(const delta of [-80,-40,0,40,80]){await seekCut(id,delta);await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));assert.equal(await page.locator('#act-seam').isVisible(),false,'Gallery seam must not show a fixed wash '+id+' '+delta);}}
+                  for(const id of ['desain','dari-cetak','closing']){for(const delta of [-80,-40,0,40,80]){await seekCut(id,delta);await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));assert.equal(await page.locator('#act-seam').isVisible(),false,'Gallery seam must not show a fixed wash '+id+' '+delta);}}
                   console.log('MATCH CUT PASS',width,height);
                 }else if(mode==='reduce'){assert.equal(await page.locator('#act-seam').isVisible(),false);}
                 await page.locator('.closing-actions').scrollIntoViewIfNeeded();

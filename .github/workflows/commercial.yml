@@ -76,6 +76,12 @@ jobs:
       - name: R40 single-room Gallery fitting and catalogue interactions
         if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
         run: node scripts/commercial-gallery.mjs
+      - name: R41 Desk composition and motion regression
+        if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
+        run: SITE_ORIGIN=http://127.0.0.1:4186/lazarusdev/ node scripts/commercial-desk.mjs
+      - name: R41 rapid scroll and resize race
+        if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
+        run: node scripts/commercial-desk-handoff.mjs
       - name: Full responsive and cross-route regression
         if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
         run: node scripts/commercial-browser.mjs

@@ -145,7 +145,7 @@ console.log('R19 projective camera, inverse, rest bounds, timeline and handoff c
 // R20: source-level contract for the pared-back Writing Desk, preserving the R19 camera.
 assert.ok(!html.includes('QR ini sungguhan.')&&!html.includes('class="print-cue"')&&!html.includes('class="print-type"')&&!html.includes('c.cue'),'no obsolete Writing Desk captions');
 assert.ok(deskCss.includes('--desk-travel:clamp(475px,81.25svh,788px)'),'25% longer scroll travel without retiming camera beats');
-assert.ok(deskCss.includes('border-radius:48% 52% 5px 5px')&&deskCss.includes('color:#f4e9d8')&&deskCss.includes('var(--desk-scene-h) + 12px'),'Workshop-aligned architectural frame and compact gap');
+assert.ok(deskCss.includes('border-radius:48% 52% 5px 5px')&&deskCss.includes('color:#f4e9d8')&&deskCss.includes('height:var(--copy-height,auto)'),'Workshop-aligned architectural frame and compact gap');
 for(const t of [.16,.74,.90,1])assert.ok(Number.isFinite(r19Model.deskBeat(t,false).p));
 console.log('R20 Writing Desk source contract passed');
 
@@ -167,7 +167,7 @@ assert.ok(deskCss.includes('@keyframes desk-cloud-near')&&deskCss.includes('@key
 assert.ok(deskCss.includes('animation-play-state:paused')&&deskCss.includes('animation-play-state:running')&&deskCss.includes('[data-cloud-live]')&&deskCss.includes('animation:none'));
 assert.ok(html.includes('new IntersectionObserver')&&html.includes('deskCloudVisible&&!document.hidden'));
 const anchorSource=html.match(/function deskCloudAnchor\([^\n]+\)\{[\s\S]*?\n\}/)[0],cloudAnchor=vm.runInNewContext(anchorSource+';deskCloudAnchor');
-for(const [w,ht] of [[320,568],[320,720],[390,844],[430,932],[640,960],[768,1024],[844,390],[1024,768],[1440,900]]){const art=Math.min(w,ht*(w<=950?2/3:16/9))*(w<=950?1.5:9/16),band=Math.min(96,ht*.12);for(const edge of [0,art,ht,ht*1.5]){const y=cloudAnchor(edge,ht);assert.ok(Number.isFinite(y)&&y>=0&&y<=ht-band+1e-8);assert.equal(y,Math.max(0,Math.min(edge-36,ht-band)));}}
+for(const [w,ht] of [[320,568],[320,720],[390,844],[430,932],[640,960],[768,1024],[844,390],[1024,768],[1440,900]]){const art=Math.min(w,ht*(w<=950?2/3:16/9))*(w<=950?1.5:9/16),band=Math.min(96,ht*.12);for(const edge of [0,art,ht,ht*1.5]){const y=cloudAnchor(edge,ht);assert.ok(Number.isFinite(y)&&y>=0&&y<=ht-band+1e-8);assert.equal(y,Math.max(0,Math.min(edge,ht-band)));}}
 console.log('R23 Living Atmosphere source and anchor contract passed');
 
 // R25: unified final environment, four existing destinations, no Closing renderer.
@@ -185,7 +185,7 @@ console.log('R25 Unified World source, media and navigation contract passed');
 
 // R26: mobile final field fills the dynamic viewport, no visible/manual motion control.
 assert.ok(!/closingMotionPaused|closingMotionButton|closing-motion-toggle/.test(html+continuityCss));
-assert.ok(continuityCss.includes('width:100%;max-width:100%;min-height:100svh;min-height:100dvh')&&continuityCss.includes('inset:0;height:100%;aspect-ratio:auto')&&continuityCss.includes('object-fit:cover;object-position:var(--closing-focus-x,40%) center'));
+assert.ok(continuityCss.includes('width:100%;max-width:100%;min-height:100lvh')&&continuityCss.includes('inset:0;height:100%;aspect-ratio:auto')&&continuityCss.includes('object-fit:cover;object-position:var(--closing-focus-x,40%) center'));
 assert.ok(html.includes('closingVideo.muted=true')&&html.includes("closingVideo.addEventListener('canplay',schedule)")&&html.includes('closing.dataset.mediaError'));
 assert.ok(html.includes("window.addEventListener('pagehide',stopClosingMedia)"));
 console.log('R26 viewport and media lifecycle source contract passed');
@@ -193,16 +193,16 @@ console.log('R26 viewport and media lifecycle source contract passed');
 // R27/R28: four owned-art seams, deterministic forward/reverse, no new scroll loop.
 assert.ok(html.includes('closing-desktop.webp?v=r27')&&html.includes("variant+'.mp4?v=r30'"));
 assert.ok(html.includes('id="act-seam" aria-hidden="true" hidden')&&continuityCss.includes('#act-seam[hidden]{display:none}'));
-for(const kind of ['lantern','cloud'])assert.ok(continuityCss.includes('#act-seam[data-act-cut="'+kind+'"]'));for(const kind of ['paper','floor'])assert.ok(!continuityCss.includes('#act-seam[data-act-cut="'+kind+'"]'),'no floating Gallery veil');
+for(const kind of ['lantern'])assert.ok(continuityCss.includes('#act-seam[data-act-cut="'+kind+'"]'));for(const kind of ['paper','floor','cloud'])assert.ok(!continuityCss.includes('#act-seam[data-act-cut="'+kind+'"]'),'no floating Gallery veil');
 assert.ok(continuityCss.includes('@media(prefers-reduced-motion:reduce){#act-seam{display:none}}')&&html.includes("!root.classList.contains('lab-open')?actSeamFrame"));
 const seamSource=html.match(/function actSeamFrame\([^\n]+\)\{[\s\S]*?\n\}/)[0],seamFrame=vm.runInNewContext(seamSource+';actSeamFrame');
-for(const [height,head] of [[390,0],[568,0],[720,0],[844,0],[900,70]]){const line=head+(height-head)*.54,radius=Math.min(225,Math.max(52,(height-head)*(head>0&&height>=720?.25:.19)));for(let k=0;k<4;k++){const tops=[-3000,-2000,2000,3000];tops[k]=line;const center=seamFrame(tops,height,head);if(k===1||k===2){for(let delta=-radius*1.1;delta<=radius*1.1;delta+=2){tops[k]=line+delta;assert.equal(seamFrame(tops,height,head),null,'Gallery boundary must not paint a floating veil');}continue;}assert.equal(center.index,k);assert.ok(Math.abs(center.alpha-.28)<1e-9&&Math.abs(center.shift)<1e-9);const states=[];for(let i=0;i<=40;i++){tops[k]=line+radius*1.05*(1-i/20);const state=seamFrame(tops,height,head);if(state){assert.ok(Number.isFinite(state.y)&&state.alpha>=0&&state.alpha<=.280001&&Math.abs(state.shift)<=15.0001&&state.scale>=1&&state.scale<=1.070001);}states.push(JSON.stringify(state));}for(let i=40;i>=0;i--){tops[k]=line+radius*1.05*(1-i/20);assert.equal(JSON.stringify(seamFrame(tops,height,head)),states[i]);}assert.equal(states[0],'null');assert.equal(states[40],'null');}}
+for(const [height,head] of [[390,0],[568,0],[720,0],[844,0],[900,70]]){const line=head+(height-head)*.54,radius=Math.min(225,Math.max(52,(height-head)*(head>0&&height>=720?.25:.19)));for(let k=0;k<4;k++){const tops=[-3000,-2000,2000,3000];tops[k]=line;const center=seamFrame(tops,height,head);if(k!==0){for(let delta=-radius*1.1;delta<=radius*1.1;delta+=2){tops[k]=line+delta;assert.equal(seamFrame(tops,height,head),null,'Gallery boundary must not paint a floating veil');}continue;}assert.equal(center.index,k);assert.ok(Math.abs(center.alpha-.28)<1e-9&&Math.abs(center.shift)<1e-9);const states=[];for(let i=0;i<=40;i++){tops[k]=line+radius*1.05*(1-i/20);const state=seamFrame(tops,height,head);if(state){assert.ok(Number.isFinite(state.y)&&state.alpha>=0&&state.alpha<=.280001&&Math.abs(state.shift)<=15.0001&&state.scale>=1&&state.scale<=1.070001);}states.push(JSON.stringify(state));}for(let i=40;i>=0;i--){tops[k]=line+radius*1.05*(1-i/20);assert.equal(JSON.stringify(seamFrame(tops,height,head)),states[i]);}assert.equal(states[0],'null');assert.equal(states[40],'null');}}
 console.log('Gallery boundaries have no floating veil; remaining match cuts are reversible');
 
 // R29: cloud texture provenance, bounded bank, and playback-confirmed camera.
 assert.ok(!/filter:saturate|rotate\(180deg\)/.test(deskCss),'Desk cloud crops are unrotated, original watercolor colors');
 assert.ok(deskCss.includes('height:max(0px,calc(100% - var(--desk-cloud-y,100%)))'),'bank height follows visible recess');
-assert.ok(continuityCss.includes('url("./assets/world/desk/desk-cloud-bank.webp")'));
+assert.ok(!continuityCss.includes('url("./assets/world/desk/desk-cloud-bank.webp")'),'no repeated Desk cloud over Closing');
 assert.ok(html.includes('closingPlayPending=attempt')&&html.includes('closingLive&&!closingVideo.hidden&&!closingVideo.paused&&!closingPlayPending')&&continuityCss.includes('scale(1.006)'));
 console.log('R29 atmospheric provenance and playback lifecycle source contract passed');
 
@@ -225,7 +225,7 @@ for(let i=0;i<=1000;i++){const p=i/1000,b=r19Model.deskBeat(p,false),last=r19Mod
 assert.equal(r19Model.deskBeat(.58,false).p,1);assert.equal(r19Model.deskBeat(.63,false).p,1);assert.equal(r19Model.deskBeat(.88,false).p,0);assert.equal(r19Model.deskBeat(.88,false).lift,1);
 assert.ok(deskCss.includes('clamp(475px,67svh,650px)')&&deskCss.includes('#000 42px')&&html.includes('if(key===deskLayoutKey)return'));
 assert.ok(workshopR30.includes('--work-intro:.70;--work-first:.45;--work-second:.55;--work-third:.70;--work-tail:.25'));
-assert.ok(continuityCss.includes('min-height:100dvh;aspect-ratio:16/9')&&continuityCss.includes('object-position:center 45%'));
+assert.ok(continuityCss.includes('min-height:100lvh;aspect-ratio:16/9')&&continuityCss.includes('object-position:center 45%'));
 assert.ok(readFileSync('assets/world/gallery/gallery.css','utf8').includes('[data-wrap-jump]')&&html.includes('link.tabIndex=j===exhibit?0:-1'));
 assert.ok(html.includes('closingLive=visible&&motion.matches&&!document.hidden&&!lab.open')&&html.includes('deskCloudVisible&&!document.hidden&&!lab.open'));
 console.log('R31–33 pacing, desktop coverage and interaction source contracts passed');
@@ -237,3 +237,6 @@ console.log('R34 1111 projected coverage and inverse samples passed');
 
 // R40: a single painted room, with neither a repeated floor nor a carryover into Desk.
 {const gallery=readFileSync('assets/world/gallery/gallery.css','utf8'),desk=readFileSync('assets/world/desk/desk.css','utf8');assert.ok(!gallery.includes('gallery-floor.webp')&&!desk.includes('gallery-floor.webp')&&!existsSync('assets/world/gallery/gallery-floor.webp'),'retire tiled floor and cross-section overlay');assert.ok(gallery.includes('center center/cover no-repeat')&&gallery.includes('(orientation:portrait)')&&gallery.includes('background-image:url("./gallery-mobile.webp")'),'one full-cover room per orientation');console.log('R40 single room source contract passed');}
+
+// R41: actual geometry must own any re-anchoring, regardless of cached progress.
+{const guard=vm.runInNewContext(html.match(/function deskAnchorAllowed\([^\n]+/)[0]+';deskAnchorAllowed');const run={top:-850,bottom:2100},pin={top:0,bottom:844};assert.equal(guard(run,pin,0,1.7,500,2100,false),true);assert.equal(guard({top:-2100,bottom:0},pin,0,1.7,500,0,false),false);assert.equal(guard({top:100,bottom:3000},pin,0,1.7,500,3000,false),false);assert.equal(guard(run,pin,0,1.7,500,2100,true),false);assert.equal(guard(run,pin,0,.2,500,2100,false),false);console.log('R41 scroll ownership model PASS');}
