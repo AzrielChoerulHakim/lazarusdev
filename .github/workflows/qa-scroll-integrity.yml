@@ -1,7 +1,7 @@
 name: Continuous scroll regression
 on:
   push:
-    branches: ['fix/r35-r39-stability', 'main']
+    branches: ['fix/r35-r39-stability', 'main', 'codex/environmental-bridging']
     paths:
       - 'index.html'
       - 'studio.css'
@@ -36,7 +36,10 @@ jobs:
           python3 -m http.server 4186 --bind 127.0.0.1 --directory /tmp/lazarus-qa-site >/tmp/scroll-server.log 2>&1 &
           for i in {1..20}; do curl -fsS http://127.0.0.1:4186/lazarusdev/ >/dev/null && exit 0; sleep 1; done
           exit 1
+      - name: Four document-anchored bridges; actual before and after pixels
+        run: node scripts/commercial-bridging.mjs
       - name: Continuous forward and reverse scroll; capture actual pixels
+        if: ${{ !cancelled() }}
         run: node scripts/commercial-scroll-integrity.mjs
       - uses: actions/upload-artifact@v4
         if: always()

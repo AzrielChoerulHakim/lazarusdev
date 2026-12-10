@@ -58,3 +58,22 @@
 @media(max-width:950px) and (orientation:landscape){#dari-cetak .desk-run:not([data-desk]) .desk-pin{background-image:url("./desk-desktop.webp")}}
 
 @media(prefers-reduced-motion:reduce){#dari-cetak .desk-atmosphere::before,#dari-cetak .desk-atmosphere::after{animation:none}}
+
+/* B03: copper reflected from the Gallery into the desk tabletop.
+   The enhanced edge belongs to the section, not its pinned camera. In the
+   static layout it sits behind content on the existing desk painting. */
+#dari-cetak:has(.desk-run[data-desk=on])::before,
+#dari-cetak .desk-run:not([data-desk=on]) .desk-pin::before{
+ content:"";position:absolute;inset:0 0 auto;height:min(clamp(32px,5vw,88px),8svh);pointer-events:none;
+ background:radial-gradient(ellipse 60% 100% at 52% 0%,#bc79504f,transparent 92%),linear-gradient(to bottom,#75483fc4,#75483f36 46%,#75483f00);
+}
+#dari-cetak:has(.desk-run[data-desk=on])::before{z-index:1}
+#dari-cetak .desk-run:not([data-desk=on]) .desk-pin::before{z-index:-1}
+@media(max-width:950px) and (orientation:portrait){
+ #dari-cetak:has(.desk-run[data-desk=on])::before,
+ #dari-cetak .desk-run:not([data-desk=on]) .desk-pin::before{height:min(clamp(32px,10vw,64px),8svh)}
+}
+@media(max-height:550px){
+ #dari-cetak:has(.desk-run[data-desk=on])::before,
+ #dari-cetak .desk-run:not([data-desk=on]) .desk-pin::before{height:min(32px,8svh)}
+}

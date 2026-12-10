@@ -3,12 +3,12 @@
   "orchestrationVersion": 1,
   "project": {
     "repository": "AzrielChoerulHakim/lazarusdev",
-    "baseCommit": "0cd8a87347c539a88e936b1fab232d6dd3bcf102",
+    "baseCommit": "fdcf30f8a66d7a3d8b0997c049310fb1f4efeea6",
     "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
   },
   "task": {
     "type": "visual-revision",
-    "objective": "R41: fix reproduced stale Desk resize scroll race, remove stacked Closing seam layers, place equal-sized original description panels below projected table artwork.",
+    "objective": "Environmental Bridging B01–B04: soften four physical document boundaries within the existing Surrealist Atelier without altering content, painting, section geometry, camera, motion ownership, or seven catalogue directions.",
     "surfaces": [
       "ui",
       "motion",
@@ -17,33 +17,39 @@
     "paths": [
       "index.html",
       "studio.css",
+      "assets/world/workshop/atelier.css",
+      "assets/world/gallery/gallery.css",
       "assets/world/desk/desk.css",
-      "scripts/commercial-smoke.mjs",
-      "scripts/commercial-scroll-integrity.mjs",
-      "scripts/commercial-desk.mjs",
-      "scripts/commercial-coverage.mjs",
-      ".github/workflows/print-proposal-qa.yml",
+      "scripts/commercial-bridging.mjs",
+      ".github/workflows/qa-scroll-integrity.yml",
       ".github/workflows/commercial.yml",
       "execution-plan.json",
       "scroll-plan.json",
       "reference-engineering-plan.json",
-      "scripts/commercial-desk-handoff.mjs"
+      "docs/atelier/execution-plan-before-environmental-bridging.json",
+      "docs/atelier/ENVIRONMENTAL_BRIDGING_2026-12-10.md",
+      "qa/environmental-bridging-baseline.md",
+      "qa/anti-generic.json",
+      "qa/environmental-bridging-review.md"
     ],
     "preserve": [
-      "Five Living Atelier environments, original artwork, seven catalogue IDs and existing routes, commercial and order flow, static QR demonstration, reduced motion, no new runtime dependencies."
+      "All five existing environments, original artwork bytes and existing typography and copy.",
+      "Original native scroll distances, sticky geometry, WebGL renderer, ownership, deskBeat/printFrame/paintPrint, media lifecycle and gallery state.",
+      "Seven catalogue IDs and routes, prices, services, specimen/QR and commercial interactions.",
+      "Existing R40 single painting, GALLERY_NO_VEIL and R41 single Closing edge constraints, existing fallback and all regression assertions."
     ],
     "acceptance": [
-      "No auto scroll outside active sticky Desk, including rapid Closing/resize race and touch/wheel input; stable viewport-only resize.",
-      "One document anchored Closing seam, no fixed cloud overlay; poster/video retained.",
-      "All original descriptions visible below complete painted table, consistent panel dimensions, readable typography and static fallback.",
-      "Existing carousel, artwork, QR, native scroll, navigation and commercial regressions preserved; actual visual and release evidence required."
+      "B01–B04 visible local edge treatments; no new in-flow element, pin, animation clock, artwork request, dependency, scroll correction or fixed overlay.",
+      "All actual sections preserve source content and geometry at identical viewport/scroll state; comparison evidence for twelve viewports and static/reduced motion.",
+      "Existing forward/reverse scroll, Desk handoff, camera, Gallery controls, Closing lifecycle, no-JS and mobile tests remain enabled.",
+      "Actual visual review and all applicable OS gates are required before main/production; inherited failures are release blockers, not silently bypassed."
     ]
   },
   "visual": {
     "directionId": "existing",
-    "existingIdentity": "Living Atelier / original watercolor surrealist Writing Desk",
+    "existingIdentity": "Living Atelier / locked Surrealist Atelier, original architectural watercolor",
     "priorDirectionId": "existing",
-    "rationale": "Same original architectural watercolor and Manrope, reduce plaque size and place it below the projective table; one document-owned seam, no new mechanism.",
+    "rationale": "Light at Hero–Workshop; architectural shadow at Workshop–Gallery; copper tabletop/floor material at Gallery–Desk; existing cloud tone at Desk–Closing. Treat only bounded document edges; no new high-salience mechanism, floating veil or artwork.",
     "changeAuthorization": "",
     "designContract": "",
     "conceptMap": []
@@ -54,7 +60,7 @@
       "role": "orchestration",
       "status": "manual",
       "reason": "Apply current SOP",
-      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "basis": "Pinned OS cacef5a60ecea38914084dce758e61fa4b8dc7f2; GitHub source inspected; exact baseline CI scroll 48494610492 (passed), commercial 48494610498 (failed in Desk regression); local clone blocked by DNS; GitHub candidate CI required.",
       "actions": [
         {
           "kind": "read",
@@ -66,8 +72,8 @@
       "name": "engineering-suite-build",
       "role": "engineering",
       "status": "loaded",
-      "reason": "Scoped red-green implementation; Engineering Suite Debug TDD skill loaded.",
-      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "reason": "Executing-plans and Engineering Suite Build TDD read; scoped CSS-only changes and real browser A/B regression.",
+      "basis": "Pinned OS cacef5a60ecea38914084dce758e61fa4b8dc7f2; GitHub source inspected; exact baseline CI scroll 48494610492 (passed), commercial 48494610498 (failed in Desk regression); local clone blocked by DNS; GitHub candidate CI required.",
       "actions": [
         {
           "kind": "read",
@@ -80,7 +86,7 @@
       "role": "verification",
       "status": "loaded",
       "reason": "Verification-before-completion skill loaded; inspect actual CI on exact SHA.",
-      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "basis": "Pinned OS cacef5a60ecea38914084dce758e61fa4b8dc7f2; GitHub source inspected; exact baseline CI scroll 48494610492 (passed), commercial 48494610498 (failed in Desk regression); local clone blocked by DNS; GitHub candidate CI required.",
       "actions": [
         {
           "kind": "read",
@@ -92,8 +98,8 @@
       "name": "github",
       "role": "repository",
       "status": "loaded",
-      "reason": "Authorized scoped candidate branch publication",
-      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "reason": "Create isolated candidate with non-forced source commit; do not move main before release gates.",
+      "basis": "Pinned OS cacef5a60ecea38914084dce758e61fa4b8dc7f2; GitHub source inspected; exact baseline CI scroll 48494610492 (passed), commercial 48494610498 (failed in Desk regression); local clone blocked by DNS; GitHub candidate CI required.",
       "actions": [
         {
           "kind": "read",
@@ -102,7 +108,7 @@
         {
           "kind": "repo-write",
           "target": "AzrielChoerulHakim/lazarusdev",
-          "authorization": "Owner explicitly requested execution of all R41 and established direct-main workflow; existing automatic hosting only."
+          "authorization": "Owner approved the master plan and requested all four bridges be executed without further confirmation; integration to main only after the planned verification gates."
         }
       ]
     },
@@ -111,7 +117,7 @@
       "role": "visual-review",
       "status": "manual",
       "reason": "Avoid skeleton artwork and use real captures",
-      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "basis": "Pinned OS cacef5a60ecea38914084dce758e61fa4b8dc7f2; GitHub source inspected; exact baseline CI scroll 48494610492 (passed), commercial 48494610498 (failed in Desk regression); local clone blocked by DNS; GitHub candidate CI required.",
       "actions": [
         {
           "kind": "read",
@@ -124,7 +130,7 @@
       "role": "mobile",
       "status": "manual",
       "reason": "Preserve native mobile composition and verify geometry",
-      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "basis": "Pinned OS cacef5a60ecea38914084dce758e61fa4b8dc7f2; GitHub source inspected; exact baseline CI scroll 48494610492 (passed), commercial 48494610498 (failed in Desk regression); local clone blocked by DNS; GitHub candidate CI required.",
       "actions": [
         {
           "kind": "read",
@@ -136,8 +142,8 @@
       "name": "lazarus-type-director",
       "role": "typography",
       "status": "manual",
-      "reason": "Keep approved Manrope, refine miniature type",
-      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "reason": "Retain exact existing typography and copy; check affected text and controls.",
+      "basis": "Pinned OS cacef5a60ecea38914084dce758e61fa4b8dc7f2; GitHub source inspected; exact baseline CI scroll 48494610492 (passed), commercial 48494610498 (failed in Desk regression); local clone blocked by DNS; GitHub candidate CI required.",
       "actions": [
         {
           "kind": "read",
@@ -149,8 +155,8 @@
       "name": "lazarus-scroll-director",
       "role": "scroll",
       "status": "manual",
-      "reason": "Refine object continuity within existing three steps",
-      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "reason": "Document-owned edge treatment; existing scheduler and two selected systems unchanged.",
+      "basis": "Pinned OS cacef5a60ecea38914084dce758e61fa4b8dc7f2; GitHub source inspected; exact baseline CI scroll 48494610492 (passed), commercial 48494610498 (failed in Desk regression); local clone blocked by DNS; GitHub candidate CI required.",
       "actions": [
         {
           "kind": "read",
@@ -162,8 +168,8 @@
       "name": "lazarus-reference-atlas",
       "role": "reference",
       "status": "manual",
-      "reason": "Retain existing mechanism budget",
-      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "reason": "No additional reference mechanism or asset transfer.",
+      "basis": "Pinned OS cacef5a60ecea38914084dce758e61fa4b8dc7f2; GitHub source inspected; exact baseline CI scroll 48494610492 (passed), commercial 48494610498 (failed in Desk regression); local clone blocked by DNS; GitHub candidate CI required.",
       "actions": [
         {
           "kind": "read",
@@ -174,46 +180,51 @@
   ],
   "delivery": {
     "mode": "direct-main",
-    "authorization": "Owner explicitly requested execution of all R41 and established direct-main workflow; existing automatic hosting only."
+    "authorization": "Owner approved the master plan and requested all four bridges be executed without further confirmation; integration to main only after the planned verification gates."
   },
   "qa": {
     "commit": "",
-    "environment": "R41 baseline diagnosis 48491786101. Candidate browser and release evidence pending.",
+    "environment": "Baseline exact SHA CI scroll 48494610492 passed all four widths; actual 390/1440 contact sheets inspected. Commercial baseline 48494610498 failed R41 Desk composition and motion regression. Candidate branch browser QA pending.",
     "checks": [],
     "limitations": [
-      "Physical Android browser/compositor unavailable. Browser CI uses software rendering and simulated viewport changes; direct main source commit not release approval."
+      "Local GitHub clone could not resolve host; no local checkout or executable OS plan gate before the source-only candidate. Candidate CI must execute the gate and regressions.",
+      "No candidate browser evidence, visual sign-off, independent review or physical device test yet. Main remains protected until release gates are satisfied."
     ]
   },
   "engineering": {
     "version": 1,
     "risks": [
       {
-        "risk": "Resize re-anchoring could interfere with normal scrolling or short-screen fit",
-        "mitigation": "Restrict to same-width portrait height changes, active phase and fitting layout, preserve accessibility fallback; verify actual browser."
+        "risk": "Document-edge layer could cover a reading panel or specimen",
+        "mitigation": "Gallery uses negative stacking; Workshop outgoing treatment only in existing enhanced desktop mode; desk static treatment behind content; actual viewport and A/B checks."
       },
       {
-        "risk": "Changing return pacing could reduce reading hold or affect reveal",
-        "mitigation": "Retain full reveal, bounded model, screenshot and actual handoff checks; no design change."
+        "risk": "Regression in pin, camera, carousel or media lifecycle",
+        "mitigation": "Runtime JS unchanged except cache version; original regressions retained; compare actual bounding geometry and native reverse scroll."
       },
       {
-        "risk": "Painted edge blend may alter perceived artwork composition",
-        "mitigation": "Use existing gallery floor and Desk cloud only, cap overlay height, pointer-events none, screenshot before/center/after at four viewports."
+        "risk": "Chromatic blend may look like a flat band instead of artwork continuity",
+        "mitigation": "Use distinct existing painting tones and bounded gradients; inspect actual comparison images; do not release if visual result is weak."
+      },
+      {
+        "risk": "Inherited commercial Desk regression",
+        "mitigation": "Baseline failure recorded; do not weaken tests or alter unrelated Desk behavior; investigate before release."
       }
     ],
     "rollback": {
-      "sourceCommit": "0cd8a87347c539a88e936b1fab232d6dd3bcf102",
-      "procedure": "Revert candidate change or keep main unchanged; no force push.",
-      "trigger": "Any geometry, mobile, commerce, accessibility or visual regression.",
-      "dataRecovery": "No user data changed."
+      "sourceCommit": "fdcf30f8a66d7a3d8b0997c049310fb1f4efeea6",
+      "procedure": "Keep main unchanged while candidate is reviewed; revert scoped source commit if later integrated, never force push.",
+      "trigger": "Any new geometry, visual, mobile, accessibility, performance, commercial or media regression.",
+      "dataRecovery": "No user data or storage touched."
     },
     "regression": {
-      "mode": "red-green",
-      "reason": "R41 baseline diagnosis 48491786101 reproduces stale resize calls at Closing and isolates three overlays; candidate regression pending.",
-      "evidence": ""
+      "mode": "existing-regression",
+      "reason": "Existing scroll suite and actual baseline screenshots establish the boundary behavior; focused A/B script restores preceding edge CSS on the same candidate render. No behavior code changed. Candidate test not yet run.",
+      "evidence": "qa/environmental-bridging-baseline.md"
     },
     "commands": [],
     "security": {
-      "notes": "No external data, new dependency or destination.",
+      "notes": "No new dependencies, runtime JavaScript, destinations, external transfers, auth or user data changes. Source checks only; full security scan not performed.",
       "evidence": ""
     },
     "deployment": null

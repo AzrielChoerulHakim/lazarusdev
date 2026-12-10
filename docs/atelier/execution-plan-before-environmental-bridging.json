@@ -1,0 +1,221 @@
+{
+  "schemaVersion": 1,
+  "orchestrationVersion": 1,
+  "project": {
+    "repository": "AzrielChoerulHakim/lazarusdev",
+    "baseCommit": "0cd8a87347c539a88e936b1fab232d6dd3bcf102",
+    "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
+  },
+  "task": {
+    "type": "visual-revision",
+    "objective": "R41: fix reproduced stale Desk resize scroll race, remove stacked Closing seam layers, place equal-sized original description panels below projected table artwork.",
+    "surfaces": [
+      "ui",
+      "motion",
+      "tooling"
+    ],
+    "paths": [
+      "index.html",
+      "studio.css",
+      "assets/world/desk/desk.css",
+      "scripts/commercial-smoke.mjs",
+      "scripts/commercial-scroll-integrity.mjs",
+      "scripts/commercial-desk.mjs",
+      "scripts/commercial-coverage.mjs",
+      ".github/workflows/print-proposal-qa.yml",
+      ".github/workflows/commercial.yml",
+      "execution-plan.json",
+      "scroll-plan.json",
+      "reference-engineering-plan.json",
+      "scripts/commercial-desk-handoff.mjs"
+    ],
+    "preserve": [
+      "Five Living Atelier environments, original artwork, seven catalogue IDs and existing routes, commercial and order flow, static QR demonstration, reduced motion, no new runtime dependencies."
+    ],
+    "acceptance": [
+      "No auto scroll outside active sticky Desk, including rapid Closing/resize race and touch/wheel input; stable viewport-only resize.",
+      "One document anchored Closing seam, no fixed cloud overlay; poster/video retained.",
+      "All original descriptions visible below complete painted table, consistent panel dimensions, readable typography and static fallback.",
+      "Existing carousel, artwork, QR, native scroll, navigation and commercial regressions preserved; actual visual and release evidence required."
+    ]
+  },
+  "visual": {
+    "directionId": "existing",
+    "existingIdentity": "Living Atelier / original watercolor surrealist Writing Desk",
+    "priorDirectionId": "existing",
+    "rationale": "Same original architectural watercolor and Manrope, reduce plaque size and place it below the projective table; one document-owned seam, no new mechanism.",
+    "changeAuthorization": "",
+    "designContract": "",
+    "conceptMap": []
+  },
+  "skills": [
+    {
+      "name": "lazarus-execution",
+      "role": "orchestration",
+      "status": "manual",
+      "reason": "Apply current SOP",
+      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "engineering-suite-build",
+      "role": "engineering",
+      "status": "loaded",
+      "reason": "Scoped red-green implementation; Engineering Suite Debug TDD skill loaded.",
+      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "verification-before-completion",
+      "role": "verification",
+      "status": "loaded",
+      "reason": "Verification-before-completion skill loaded; inspect actual CI on exact SHA.",
+      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "github",
+      "role": "repository",
+      "status": "loaded",
+      "reason": "Authorized scoped candidate branch publication",
+      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        },
+        {
+          "kind": "repo-write",
+          "target": "AzrielChoerulHakim/lazarusdev",
+          "authorization": "Owner explicitly requested execution of all R41 and established direct-main workflow; existing automatic hosting only."
+        }
+      ]
+    },
+    {
+      "name": "lazarus-anti-generic",
+      "role": "visual-review",
+      "status": "manual",
+      "reason": "Avoid skeleton artwork and use real captures",
+      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-mobile-integrity",
+      "role": "mobile",
+      "status": "manual",
+      "reason": "Preserve native mobile composition and verify geometry",
+      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-type-director",
+      "role": "typography",
+      "status": "manual",
+      "reason": "Keep approved Manrope, refine miniature type",
+      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-scroll-director",
+      "role": "scroll",
+      "status": "manual",
+      "reason": "Refine object continuity within existing three steps",
+      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-reference-atlas",
+      "role": "reference",
+      "status": "manual",
+      "reason": "Retain existing mechanism budget",
+      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    }
+  ],
+  "delivery": {
+    "mode": "direct-main",
+    "authorization": "Owner explicitly requested execution of all R41 and established direct-main workflow; existing automatic hosting only."
+  },
+  "qa": {
+    "commit": "",
+    "environment": "R41 baseline diagnosis 48491786101. Candidate browser and release evidence pending.",
+    "checks": [],
+    "limitations": [
+      "Physical Android browser/compositor unavailable. Browser CI uses software rendering and simulated viewport changes; direct main source commit not release approval."
+    ]
+  },
+  "engineering": {
+    "version": 1,
+    "risks": [
+      {
+        "risk": "Resize re-anchoring could interfere with normal scrolling or short-screen fit",
+        "mitigation": "Restrict to same-width portrait height changes, active phase and fitting layout, preserve accessibility fallback; verify actual browser."
+      },
+      {
+        "risk": "Changing return pacing could reduce reading hold or affect reveal",
+        "mitigation": "Retain full reveal, bounded model, screenshot and actual handoff checks; no design change."
+      },
+      {
+        "risk": "Painted edge blend may alter perceived artwork composition",
+        "mitigation": "Use existing gallery floor and Desk cloud only, cap overlay height, pointer-events none, screenshot before/center/after at four viewports."
+      }
+    ],
+    "rollback": {
+      "sourceCommit": "0cd8a87347c539a88e936b1fab232d6dd3bcf102",
+      "procedure": "Revert candidate change or keep main unchanged; no force push.",
+      "trigger": "Any geometry, mobile, commerce, accessibility or visual regression.",
+      "dataRecovery": "No user data changed."
+    },
+    "regression": {
+      "mode": "red-green",
+      "reason": "R41 baseline diagnosis 48491786101 reproduces stale resize calls at Closing and isolates three overlays; candidate regression pending.",
+      "evidence": ""
+    },
+    "commands": [],
+    "security": {
+      "notes": "No external data, new dependency or destination.",
+      "evidence": ""
+    },
+    "deployment": null
+  }
+}

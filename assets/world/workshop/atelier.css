@@ -135,3 +135,26 @@
 .scroll-enhanced:not(.birth-static) #transformasi .workshop-reading{top:var(--reading-y);min-height:min(calc(var(--art-h)*.45),calc(var(--pin-h) - var(--reading-y) - 12px))}
 .scroll-enhanced:not(.birth-static) #transformasi .workshop-reading h2{font-size:clamp(1.8rem,min(3vw,5.5vh),4rem)}
 .scroll-enhanced:not(.birth-static) #transformasi .workshop-reading h3{font-size:clamp(1.45rem,min(2.45vw,4.6vh),2.85rem)}
+
+/* Environmental bridging B01/B02: artwork-edge treatments in document space.
+   No new scroll distance, sticky frame, motion owner or artwork crop.
+   Warm lamp light crosses the first threshold; the Workshop floor falls into
+   the muted violet of the exhibition. Leave the portrait reading panel clear. */
+#hero::after{
+ content:"";display:block;position:absolute;inset:auto 0 0;height:clamp(36px,6vw,104px);z-index:-1;pointer-events:none;
+ background:radial-gradient(ellipse 58% 100% at 68% 100%,#bf895858,transparent 92%),linear-gradient(to top,#594057b0,#59405738 43%,#59405700);
+}
+#transformasi::before{
+ content:"";position:absolute;inset:0 0 auto;height:clamp(36px,5vw,88px);z-index:2;pointer-events:none;
+ background:radial-gradient(ellipse 58% 100% at 68% 0%,#bf895858,transparent 92%),linear-gradient(to bottom,#594057b0,#59405738 43%,#59405700);
+}
+.scroll-enhanced:not(.birth-static) #transformasi::after{
+ content:"";position:absolute;inset:auto 0 0;height:clamp(40px,5vw,88px);z-index:2;pointer-events:none;
+ background:radial-gradient(ellipse 42% 100% at 20% 100%,#b67e4b30,transparent 92%),linear-gradient(to top,#49364fc9,#49364f40 46%,#49364f00);
+}
+@media(max-width:950px){
+ #hero::after,#transformasi::before{height:clamp(30px,9vw,62px)}
+}
+@media(max-height:550px){
+ #hero::after,#transformasi::before{height:32px}
+}
