@@ -1,0 +1,85 @@
+name: R41 read-only runtime diagnosis
+on:
+  push:
+    branches: ['qa/r41-desk-closing-diagnosis']
+    paths: ['.github/workflows/r41-diagnosis.yml']
+permissions:
+  contents: read
+jobs:
+  diagnosis:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    strategy:
+      fail-fast: false
+      matrix:
+        viewport: ['320x720','390x844','1440x900']
+    env:
+      VIEWPORT: ${{ matrix.viewport }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm install --no-save --no-audit --no-fund playwright@1.56.1 sharp@0.34.3
+      - name: Serve unmodified R40 runtime
+        run: |
+          mkdir -p /tmp/r41-site
+          ln -s "$GITHUB_WORKSPACE" /tmp/r41-site/lazarusdev
+          python3 -m http.server 4186 --bind 127.0.0.1 --directory /tmp/r41-site >/tmp/r41-server.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4186/lazarusdev/ >/dev/null && exit 0; sleep 1; done
+          exit 1
+      - name: Isolate layers and capture resize scroll traces
+        run: |
+          cat > .r41-diagnosis.mjs <<'NODE'
+          import {chromium} from 'playwright';
+          import sharp from 'sharp';
+          import fs from 'node:fs/promises';
+          const [width,height]=process.env.VIEWPORT.split('x').map(Number);
+          const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
+          const page=await browser.newPage({viewport:{width,height},isMobile:width<600,hasTouch:width<600,deviceScaleFactor:1});
+          await page.addInitScript(()=>{const native=window.scrollTo.bind(window);window.__qaScroll=native;window.__qaCalls=[];window.scrollTo=(...args)=>{window.__qaCalls.push({before:scrollY,args,offset:document.querySelector('.desk-run')?.dataset.deskOffset,closing:document.querySelector('.closing-field')?.getBoundingClientRect().top,stack:new Error().stack.split('\n').slice(1,4)});return native(...args);};});
+          const errors=[];page.on('pageerror',e=>errors.push(e.message));
+          await page.goto('http://127.0.0.1:4186/lazarusdev/#dari-cetak',{waitUntil:'load'});await page.evaluate(()=>document.fonts.ready);
+          await page.waitForFunction(()=>document.querySelector('.desk-run').dataset.desk==='on',{},{timeout:15000});
+          const wait=()=>page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));
+          const scroll=async y=>{await page.evaluate(y=>window.__qaScroll({top:Math.round(y),behavior:'instant'}),y);await wait();};
+          const state=()=>page.evaluate(()=>{const d=document.querySelector('.desk-run'),pin=d.querySelector('.desk-pin'),c=document.querySelector('.closing-field'),v=document.getElementById('closing-video'),s=document.getElementById('act-seam'),p=pin.getBoundingClientRect(),r=d.getBoundingClientRect(),css=getComputedStyle(d);return {scroll:scrollY,innerHeight,visualHeight:visualViewport.height,doc:document.documentElement.scrollHeight,deskOffset:Number(d.dataset.deskOffset),deskMode:d.dataset.desk,deskTop:r.top,deskBottom:r.bottom,pinTop:p.top,pinHeight:p.height,closingTop:c.getBoundingClientRect().top,closingHeight:c.offsetHeight,cut:s.dataset.actCut||'',alpha:s.hidden?0:Number(s.style.getPropertyValue('--cut-alpha')),video:{hidden:v.hidden,ready:v.readyState,paused:v.paused},travel:(d.offsetHeight-pin.offsetHeight)/3.8,header:parseFloat(getComputedStyle(pin).top)||0,copyY:css.getPropertyValue('--copy-y')};});
+          const absolute=async sel=>page.locator(sel).evaluate(e=>scrollY+e.getBoundingClientRect().top);
+          const deskStart=()=>absolute('.desk-run'),closingStart=()=>absolute('.closing-field');
+          await fs.mkdir('artifacts/diagnosis',{recursive:true});
+          const results=[],tiles=[];
+          async function capture(name){let b=await page.screenshot({scale:'css',path:'artifacts/diagnosis/'+name+'.png'});tiles.push({name,buf:b});return b;}
+          async function pixels(a,b){let x=await sharp(a).removeAlpha().raw().toBuffer(),y=await sharp(b).removeAlpha().raw().toBuffer();let total=0,changed=0;for(let i=0;i<x.length;i++){let d=Math.abs(x[i]-y[i]);total+=d;if(d>12)changed++;}return {mad:total/x.length,changed:changed/x.length};}
+          // Freeze only decorative time-driven drift, then measure actual contribution of each transition layer.
+          const frozen=await page.addStyleTag({content:'#dari-cetak .desk-atmosphere::before,#dari-cetak .desk-atmosphere::after,#closing .closing-world{animation-play-state:paused!important} #closing #closing-video{visibility:hidden!important}'});
+          for(let delta of [-70,0,70]){
+           let edge=await closingStart();await scroll(edge-height*.54+delta);const s=await state();const base=await capture('seam-'+delta+'-all');let variants={};
+           for(let [name,css] of [['fixed','#act-seam{visibility:hidden!important}'],['desk','#dari-cetak .desk-run::after{visibility:hidden!important}'],['closing','#closing .closing-field::before{visibility:hidden!important}'],['all','#act-seam,#dari-cetak .desk-run::after,#closing .closing-field::before{visibility:hidden!important}']]){
+            let style=await page.addStyleTag({content:css});await wait();let b=await capture('seam-'+delta+'-no-'+name);variants[name]=await pixels(base,b);await style.evaluate(e=>e.remove());await wait();
+           }
+           console.log('R41_LAYER '+JSON.stringify({width,height,delta,state:s,variants}));
+          }
+          await frozen.evaluate(e=>e.remove());
+          if(width<600){
+           async function reset(){await page.setViewportSize({width,height});await wait();let s=await state();await scroll(await deskStart()-s.header+1.7*s.travel);return state();}
+           async function resize(name){await page.evaluate(()=>window.__qaCalls=[]);let before=await state();await page.setViewportSize({width,height:height-88});await wait();await page.waitForTimeout(120);let after=await state(),calls=await page.evaluate(()=>window.__qaCalls);let data={name,before,after,calls};results.push(data);console.log('R41_RESIZE '+JSON.stringify(data));}
+           await reset();await resize('active-desk');
+           await reset();let end=await closingStart();for(let y=(await state()).scroll;y<end+25;y+=48)await scroll(y);await scroll(end+25);await resize('normal-closing');
+           await reset();end=await closingStart();await scroll(end+25);await resize('direct-closing-from-active');
+           await reset();end=await closingStart();await page.evaluate(y=>window.__qaScroll({top:y,behavior:'instant'}),Math.round(end+25));await resize('rapid-closing-resize');
+          }
+          console.log('R41_ERRORS '+JSON.stringify(errors));
+          await fs.writeFile('artifacts/diagnosis/resize.json',JSON.stringify(results,null,2));
+          // Contact sheet of actual screenshots for center and +/- 70px. 
+          const tw=width<600?220:320,th=Math.round(tw*height/width),cols=5,label=20,comps=[];
+          for(let i=0;i<tiles.length;i++){let x=i%cols*tw,y=Math.floor(i/cols)*(th+label);comps.push({input:await sharp(tiles[i].buf).resize(tw,th).jpeg({quality:78}).toBuffer(),left:x,top:y+label});comps.push({input:Buffer.from('<svg width="'+tw+'" height="'+label+'"><rect width="100%" height="100%" fill="#151329"/><text x="4" y="14" fill="white" font-size="11">'+tiles[i].name+'</text></svg>'),left:x,top:y});}
+          const jpg=await sharp({create:{width:cols*tw,height:Math.ceil(tiles.length/cols)*(th+label),channels:3,background:'#151329'}}).composite(comps).jpeg({quality:72}).toBuffer();await fs.writeFile('artifacts/diagnosis/contact.jpg',jpg);let b64=jpg.toString('base64');for(let i=0;i<b64.length;i+=2800)console.log('R41_VISUAL '+b64.slice(i,i+2800));
+          await browser.close();
+          NODE
+          node .r41-diagnosis.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: diagnosis-${{ matrix.viewport }}
+          path: artifacts/diagnosis
+          if-no-files-found: warn
