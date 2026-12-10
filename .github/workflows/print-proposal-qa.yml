@@ -8,23 +8,32 @@ permissions:
 jobs:
   scoped-print:
     runs-on: ubuntu-24.04
-    timeout-minutes: 8
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Source and production payload
+        id: source
         run: |
           npm run check
           npm run build
       - name: Deterministic Closing loop verification (actual decoded first and last frames)
-        run: node scripts/commercial-closing-media.mjs
+        run: |
+          if ! command -v ffprobe >/dev/null || ! command -v ffmpeg >/dev/null; then
+            sudo apt-get update -qq
+            sudo apt-get install -y --no-install-recommends ffmpeg
+          fi
+          node scripts/commercial-closing-media.mjs
       - name: Install isolated browser tools
+        id: browser-tools
+        if: ${{ !cancelled() && steps.source.outcome == 'success' }}
         run: |
           npm install --prefix /tmp/print-qa --no-audit --no-fund playwright@1.56.1
           /tmp/print-qa/node_modules/.bin/playwright install chromium
       - name: Check actual artwork and QR on desktop and mobile
+        if: ${{ !cancelled() && steps.browser-tools.outcome == 'success' }}
         run: |
           python3 -m http.server 4186 --bind 127.0.0.1 > /tmp/print-server.log 2>&1 &
           for i in {1..10}; do if curl -fsS http://127.0.0.1:4186/index.html >/dev/null; then break; fi; sleep 1; done
