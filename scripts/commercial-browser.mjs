@@ -180,7 +180,7 @@ try {
    if(slug==='orbit-timeline'){await p.locator('button[data-state="2"]').click();assert.equal(await p.locator('#state-title').innerText(),'Portofolio');assert.equal(await p.locator('.orbit-ring').getAttribute('data-progress'),'2.000');}
    const overflow=await p.evaluate(()=>({width:document.documentElement.scrollWidth,viewport:innerWidth,offenders:[...document.querySelectorAll('body *')].filter(e=>{const b=e.getBoundingClientRect();return b.width>0&&(b.right>innerWidth+1||b.left<-1)}).slice(0,12).map(e=>({tag:e.tagName,cls:String(e.className),right:Math.round(e.getBoundingClientRect().right)}))}));assert.ok(overflow.width<=overflow.viewport+1,'preview overflow '+slug+' '+width+' '+JSON.stringify(overflow));
    await p.screenshot({path:'artifacts/commercial/preview-'+slug+'-'+width+'.png',fullPage:true});
-   await p.locator('.preview-top a[href="../#desain"]').click();await p.locator('#desain').waitFor();
+   const backToGallery=p.locator('a[href="../#desain"]:visible').first();assert.ok(await backToGallery.count(),'missing gallery return '+slug);await backToGallery.click();await p.locator('#desain').waitFor();
    await p.goto(new URL(link,origin).href);
    await p.locator('.choose').first().click();await p.locator('#order-design').waitFor();assert.equal(await p.locator('#order-design').inputValue(),slug);
    assert.equal(await p.locator('#pesan').count(),1);
