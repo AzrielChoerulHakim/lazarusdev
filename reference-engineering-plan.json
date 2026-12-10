@@ -21,7 +21,7 @@
   ],
   "qa": {
     "reviewedCommit": "",
-    "environment": "R34 browser review pending",
+    "environment": "R37 existing mechanisms unchanged; candidate visual review pending",
     "checks": []
   }
 }
