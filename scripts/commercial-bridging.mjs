@@ -92,7 +92,7 @@ async function run(size,mode='normal'){
    const restored=await geometry(p);
    check(JSON.stringify(before)===JSON.stringify(baseline)&&JSON.stringify(before)===JSON.stringify(restored),label+' geometry changed '+id);
    check(before.width-width<=1,label+' horizontal overflow '+id+' '+before.width);
-   if(y>3&&y<height-3){const stats=await pixelStats(original,candidate,y);check(stats.edgeChanged>0,label+' edge treatment did not affect actual pixels '+id);results.push({label,id,y,...stats});await proof(original,candidate,y,label+'-'+id);}
+   if(y>3&&y<height-3){const stats=await pixelStats(original,candidate,y);check(stats.edgeChanged>0,label+' edge treatment did not affect actual pixels '+id);check(stats.candidateJump<=stats.controlJump+1.5,label+' boundary contrast regressed '+id+' '+JSON.stringify(stats));check(stats.outsideChanged<=Math.max(10,Math.ceil(width*height/100000)),label+' unexpected changes outside bounded edge '+id+' '+JSON.stringify(stats));results.push({label,id,y,...stats});await proof(original,candidate,y,label+'-'+id);}
    // No fixed veil may be introduced across Gallery, Desk or Closing.
    if(id!=='transformasi'){const veil=await p.locator('#act-seam').evaluate(e=>e.hidden&&getComputedStyle(e).display==='none');check(veil,label+' fixed veil '+id);}
   }

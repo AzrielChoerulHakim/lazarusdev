@@ -184,7 +184,7 @@
   },
   "qa": {
     "commit": "",
-    "environment": "Baseline exact SHA CI scroll 48494610492 passed all four widths; actual 390/1440 contact sheets inspected. Commercial baseline 48494610498 failed R41 Desk composition and motion regression. Candidate branch browser QA pending.",
+    "environment": "Baseline exact SHA CI scroll 48494610492 passed all four widths; actual 390/1440 contact sheets inspected. Commercial baseline 48494610498 failed R41 Desk composition and motion regression. Candidate branch browser QA pending. First candidate A/B 320/1440/2560 passes geometry, but B04 contrast worsened; R2 correction pending exact-source verification.",
     "checks": [],
     "limitations": [
       "Local GitHub clone could not resolve host; no local checkout or executable OS plan gate before the source-only candidate. Candidate CI must execute the gate and regressions.",
@@ -219,7 +219,7 @@
     },
     "regression": {
       "mode": "existing-regression",
-      "reason": "Existing scroll suite and actual baseline screenshots establish the boundary behavior; focused A/B script restores preceding edge CSS on the same candidate render. No behavior code changed. Candidate test not yet run.",
+      "reason": "Existing scroll suite and actual baseline screenshots establish the boundary behavior; focused A/B script restores preceding edge CSS on the same candidate render. No behavior code changed. Candidate test not yet run. First candidate rendered A/B demonstrated B04 regression; R2 preserves the measured matching top tone and adds a guard.",
       "evidence": "qa/environmental-bridging-baseline.md"
     },
     "commands": [],
