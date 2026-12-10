@@ -1,7 +1,7 @@
-/* Theatre of Forms — replace R15, no mockup masks, no second renderer. */
-#desain{--theatre-gold:#e5c18a;--theatre-ink:#f7e8ce;isolation:isolate;position:relative;overflow:clip;padding:0;border:0;color:var(--theatre-ink);background:#382743 url("./gallery-floor.webp") center bottom/100% auto repeat-y}
-#desain>.theatre-hall{width:100%;max-width:none;min-height:max(100lvh,56.25vw);margin:0;position:relative;padding:0 0 22px;background:url("./gallery-desktop.webp") center top/100% auto no-repeat}
-#desain .section-head{display:block;text-align:center;margin:0 auto;position:relative;z-index:1;max-width:780px;padding:clamp(35px,10.4vw,170px) 18px 12px;text-shadow:0 2px 7px #1b142c,0 0 24px #1b142c}
+/* R40 — One painted room per aspect ratio. No repeated floor, extra environment or scroll-linked background geometry. */
+#desain{--theatre-gold:#e5c18a;--theatre-ink:#f7e8ce;isolation:isolate;position:relative;overflow:clip;padding:0;border:0;color:var(--theatre-ink);background:#382743 url("./gallery-desktop.webp") center center/cover no-repeat;--gallery-stage:clamp(190px,36svh,440px)}
+#desain>.theatre-hall{width:100%;max-width:none;min-height:calc(100svh - var(--header,0px));margin:0;position:relative;padding:clamp(20px,3svh,38px) 0;display:flex;flex-direction:column;justify-content:center;gap:clamp(4px,1svh,12px);background:none}
+#desain .section-head{display:block;text-align:center;margin:0 auto;position:relative;z-index:1;max-width:780px;padding:0 18px 4px;text-shadow:0 2px 7px #1b142c,0 0 24px #1b142c}
 #desain .section-head h2{font:400 clamp(2.2rem,4.1vw,5rem)/1.03 Georgia,serif;letter-spacing:-.045em;color:var(--theatre-ink);margin:0 0 8px}
 #desain .section-head p{max-width:58ch;margin:auto;color:#f8eddf;font-size:clamp(.88rem,1.12vw,1.1rem);line-height:1.5}
 #desain .gallery-exhibits{position:relative;min-width:0}
@@ -13,8 +13,8 @@
 #desain .design-entry p,#desain .exhibit-label{color:#f2e0cf}
 #desain .design-preview:focus-visible{outline:3px solid #fff4ce;outline-offset:5px}
 #desain .design-preview:hover .design-frame,#desain .design-preview:focus-visible .design-frame{transform:none;box-shadow:0 0 0 2px #ffdc8b,0 7px 25px #100a20b0}
-#desain .design-collection[data-theatre=ready]{display:block;position:relative;height:clamp(245px,26vw,440px);padding:0;overflow:clip;perspective:1200px;touch-action:pan-y;scroll-snap-type:none;scrollbar-width:none}
-#desain [data-theatre=ready] .design-entry{--spot:50%;--scale:1;--turn:0deg;--level:0%;--z:8;position:absolute;left:var(--spot);top:calc(50% + var(--level));width:34%;max-width:580px;margin:0;transform:translate(-50%,-50%) rotateY(var(--turn)) scale(var(--scale));transform-origin:center bottom;z-index:var(--z);transition:left .36s cubic-bezier(.22,.7,.22,1),top .36s cubic-bezier(.22,.7,.22,1),transform .36s cubic-bezier(.22,.7,.22,1),filter .30s ease;filter:brightness(.83)}
+#desain .design-collection[data-theatre=ready]{display:block;position:relative;height:var(--gallery-stage);padding:0;overflow:clip;perspective:1200px;touch-action:pan-y;scroll-snap-type:none;scrollbar-width:none}
+#desain [data-theatre=ready] .design-entry{--spot:50%;--scale:1;--turn:0deg;--level:0%;--z:8;position:absolute;left:var(--spot);top:calc(50% + var(--level));width:min(34%,calc(var(--gallery-stage)*1.32),580px);max-width:580px;margin:0;transform:translate(-50%,-50%) rotateY(var(--turn)) scale(var(--scale));transform-origin:center bottom;z-index:var(--z);transition:left .36s cubic-bezier(.22,.7,.22,1),top .36s cubic-bezier(.22,.7,.22,1),transform .36s cubic-bezier(.22,.7,.22,1),filter .30s ease;filter:brightness(.83)}
 #desain [data-theatre=ready] .design-entry[data-slot="0"]{filter:brightness(1.07)}
 #desain [data-theatre=ready] .design-entry:is([data-slot="-1"],[data-slot="1"]){--scale:.58;--level:3%;--z:6}
 #desain [data-theatre=ready] .design-entry:is([data-slot="-2"],[data-slot="2"]){--scale:.46;--level:1%;--z:4}
@@ -28,14 +28,14 @@
 #desain [data-theatre=ready] .design-entry[data-slot="0"] .design-frame{border-width:clamp(7px,.85vw,14px);box-shadow:0 0 0 1px #ffdf9b,0 0 30px #ffc46d40,0 12px 20px #180e2688}
 #desain [data-theatre=ready] .design-entry .design-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,#ffd7950c,transparent 35%)}
 #desain [data-theatre=ready] .design-entry p,#desain [data-theatre=ready] .exhibit-label,#desain [data-theatre=ready] .design-preview h3{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#desain .theatre-plaque:not([hidden]){position:relative;z-index:9;display:grid;gap:9px;width:min(calc(100% - 36px),580px);margin:-5px auto 0;padding:18px clamp(14px,3vw,32px) 8px;color:#f8e6cb;text-align:center;border:4px solid transparent;border-radius:46% 54% 3px 3px/21px 21px 3px 3px;background:linear-gradient(145deg,#271d35f8,#352741f8) padding-box,linear-gradient(140deg,#8a5b38,#e7c792 35%,#956943 70%,#dbb574) border-box;box-shadow:0 7px 14px #21142d88}
+#desain .theatre-plaque:not([hidden]){position:relative;z-index:9;display:grid;gap:9px;width:min(calc(100% - 36px),580px);margin:0 auto;padding:18px clamp(14px,3vw,32px) 8px;color:#f8e6cb;text-align:center;border:4px solid transparent;border-radius:46% 54% 3px 3px/21px 21px 3px 3px;background:linear-gradient(145deg,#271d35f8,#352741f8) padding-box,linear-gradient(140deg,#8a5b38,#e7c792 35%,#956943 70%,#dbb574) border-box;box-shadow:0 7px 14px #21142d88}
 #desain .exhibition-controls:not([hidden]){display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:9px;align-items:center;margin:0;padding:0;border:0}
 #desain .exhibition-controls>button{font:400 2rem/1 Georgia,serif;color:#f3d7a9;background:#2d223d;border:1px solid #d2ab75;border-radius:50%;width:44px;height:44px;cursor:pointer}
 #desain .exhibition-index{display:grid;gap:2px;justify-items:center}
 #desain .exhibition-index #exhibit-number{font-size:.72rem;color:#e6c18a}
 #desain .exhibition-index strong{font:400 clamp(1.15rem,2.1vw,1.85rem)/1.13 Georgia,serif;color:#f8e9d1}
 #desain .exhibit-character{color:#e8c99f;border:0;padding:0;font-size:.74rem}
-#desain #exhibit-description{min-height:3em;color:#efdfd2;font-size:.87rem;line-height:1.45}
+#desain #exhibit-description{min-height:4.35em;color:#efdfd2;font-size:.87rem;line-height:1.45}
 #desain .theatre-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
 #desain .theatre-actions .btn{min-height:44px;padding:8px 18px;border:1px solid #d5af78;border-radius:2px;background:#f0d5a2;color:#2d223a;font-size:.88rem;text-decoration:none}
 #desain .lab-invite:not([hidden]){display:block;margin:0;padding:0;border:0}
@@ -47,22 +47,25 @@
 #desain .exhibition-meter button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 #desain .catalogue-note,#desain .gallery-help{display:block;text-align:center;font-size:.78rem;color:#f4e2ca;text-shadow:0 1px 5px #1a1428;margin:0;padding:10px 16px 0}
 #desain .gallery-help{min-height:44px;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:950px){
- #desain>.theatre-hall{min-height:max(100lvh,150vw);background-image:url("./gallery-mobile.webp")}
- #desain .section-head{padding:clamp(18px,5vw,40px) 18px 12px;background:linear-gradient(180deg,#21193570,transparent)}
+@media(max-width:950px) and (orientation:portrait){
+ #desain{background-image:url("./gallery-mobile.webp");--gallery-stage:clamp(180px,60vw,400px)}
+ #desain>.theatre-hall{padding:clamp(18px,3svh,34px) 0}
+ #desain .section-head{padding:0 18px 4px;background:none}
  #desain .section-head h2{font-size:clamp(2.15rem,7.5vw,3.6rem)}
- #desain .design-collection[data-theatre=ready]{height:clamp(180px,70vw,520px);min-height:0;background:none}
- #desain [data-theatre=ready] .design-entry{width:59%;top:50%}
+ #desain .design-collection[data-theatre=ready]{height:var(--gallery-stage);min-height:0;background:none}
+ #desain [data-theatre=ready] .design-entry{width:min(70%,calc(var(--gallery-stage)*1.32),480px);top:50%}
  #desain [data-theatre=ready] .design-entry:is([data-slot="-1"],[data-slot="1"]){--scale:.60}
  #desain [data-theatre=ready] [data-slot="-1"]{--spot:4%}
  #desain [data-theatre=ready] [data-slot="1"]{--spot:96%}
  #desain [data-theatre=ready] .design-entry:is([data-slot="-2"],[data-slot="2"],[data-slot="-3"],[data-slot="3"]){visibility:hidden}
- #desain .theatre-plaque:not([hidden]){margin:8px auto 0;padding-top:20px}
+ #desain .theatre-plaque:not([hidden]){margin:0 auto;padding-top:16px}
+ #desain .exhibition-index strong{min-height:2.26em;display:grid;place-items:center}
+ #desain #exhibit-description{min-height:5.8em}
 }
 @media(max-width:950px) and (orientation:landscape) and (max-height:550px){
- #desain>.theatre-hall{min-height:max(100lvh,56.25vw);background-image:url("./gallery-desktop.webp")}
- #desain .design-collection[data-theatre=ready]{height:clamp(180px,32vw,320px)}
- #desain [data-theatre=ready] .design-entry{width:35%}
+ #desain{--gallery-stage:clamp(170px,42svh,250px)}
+ #desain>.theatre-hall{padding:16px 0}
+ #desain [data-theatre=ready] .design-entry{width:min(40%,calc(var(--gallery-stage)*1.32),580px)}
 }
 @media(prefers-reduced-motion:reduce){#desain [data-theatre=ready] .design-entry{transition:none}}
 

@@ -73,6 +73,9 @@ jobs:
       - name: Responsive environment coverage (short desktop and ultrawide)
         if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
         run: node scripts/commercial-coverage.mjs
+      - name: R40 single-room Gallery fitting and catalogue interactions
+        if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
+        run: node scripts/commercial-gallery.mjs
       - name: Full responsive and cross-route regression
         if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
         run: node scripts/commercial-browser.mjs

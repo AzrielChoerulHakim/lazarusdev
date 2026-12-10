@@ -8,7 +8,7 @@
   },
   "task": {
     "type": "visual-revision",
-    "objective": "Scoped Seven Worlds visual defect: remove the floating paper/floor overlays at Gallery boundaries and keep native dark scrollbar fallback. Preserve all catalogue entries, carousel and existing document-anchored artwork seams.",
+    "objective": "R40 reconstruct Seven Worlds environment as one complete painted room per orientation, remove tiled floor and Desk carryover; retain catalogue and native scroll.",
     "surfaces": [
       "ui",
       "motion",
@@ -32,7 +32,9 @@
       "assets/ascension.js",
       "scripts/commercial-coverage.mjs",
       "scripts/commercial-closing-media.mjs",
-      "assets/world/gallery/gallery.css"
+      "assets/world/gallery/gallery.css",
+      "scripts/commercial-gallery.mjs",
+      "assets/world/gallery/gallery-floor.webp"
     ],
     "preserve": [
       "Five Living Atelier environments, original artwork, seven catalogue IDs and existing routes, commercial and order flow, static QR demonstration, reduced motion, no new runtime dependencies."
@@ -44,7 +46,8 @@
       "Actual render and mandatory OS release evidence before production promotion.",
       "Both painted edge blends are bounded, noninteractive and document-anchored; no new scroll geometry or animation.",
       "Exact decoded first/last Closing video frame RGB MAD below existing threshold 3.5; retain browser playback, regional motion and offscreen pause checks.",
-      "No fixed overlay at Gallery entry or exit in either scroll direction. Remaining lantern/cloud cuts and all seven catalogue interactions retained."
+      "No fixed overlay at Gallery entry or exit in either scroll direction. Remaining lantern/cloud cuts and all seven catalogue interactions retained.",
+      "Only one full-cover original Gallery artwork per orientation, no floor repetition or Desk carryover; layout remains stable for all seven designs; 12-viewport visual QA."
     ]
   },
   "visual": {
@@ -186,12 +189,13 @@
   },
   "qa": {
     "commit": "",
-    "environment": "R38 all CI passed at 6b01ce0; screenshot contact sheet 48471460521 showed grey floating paper veil on Workshop/Gallery boundary. Model regression before 838 failures / 2420 samples, after 0 failures. Candidate browser CI pending.",
+    "environment": "R40 source model reproduced repeated floor and nested artwork; original desktop 1440x810 and portrait 768x1152 are complete paintings. Reuse both original artworks rather than repaint; new exact browser QA pending.",
     "checks": [],
     "limitations": [
       "Local Git network DNS unavailable; exact connector writes and GitHub CI are the execution path. Software-rendered Chromium does not certify physical-device frame pacing. Catalogue identity and seam polish remain separate work.",
       "R38 edge texture reuse must be inspected in actual captures; exact decoding and browser checks pending. No physical device certification.",
-      "Actual phone compositor not accessible; reproduce from Chromium screenshot and source; exact new render verification pending."
+      "Actual phone compositor not accessible; reproduce from Chromium screenshot and source; exact new render verification pending.",
+      "Existing original art reused after direct inspection; no new painting. Full-cover crops on very wide and very tall screens must be visually reviewed. Physical-device verification unavailable."
     ]
   },
   "engineering": {
