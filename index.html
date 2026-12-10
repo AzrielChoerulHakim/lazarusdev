@@ -53,7 +53,8 @@ const actSeam=document.getElementById('act-seam'),workshopBoundary=document.getE
 function actSeamFrame(tops,height,header){
  const available=Math.max(1,height-header),line=header+available*.54,radius=Math.min(225,Math.max(52,available*(header>0&&height>=720?.25:.19)));
  let chosen=-1,best=radius;
- for(let i=0;i<tops.length;i++){const d=Math.abs(tops[i]-line);if(d<best){best=d;chosen=i;}}
+ // Gallery boundaries use their painted document surfaces only; no floating paper/floor veil.
+ for(let i=0;i<tops.length;i++){if(i===1||i===2)continue;const d=Math.abs(tops[i]-line);if(d<best){best=d;chosen=i;}}
  if(chosen<0)return null;
  const y=tops[chosen],p=Math.max(0,Math.min(1,(line+radius-y)/(radius*2)));
  return {index:chosen,y,alpha:.28*Math.sin(Math.PI*p)**2,shift:(p-.5)*30,scale:1+.07*(1-Math.abs(2*p-1))};

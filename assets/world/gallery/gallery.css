@@ -5,7 +5,7 @@
 #desain .section-head h2{font:400 clamp(2.2rem,4.1vw,5rem)/1.03 Georgia,serif;letter-spacing:-.045em;color:var(--theatre-ink);margin:0 0 8px}
 #desain .section-head p{max-width:58ch;margin:auto;color:#f8eddf;font-size:clamp(.88rem,1.12vw,1.1rem);line-height:1.5}
 #desain .gallery-exhibits{position:relative;min-width:0}
-#desain .design-collection{gap:16px;padding:16px;max-width:100%;scroll-snap-type:x mandatory}
+#desain .design-collection{gap:16px;padding:16px;max-width:100%;scroll-snap-type:x mandatory;scrollbar-color:#b89262 #382743}
 #desain .design-entry{flex:0 0 min(78%,460px);min-width:0}
 #desain .design-frame{border:6px solid transparent;border-radius:2px;aspect-ratio:1.46;background:linear-gradient(#241e33,#241e33) padding-box,linear-gradient(135deg,#74451e,#f4d69c 24%,#966333 52%,#e4b879 77%,#633b21) border-box;box-shadow:0 2px 0 #f5d295,0 7px 15px #130e28a8;overflow:hidden}
 #desain .design-frame .catalogue-poster{object-fit:contain;object-position:center}
@@ -13,7 +13,7 @@
 #desain .design-entry p,#desain .exhibit-label{color:#f2e0cf}
 #desain .design-preview:focus-visible{outline:3px solid #fff4ce;outline-offset:5px}
 #desain .design-preview:hover .design-frame,#desain .design-preview:focus-visible .design-frame{transform:none;box-shadow:0 0 0 2px #ffdc8b,0 7px 25px #100a20b0}
-#desain .design-collection[data-theatre=ready]{display:block;position:relative;height:clamp(245px,26vw,440px);padding:0;overflow:clip;perspective:1200px;touch-action:pan-y;scroll-snap-type:none}
+#desain .design-collection[data-theatre=ready]{display:block;position:relative;height:clamp(245px,26vw,440px);padding:0;overflow:clip;perspective:1200px;touch-action:pan-y;scroll-snap-type:none;scrollbar-width:none}
 #desain [data-theatre=ready] .design-entry{--spot:50%;--scale:1;--turn:0deg;--level:0%;--z:8;position:absolute;left:var(--spot);top:calc(50% + var(--level));width:34%;max-width:580px;margin:0;transform:translate(-50%,-50%) rotateY(var(--turn)) scale(var(--scale));transform-origin:center bottom;z-index:var(--z);transition:left .36s cubic-bezier(.22,.7,.22,1),top .36s cubic-bezier(.22,.7,.22,1),transform .36s cubic-bezier(.22,.7,.22,1),filter .30s ease;filter:brightness(.83)}
 #desain [data-theatre=ready] .design-entry[data-slot="0"]{filter:brightness(1.07)}
 #desain [data-theatre=ready] .design-entry:is([data-slot="-1"],[data-slot="1"]){--scale:.58;--level:3%;--z:6}
