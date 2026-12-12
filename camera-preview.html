@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="id">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow"><meta name="theme-color" content="#202052">
+<title>Lazarus Dev — Portal camera study</title>
+<style>
+*{box-sizing:border-box}html{background:#202052;color:#f4e9d8;font-family:system-ui,sans-serif}body{margin:0}a{color:inherit}a:focus-visible{outline:2px solid #ffd69a;outline-offset:5px}
+.track{position:relative}.stage{position:relative}.source{display:block;margin:0}.source img{display:block;width:100%;height:auto}.stage canvas{display:none;width:100%;height:100%;background:#202052}
+.ready .track{height:192svh}.ready .stage{position:sticky;top:0;height:100svh;overflow:hidden}.ready .source{position:absolute;visibility:hidden;pointer-events:none;width:100%;height:100%}.ready canvas{display:block}
+.hint{position:absolute;bottom:max(18px,env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);font-size:12px;letter-spacing:.03em;color:#f4e9d8;text-shadow:0 2px 6px #131226;white-space:nowrap;pointer-events:none;opacity:0}.ready .hint{opacity:1}
+.end{background:#241e3e;padding:20px 6vw;display:flex;justify-content:space-between;align-items:center;gap:16px;font-size:13px}.end p{margin:0}.skip{position:absolute;left:12px;top:12px;z-index:2;padding:10px;background:#241e3e;transform:translateY(-200%)}.skip:focus{transform:none}
+@media(prefers-reduced-motion:reduce){.ready .track{height:auto}.ready .stage{position:relative;height:auto}.ready .source{position:static;visibility:visible;height:auto}.ready canvas,.ready .hint{display:none}}
+</style>
+</head>
+<body>
+<a class="skip" href="#end">Lewati percobaan kamera</a>
+<main><div class="track" id="track"><div class="stage" id="stage">
+<picture class="source"><source media="(max-width:640px) and (max-aspect-ratio:2/3)" srcset="./assets/world/hero/hero-mobile.webp"><img id="hero" src="./assets/world/hero/hero-desktop.webp" width="1536" height="1024" alt="Gerbang batu yang diterangi lentera di tengah kota di bawah langit malam."></picture>
+<picture class="source"><source media="(max-width:640px) and (max-aspect-ratio:2/3)" srcset="./assets/world/workshop/workshop-mobile.webp"><img id="workshop" src="./assets/world/workshop/workshop-desktop.webp" width="1440" height="810" alt="Ruang kerja kayu dengan lentera, meja, jendela lengkung, dan seorang perajin."></picture>
+<canvas id="camera" aria-hidden="true"></canvas><span class="hint" aria-hidden="true">Scroll untuk memasuki gerbang</span>
+</div></div>
+<footer class="end" id="end"><p>Studi kamera · Hero ke Workshop</p><a href="./">Kembali ke Lazarus Dev</a></footer></main>
+<script>
+function portalCameraPose(w,h,iw,ih,p){
+ const clamp=n=>Math.max(0,Math.min(1,n)),ease=n=>{n=clamp(n);return n*n*(3-2*n)};
+ p=clamp(p);
+ const mobile=iw===800, gate=mobile?{x:533,y:621,rx:72,ry:64}:{x:1150,y:530,rx:100,ry:95};
+ const base=Math.max(w/iw,h/ih),end=Math.max(base,w/(gate.rx*2),h/(gate.ry*2))*1.065;
+ const move=ease((p-.06)/.74),zoom=ease((p-.10)/.70);
+ const s=base*Math.pow(end/base,zoom),cx=iw/2+(gate.x-iw/2)*move,cy=ih/2+(gate.y-ih/2)*move;
+ return {s,cx,cy,gate,inside:ease((p-.09)/.24),arrival:1+.11*(1-ease((p-.25)/.70)),hero:p<.86};
+}
+const track=document.getElementById('track'),stage=document.getElementById('stage'),canvas=document.getElementById('camera'),hero=document.getElementById('hero'),workshop=document.getElementById('workshop'),root=document.documentElement,hint=document.querySelector('.hint'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
+const ctx=canvas.getContext('2d',{alpha:false});let raf=0,w=0,h=0,dpr=1,active=false;
+function aperture(c,mobile){
+ c.beginPath();
+ if(mobile){
+  c.moveTo(439,753);c.lineTo(439,591);c.bezierCurveTo(441,543,477,509,529,508);c.bezierCurveTo(579,507,620,542,624,587);c.lineTo(624,676);c.lineTo(608,698);c.lineTo(601,754);
+ }else{
+  c.moveTo(1020,753);c.lineTo(1020,480);c.bezierCurveTo(1021,385,1082,316,1176,315);c.bezierCurveTo(1260,314,1316,367,1326,445);c.lineTo(1326,631);c.lineTo(1282,651);c.lineTo(1249,682);c.lineTo(1225,753);
+ }
+ c.closePath();
+}
+function drawWorkshop(pose){
+ const iw=workshop.naturalWidth,ih=workshop.naturalHeight,s=Math.max(w/iw,h/ih)*pose.arrival;
+ ctx.drawImage(workshop,(w-iw*s)/2,(h-ih*s)/2,iw*s,ih*s);
+}
+function paint(){
+ raf=0;if(!active||document.hidden||reduced.matches)return;
+ const r=track.getBoundingClientRect(),travel=Math.max(1,track.offsetHeight-stage.offsetHeight),p=Math.max(0,Math.min(1,-r.top/travel));
+ const sr=stage.getBoundingClientRect();if(sr.bottom<=0||sr.top>=innerHeight)return;
+ const nw=stage.clientWidth,nh=stage.clientHeight;if(!nw||!nh)return;
+ const ndpr=Math.min(devicePixelRatio||1,1.75,Math.sqrt(3000000/(nw*nh)));
+ if(w!==nw||h!==nh||dpr!==ndpr){w=nw;h=nh;dpr=ndpr;canvas.width=Math.round(w*dpr);canvas.height=Math.round(h*dpr)}
+ ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);
+ const pose=portalCameraPose(w,h,hero.naturalWidth,hero.naturalHeight,p);
+ ctx.globalAlpha=1;ctx.fillStyle='#202052';ctx.fillRect(0,0,w,h);
+ if(pose.hero){
+  ctx.save();ctx.translate(w/2,h/2);ctx.scale(pose.s,pose.s);ctx.translate(-pose.cx,-pose.cy);ctx.drawImage(hero,0,0);aperture(ctx,hero.naturalWidth===800);ctx.clip();ctx.setTransform(canvas.width/w,0,0,canvas.height/h,0,0);ctx.globalAlpha=pose.inside;drawWorkshop(pose);ctx.restore();
+ }else{drawWorkshop(pose);}
+ hint.style.opacity=String(Math.max(0,1-p*10));canvas.dataset.progress=p.toFixed(4);
+}
+function schedule(){if(!raf&&active&&!document.hidden)raf=requestAnimationFrame(paint)}
+function configure(){
+ active=Boolean(ctx&&!reduced.matches&&hero.complete&&workshop.complete&&hero.naturalWidth&&workshop.naturalWidth);root.classList.toggle('ready',active);if(active){schedule()}else if(raf){cancelAnimationFrame(raf);raf=0}
+}
+for(const img of [hero,workshop]){img.addEventListener('load',configure);img.addEventListener('error',configure)}
+window.addEventListener('scroll',schedule,{passive:true});window.addEventListener('resize',configure,{passive:true});reduced.addEventListener('change',configure);document.addEventListener('visibilitychange',()=>{if(document.hidden&&raf){cancelAnimationFrame(raf);raf=0}else{schedule()}});configure();
+</script>
+</body></html>

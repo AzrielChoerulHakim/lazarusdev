@@ -1,0 +1,31 @@
+name: Portal camera preview QA
+on:
+  push:
+    branches: [main]
+    paths: ['camera-preview.html','scripts/camera-preview-*.mjs','.github/workflows/camera-preview-qa.yml']
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  preview:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: node scripts/camera-preview-check.mjs
+      - run: npm install --no-save --no-audit --no-fund playwright@1.56.1
+      - name: Start exact source
+        run: |
+          python3 -m http.server 4186 --bind 127.0.0.1 >/tmp/camera-server.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4186/camera-preview.html >/dev/null && exit 0; sleep 1; done
+          exit 1
+      - run: node scripts/camera-preview-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: portal-camera-evidence
+          path: artifacts/camera
+          if-no-files-found: warn
