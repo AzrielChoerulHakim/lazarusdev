@@ -19,11 +19,10 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npm ci
       - run: npm run check
       - run: node scripts/storybook-check.mjs
       - run: npm run build
-      - run: npm install --no-save playwright
+      - run: npm install --no-save --no-package-lock playwright
       - run: npx playwright install --with-deps chromium
       - run: |
           npm run preview -- --port 4173 --strictPort > /tmp/r44-vite.log 2>&1 &

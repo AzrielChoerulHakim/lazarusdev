@@ -32,7 +32,8 @@ try{
     if(p===.5)await page.screenshot({path:out+'/'+width+'-turn-'+i+'.png'});
    }
   }
-  await page.locator('a[href="#desain"]').first().click({force:true});
+  if(await page.locator('#menu-toggle').isVisible())await page.locator('#menu-toggle').click();
+  await page.locator('#site-nav a[href="#desain"]').click();
   await page.waitForTimeout(300);
   assert.ok(Math.abs(await page.locator('#desain').evaluate(e=>e.getBoundingClientRect().top))<10,'explicit anchor handoff');
   assert.deepEqual(errors,[]);await page.close();

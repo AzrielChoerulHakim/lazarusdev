@@ -33,16 +33,17 @@ function create(schedule){
  }
  document.addEventListener('click',e=>{
   const a=e.target.closest?.('a[href^="#"]');if(!active||!a||e.defaultPrevented||e.button!==0||e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
-  const id=a.hash.slice(1);if(!ids.includes(id))return;
+  const id=a.hash.slice(1);if(['top','main'].includes(id)&&location.hash===a.hash){e.preventDefault();global.scrollTo({top:0,behavior:'instant'});schedule();return;}if(!ids.includes(id))return;
   // Native hash/history navigation first, then the explicit chapter arrival.
   if(location.hash===a.hash){e.preventDefault();jump(id);}
  });
- global.addEventListener('hashchange',()=>{if(ids.includes(location.hash.slice(1)))jump(location.hash.slice(1));});
+ global.addEventListener('hashchange',()=>{const id=location.hash.slice(1);if(active&&['top','main'].includes(id)){global.scrollTo({top:0,behavior:'instant'});schedule();}else if(ids.includes(id))jump(id);});
  document.addEventListener('focusin',e=>{
-  if(!active||turnIndex<0)return;
+  if(!active)return;
   const item=items.find(x=>x.section.contains(e.target));if(!item)return;
-  if(item===items[turnIndex+1])jump(item.section.id);
-  else if(item===items[turnIndex]){
+  const top=item.track.getBoundingClientRect().top;
+  if(item.enter>0&&-top<item.enter&&top<=0)jump(item.section.id);
+  else if(item===items[turnIndex]||item.state===1){
    const start=global.scrollY+item.track.getBoundingClientRect().top+math.trackMetrics(item.c,height,item.enter,item.exit).exitStart;
    global.scrollTo({top:Math.max(0,Math.floor(start)-1),behavior:'instant'});schedule();
   }
