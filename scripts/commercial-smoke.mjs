@@ -190,14 +190,25 @@ assert.ok(html.includes('closingVideo.muted=true')&&html.includes("closingVideo.
 assert.ok(html.includes("window.addEventListener('pagehide',stopClosingMedia)"));
 console.log('R26 viewport and media lifecycle source contract passed');
 
-// R27/R28: four owned-art seams, deterministic forward/reverse, no new scroll loop.
+// R42: one owned-painted flag, deterministic forward/reverse, no new scroll loop.
 assert.ok(html.includes('closing-desktop.webp?v=r27')&&html.includes("variant+'.mp4?v=r30'"));
 assert.ok(html.includes('id="act-seam" aria-hidden="true" hidden')&&continuityCss.includes('#act-seam[hidden]{display:none}'));
-for(const kind of ['lantern'])assert.ok(continuityCss.includes('#act-seam[data-act-cut="'+kind+'"]'));for(const kind of ['paper','floor','cloud'])assert.ok(!continuityCss.includes('#act-seam[data-act-cut="'+kind+'"]'),'no floating Gallery veil');
+assert.ok(continuityCss.includes('#act-seam[data-act-cut="flag"]')&&continuityCss.includes("url('./assets/world/workshop/workshop-mobile.webp')"));
+for(const kind of ['lantern','paper','floor','cloud'])assert.ok(!continuityCss.includes('#act-seam[data-act-cut="'+kind+'"]'),'no legacy floating veil');
 assert.ok(continuityCss.includes('@media(prefers-reduced-motion:reduce){#act-seam{display:none}}')&&html.includes("!root.classList.contains('lab-open')?actSeamFrame"));
+assert.ok(html.includes('!flagTexture.complete||!flagTexture.naturalWidth'),'missing art must never paint a blank curtain');
 const seamSource=html.match(/function actSeamFrame\([^\n]+\)\{[\s\S]*?\n\}/)[0],seamFrame=vm.runInNewContext(seamSource+';actSeamFrame');
-for(const [height,head] of [[390,0],[568,0],[720,0],[844,0],[900,70]]){const line=head+(height-head)*.54,radius=Math.min(225,Math.max(52,(height-head)*(head>0&&height>=720?.25:.19)));for(let k=0;k<4;k++){const tops=[-3000,-2000,2000,3000];tops[k]=line;const center=seamFrame(tops,height,head);if(k!==0){for(let delta=-radius*1.1;delta<=radius*1.1;delta+=2){tops[k]=line+delta;assert.equal(seamFrame(tops,height,head),null,'Gallery boundary must not paint a floating veil');}continue;}assert.equal(center.index,k);assert.ok(Math.abs(center.alpha-.28)<1e-9&&Math.abs(center.shift)<1e-9);const states=[];for(let i=0;i<=40;i++){tops[k]=line+radius*1.05*(1-i/20);const state=seamFrame(tops,height,head);if(state){assert.ok(Number.isFinite(state.y)&&state.alpha>=0&&state.alpha<=.280001&&Math.abs(state.shift)<=15.0001&&state.scale>=1&&state.scale<=1.070001);}states.push(JSON.stringify(state));}for(let i=40;i>=0;i--){tops[k]=line+radius*1.05*(1-i/20);assert.equal(JSON.stringify(seamFrame(tops,height,head)),states[i]);}assert.equal(states[0],'null');assert.equal(states[40],'null');}}
-console.log('Gallery boundaries have no floating veil; remaining match cuts are reversible');
+for(const [height,head] of [[390,0],[568,0],[720,0],[844,0],[900,70],[1080,70]]){
+ const line=head+(height-head)*.54,radius=Math.min(190,Math.max(48,(height-head)*.20));
+ for(let k=1;k<4;k++){const tops=[-3000,-2000,2000,3000];for(let d=-radius*1.1;d<=radius*1.1;d+=2){tops[k]=line+d;assert.equal(seamFrame(tops,height,head),null,'Only Workshop entry may show cloth');}}
+ const center=seamFrame([line,-2000,2000,3000],height,head);assert.equal(center.index,0);assert.equal(center.alpha,1);assert.ok(Math.abs(center.shift)<1e-9);
+ const poses=[];for(let i=0;i<=40;i++){const y=line+radius*1.1*(1-i/20),s=seamFrame([y,-2000,2000,3000],height,head);if(s){assert.ok(Number.isFinite(s.y)&&s.alpha===1&&Math.abs(s.shift)<=120.0001&&Math.abs(s.wave)<=2.50001);}poses.push(JSON.stringify(s));}
+ assert.equal(poses[0],'null');assert.equal(poses[40],'null');
+ for(let i=40;i>=0;i--){const y=line+radius*1.1*(1-i/20);assert.equal(JSON.stringify(seamFrame([y,-2000,2000,3000],height,head)),poses[i]);}
+ assert.ok(seamFrame([line+radius*.5],height,head).shift>0&&seamFrame([line-radius*.5],height,head).shift<0);
+}
+assert.equal(seamFrame([NaN],900,0),null);
+console.log('R42 flag sweep model: opaque midpoint, bounded reversible entry and no other seams');
 
 // R29: cloud texture provenance, bounded bank, and playback-confirmed camera.
 assert.ok(!/filter:saturate|rotate\(180deg\)/.test(deskCss),'Desk cloud crops are unrotated, original watercolor colors');

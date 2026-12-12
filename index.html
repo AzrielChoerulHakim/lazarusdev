@@ -1,4 +1,4 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#151329"><meta name="description" content="Lazarus Dev — studio pembuatan website portofolio dan usaha kecil. Portofolio mulai Rp179.000, bisnis mulai Rp899.000."><link rel="canonical" href="https://lazarusdev.vercel.app/"><meta property="og:title" content="Lazarus Dev — Studio website independen"><meta property="og:description" content="Portofolio mulai Rp179.000. Website bisnis mulai Rp899.000."><meta property="og:type" content="website"><meta property="og:url" content="https://lazarusdev.vercel.app/"><meta property="og:image" content="https://lazarusdev.vercel.app/assets/brand/favicon.svg"><title>Lazarus Dev — Studio website independen</title><link rel="icon" type="image/svg+xml" href="./assets/brand/favicon.svg"><link rel="preload" href="./assets/fonts/Manrope.ttf" as="font" type="font/ttf" crossorigin><script>const oldAnchor=["#personal","#business","#addons","#alur","#ketentuan","#kontak","#pesan","#design-finder"];const redirect=oldAnchor.includes(location.hash)||new URLSearchParams(location.search).has("design");if(redirect)location.replace("./layanan.html"+location.search+(oldAnchor.includes(location.hash)?location.hash:"#pesan"));document.documentElement.classList.add("js");if(!redirect&&(!location.hash||["#top","#hero","#main"].includes(location.hash))){for(const href of ["./assets/vendor/three.min.js","./assets/ascension.js?v=hero-framing-8-r25"]){const link=document.createElement("link");link.rel="preload";link.as="script";link.href=href;document.head.append(link)}}</script><link rel="stylesheet" href="./studio.css?v=r34"><link rel="stylesheet" href="./assets/world/workshop/atelier.css?v=r34"><link rel="stylesheet" href="./assets/world/gallery/gallery.css?v=r33"><link rel="stylesheet" href="./assets/world/desk/desk.css?v=r34"></head>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#151329"><meta name="description" content="Lazarus Dev — studio pembuatan website portofolio dan usaha kecil. Portofolio mulai Rp179.000, bisnis mulai Rp899.000."><link rel="canonical" href="https://lazarusdev.vercel.app/"><meta property="og:title" content="Lazarus Dev — Studio website independen"><meta property="og:description" content="Portofolio mulai Rp179.000. Website bisnis mulai Rp899.000."><meta property="og:type" content="website"><meta property="og:url" content="https://lazarusdev.vercel.app/"><meta property="og:image" content="https://lazarusdev.vercel.app/assets/brand/favicon.svg"><title>Lazarus Dev — Studio website independen</title><link rel="icon" type="image/svg+xml" href="./assets/brand/favicon.svg"><link rel="preload" href="./assets/fonts/Manrope.ttf" as="font" type="font/ttf" crossorigin><script>const oldAnchor=["#personal","#business","#addons","#alur","#ketentuan","#kontak","#pesan","#design-finder"];const redirect=oldAnchor.includes(location.hash)||new URLSearchParams(location.search).has("design");if(redirect)location.replace("./layanan.html"+location.search+(oldAnchor.includes(location.hash)?location.hash:"#pesan"));document.documentElement.classList.add("js");if(!redirect&&(!location.hash||["#top","#hero","#main"].includes(location.hash))){for(const href of ["./assets/vendor/three.min.js","./assets/ascension.js?v=hero-framing-8-r25"]){const link=document.createElement("link");link.rel="preload";link.as="script";link.href=href;document.head.append(link)}}</script><link rel="stylesheet" href="./studio.css?v=r42"><link rel="stylesheet" href="./assets/world/workshop/atelier.css?v=r34"><link rel="stylesheet" href="./assets/world/gallery/gallery.css?v=r33"><link rel="stylesheet" href="./assets/world/desk/desk.css?v=r34"></head>
 <body><a class="skip" href="#main">Lewati ke konten</a>
 <header class="mast" id="top"><div class="mast-inner"><a class="wordmark" href="#top" aria-label="Lazarus Dev"><span class="brand-symbol" aria-hidden="true"></span><span class="brand-name">lazarus<span>dev</span></span></a><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav id="site-nav" class="nav" aria-label="Navigasi utama"><a href="#desain">Desain</a><a href="#dari-cetak">Contoh penggunaan</a><a href="./layanan.html#personal">Paket &amp; harga</a><a href="./layanan.html#alur">Cara pesan</a><a class="nav-contact" href="./layanan.html#kontak">Mulai proyek</a></nav></div></header>
 <main id="main">
@@ -49,20 +49,25 @@ function syncClosingMedia(bounds){
 closingVideo.addEventListener('loadeddata',schedule);closingVideo.addEventListener('canplay',schedule);closingVideo.addEventListener('playing',schedule);closingVideo.addEventListener('waiting',()=>closing.removeAttribute('data-closing-live'));
 closingVideo.addEventListener('error',()=>{closingPlayPending=null;closing.dataset.mediaError=String(closingVideo.error?.code||'unknown');closingMediaFailed=true;closingVideo.hidden=true;closingVideo.pause();closing.removeAttribute('data-closing-live');schedule();});
 closingPortrait.addEventListener('change',schedule);
-const actSeam=document.getElementById('act-seam'),workshopBoundary=document.getElementById('transformasi'),actCuts=['lantern'];
+// R42: a single owned-painted cloth sweep, confined to the Hero–Workshop boundary.
+const actSeam=document.getElementById('act-seam'),workshopBoundary=document.getElementById('transformasi'),actCuts=['flag'];
+const flagTexture=new Image();flagTexture.decoding='async';flagTexture.fetchPriority='low';
+flagTexture.addEventListener('load',schedule);
+function prepareFlag(){if(!flagTexture.getAttribute('src'))flagTexture.src='./assets/world/workshop/workshop-mobile.webp';}
+if(motion.matches)prepareFlag();
 function actSeamFrame(tops,height,header){
- const available=Math.max(1,height-header),line=header+available*.54,radius=Math.min(225,Math.max(52,available*(header>0&&height>=720?.25:.19)));
- let chosen=-1,best=radius;
- // Gallery boundaries use their painted document surfaces only; no floating paper/floor veil.
- for(let i=0;i<tops.length;i++){if(i!==0)continue;const d=Math.abs(tops[i]-line);if(d<best){best=d;chosen=i;}}
- if(chosen<0)return null;
- const y=tops[chosen],p=Math.max(0,Math.min(1,(line+radius-y)/(radius*2)));
- return {index:chosen,y,alpha:.28*Math.sin(Math.PI*p)**2,shift:(p-.5)*30,scale:1+.07*(1-Math.abs(2*p-1))};
+ const available=Math.max(1,height-header),line=header+available*.54,radius=Math.min(190,Math.max(48,available*.20));
+ const y=tops[0];
+ if(!Number.isFinite(y)||Math.abs(y-line)>=radius)return null;
+ const p=Math.max(0,Math.min(1,(line+radius-y)/(radius*2)));
+ return {index:0,y,alpha:1,shift:(.5-p)*240,wave:2.5*Math.sin(p*2*Math.PI)};
 }
 function syncActSeam(tops){
  const state=motion.matches&&!document.hidden&&!root.classList.contains('lab-open')?actSeamFrame(tops,innerHeight,header):null;
- if(!state){actSeam.hidden=true;delete actSeam.dataset.actCut;return;}
- actSeam.dataset.actCut=actCuts[state.index];actSeam.style.setProperty('--cut-y',state.y.toFixed(2)+'px');actSeam.style.setProperty('--cut-alpha',state.alpha.toFixed(4));actSeam.style.setProperty('--cut-x',state.shift.toFixed(2)+'%');actSeam.style.setProperty('--cut-scale',state.scale.toFixed(4));actSeam.hidden=false;
+ if(state)prepareFlag();
+ // Never substitute a flat red panel if the original illustration is unavailable.
+ if(!state||!flagTexture.complete||!flagTexture.naturalWidth){actSeam.hidden=true;delete actSeam.dataset.actCut;return;}
+ actSeam.dataset.actCut=actCuts[state.index];actSeam.style.setProperty('--cut-x',state.shift.toFixed(3)+'%');actSeam.style.setProperty('--cut-wave',state.wave.toFixed(3)+'%');actSeam.hidden=false;
 }
 if(!redirect&&!initialTarget)loadRenderer();
 // Hero uses the original WebGL material only. The first frame is not gated by input.
