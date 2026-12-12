@@ -24,6 +24,3 @@ Order: sequence, design scenes, service menu, order. Type: Short scene titles an
 Order: material studies, capabilities, packages, brief. Type: Dense catalogue entries with restrained serif labels. Media: Contact sheet of all illustrations. Interaction: Expandable entries. Tradeoff: Images too small to demonstrate visual direction.
 
 Selected A. Existing artwork only, no third-party template or font. Retain two current scroll systems S02/S04; finite entry and pointer feedback are bounded microinteractions. Reject new pinning/parallax: no independent layered assets or user task justifies them. Existing content is reordered, not replaced.
-
-## R44 — The Living Storybook (owner-approved scoped revision)
-Keep Surrealist Atelier art and typography. Use the final dedicated watercolor cover (indigo/lavender/amber, Paperkeeper), not the rejected realistic antique leather aesthetic or existing Hero crop. Use a muted paper-grain curl as a short chapter relay, not a new environment, camera zoom or framed slideshow. Native reading and all original content retained. Direct main explicitly requested; release and visual evidence pending.

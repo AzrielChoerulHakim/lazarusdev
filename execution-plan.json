@@ -3,12 +3,12 @@
   "orchestrationVersion": 1,
   "project": {
     "repository": "AzrielChoerulHakim/lazarusdev",
-    "baseCommit": "3fa37841836755eea2a4a97d4ffa06957238ad61",
+    "baseCommit": "0cd8a87347c539a88e936b1fab232d6dd3bcf102",
     "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
   },
   "task": {
     "type": "visual-revision",
-    "objective": "R44: dedicated watercolor book cover and shared native sticky page turns between existing environments, original paper texture, explicit anchor handoff fix.",
+    "objective": "R41: fix reproduced stale Desk resize scroll race, remove stacked Closing seam layers, place equal-sized original description panels below projected table artwork.",
     "surfaces": [
       "ui",
       "motion",
@@ -16,34 +16,34 @@
     ],
     "paths": [
       "index.html",
-      "assets/storybook/",
-      "assets/world/storybook/",
-      "scripts/storybook-check.mjs",
-      "scripts/storybook-browser.mjs",
+      "studio.css",
+      "assets/world/desk/desk.css",
       "scripts/commercial-smoke.mjs",
-      "scripts/build-static.mjs",
-      ".github/workflows/storybook-candidate.yml",
-      "docs/R44-LIVING-STORYBOOK.md",
-      "DESIGN_DECISIONS.md",
+      "scripts/commercial-scroll-integrity.mjs",
+      "scripts/commercial-desk.mjs",
+      "scripts/commercial-coverage.mjs",
+      ".github/workflows/print-proposal-qa.yml",
+      ".github/workflows/commercial.yml",
+      "execution-plan.json",
       "scroll-plan.json",
       "reference-engineering-plan.json",
-      "execution-plan.json"
+      "scripts/commercial-desk-handoff.mjs"
     ],
     "preserve": [
-      "Existing five environment paintings, original headings, navigation, QR examples, seven catalogue identities, commercial routes, renderer and scroll coordinator, semantic/no-JS/reduced-motion fallback."
+      "Five Living Atelier environments, original artwork, seven catalogue IDs and existing routes, commercial and order flow, static QR demonstration, reduced motion, no new runtime dependencies."
     ],
     "acceptance": [
-      "Dedicated approved watercolor asset decodes on desktop/mobile without crop.",
-      "Exactly five chapter-boundary sticky turns; no independent scroll input capture or renderer.",
-      "Reversible deterministic page curl; stable chapter geometry, original content and working explicit navigation.",
-      "Local muted paper texture and shadow; no full-screen flash; real browser screenshots and OS gates required for release certification."
+      "No auto scroll outside active sticky Desk, including rapid Closing/resize race and touch/wheel input; stable viewport-only resize.",
+      "One document anchored Closing seam, no fixed cloud overlay; poster/video retained.",
+      "All original descriptions visible below complete painted table, consistent panel dimensions, readable typography and static fallback.",
+      "Existing carousel, artwork, QR, native scroll, navigation and commercial regressions preserved; actual visual and release evidence required."
     ]
   },
   "visual": {
     "directionId": "existing",
-    "existingIdentity": "Surrealist Atelier / architectural watercolor, original indigo lavender and amber world",
+    "existingIdentity": "Living Atelier / original watercolor surrealist Writing Desk",
     "priorDirectionId": "existing",
-    "rationale": "Preserve existing art, add owner-approved illustrated cover and local tactile paper curl; typography and commercial substance retained.",
+    "rationale": "Same original architectural watercolor and Manrope, reduce plaque size and place it below the projective table; one document-owned seam, no new mechanism.",
     "changeAuthorization": "",
     "designContract": "",
     "conceptMap": []
@@ -54,7 +54,7 @@
       "role": "orchestration",
       "status": "manual",
       "reason": "Apply current SOP",
-      "basis": "R44 canonical OS and repository source read; candidate browser CI 49012588306; exact main review pending.",
+      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
       "actions": [
         {
           "kind": "read",
@@ -67,7 +67,7 @@
       "role": "engineering",
       "status": "loaded",
       "reason": "Scoped red-green implementation; Engineering Suite Debug TDD skill loaded.",
-      "basis": "R44 canonical OS and repository source read; candidate browser CI 49012588306; exact main review pending.",
+      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
       "actions": [
         {
           "kind": "read",
@@ -80,7 +80,7 @@
       "role": "verification",
       "status": "loaded",
       "reason": "Verification-before-completion skill loaded; inspect actual CI on exact SHA.",
-      "basis": "R44 canonical OS and repository source read; candidate browser CI 49012588306; exact main review pending.",
+      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
       "actions": [
         {
           "kind": "read",
@@ -92,8 +92,8 @@
       "name": "github",
       "role": "repository",
       "status": "loaded",
-      "reason": "Owner-authorized direct main integration",
-      "basis": "R44 canonical OS and repository source read; candidate browser CI 49012588306; exact main review pending.",
+      "reason": "Authorized scoped candidate branch publication",
+      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
       "actions": [
         {
           "kind": "read",
@@ -102,7 +102,7 @@
         {
           "kind": "repo-write",
           "target": "AzrielChoerulHakim/lazarusdev",
-          "authorization": "Owner explicitly requested direct main execution after approving the dedicated watercolor cover and paper texture; automatic existing hosting only."
+          "authorization": "Owner explicitly requested execution of all R41 and established direct-main workflow; existing automatic hosting only."
         }
       ]
     },
@@ -111,7 +111,7 @@
       "role": "visual-review",
       "status": "manual",
       "reason": "Avoid skeleton artwork and use real captures",
-      "basis": "R44 canonical OS and repository source read; candidate browser CI 49012588306; exact main review pending.",
+      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
       "actions": [
         {
           "kind": "read",
@@ -124,7 +124,7 @@
       "role": "mobile",
       "status": "manual",
       "reason": "Preserve native mobile composition and verify geometry",
-      "basis": "R44 canonical OS and repository source read; candidate browser CI 49012588306; exact main review pending.",
+      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
       "actions": [
         {
           "kind": "read",
@@ -137,7 +137,7 @@
       "role": "typography",
       "status": "manual",
       "reason": "Keep approved Manrope, refine miniature type",
-      "basis": "R44 canonical OS and repository source read; candidate browser CI 49012588306; exact main review pending.",
+      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
       "actions": [
         {
           "kind": "read",
@@ -149,8 +149,8 @@
       "name": "lazarus-scroll-director",
       "role": "scroll",
       "status": "manual",
-      "reason": "One native chapter relay, original internal storytelling and navigation",
-      "basis": "R44 canonical OS and repository source read; candidate browser CI 49012588306; exact main review pending.",
+      "reason": "Refine object continuity within existing three steps",
+      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
       "actions": [
         {
           "kind": "read",
@@ -162,8 +162,8 @@
       "name": "lazarus-reference-atlas",
       "role": "reference",
       "status": "manual",
-      "reason": "Original DOM and owned/generated material, no additional borrowed mechanism",
-      "basis": "R44 canonical OS and repository source read; candidate browser CI 49012588306; exact main review pending.",
+      "reason": "Retain existing mechanism budget",
+      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
       "actions": [
         {
           "kind": "read",
@@ -174,47 +174,46 @@
   ],
   "delivery": {
     "mode": "direct-main",
-    "authorization": "Owner explicitly requested direct main execution after approving the dedicated watercolor cover and paper texture; automatic existing hosting only."
+    "authorization": "Owner explicitly requested execution of all R41 and established direct-main workflow; existing automatic hosting only."
   },
   "qa": {
     "commit": "",
-    "environment": "R44 exact main source/QA pending; prior candidate CI 49012588306 source and geometry pass, explicit navigation failure reproduced.",
+    "environment": "R41 baseline diagnosis 48491786101. Candidate browser and release evidence pending.",
     "checks": [],
     "limitations": [
-      "Direct-main requested by owner; visual and release validation not yet complete. Physical mobile browser not tested.",
-      "480px cover derivative may soften at high DPR. Original PNG outside repository."
+      "Physical Android browser/compositor unavailable. Browser CI uses software rendering and simulated viewport changes; direct main source commit not release approval."
     ]
   },
   "engineering": {
     "version": 1,
     "risks": [
       {
-        "risk": "Nested sticky geometry and anchor navigation may interfere with existing chapters.",
-        "mitigation": "One coordinator, exact geometry and explicit anchor regression tests; direct deep-link/static fallback and rollback query."
+        "risk": "Resize re-anchoring could interfere with normal scrolling or short-screen fit",
+        "mitigation": "Restrict to same-width portrait height changes, active phase and fitting layout, preserve accessibility fallback; verify actual browser."
       },
       {
-        "risk": "Curled paper may be visually distracting or low contrast.",
-        "mitigation": "Muted raster grain, narrow local shade and no full-screen white/zoom; inspect actual captures."
+        "risk": "Changing return pacing could reduce reading hold or affect reveal",
+        "mitigation": "Retain full reveal, bounded model, screenshot and actual handoff checks; no design change."
       },
       {
-        "risk": "Mobile viewport chrome may change geometry.",
-        "mitigation": "Short-height and large-text fallback, six-width and landscape checks; physical device limitation disclosed."
+        "risk": "Painted edge blend may alter perceived artwork composition",
+        "mitigation": "Use existing gallery floor and Desk cloud only, cap overlay height, pointer-events none, screenshot before/center/after at four viewports."
       }
     ],
     "rollback": {
-      "sourceCommit": "3fa37841836755eea2a4a97d4ffa06957238ad61",
-      "procedure": "Revert the single direct-main R44 integration commit (non-force); temporary ordinary-flow ?storybook=0.",
-      "trigger": "Any navigation, mobile, performance, commerce or visual regression.",
+      "sourceCommit": "0cd8a87347c539a88e936b1fab232d6dd3bcf102",
+      "procedure": "Revert candidate change or keep main unchanged; no force push.",
+      "trigger": "Any geometry, mobile, commerce, accessibility or visual regression.",
       "dataRecovery": "No user data changed."
     },
     "regression": {
       "mode": "red-green",
-      "reason": "Candidate CI 49012588306 failed explicit anchor handoff after geometry and static checks passed; main adds explicit track navigation and focused tests; exact green pending.",
+      "reason": "R41 baseline diagnosis 48491786101 reproduces stale resize calls at Closing and isolates three overlays; candidate regression pending.",
       "evidence": ""
     },
     "commands": [],
     "security": {
-      "notes": "No runtime external dependencies. Generated public artwork briefly imported to user's Canva media library; committed derivative self-hosted and no external URL/token. Existing GitHub/Vercel only for site runtime.",
+      "notes": "No external data, new dependency or destination.",
       "evidence": ""
     },
     "deployment": null
