@@ -190,14 +190,28 @@ assert.ok(html.includes('closingVideo.muted=true')&&html.includes("closingVideo.
 assert.ok(html.includes("window.addEventListener('pagehide',stopClosingMedia)"));
 console.log('R26 viewport and media lifecycle source contract passed');
 
-// R27/R28: four owned-art seams, deterministic forward/reverse, no new scroll loop.
+// R43: existing Hero–Workshop seam is an original painted aperture camera.
 assert.ok(html.includes('closing-desktop.webp?v=r27')&&html.includes("variant+'.mp4?v=r30'"));
 assert.ok(html.includes('id="act-seam" aria-hidden="true" hidden')&&continuityCss.includes('#act-seam[hidden]{display:none}'));
-for(const kind of ['lantern'])assert.ok(continuityCss.includes('#act-seam[data-act-cut="'+kind+'"]'));for(const kind of ['paper','floor','cloud'])assert.ok(!continuityCss.includes('#act-seam[data-act-cut="'+kind+'"]'),'no floating Gallery veil');
-assert.ok(continuityCss.includes('@media(prefers-reduced-motion:reduce){#act-seam{display:none}}')&&html.includes("!root.classList.contains('lab-open')?actSeamFrame"));
+assert.ok(continuityCss.includes('#act-seam[data-act-cut="portal"]'));
+for(const kind of ['lantern','flag','paper','floor','cloud'])assert.ok(!continuityCss.includes('#act-seam[data-act-cut="'+kind+'"]'),'no legacy floating veil');
+assert.ok(continuityCss.includes('@media(prefers-reduced-motion:reduce){#act-seam{display:none}}')&&html.includes("!root.classList.contains('lab-open')")&&html.includes('!Object.values(images).every'));
 const seamSource=html.match(/function actSeamFrame\([^\n]+\)\{[\s\S]*?\n\}/)[0],seamFrame=vm.runInNewContext(seamSource+';actSeamFrame');
-for(const [height,head] of [[390,0],[568,0],[720,0],[844,0],[900,70]]){const line=head+(height-head)*.54,radius=Math.min(225,Math.max(52,(height-head)*(head>0&&height>=720?.25:.19)));for(let k=0;k<4;k++){const tops=[-3000,-2000,2000,3000];tops[k]=line;const center=seamFrame(tops,height,head);if(k!==0){for(let delta=-radius*1.1;delta<=radius*1.1;delta+=2){tops[k]=line+delta;assert.equal(seamFrame(tops,height,head),null,'Gallery boundary must not paint a floating veil');}continue;}assert.equal(center.index,k);assert.ok(Math.abs(center.alpha-.28)<1e-9&&Math.abs(center.shift)<1e-9);const states=[];for(let i=0;i<=40;i++){tops[k]=line+radius*1.05*(1-i/20);const state=seamFrame(tops,height,head);if(state){assert.ok(Number.isFinite(state.y)&&state.alpha>=0&&state.alpha<=.280001&&Math.abs(state.shift)<=15.0001&&state.scale>=1&&state.scale<=1.070001);}states.push(JSON.stringify(state));}for(let i=40;i>=0;i--){tops[k]=line+radius*1.05*(1-i/20);assert.equal(JSON.stringify(seamFrame(tops,height,head)),states[i]);}assert.equal(states[0],'null');assert.equal(states[40],'null');}}
-console.log('Gallery boundaries have no floating veil; remaining match cuts are reversible');
+const portalSource=html.match(/function portalCameraPose\([^\n]+\)\{[\s\S]*?\n\}/)[0],portalPose=vm.runInNewContext(portalSource+';portalCameraPose');
+for(const [w,h,head,iw,ih] of [[320,720,0,800,926],[390,844,0,800,926],[640,960,0,800,926],[844,390,0,1536,1024],[1440,900,70,1536,1024],[2560,1080,70,1536,1024]]){
+ const span=h-head,center=seamFrame([head+span*.54],h,head);assert.equal(center.alpha,1);assert.ok(Math.abs(center.p-.46)<1e-9);
+ const poses=[];let last=0;
+ for(let i=0;i<=100;i++){const p=i/100,state=seamFrame([h-span*p,-2000,2000,3000],h,head),cam=portalPose(w,span,iw,ih,p);if(state){assert.ok(state.alpha>0&&state.alpha<=1&&Math.abs(state.p-p)<1e-8);}assert.ok(cam.s>=last-1e-9);last=cam.s;poses.push(JSON.stringify([state,cam]));}
+ for(let i=100;i>=0;i--){const p=i/100;assert.equal(JSON.stringify([seamFrame([h-span*p,-2000,2000,3000],h,head),portalPose(w,span,iw,ih,p)]),poses[i]);}
+ assert.equal(seamFrame([h],h,head),null);assert.equal(seamFrame([head],h,head),null);
+ for(let k=1;k<4;k++){const tops=[-3000,-2000,2000,3000];tops[k]=head+span*.54;assert.equal(seamFrame(tops,h,head),null,'Only Hero/Workshop');}
+ const initial=portalPose(w,span,iw,ih,0),pass=portalPose(w,span,iw,ih,.80),end=portalPose(w,span,iw,ih,1);
+ assert.ok(Math.abs(initial.s-w/iw)<1e-9&&Math.abs(initial.cy+span/(2*initial.s)-ih)<1e-8);
+ assert.ok(pass.gate.rx*pass.s>=w/2&&pass.gate.ry*pass.s>=span/2&&Math.abs(pass.cx-pass.gate.x)<1e-8&&Math.abs(pass.cy-pass.gate.y)<1e-8);
+ assert.equal(end.hero,false);assert.equal(end.arrival,1);
+}
+assert.equal(seamFrame([NaN],900,0),null);assert.equal(seamFrame([150],260,0),null);
+console.log('R43 original portal camera: native boundary, aperture coverage, exact reverse and no other seams');
 
 // R29: cloud texture provenance, bounded bank, and playback-confirmed camera.
 assert.ok(!/filter:saturate|rotate\(180deg\)/.test(deskCss),'Desk cloud crops are unrotated, original watercolor colors');

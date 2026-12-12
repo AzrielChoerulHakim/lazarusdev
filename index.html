@@ -1,4 +1,4 @@
-<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#151329"><meta name="description" content="Lazarus Dev — studio pembuatan website portofolio dan usaha kecil. Portofolio mulai Rp179.000, bisnis mulai Rp899.000."><link rel="canonical" href="https://lazarusdev.vercel.app/"><meta property="og:title" content="Lazarus Dev — Studio website independen"><meta property="og:description" content="Portofolio mulai Rp179.000. Website bisnis mulai Rp899.000."><meta property="og:type" content="website"><meta property="og:url" content="https://lazarusdev.vercel.app/"><meta property="og:image" content="https://lazarusdev.vercel.app/assets/brand/favicon.svg"><title>Lazarus Dev — Studio website independen</title><link rel="icon" type="image/svg+xml" href="./assets/brand/favicon.svg"><link rel="preload" href="./assets/fonts/Manrope.ttf" as="font" type="font/ttf" crossorigin><script>const oldAnchor=["#personal","#business","#addons","#alur","#ketentuan","#kontak","#pesan","#design-finder"];const redirect=oldAnchor.includes(location.hash)||new URLSearchParams(location.search).has("design");if(redirect)location.replace("./layanan.html"+location.search+(oldAnchor.includes(location.hash)?location.hash:"#pesan"));document.documentElement.classList.add("js");if(!redirect&&(!location.hash||["#top","#hero","#main"].includes(location.hash))){for(const href of ["./assets/vendor/three.min.js","./assets/ascension.js?v=hero-framing-8-r25"]){const link=document.createElement("link");link.rel="preload";link.as="script";link.href=href;document.head.append(link)}}</script><link rel="stylesheet" href="./studio.css?v=r34"><link rel="stylesheet" href="./assets/world/workshop/atelier.css?v=r34"><link rel="stylesheet" href="./assets/world/gallery/gallery.css?v=r33"><link rel="stylesheet" href="./assets/world/desk/desk.css?v=r34"></head>
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#151329"><meta name="description" content="Lazarus Dev — studio pembuatan website portofolio dan usaha kecil. Portofolio mulai Rp179.000, bisnis mulai Rp899.000."><link rel="canonical" href="https://lazarusdev.vercel.app/"><meta property="og:title" content="Lazarus Dev — Studio website independen"><meta property="og:description" content="Portofolio mulai Rp179.000. Website bisnis mulai Rp899.000."><meta property="og:type" content="website"><meta property="og:url" content="https://lazarusdev.vercel.app/"><meta property="og:image" content="https://lazarusdev.vercel.app/assets/brand/favicon.svg"><title>Lazarus Dev — Studio website independen</title><link rel="icon" type="image/svg+xml" href="./assets/brand/favicon.svg"><link rel="preload" href="./assets/fonts/Manrope.ttf" as="font" type="font/ttf" crossorigin><script>const oldAnchor=["#personal","#business","#addons","#alur","#ketentuan","#kontak","#pesan","#design-finder"];const redirect=oldAnchor.includes(location.hash)||new URLSearchParams(location.search).has("design");if(redirect)location.replace("./layanan.html"+location.search+(oldAnchor.includes(location.hash)?location.hash:"#pesan"));document.documentElement.classList.add("js");if(!redirect&&(!location.hash||["#top","#hero","#main"].includes(location.hash))){for(const href of ["./assets/vendor/three.min.js","./assets/ascension.js?v=hero-framing-8-r25"]){const link=document.createElement("link");link.rel="preload";link.as="script";link.href=href;document.head.append(link)}}</script><link rel="stylesheet" href="./studio.css?v=r43"><link rel="stylesheet" href="./assets/world/workshop/atelier.css?v=r34"><link rel="stylesheet" href="./assets/world/gallery/gallery.css?v=r33"><link rel="stylesheet" href="./assets/world/desk/desk.css?v=r34"></head>
 <body><a class="skip" href="#main">Lewati ke konten</a>
 <header class="mast" id="top"><div class="mast-inner"><a class="wordmark" href="#top" aria-label="Lazarus Dev"><span class="brand-symbol" aria-hidden="true"></span><span class="brand-name">lazarus<span>dev</span></span></a><button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">Menu</button><nav id="site-nav" class="nav" aria-label="Navigasi utama"><a href="#desain">Desain</a><a href="#dari-cetak">Contoh penggunaan</a><a href="./layanan.html#personal">Paket &amp; harga</a><a href="./layanan.html#alur">Cara pesan</a><a class="nav-contact" href="./layanan.html#kontak">Mulai proyek</a></nav></div></header>
 <main id="main">
@@ -49,20 +49,80 @@ function syncClosingMedia(bounds){
 closingVideo.addEventListener('loadeddata',schedule);closingVideo.addEventListener('canplay',schedule);closingVideo.addEventListener('playing',schedule);closingVideo.addEventListener('waiting',()=>closing.removeAttribute('data-closing-live'));
 closingVideo.addEventListener('error',()=>{closingPlayPending=null;closing.dataset.mediaError=String(closingVideo.error?.code||'unknown');closingMediaFailed=true;closingVideo.hidden=true;closingVideo.pause();closing.removeAttribute('data-closing-live');schedule();});
 closingPortrait.addEventListener('change',schedule);
-const actSeam=document.getElementById('act-seam'),workshopBoundary=document.getElementById('transformasi'),actCuts=['lantern'];
+// R43: the existing native boundary drives the painted portal camera. No extra scroll track.
+const actSeam=document.getElementById('act-seam'),workshopBoundary=document.getElementById('transformasi'),portalPin=workshopBoundary.querySelector('.workshop-pin'),portalWorkImage=portalPin.querySelector('.atelier-workshop-world img');
+const portalImages=new Map();let portalCanvas=null,portalContext=null;
 function actSeamFrame(tops,height,header){
- const available=Math.max(1,height-header),line=header+available*.54,radius=Math.min(225,Math.max(52,available*(header>0&&height>=720?.25:.19)));
- let chosen=-1,best=radius;
- // Gallery boundaries use their painted document surfaces only; no floating paper/floor veil.
- for(let i=0;i<tops.length;i++){if(i!==0)continue;const d=Math.abs(tops[i]-line);if(d<best){best=d;chosen=i;}}
- if(chosen<0)return null;
- const y=tops[chosen],p=Math.max(0,Math.min(1,(line+radius-y)/(radius*2)));
- return {index:chosen,y,alpha:.28*Math.sin(Math.PI*p)**2,shift:(p-.5)*30,scale:1+.07*(1-Math.abs(2*p-1))};
+ const span=height-header,y=tops[0];
+ if(span<280||!Number.isFinite(y)||y>=height||y<=header)return null;
+ const p=(height-y)/span,e=t=>{t=Math.max(0,Math.min(1,t));return t*t*(3-2*t)};
+ return {index:0,y,p,alpha:Math.min(e(p/.19),e((1-p)/.17))};
+}
+function portalCameraPose(w,h,iw,ih,p){
+ const clamp=n=>Math.max(0,Math.min(1,n)),ease=n=>{n=clamp(n);return n*n*(3-2*n)};
+ p=clamp(p);
+ const gate=iw===800?{x:533,y:621,rx:72,ry:64}:{x:1150,y:530,rx:100,ry:95};
+ const base=w/iw,startY=ih-h/(2*base),end=Math.max(base,w/(gate.rx*2),h/(gate.ry*2))*1.065;
+ const move=ease((p-.06)/.70),zoom=ease((p-.10)/.66),s=base*Math.pow(end/base,zoom);
+ const cx=Math.max(w/(2*s),Math.min(iw-w/(2*s),iw/2+(gate.x-iw/2)*move));
+ const cy=Math.min(ih-h/(2*s),startY+(gate.y-startY)*move);
+ return {s,cx,cy,gate,inside:ease((p-.09)/.24),arrival:1+.11*(1-ease((p-.25)/.65)),hero:p<.82};
+}
+function aperture(c,mobile){
+ c.beginPath();
+ if(mobile){
+  c.moveTo(439,753);c.lineTo(439,591);c.bezierCurveTo(441,543,477,509,529,508);c.bezierCurveTo(579,507,620,542,624,587);c.lineTo(624,676);c.lineTo(608,698);c.lineTo(601,754);
+ }else{
+  c.moveTo(1020,753);c.lineTo(1020,480);c.bezierCurveTo(1021,385,1082,316,1176,315);c.bezierCurveTo(1260,314,1316,367,1326,445);c.lineTo(1326,631);c.lineTo(1282,651);c.lineTo(1249,682);c.lineTo(1225,753);
+ }
+ c.closePath();
+}
+
+function portalImage(src){
+ if(!portalImages.has(src)){const image=new Image();image.decoding='async';image.addEventListener('load',schedule,{once:true});image.addEventListener('error',schedule,{once:true});image.src=src;portalImages.set(src,image);}
+ return portalImages.get(src);
+}
+function portalSources(){
+ const hm=innerWidth<=950&&!(innerWidth>innerHeight&&innerHeight<=550),wm=matchMedia('(max-width:640px) and (max-aspect-ratio:2/3)').matches;
+ const h=hm?'mobile':'desktop',w=wm?'mobile':'desktop';
+ return {hero:portalImage('./assets/world/hero/hero-'+h+'.webp'),sky:portalImage('./assets/world/hero/hero-'+h+'-sky.webp'),work:portalImage('./assets/world/workshop/workshop-'+w+'.webp'),floor:portalImage('./assets/world/workshop/workshop-floor.webp')};
+}
+function hideActSeam(){
+ actSeam.hidden=true;delete actSeam.dataset.actCut;
+ if(portalCanvas){portalCanvas.remove();portalCanvas.width=1;portalCanvas.height=1;portalCanvas=null;portalContext=null;}
+}
+function drawPortalWorkshop(ctx,w,h,images,pose,art,pin){
+ ctx.save();ctx.translate(w/2,h/2);ctx.scale(pose.arrival,pose.arrival);ctx.translate(-w/2,-h/2);
+ ctx.fillStyle='#302443';ctx.fillRect(0,0,w,h);
+ const top=art.top-pin.top,aw=art.width||w,ah=aw*images.work.naturalHeight/images.work.naturalWidth;
+ // Reproduce the authored workshop plane and floor extension, not a centered cover crop.
+ const extension=Math.max(0,Math.max(h,pin.height)-ah);
+ if(extension>0)ctx.drawImage(images.floor,0,Math.max(0,pin.height-extension),w,extension);
+ ctx.drawImage(images.work,art.left,top,aw,ah);ctx.restore();
+}
+function paintPortal(state,images){
+ const w=root.clientWidth||innerWidth,h=innerHeight-header;
+ if(!portalCanvas){portalCanvas=document.createElement('canvas');portalCanvas.setAttribute('aria-hidden','true');actSeam.append(portalCanvas);portalContext=portalCanvas.getContext('2d',{alpha:false});}
+ if(!portalContext)throw Error('Portal canvas unavailable');
+ const ctx=portalContext,dpr=Math.min(devicePixelRatio||1,1.5,Math.sqrt(2400000/(w*h))),cw=Math.max(1,Math.round(w*dpr)),ch=Math.max(1,Math.round(h*dpr));
+ if(portalCanvas.width!==cw||portalCanvas.height!==ch){portalCanvas.width=cw;portalCanvas.height=ch}
+ const pose=portalCameraPose(w,h,images.hero.naturalWidth,images.hero.naturalHeight,state.p),art=portalWorkImage.getBoundingClientRect(),pin=portalPin.getBoundingClientRect();
+ ctx.setTransform(cw/w,0,0,ch/h,0,0);ctx.globalAlpha=1;ctx.fillStyle='#202052';ctx.fillRect(0,0,w,h);
+ if(pose.hero){
+  ctx.save();ctx.translate(w/2,h/2);ctx.scale(pose.s,pose.s);ctx.translate(-pose.cx,-pose.cy);
+  const top=Math.min(0,pose.cy-h/(2*pose.s));
+  if(top<0)ctx.drawImage(images.sky,0,top,images.hero.naturalWidth,-top);
+  ctx.drawImage(images.hero,0,0);aperture(ctx,images.hero.naturalWidth===800);ctx.clip();
+  ctx.setTransform(cw/w,0,0,ch/h,0,0);ctx.globalAlpha=pose.inside;drawPortalWorkshop(ctx,w,h,images,pose,art,pin);ctx.restore();
+ }else{drawPortalWorkshop(ctx,w,h,images,pose,art,pin)}
 }
 function syncActSeam(tops){
- const state=motion.matches&&!document.hidden&&!root.classList.contains('lab-open')?actSeamFrame(tops,innerHeight,header):null;
- if(!state){actSeam.hidden=true;delete actSeam.dataset.actCut;return;}
- actSeam.dataset.actCut=actCuts[state.index];actSeam.style.setProperty('--cut-y',state.y.toFixed(2)+'px');actSeam.style.setProperty('--cut-alpha',state.alpha.toFixed(4));actSeam.style.setProperty('--cut-x',state.shift.toFixed(2)+'%');actSeam.style.setProperty('--cut-scale',state.scale.toFixed(4));actSeam.hidden=false;
+ const allowed=motion.matches&&!document.hidden&&!root.classList.contains('lab-open');
+ const images=allowed&&tops[0]<innerHeight*1.7&&tops[0]>header-80?portalSources():null;
+ const state=allowed?actSeamFrame(tops,innerHeight,header):null;
+ if(!state||scrollY<1||!images||!Object.values(images).every(i=>i.complete&&i.naturalWidth)){hideActSeam();return;}
+ try{paintPortal(state,images);}catch{hideActSeam();return;}
+ actSeam.dataset.actCut='portal';actSeam.style.setProperty('--cut-top',header+'px');actSeam.style.setProperty('--cut-height',(innerHeight-header)+'px');actSeam.style.setProperty('--cut-alpha',state.alpha.toFixed(4));actSeam.style.setProperty('--cut-progress',state.p.toFixed(5));actSeam.hidden=false;
 }
 if(!redirect&&!initialTarget)loadRenderer();
 // Hero uses the original WebGL material only. The first frame is not gated by input.
