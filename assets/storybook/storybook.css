@@ -1,0 +1,44 @@
+/* R44 candidate. All chapter geometry is unchanged unless the opt-in flag is active. */
+#storybook-cover{isolation:isolate;position:relative;min-height:100svh;display:grid;place-items:center;
+ padding:calc(var(--header,64px) + 18px) clamp(14px,4vw,60px) 22px;
+ background:#1b1b39;color:#f0d9a8;overflow:hidden;}
+.sb-cover-board{position:relative;isolation:isolate;width:min(88vw,660px);min-height:min(70svh,680px);
+ display:grid;grid-template-rows:auto 1fr auto;align-items:center;justify-items:center;gap:clamp(12px,2vw,26px);
+ padding:clamp(20px,4vw,48px);text-align:center;
+ background:linear-gradient(110deg,#15142feb,#25264fc9 45%,#15142fc4),url('../world/hero/hero-desktop.webp') center/cover;
+ border:1px solid #a68751;box-shadow:inset 0 0 0 5px #24213e,inset 0 0 0 6px #997b4d90,5px 6px 0 #98846a,8px 9px 0 #544539,0 18px 34px #100f29a8;
+ border-radius:3px 9px 9px 3px;}
+.sb-cover-board::before{content:"";position:absolute;inset:0 auto 0 0;width:clamp(10px,2vw,25px);background:linear-gradient(90deg,#100f29b0,#ac8a4344,#100f2966);border-right:1px solid #c8a96b66;pointer-events:none;}
+.sb-cover-title{font-family:Georgia,'Times New Roman',serif;font-weight:400;font-size:clamp(2.5rem,7vw,6rem);line-height:.94;letter-spacing:.055em;text-transform:uppercase;display:block;}
+.sb-cover-art{width:min(76%,330px);height:clamp(120px,28svh,275px);border:1px solid #c4a575;border-radius:48% 48% 3px 3px/28% 28% 3px 3px;
+ background:url('../world/hero/hero-desktop.webp') 72% 55%/cover no-repeat;box-shadow:0 0 0 4px #201c38,0 0 0 5px #bb985a80;}
+.sb-cover-open{font:600 .92rem/1.5 var(--font,sans-serif);color:#f3dfb6;text-decoration:none;border-bottom:1px solid #c8a96b;padding:8px 4px;min-height:44px;display:grid;place-items:center;}
+.sb-cover-open:focus-visible{outline:2px solid #fff;outline-offset:4px;}
+@media(max-width:950px) and (orientation:portrait){
+ .sb-cover-board{width:min(92vw,480px);min-height:min(74svh,680px);padding:24px 22px;background-image:linear-gradient(110deg,#15142feb,#25264fc9 45%,#15142fc4),url('../world/hero/hero-mobile.webp');}
+ .sb-cover-art{width:min(78%,290px);height:clamp(140px,30svh,300px);background-image:url('../world/hero/hero-mobile.webp');background-position:center 62%;}
+}
+@media(max-height:550px) and (orientation:landscape){.sb-cover-board{min-height:0;grid-template-columns:1fr 1fr;grid-template-rows:1fr auto;padding:16px 30px}.sb-cover-art{grid-column:2;grid-row:1/3;height:180px;width:100%}.sb-cover-title{font-size:clamp(2rem,6vw,4rem)}.sb-cover-open{grid-column:1}}
+.sb-track,.sb-entry,.sb-leaf{display:contents;}
+.sb-fold{display:none;pointer-events:none;}
+.sb-preparing .sb-leaf>section,.sb-active .sb-leaf>section{min-height:var(--sb-h);}
+.sb-active .immersion-world{display:contents;}
+.sb-active #main{position:relative;isolation:isolate;background:#201c38;overflow-anchor:none;}
+.sb-active .sb-track{display:block;position:relative;z-index:var(--sb-z);
+ height:calc(var(--sb-c) + var(--sb-enter) + var(--sb-exit));
+ margin-top:calc(-1 * var(--sb-overlap));pointer-events:none;}
+.sb-active .sb-entry{display:block;position:sticky;top:0;height:calc(var(--sb-c) + var(--sb-exit));pointer-events:none;}
+.sb-active .sb-leaf{display:flow-root;position:sticky;top:calc(var(--sb-h) - var(--sb-c));height:var(--sb-c);pointer-events:none;}
+.sb-active .sb-leaf>section{pointer-events:auto;}
+.sb-active .sb-track[data-sb-turned] .sb-leaf>section{pointer-events:none;}
+.sb-active .sb-fold{position:absolute;inset:auto 0 0;height:var(--sb-h);z-index:18;display:none;overflow:hidden;pointer-events:none;}
+.sb-active .sb-track[data-sb-turning] .sb-fold{display:block;}
+.sb-fold-paper,.sb-fold-shadow{position:absolute;inset:0;pointer-events:none;}
+.sb-fold-shadow{background:#15102455;}
+.sb-fold-paper{
+ background-image:linear-gradient(90deg,#675448d9 0%,#bca58caa 24%,#ded0b5aa 55%,#aa9076b0 79%,#786151d9 100%),url('../brand/print-paper.webp');
+ background-repeat:no-repeat,repeat;background-size:var(--sb-fold-width,1px) 100%,74px 74px;
+ background-position:var(--sb-fold-x,0px) 0,0 0;
+ background-color:#b9a18b;
+}
+@media(prefers-reduced-motion:reduce){.sb-fold{display:none!important}}

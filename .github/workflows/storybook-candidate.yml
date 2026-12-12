@@ -1,0 +1,36 @@
+name: R44 Storybook candidate QA
+on:
+  push:
+    branches: [r44-living-storybook]
+  pull_request:
+    paths:
+      - 'assets/storybook/**'
+      - 'index.html'
+      - 'scripts/storybook-*.mjs'
+      - '.github/workflows/storybook-candidate.yml'
+permissions:
+  contents: read
+jobs:
+  candidate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm ci
+      - run: npm run check
+      - run: node scripts/storybook-check.mjs
+      - run: npm run build
+      - run: npm install --no-save playwright
+      - run: npx playwright install --with-deps chromium
+      - run: |
+          npm run preview -- --port 4173 --strictPort > /tmp/r44-vite.log 2>&1 &
+          for i in $(seq 1 40); do curl --fail -s http://127.0.0.1:4173/ >/dev/null && break; sleep 1; done
+          node scripts/storybook-browser.mjs
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: r44-browser-evidence
+          path: qa/storybook-preview
