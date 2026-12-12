@@ -1,0 +1,35 @@
+/* R44: painted book cover and live paper handoffs, no replacement art for the chapters. */
+#storybook-cover{isolation:isolate;position:relative;min-height:100svh;display:grid;place-items:center;
+ padding:calc(var(--header,64px) + 14px) clamp(12px,4vw,60px) 18px;
+ background:radial-gradient(ellipse at 50% 58%,#67508255,transparent 67%),linear-gradient(180deg,#24234f,#29213e);color:#f2dfc7;overflow:hidden;}
+.sb-cover-board{display:grid;justify-items:center;align-items:center;gap:8px;max-width:100%;position:relative;}
+.sb-cover-image{display:block;width:min(480px,86vw,calc(70svh * .8));height:auto;aspect-ratio:4/5;object-fit:contain;
+ box-shadow:3px 4px 0 #b49b8b,6px 7px 0 #584252,10px 18px 35px #1511289c;border-radius:3px 6px 6px 3px;}
+.sb-cover-open{font:600 .91rem/1.4 var(--font,sans-serif);color:#f3dfb6;text-decoration:none;border-bottom:1px solid #c8a96b70;padding:8px 4px;min-height:44px;display:grid;place-items:center;}
+.sb-cover-open:focus-visible{outline:2px solid #fff;outline-offset:4px;}
+@media(max-width:640px) and (orientation:portrait){.sb-cover-image{width:min(88vw,calc(70svh * .8),480px);}}
+@media(max-height:550px) and (orientation:landscape){#storybook-cover{padding-block:calc(var(--header,64px) + 8px) 12px;}.sb-cover-board{grid-template-columns:auto auto;gap:20px}.sb-cover-image{width:min(40vw,calc(65svh * .8))}}
+.sb-track,.sb-entry,.sb-leaf{display:contents;}
+.sb-fold{display:none;pointer-events:none;}
+.sb-preparing .sb-leaf>section,.sb-active .sb-leaf>section{min-height:var(--sb-h);}
+.sb-active .immersion-world{display:contents;}
+.sb-active #main{position:relative;isolation:isolate;background:#201c38;overflow-anchor:none;}
+.sb-active .sb-track{display:block;position:relative;z-index:var(--sb-z);
+ height:calc(var(--sb-c) + var(--sb-enter) + var(--sb-exit));
+ margin-top:calc(-1 * var(--sb-overlap));pointer-events:none;}
+.sb-active .sb-entry{display:block;position:sticky;top:0;height:calc(var(--sb-c) + var(--sb-exit));pointer-events:none;}
+.sb-active .sb-leaf{display:flow-root;position:sticky;top:calc(var(--sb-h) - var(--sb-c));height:var(--sb-c);pointer-events:none;}
+.sb-active .sb-leaf>section{pointer-events:auto;}
+.sb-active .sb-track[data-sb-turned] .sb-leaf>section{pointer-events:none;}
+.sb-active .sb-fold{position:absolute;inset:auto 0 0;height:var(--sb-h);z-index:18;display:none;overflow:hidden;pointer-events:none;}
+.sb-active .sb-track[data-sb-turning] .sb-fold{display:block;}
+.sb-fold-paper,.sb-fold-shadow{position:absolute;inset:0;pointer-events:none;}
+ .sb-fold-shadow{background:linear-gradient(90deg,#21192f66,#20182d39);}
+.sb-fold-paper{
+ /* Muted watercolor stock: the pigment grain remains visible through the local curvature shading. */
+ background-image:linear-gradient(90deg,#4d384bba 0%,#8b6c7890 9%,#b89e9140 29%,#ead6bc18 52%,#6e526570 82%,#48344b9c 96%,#dcc2a980 100%),url('../world/storybook/paper-grain.png');
+ background-repeat:no-repeat,repeat;background-size:var(--sb-fold-width,1px) 100%,128px 128px;
+ background-position:var(--sb-fold-x,0px) 0,0 0;
+ background-color:#cbb2a2;
+}
+@media(prefers-reduced-motion:reduce){.sb-fold{display:none!important}}
