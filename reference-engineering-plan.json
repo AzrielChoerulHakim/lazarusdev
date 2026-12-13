@@ -8,7 +8,7 @@
       "show-process",
       "review-portfolio"
     ],
-    "constraints": "Preserve existing marketplace identity and all existing routes. No additional reference mechanism."
+    "constraints": "No additional reference mechanisms; preserve original landing artwork and seven demo links."
   },
   "evidence": [],
   "selections": [],
@@ -21,7 +21,7 @@
   ],
   "qa": {
     "reviewedCommit": "",
-    "environment": "R41 existing mechanisms retained, fixed Closing cue removed; exact render review pending",
+    "environment": "Candidate verification pending",
     "checks": []
   }
 }

@@ -3,47 +3,60 @@
   "orchestrationVersion": 1,
   "project": {
     "repository": "AzrielChoerulHakim/lazarusdev",
-    "baseCommit": "0cd8a87347c539a88e936b1fab232d6dd3bcf102",
+    "baseCommit": "a0453a0c3ab5eb0327828bb6c2ca83b97777dad0",
     "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
   },
   "task": {
     "type": "visual-revision",
-    "objective": "R41: fix reproduced stale Desk resize scroll race, remove stacked Closing seam layers, place equal-sized original description panels below projected table artwork.",
+    "objective": "Quiet Surrealism R00–R11: simplify existing landing page while retaining original artwork, Hero WebGL, five section IDs, all seven catalogue entries and commercial flow. Native document reading; no decorative pinning.",
     "surfaces": [
       "ui",
       "motion",
-      "tooling"
+      "tooling",
+      "docs",
+      "deployment"
     ],
     "paths": [
       "index.html",
       "studio.css",
+      "assets/ascension.js",
+      "assets/world/workshop/atelier.css",
+      "assets/world/gallery/gallery.css",
       "assets/world/desk/desk.css",
-      "scripts/commercial-smoke.mjs",
-      "scripts/commercial-scroll-integrity.mjs",
-      "scripts/commercial-desk.mjs",
-      "scripts/commercial-coverage.mjs",
-      ".github/workflows/print-proposal-qa.yml",
-      ".github/workflows/commercial.yml",
+      "assets/world/closing/",
+      "scripts/",
       "execution-plan.json",
       "scroll-plan.json",
       "reference-engineering-plan.json",
-      "scripts/commercial-desk-handoff.mjs"
+      "TYPE_SPEC.md",
+      "DESIGN_DECISIONS.md",
+      "docs/plans/",
+      "qa/",
+      ".github/workflows/commercial.yml",
+      ".github/workflows/continuous-scroll.yml",
+      ".github/workflows/print-proposal-qa.yml"
     ],
     "preserve": [
-      "Five Living Atelier environments, original artwork, seven catalogue IDs and existing routes, commercial and order flow, static QR demonstration, reduced motion, no new runtime dependencies."
+      "Existing commercial routes, prices, calculator, order query IDs and service page",
+      "Five section anchors and original surreal painted environments, Hero WebGL-only signature",
+      "Seven catalogue IDs, order, full-site links and local Design Lab preview routes",
+      "Three QR illustrations, accurate non-URL sample labels and founder anonymity",
+      "Keyboard, touch, no-JS and reduced-motion functionality; original assets recoverable; no new runtime dependencies"
     ],
     "acceptance": [
-      "No auto scroll outside active sticky Desk, including rapid Closing/resize race and touch/wheel input; stable viewport-only resize.",
-      "One document anchored Closing seam, no fixed cloud overlay; poster/video retained.",
-      "All original descriptions visible below complete painted table, consistent panel dimensions, readable typography and static fallback.",
-      "Existing carousel, artwork, QR, native scroll, navigation and commercial regressions preserved; actual visual and release evidence required."
+      "Remove decorative pinning, carousel perspective, duplicated workshop reading, desk camera and closing video requests from landing page.",
+      "Native catalogue with all seven links, visible names and descriptions; preserve modal selection and focus restoration.",
+      "Hero remains readable before renderer loads, stable on mobile and reduced motion; one event-driven renderer.",
+      "Document-anchored seam continuity and normal-flow workshop/desk/closing, no content hidden by motion.",
+      "Actual 320/390/640/768/1024/1440 and landscape browser evidence, text stress, no JS, failure injection and cross-route regression; twelve-dimensional audit and exact source predeploy/release gate.",
+      "Measure comparable baseline and candidate document height, JS transfer and motion mechanisms; target 40% shorter and 25% lower JS without sacrificing reading."
     ]
   },
   "visual": {
     "directionId": "existing",
-    "existingIdentity": "Living Atelier / original watercolor surrealist Writing Desk",
+    "existingIdentity": "Living Atelier surrealist watercolor architecture and Lazarus brand",
     "priorDirectionId": "existing",
-    "rationale": "Same original architectural watercolor and Manrope, reduce plaque size and place it below the projective table; one document-owned seam, no new mechanism.",
+    "rationale": "Quiet Surrealism: keep original painted world and Threshold object; remove repetitive framing and mandatory scroll choreography; editorial catalogue with direct links.",
     "changeAuthorization": "",
     "designContract": "",
     "conceptMap": []
@@ -53,8 +66,8 @@
       "name": "lazarus-execution",
       "role": "orchestration",
       "status": "manual",
-      "reason": "Apply current SOP",
-      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "reason": "Apply scoped official SOP",
+      "basis": "R00 pinned master OS and specialist skills read; GitHub connector read; actual baseline CI run 49015935454 inspected. Local Git DNS fails; use candidate branch CI, never claim unobserved passes.",
       "actions": [
         {
           "kind": "read",
@@ -66,8 +79,8 @@
       "name": "engineering-suite-build",
       "role": "engineering",
       "status": "loaded",
-      "reason": "Scoped red-green implementation; Engineering Suite Debug TDD skill loaded.",
-      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "reason": "Apply red-green to changed behavior",
+      "basis": "R00 pinned master OS and specialist skills read; GitHub connector read; actual baseline CI run 49015935454 inspected. Local Git DNS fails; use candidate branch CI, never claim unobserved passes.",
       "actions": [
         {
           "kind": "read",
@@ -79,8 +92,8 @@
       "name": "verification-before-completion",
       "role": "verification",
       "status": "loaded",
-      "reason": "Verification-before-completion skill loaded; inspect actual CI on exact SHA.",
-      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "reason": "Verify fresh candidate CI and source-bound evidence",
+      "basis": "R00 pinned master OS and specialist skills read; GitHub connector read; actual baseline CI run 49015935454 inspected. Local Git DNS fails; use candidate branch CI, never claim unobserved passes.",
       "actions": [
         {
           "kind": "read",
@@ -92,8 +105,8 @@
       "name": "github",
       "role": "repository",
       "status": "loaded",
-      "reason": "Authorized scoped candidate branch publication",
-      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "reason": "Authorized isolated branch; main only after gate",
+      "basis": "R00 pinned master OS and specialist skills read; GitHub connector read; actual baseline CI run 49015935454 inspected. Local Git DNS fails; use candidate branch CI, never claim unobserved passes.",
       "actions": [
         {
           "kind": "read",
@@ -102,7 +115,7 @@
         {
           "kind": "repo-write",
           "target": "AzrielChoerulHakim/lazarusdev",
-          "authorization": "Owner explicitly requested execution of all R41 and established direct-main workflow; existing automatic hosting only."
+          "authorization": "User explicitly authorized R00–R11, integration into main only after release gate and resulting GitHub Pages deployment."
         }
       ]
     },
@@ -110,8 +123,8 @@
       "name": "lazarus-anti-generic",
       "role": "visual-review",
       "status": "manual",
-      "reason": "Avoid skeleton artwork and use real captures",
-      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "reason": "Inspect actual screenshots and all audit dimensions",
+      "basis": "R00 pinned master OS and specialist skills read; GitHub connector read; actual baseline CI run 49015935454 inspected. Local Git DNS fails; use candidate branch CI, never claim unobserved passes.",
       "actions": [
         {
           "kind": "read",
@@ -123,8 +136,8 @@
       "name": "lazarus-mobile-integrity",
       "role": "mobile",
       "status": "manual",
-      "reason": "Preserve native mobile composition and verify geometry",
-      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "reason": "Recompose and inspect narrow, short and text-stress layouts",
+      "basis": "R00 pinned master OS and specialist skills read; GitHub connector read; actual baseline CI run 49015935454 inspected. Local Git DNS fails; use candidate branch CI, never claim unobserved passes.",
       "actions": [
         {
           "kind": "read",
@@ -136,8 +149,8 @@
       "name": "lazarus-type-director",
       "role": "typography",
       "status": "manual",
-      "reason": "Keep approved Manrope, refine miniature type",
-      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "reason": "Retain existing approved fonts and audit reading roles",
+      "basis": "R00 pinned master OS and specialist skills read; GitHub connector read; actual baseline CI run 49015935454 inspected. Local Git DNS fails; use candidate branch CI, never claim unobserved passes.",
       "actions": [
         {
           "kind": "read",
@@ -149,8 +162,8 @@
       "name": "lazarus-scroll-director",
       "role": "scroll",
       "status": "manual",
-      "reason": "Refine object continuity within existing three steps",
-      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "reason": "Retire decorative pinning and preserve navigation",
+      "basis": "R00 pinned master OS and specialist skills read; GitHub connector read; actual baseline CI run 49015935454 inspected. Local Git DNS fails; use candidate branch CI, never claim unobserved passes.",
       "actions": [
         {
           "kind": "read",
@@ -162,60 +175,89 @@
       "name": "lazarus-reference-atlas",
       "role": "reference",
       "status": "manual",
-      "reason": "Retain existing mechanism budget",
-      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "reason": "No new reference mechanism",
+      "basis": "R00 pinned master OS and specialist skills read; GitHub connector read; actual baseline CI run 49015935454 inspected. Local Git DNS fails; use candidate branch CI, never claim unobserved passes.",
       "actions": [
         {
           "kind": "read",
           "target": "AzrielChoerulHakim/lazarusdev"
         }
       ]
+    },
+    {
+      "name": "deployment-native",
+      "role": "deployment",
+      "status": "manual",
+      "reason": "Existing automatic GitHub Pages publication only after predeploy source gate",
+      "basis": "User explicitly authorized resulting Pages deployment; no deployment attempted; verify provider receipt and live smoke before release claim.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "https://azrielchoerulhakim.github.io/lazarusdev/"
+        },
+        {
+          "kind": "deploy",
+          "target": "https://azrielchoerulhakim.github.io/lazarusdev/",
+          "authorization": "User explicitly authorized R00–R11, integration into main only after release gate and resulting GitHub Pages deployment."
+        }
+      ]
     }
   ],
   "delivery": {
     "mode": "direct-main",
-    "authorization": "Owner explicitly requested execution of all R41 and established direct-main workflow; existing automatic hosting only."
+    "authorization": "User explicitly authorized R00–R11, integration into main only after release gate and resulting GitHub Pages deployment."
   },
   "qa": {
     "commit": "",
-    "environment": "R41 baseline diagnosis 48491786101. Candidate browser and release evidence pending.",
+    "environment": "R00: actual baseline CI 49015935454 failed Desk regression at 390 resume; baseline source and Hero/workshop CI screenshots examined. Candidate verification pending.",
     "checks": [],
     "limitations": [
-      "Physical Android browser/compositor unavailable. Browser CI uses software rendering and simulated viewport changes; direct main source commit not release approval."
+      "Local DNS prevents actual Git clone and local full source checkout. Candidate GitHub CI and rendered proof required.",
+      "Physical Android device unavailable; browser emulation must be distinguished.",
+      "Existing baseline commercial CI is failing; do not publish before candidate predeploy gate passes."
     ]
   },
   "engineering": {
     "version": 1,
     "risks": [
       {
-        "risk": "Resize re-anchoring could interfere with normal scrolling or short-screen fit",
-        "mitigation": "Restrict to same-width portrait height changes, active phase and fitting layout, preserve accessibility fallback; verify actual browser."
+        "risk": "Removing shared motion breaks Hero or Design Lab",
+        "mitigation": "Test cold startup, deep links, renderer failure and modal focus/selection before deletion."
       },
       {
-        "risk": "Changing return pacing could reduce reading hold or affect reveal",
-        "mitigation": "Retain full reveal, bounded model, screenshot and actual handoff checks; no design change."
+        "risk": "Shared CSS changes service purchase flow",
+        "mitigation": "Scope landing page styles; preserve layanan.html byte-identically; cross-route regression."
       },
       {
-        "risk": "Painted edge blend may alter perceived artwork composition",
-        "mitigation": "Use existing gallery floor and Desk cloud only, cap overlay height, pointer-events none, screenshot before/center/after at four viewports."
+        "risk": "Removing staging motion destroys visual identity",
+        "mitigation": "Retain painted artworks and original object; inspect each seam and narrow section."
+      },
+      {
+        "risk": "Baseline Desk regression or CI unavailable",
+        "mitigation": "Observe red-green candidate checks; do not merge unverified code."
       }
     ],
     "rollback": {
-      "sourceCommit": "0cd8a87347c539a88e936b1fab232d6dd3bcf102",
-      "procedure": "Revert candidate change or keep main unchanged; no force push.",
-      "trigger": "Any geometry, mobile, commerce, accessibility or visual regression.",
-      "dataRecovery": "No user data changed."
+      "sourceCommit": "a0453a0c3ab5eb0327828bb6c2ca83b97777dad0",
+      "procedure": "Keep main unchanged until gates pass; if authorized publication fails, revert scoped commits without force push and verify Pages recovery.",
+      "trigger": "Any failed gate, lost catalogue/commerce access, rendering or accessibility regression.",
+      "dataRecovery": "No data changes; original static assets retained in Git history."
     },
     "regression": {
       "mode": "red-green",
-      "reason": "R41 baseline diagnosis 48491786101 reproduces stale resize calls at Closing and isolates three overlays; candidate regression pending.",
+      "reason": "Existing baseline failure at 390 resume and planned focused tests for new native layout, no-JS, gallery, renderer and print proof. Candidate red/green pending.",
       "evidence": ""
     },
     "commands": [],
     "security": {
-      "notes": "No external data, new dependency or destination.",
+      "notes": "No new runtime dependencies, secrets, endpoints or external data transfer. Existing local preview destinations preserved.",
       "evidence": ""
     },
-    "deployment": null
+    "deployment": {
+      "target": "https://azrielchoerulhakim.github.io/lazarusdev/",
+      "authorization": "User explicitly authorized R00–R11, integration into main only after release gate and resulting GitHub Pages deployment.",
+      "rollbackTarget": "a0453a0c3ab5eb0327828bb6c2ca83b97777dad0",
+      "smokePlan": "Confirm Pages source SHA and homepage status, inspect desktop/mobile critical sections, seven catalogue links, Design Lab and service ordering flow; no real order submitted."
+    }
   }
 }
