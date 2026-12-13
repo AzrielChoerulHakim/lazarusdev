@@ -67,6 +67,9 @@ jobs:
       - name: Capture real catalogue posters and section evidence
         if: github.ref == 'refs/heads/codex/marketplace-refinement'
         run: node scripts/commercial-capture.mjs
+      - name: Quiet Surrealism behavior contract
+        if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
+        run: node scripts/commercial-refinement.mjs
       - name: Cold-start hero before window load (no scroll)
         if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
         run: node scripts/commercial-hero-startup.mjs
