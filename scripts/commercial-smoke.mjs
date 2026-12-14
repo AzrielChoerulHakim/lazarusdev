@@ -243,3 +243,29 @@ console.log('R34 1111 projected coverage and inverse samples passed');
 
 // R41: actual geometry must own any re-anchoring, regardless of cached progress.
 {const guard=vm.runInNewContext(html.match(/function deskAnchorAllowed\([^\n]+/)[0]+';deskAnchorAllowed');const run={top:-850,bottom:2100},pin={top:0,bottom:844};assert.equal(guard(run,pin,0,1.7,500,2100,false),true);assert.equal(guard({top:-2100,bottom:0},pin,0,1.7,500,0,false),false);assert.equal(guard({top:100,bottom:3000},pin,0,1.7,500,3000,false),false);assert.equal(guard(run,pin,0,1.7,500,2100,true),false);assert.equal(guard(run,pin,0,.2,500,2100,false),false);console.log('R41 scroll ownership model PASS');}
+
+// Pricing oracle uses the original tariff independently of the order form.
+{
+ const source=service.match(/function quoteFor\(plan,quantities,prices,base\)\{[\s\S]*?\n\}/)?.[0];
+ assert.ok(source,'test the same calculation that populates the order form');
+ const quote=vm.runInNewContext(source+';quoteFor');
+ const prices=[...service.matchAll(/data-addon data-price="(\d+)"/g)].map(m=>Number(m[1]));
+ assert.deepEqual(prices,[50000,75000,75000,30000,50000,30000,25000,35000,25000,150000]);
+ const q=Array(10).fill(0);
+ let cases=0;
+ for(let mask=0;mask<256;mask++){
+  let fixed=899000;
+  for(let bit=0;bit<8;bit++){q[bit+2]=(mask>>bit)&1;fixed+=prices[bit+2]*q[bit+2];}
+  for(let products=0;products<=100;products++)for(let pages=0;pages<=100;pages++){
+   q[0]=products;q[1]=pages;
+   const total=fixed+products*50000+pages*75000;
+   for(const [plan,expected] of [['Standard',179000],['Premium',249000],['Business / UMKM',total]]){
+    const r=quote(plan,q,prices,899000);
+    if(r.amount!==expected||r.total!==total||r.dp!==total/2||r.balance!==total/2||r.extra!==total-899000)assert.fail(JSON.stringify({q,plan,r,expected}));
+    cases++;
+   }
+  }
+ }
+ assert.equal(cases,7834368);
+ console.log('PRICING_MATRIX_PASS',cases);
+}

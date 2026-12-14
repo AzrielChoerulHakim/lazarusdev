@@ -6,6 +6,38 @@ const services=new URL('layanan.html',origin).href;
 mkdirSync('artifacts/commercial',{recursive:true});
 const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 try {
+ // Exercise the live DOM and encoded draft without sending a message.
+ const quotes=await browser.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'});
+ const quoteErrors=[];quotes.on('pageerror',e=>quoteErrors.push(e.message));
+ await quotes.goto(services+'?design=halfmile#pesan');
+ const verified=await quotes.evaluate(()=>{
+  const by=id=>document.getElementById(id),plan=by('order-plan'),controls=[...document.querySelectorAll('[data-addon]')];
+  const rates=[50000,75000,75000,30000,50000,30000,25000,35000,25000,150000];
+  const format=new Intl.NumberFormat('id-ID'),rp=n=>'Rp '+format.format(n);
+  let cases=0;
+  for(let mask=0;mask<256;mask++)for(const count of [0,1,100]){
+   let cost=899000;const lines=[];
+   controls.forEach((el,i)=>{
+    const q=i===0?count:i===1?(mask%101):(mask>>(i-2))&1;
+    if(i<2)el.value=String(q);else el.checked=!!q;
+    if(q)lines.push(el.dataset.name+' x'+q+' — '+rp(q*rates[i]));
+    cost+=rates[i]*q;
+   });
+   for(const [name,amount] of [['Standard',179000],['Premium',249000],['Business / UMKM',cost]]){
+    plan.value=name;plan.dispatchEvent(new Event('change',{bubbles:true}));
+    const draft=by('order-output').value,wa=new URL(by('whatsapp-order').href);
+    const checks={total:cost,dp:cost/2,balance:cost/2,'addon-total':cost-899000,'order-amount':amount,'config-total':amount};
+    for(const [key,value] of Object.entries(checks))if(by(key).textContent!==rp(value))throw Error(key+' '+mask+' '+count+' '+name);
+    if(wa.origin!=='https://wa.me'||!wa.searchParams.get('text').endsWith(draft)||!draft.includes('Total: '+rp(amount))||!draft.includes('Arah desain: Halfmile')||!draft.includes('Paket: '+name))throw Error('draft mismatch '+name);
+    if(name==='Business / UMKM'){
+     if(!draft.includes('DP 50%: '+rp(cost/2))||!draft.includes('Pelunasan 50%: '+rp(cost/2))||lines.some(line=>!draft.includes(line)))throw Error('business breakdown');
+    }else if(!draft.includes('Pembayaran: 100% di awal')||draft.includes('DP 50%')||lines.some(line=>draft.includes(line)))throw Error('personal breakdown');
+    cases++;
+   }
+  }
+  return cases;
+ });
+ assert.equal(verified,2304);assert.deepEqual(quoteErrors,[]);console.log('ORDER_DRAFT_PASS',verified);await quotes.close();
  for(const [width,height] of [[320,720],[390,844],[640,900],[768,1024],[844,390],[1024,768],[1440,900]]){
   const page=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});
   const errors=[];page.on('pageerror',e=>errors.push(e.message));

@@ -28,7 +28,7 @@
  :root:has(#hero) .menu-toggle::before{content:"";width:15px;height:10px;border-block:1px solid #d9b58b;transform:skewX(-18deg)}
  :root:has(#hero) .menu-toggle[aria-expanded=true]::before{transform:rotate(45deg);width:10px;height:10px;border:1px solid #d9b58b}
  #hero{--hero-art-h:115.75vw;--hero-art-image:url('../hero/hero-mobile.webp');}
- #hero .hero-stage{display:flow-root;position:static;min-height:max(100svh,var(--hero-art-h));padding:var(--hero-mast-h) 0 calc(var(--hero-art-h) * .48)}
+ #hero .hero-stage{display:flow-root;position:static;min-height:max(100svh,var(--hero-art-h));padding:var(--hero-mast-h) 0 calc(var(--hero-art-h) * .58)}
  #hero::after{background:linear-gradient(180deg,#161431ad,#1a17468c 48%,transparent 73%)}
  #hero .hero-copy{width:min(100%,620px);margin:clamp(24px,6svh,75px) auto 0;padding:0;gap:20px}
  #hero .hero-copy h1{font-size:clamp(2.35rem,10.8vw,4.5rem)}

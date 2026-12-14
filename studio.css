@@ -346,3 +346,46 @@
 #act-seam::before{content:"";position:absolute;inset:-12% -22%;background-repeat:no-repeat;pointer-events:none;transform:translate3d(var(--cut-x,0%),0,0) scale(var(--cut-scale,1))}
 #act-seam[data-act-cut="lantern"]::before{background:linear-gradient(110deg,transparent 18%,#ad784428 34%,#e2b97a 49%,#f2cf9640 58%,transparent 77%);transform:translate3d(var(--cut-x,0%),0,0) skewX(-18deg)}
 @media(prefers-reduced-motion:reduce){#act-seam{display:none}}
+
+/* Service ledger. Keep the portal's ink and light without its machinery. */
+.services{--paper:#faf7f2;--midnight:#201b36;--ink:#261f36;--muted:#5c5365;--line:#d7cfc7;--accent:#593868;--mint:#ffda9c;--lavender:#f1c488;overflow-wrap:anywhere}
+.services .service-intro{background:linear-gradient(105deg,#201b36 25%,#352440);color:#fff0d7;padding:clamp(32px,4.5vw,68px) 0}
+.services .service-intro h1,.services .section-head h2,.services .rate-head h3,.services .order-form h3,.services .subhead h3,.services .business-price h3{font-family:Georgia,"Times New Roman",serif;font-weight:400;line-height:1.09;letter-spacing:-.032em}
+.services .service-intro h1{font-size:clamp(2.35rem,5.8vw,5rem);max-width:none}
+.services .service-intro p{font-size:clamp(1rem,1.35vw,1.16rem);color:#f8efeb;max-width:56ch;text-wrap:balance}
+.services .service-intro strong{font-variant-numeric:tabular-nums;color:#ffda9c}
+.services .section{padding-block:clamp(44px,5.7vw,88px)}
+.services .section-head h2{font-size:clamp(2rem,4vw,3.5rem)}
+.services .section-head{margin-bottom:clamp(24px,3vw,48px)}
+.services .section-head p{line-height:1.65}
+.services .business,.services .terms-section{background:#f2ece6}
+.services :is(.business-price,.estimate,.order-form,.btn,.configuration-visual,input,select,textarea,.menu-toggle,.nav-contact,.utility){border-radius:3px}
+.services .estimate,.services .order-form{border-top:3px solid #c59354}
+.services :is(.price,.order-amount,.addon-control strong,.estimate dd){font-variant-numeric:tabular-nums;letter-spacing:-.025em}
+.services .order{background:#201b36;color:#fff5e5}
+.services .order-form,.services .estimate{grid-template-columns:minmax(0,1fr)}
+.services .order-form :is(select,textarea){width:100%;min-width:0;color:var(--ink);font-size:1rem}
+.services .order-form .output{min-height:12em;line-height:1.55}
+.services .order-form .note,.services .addon p{font-size:.895rem}
+.services .order-selection,.services .addon-control,.services .rate-head,.services .builder>*{min-width:0}
+.services .rate-head .btn{white-space:normal;text-align:center}
+.services .service-jump a,.services .service-intro .text-link{color:#ffda9c;text-underline-offset:.32em}
+.services :focus-visible{outline:3px solid #ffda9c;outline-offset:2px;box-shadow:0 0 0 6px #332144}
+.services .service-jump a:hover,.services .nav a:hover{color:#fff}
+:root:not(.js) .services .order-form>:not(h3,noscript){display:none}
+@media(max-width:40rem){
+ .services .rate-head .price{font-size:clamp(1.15rem,5.7vw,1.625rem)}
+ .services .order-form{padding:18px 14px}
+ .services .service-jump{gap:0 18px}
+ .services .order-amount{font-size:clamp(1.65rem,8vw,2.5rem)}
+ .services .rate-head h3{font-size:1.42rem}
+}
+.services .terms summary{grid-template-columns:max-content minmax(0,1fr) max-content}
+.services .terms summary span:first-child{font-variant-numeric:tabular-nums}
+.services .brand-symbol{--mint:#c8f6e1}
+.mast .brand-name>span{display:inline-block}
+@media(max-width:950px){
+ .mast .wordmark{flex:1 0 max-content}
+ .mast .nav a{overflow-wrap:anywhere}
+ .mast .menu-toggle{margin-left:auto}
+}
