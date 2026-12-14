@@ -18,6 +18,9 @@ on:
       - 'scripts/build-static.mjs'
       - 'sitemap.xml'
       - 'scroll-plan.json'
+      - 'execution-plan.json'
+      - 'reference-engineering-plan.json'
+      - 'qa/**'
       - 'scripts/commercial-*.mjs'
       - 'contoh/**'
       - '.github/workflows/commercial.yml'
@@ -30,18 +33,24 @@ jobs:
     timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
-      - name: Check Design OS scroll decision against pinned registry
+      - name: Verify agency, routing and execution against the recorded Design OS
+        env:
+          OS_REVISION: f6770271a1a1a0fe3f0209a8faada238331d3a3e
         run: |
-          git clone --quiet https://github.com/AzrielChoerulHakim/lazarus-design-os.git /tmp/lazarus-design-os
-          if [ "$GITHUB_REF" = "refs/heads/main" ] || [ "$GITHUB_REF" = "refs/heads/codex/marketplace-refinement" ] || [ "$GITHUB_REF" = "refs/heads/fix/r35-r39-stability" ]; then
-            git -C /tmp/lazarus-design-os checkout --quiet cacef5a60ecea38914084dce758e61fa4b8dc7f2
-            node /tmp/lazarus-design-os/scripts/execution-gate.mjs check "$GITHUB_WORKSPACE/execution-plan.json" --stage plan
-          else
-            git -C /tmp/lazarus-design-os checkout --quiet 39c41d6528bfdf2005e3a29d2d37e8d0a71a493a
-            node /tmp/lazarus-design-os/scripts/scroll-director.mjs check "$GITHUB_WORKSPACE/scroll-plan.json" --stage decision
+          OS="$RUNNER_TEMP/lazarus-design-os"
+          test "$(node -p 'require("./execution-plan.json").project.osRevision')" = "$OS_REVISION"
+          git clone --quiet https://github.com/AzrielChoerulHakim/lazarus-design-os.git "$OS"
+          git -C "$OS" checkout --quiet --detach "$OS_REVISION"
+          node "$OS/scripts/agency-router.mjs" check execution-plan.json
+          node "$OS/scripts/plugin-orchestration.mjs" check execution-plan.json
+          node "$OS/scripts/execution-gate.mjs" check execution-plan.json --stage plan
+          if [ -n "$(node -p 'require("./execution-plan.json").qa.commit')" ]; then
+            node "$OS/scripts/execution-gate.mjs" check execution-plan.json --stage release
           fi
       - run: node scripts/commercial-smoke.mjs
       - name: Desk motion model and failure injection
@@ -73,13 +82,13 @@ jobs:
       - name: Responsive environment coverage (short desktop and ultrawide)
         if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
         run: node scripts/commercial-coverage.mjs
-      - name: R40 single-room Gallery fitting and catalogue interactions
+      - name: Responsive Gallery fitting and catalogue interactions
         if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
         run: node scripts/commercial-gallery.mjs
-      - name: R41 Desk composition and motion regression
+      - name: Desk composition and motion regression
         if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
         run: SITE_ORIGIN=http://127.0.0.1:4186/lazarusdev/ node scripts/commercial-desk.mjs
-      - name: R41 rapid scroll and resize race
+      - name: Rapid scroll and resize race
         if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
         run: node scripts/commercial-desk-handoff.mjs
       - name: Full responsive and cross-route regression

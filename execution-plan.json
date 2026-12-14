@@ -3,12 +3,12 @@
   "orchestrationVersion": 1,
   "project": {
     "repository": "AzrielChoerulHakim/lazarusdev",
-    "baseCommit": "0cd8a87347c539a88e936b1fab232d6dd3bcf102",
-    "osRevision": "cacef5a60ecea38914084dce758e61fa4b8dc7f2"
+    "baseCommit": "a0453a0c3ab5eb0327828bb6c2ca83b97777dad0",
+    "osRevision": "f6770271a1a1a0fe3f0209a8faada238331d3a3e"
   },
   "task": {
     "type": "visual-revision",
-    "objective": "R41: fix reproduced stale Desk resize scroll race, remove stacked Closing seam layers, place equal-sized original description panels below projected table artwork.",
+    "objective": "R42–R47 · The Art of Restraint. Stabilize cloud lifecycle checks, foreground the seven working demos and simplify the path from portfolio to quote within the five painted environments.",
     "surfaces": [
       "ui",
       "motion",
@@ -16,34 +16,40 @@
     ],
     "paths": [
       "index.html",
+      "layanan.html",
       "studio.css",
+      "assets/world/workshop/atelier.css",
       "assets/world/desk/desk.css",
-      "scripts/commercial-smoke.mjs",
-      "scripts/commercial-scroll-integrity.mjs",
-      "scripts/commercial-desk.mjs",
-      "scripts/commercial-coverage.mjs",
-      ".github/workflows/print-proposal-qa.yml",
+      "assets/world/gallery/gallery.css",
+      "assets/brand/catalogue/",
+      "scripts/",
       ".github/workflows/commercial.yml",
       "execution-plan.json",
       "scroll-plan.json",
       "reference-engineering-plan.json",
-      "scripts/commercial-desk-handoff.mjs"
+      "DESIGN_DECISIONS.md",
+      "TYPE_SPEC.md",
+      "TONE_OF_VOICE.md",
+      "qa/"
     ],
     "preserve": [
-      "Five Living Atelier environments, original artwork, seven catalogue IDs and existing routes, commercial and order flow, static QR demonstration, reduced motion, no new runtime dependencies."
+      "Five Living Atelier environments, original artwork, seven catalogue IDs and existing routes, commercial and order flow, static QR demonstration, reduced motion, no new runtime dependencies.",
+      "No demo changes, anonymous founders, base prices Rp179.000 and Rp899.000, payment, warranty and source code terms."
     ],
     "acceptance": [
-      "No auto scroll outside active sticky Desk, including rapid Closing/resize race and touch/wheel input; stable viewport-only resize.",
-      "One document anchored Closing seam, no fixed cloud overlay; poster/video retained.",
-      "All original descriptions visible below complete painted table, consistent panel dimensions, readable typography and static fallback.",
-      "Existing carousel, artwork, QR, native scroll, navigation and commercial regressions preserved; actual visual and release evidence required."
+      "R42. Verify actual pause, resume of both clouds across ten cycles at 390, modal, visibility and resize. Match OS pins and use source checks.",
+      "R43. Preserve all seven IDs, order, official links and local labs, swipe, keyboard and order selection. Show whole posters, stable caption and controls at 320 through ultrawide.",
+      "R44. Let the portal frame the shared 3D mark. Keep legible copy, WebGL fallback and mobile layout with enlarged text.",
+      "R45. Preserve progress anchors, physical QR examples, native scroll and painted seams. Pause hidden media and retain complete static reading order.",
+      "R46. Verify price matrix, deposit, balance and selected design. Keep every policy and omit unapproved case studies.",
+      "R47. Run existing regression, short and wide viewports, visual evidence and pinned release validation on exact implementation."
     ]
   },
   "visual": {
     "directionId": "existing",
-    "existingIdentity": "Living Atelier / original watercolor surrealist Writing Desk",
+    "existingIdentity": "Surrealist Digital / Living Atelier",
     "priorDirectionId": "existing",
-    "rationale": "Same original architectural watercolor and Manrope, reduce plaque size and place it below the projective table; one document-owned seam, no new mechanism.",
+    "rationale": "Use the existing night sky as negative space. Let the work occupy the gallery instead of a gilded plaque. Keep the painted portal, one logo renderer and physical print camera.",
     "changeAuthorization": "",
     "designContract": "",
     "conceptMap": []
@@ -53,8 +59,8 @@
       "name": "lazarus-execution",
       "role": "orchestration",
       "status": "manual",
-      "reason": "Apply current SOP",
-      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "reason": "Scope and pinned execution gates",
+      "basis": "Scoped review in this session using lazarus-execution and checkout at f6770271a1a1a0fe3f0209a8faada238331d3a3e",
       "actions": [
         {
           "kind": "read",
@@ -63,14 +69,18 @@
       ]
     },
     {
-      "name": "engineering-suite-build",
+      "name": "engineering-suite-debug",
       "role": "engineering",
       "status": "loaded",
-      "reason": "Scoped red-green implementation; Engineering Suite Debug TDD skill loaded.",
-      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "reason": "Isolate browser timeline failure and implement scoped UI",
+      "basis": "Scoped review in this session using engineering-suite-debug and checkout at f6770271a1a1a0fe3f0209a8faada238331d3a3e",
       "actions": [
         {
           "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        },
+        {
+          "kind": "local-write",
           "target": "AzrielChoerulHakim/lazarusdev"
         }
       ]
@@ -79,8 +89,8 @@
       "name": "verification-before-completion",
       "role": "verification",
       "status": "loaded",
-      "reason": "Verification-before-completion skill loaded; inspect actual CI on exact SHA.",
-      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "reason": "Source and browser regression review",
+      "basis": "Scoped review in this session using verification-before-completion and checkout at f6770271a1a1a0fe3f0209a8faada238331d3a3e",
       "actions": [
         {
           "kind": "read",
@@ -92,8 +102,8 @@
       "name": "github",
       "role": "repository",
       "status": "loaded",
-      "reason": "Authorized scoped candidate branch publication",
-      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "reason": "GitHub source and authorized direct-main commits",
+      "basis": "GitHub connector and local Git checkout at a0453a0c3ab5eb0327828bb6c2ca83b97777dad0",
       "actions": [
         {
           "kind": "read",
@@ -102,7 +112,7 @@
         {
           "kind": "repo-write",
           "target": "AzrielChoerulHakim/lazarusdev",
-          "authorization": "Owner explicitly requested execution of all R41 and established direct-main workflow; existing automatic hosting only."
+          "authorization": "Owner explicitly instructed direct commit to lazarusdev main for R42–R47. No force push or independent deployment."
         }
       ]
     },
@@ -110,8 +120,8 @@
       "name": "lazarus-anti-generic",
       "role": "visual-review",
       "status": "manual",
-      "reason": "Avoid skeleton artwork and use real captures",
-      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "reason": "Twelve rendered dimensions",
+      "basis": "Scoped review in this session using lazarus-anti-generic and checkout at f6770271a1a1a0fe3f0209a8faada238331d3a3e",
       "actions": [
         {
           "kind": "read",
@@ -123,8 +133,8 @@
       "name": "lazarus-mobile-integrity",
       "role": "mobile",
       "status": "manual",
-      "reason": "Preserve native mobile composition and verify geometry",
-      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "reason": "Every affected section at 320 and 390",
+      "basis": "Scoped review in this session using lazarus-mobile-integrity and checkout at f6770271a1a1a0fe3f0209a8faada238331d3a3e",
       "actions": [
         {
           "kind": "read",
@@ -136,8 +146,8 @@
       "name": "lazarus-type-director",
       "role": "typography",
       "status": "manual",
-      "reason": "Keep approved Manrope, refine miniature type",
-      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "reason": "Manrope and display roles, text stress",
+      "basis": "Scoped review in this session using lazarus-type-director and checkout at f6770271a1a1a0fe3f0209a8faada238331d3a3e",
       "actions": [
         {
           "kind": "read",
@@ -149,8 +159,8 @@
       "name": "lazarus-scroll-director",
       "role": "scroll",
       "status": "manual",
-      "reason": "Refine object continuity within existing three steps",
-      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "reason": "Native evidence stages and fallback",
+      "basis": "Scoped review in this session using lazarus-scroll-director and checkout at f6770271a1a1a0fe3f0209a8faada238331d3a3e",
       "actions": [
         {
           "kind": "read",
@@ -162,53 +172,113 @@
       "name": "lazarus-reference-atlas",
       "role": "reference",
       "status": "manual",
-      "reason": "Retain existing mechanism budget",
-      "basis": "R41 canonical OS read and diagnosis 48491786101; 320/390 browser race reproduced; exact candidate CI pending.",
+      "reason": "Avoid additional mechanisms",
+      "basis": "Scoped review in this session using lazarus-reference-atlas and checkout at f6770271a1a1a0fe3f0209a8faada238331d3a3e",
       "actions": [
         {
           "kind": "read",
           "target": "AzrielChoerulHakim/lazarusdev"
         }
       ]
+    },
+    {
+      "name": "lazarus-voice-director",
+      "role": "voice",
+      "status": "manual",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ],
+      "reason": "Indonesian project and order copy",
+      "basis": "Scoped review in this session using lazarus-voice-director and checkout at f6770271a1a1a0fe3f0209a8faada238331d3a3e"
+    },
+    {
+      "name": "skillquiver-writing-plans",
+      "role": "planning",
+      "status": "loaded",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ],
+      "reason": "Use supplied checkpoints in order",
+      "basis": "Scoped review in this session using skillquiver-writing-plans and checkout at f6770271a1a1a0fe3f0209a8faada238331d3a3e"
+    },
+    {
+      "name": "product-design",
+      "role": "ux",
+      "status": "loaded",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ],
+      "reason": "Evaluate gallery through checkout",
+      "basis": "Scoped review in this session using product-design and checkout at f6770271a1a1a0fe3f0209a8faada238331d3a3e"
+    },
+    {
+      "name": "engineering-suite-taste",
+      "role": "visual-consult",
+      "status": "loaded",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ],
+      "reason": "Retain portal and remove competing frames",
+      "basis": "Scoped review in this session using engineering-suite-taste and checkout at f6770271a1a1a0fe3f0209a8faada238331d3a3e"
     }
   ],
   "delivery": {
     "mode": "direct-main",
-    "authorization": "Owner explicitly requested execution of all R41 and established direct-main workflow; existing automatic hosting only."
+    "authorization": "Owner explicitly instructed direct commit to lazarusdev main for R42–R47. No force push or independent deployment."
   },
   "qa": {
     "commit": "",
-    "environment": "R41 baseline diagnosis 48491786101. Candidate browser and release evidence pending.",
+    "environment": "Local Chrome for Testing, Playwright 1.56.1, Sharp 0.34.3 and Node 22. Source verification pending.",
     "checks": [],
     "limitations": [
-      "Physical Android browser/compositor unavailable. Browser CI uses software rendering and simulated viewport changes; direct main source commit not release approval."
+      "No physical devices or independent reviewer. No production deployment or field metrics."
     ]
   },
   "engineering": {
     "version": 1,
     "risks": [
       {
-        "risk": "Resize re-anchoring could interfere with normal scrolling or short-screen fit",
-        "mitigation": "Restrict to same-width portrait height changes, active phase and fitting layout, preserve accessibility fallback; verify actual browser."
+        "risk": "Compositor may still be pending at a wall-clock sample",
+        "mitigation": "Observe both animation timelines and transforms, bounded timeout with diagnostics."
       },
       {
-        "risk": "Changing return pacing could reduce reading hold or affect reveal",
-        "mitigation": "Retain full reveal, bounded model, screenshot and actual handoff checks; no design change."
+        "risk": "Art or large text can collide at narrow widths",
+        "mitigation": "Use in-flow typography, uncropped posters, section captures and 200% checks."
       },
       {
-        "risk": "Painted edge blend may alter perceived artwork composition",
-        "mitigation": "Use existing gallery floor and Desk cloud only, cap overlay height, pointer-events none, screenshot before/center/after at four viewports."
+        "risk": "Lost design or incorrect quote",
+        "mitigation": "Test each slug, restored choices and package/add-on combinations."
+      },
+      {
+        "risk": "Viewport changes can steal scroll or leave a seam",
+        "mitigation": "Exercise native forward/reverse, resize handoff and motion fallback."
+      },
+      {
+        "risk": "Misleading client attribution",
+        "mitigation": "Label demonstrations and omit unapproved client evidence."
       }
     ],
     "rollback": {
-      "sourceCommit": "0cd8a87347c539a88e936b1fab232d6dd3bcf102",
-      "procedure": "Revert candidate change or keep main unchanged; no force push.",
+      "sourceCommit": "a0453a0c3ab5eb0327828bb6c2ca83b97777dad0",
+      "procedure": "Revert affected commits in reverse dependency order with git revert, retest commercial and scroll paths, retain history.",
       "trigger": "Any geometry, mobile, commerce, accessibility or visual regression.",
       "dataRecovery": "No user data changed."
     },
     "regression": {
       "mode": "red-green",
-      "reason": "R41 baseline diagnosis 48491786101 reproduces stale resize calls at Closing and isolates three overlays; candidate regression pending.",
+      "reason": "At 390x731 baseline both CSS animations remained pending at the fixed 500ms checkpoint, then advanced on subsequent frames. Require both clocks and transforms to advance and pause.",
       "evidence": ""
     },
     "commands": [],
@@ -217,5 +287,104 @@
       "evidence": ""
     },
     "deployment": null
+  },
+  "agency": {
+    "version": 1,
+    "mode": "single-agent",
+    "assignments": [
+      {
+        "role": "orchestration",
+        "agent": "agency-orchestrator",
+        "provider": "lazarus-execution",
+        "worker": "codex-main",
+        "basis": "Scope and pinned execution gates via local Git, Node 22 and Playwright. Sequential self-review."
+      },
+      {
+        "role": "engineering",
+        "agent": "frontend-developer",
+        "provider": "engineering-suite-debug",
+        "worker": "codex-main",
+        "basis": "Isolate browser timeline failure and implement scoped UI via local Git, Node 22 and Playwright. Sequential self-review."
+      },
+      {
+        "role": "verification",
+        "agent": "reality-checker",
+        "provider": "verification-before-completion",
+        "worker": "codex-main",
+        "basis": "Source and browser regression review via local Git, Node 22 and Playwright. Sequential self-review."
+      },
+      {
+        "role": "repository",
+        "agent": "agency-orchestrator",
+        "provider": "github",
+        "worker": "codex-main",
+        "basis": "GitHub source and authorized direct-main commits via local Git, Node 22 and Playwright. Sequential self-review."
+      },
+      {
+        "role": "visual-review",
+        "agent": "anti-generic-reviewer",
+        "provider": "lazarus-anti-generic",
+        "worker": "codex-main",
+        "basis": "Twelve rendered dimensions via local Git, Node 22 and Playwright. Sequential self-review."
+      },
+      {
+        "role": "mobile",
+        "agent": "mobile-integrity-auditor",
+        "provider": "lazarus-mobile-integrity",
+        "worker": "codex-main",
+        "basis": "Every affected section at 320 and 390 via local Git, Node 22 and Playwright. Sequential self-review."
+      },
+      {
+        "role": "typography",
+        "agent": "typography-director",
+        "provider": "lazarus-type-director",
+        "worker": "codex-main",
+        "basis": "Manrope and display roles, text stress via local Git, Node 22 and Playwright. Sequential self-review."
+      },
+      {
+        "role": "scroll",
+        "agent": "motion-director",
+        "provider": "lazarus-scroll-director",
+        "worker": "codex-main",
+        "basis": "Native evidence stages and fallback via local Git, Node 22 and Playwright. Sequential self-review."
+      },
+      {
+        "role": "reference",
+        "agent": "motion-director",
+        "provider": "lazarus-reference-atlas",
+        "worker": "codex-main",
+        "basis": "Avoid additional mechanisms via local Git, Node 22 and Playwright. Sequential self-review."
+      },
+      {
+        "role": "voice",
+        "agent": "voice-director",
+        "provider": "lazarus-voice-director",
+        "worker": "codex-main",
+        "basis": "Indonesian project and order copy via local Git, Node 22 and Playwright. Sequential self-review."
+      },
+      {
+        "role": "planning",
+        "agent": "project-shepherd",
+        "provider": "skillquiver-writing-plans",
+        "worker": "codex-main",
+        "basis": "Use supplied checkpoints in order via local Git, Node 22 and Playwright. Sequential self-review."
+      },
+      {
+        "role": "ux",
+        "agent": "ux-architect",
+        "provider": "product-design",
+        "worker": "codex-main",
+        "basis": "Evaluate gallery through checkout via local Git, Node 22 and Playwright. Sequential self-review."
+      },
+      {
+        "role": "visual-consult",
+        "agent": "creative-director",
+        "provider": "engineering-suite-taste",
+        "worker": "codex-main",
+        "basis": "Retain portal and remove competing frames via local Git, Node 22 and Playwright. Sequential self-review."
+      }
+    ],
+    "handoffs": [],
+    "review": null
   }
 }
