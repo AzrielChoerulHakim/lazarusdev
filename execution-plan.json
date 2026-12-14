@@ -3,12 +3,12 @@
   "orchestrationVersion": 1,
   "project": {
     "repository": "AzrielChoerulHakim/lazarusdev",
-    "baseCommit": "a0453a0c3ab5eb0327828bb6c2ca83b97777dad0",
+    "baseCommit": "703572a5009a66d9ce60f63aca737e86443fda91",
     "osRevision": "f6770271a1a1a0fe3f0209a8faada238331d3a3e"
   },
   "task": {
-    "type": "visual-revision",
-    "objective": "R42–R47 · The Art of Restraint. Stabilize cloud lifecycle checks, foreground the seven working demos and simplify the path from portfolio to quote within the five painted environments.",
+    "type": "feature",
+    "objective": "R48–R54. Carry the actual catalogue art through selection, local personalization and order. Demonstrate a bakery cart from brochure to draft. Share a selected work. Preserve the five environments.",
     "surfaces": [
       "ui",
       "motion",
@@ -18,10 +18,11 @@
       "index.html",
       "layanan.html",
       "studio.css",
-      "assets/world/workshop/atelier.css",
+      "roti-sore/",
+      "bagikan/",
+      "assets/studio/",
       "assets/world/desk/desk.css",
       "assets/world/gallery/gallery.css",
-      "assets/brand/catalogue/",
       "scripts/",
       ".github/workflows/commercial.yml",
       "execution-plan.json",
@@ -37,19 +38,18 @@
       "No demo changes, anonymous founders, base prices Rp179.000 and Rp899.000, payment, warranty and source code terms."
     ],
     "acceptance": [
-      "R42. Verify actual pause, resume of both clouds across ten cycles at 390, modal, visibility and resize. Match OS pins and use source checks.",
-      "R43. Preserve all seven IDs, order, official links and local labs, swipe, keyboard and order selection. Show whole posters, stable caption and controls at 320 through ultrawide.",
-      "R44. Let the portal frame the shared 3D mark. Keep legible copy, WebGL fallback and mobile layout with enlarged text.",
-      "R45. Preserve progress anchors, physical QR examples, native scroll and painted seams. Pause hidden media and retain complete static reading order.",
-      "R46. Verify price matrix, deposit, balance and selected design. Keep every policy and omit unapproved case studies.",
-      "R47. Run existing regression, short and wide viewports, visual evidence and pinned release validation on exact implementation."
+      "Official poster, name, slug and destination agree on all seven works including finder and order. Preserve separate original local demonstrations.",
+      "Open Roti Sore from the brochure and the business offer. Verify menu, quantities, total, reset, message draft, escape, mobile layout and no real transaction.",
+      "Try a name, role and optional image locally. Confirm reset, error display, no storage or upload, no private data in the order URL.",
+      "Open the selected work from ?preview and static share routes with distinct social media. Reject unknown slugs safely.",
+      "Review mobile and desktop renders, input stress, motion and existing regressions. Check experience timing without third party tracking. No client case without rights."
     ]
   },
   "visual": {
     "directionId": "existing",
     "existingIdentity": "Surrealist Digital / Living Atelier",
     "priorDirectionId": "existing",
-    "rationale": "Use the existing night sky as negative space. Let the work occupy the gallery instead of a gilded plaque. Keep the painted portal, one logo renderer and physical print camera.",
+    "rationale": "Use the Roti Sore brochure as the point of entry into an editorial bakery demonstration. Keep the painted studio, its seven ordered works, native scroll and one renderer. Reuse original posters throughout purchasing.",
     "changeAuthorization": "",
     "designContract": "",
     "conceptMap": []
@@ -60,7 +60,7 @@
       "role": "orchestration",
       "status": "manual",
       "reason": "Scope and pinned execution gates",
-      "basis": "Scoped review in this session using lazarus-execution and checkout at f6770271a1a1a0fe3f0209a8faada238331d3a3e",
+      "basis": "Existing scoped workflow and verified GitHub checkout 703572a5009a66d9ce60f63aca737e86443fda91 with the pinned Design OS.",
       "actions": [
         {
           "kind": "read",
@@ -69,11 +69,11 @@
       ]
     },
     {
-      "name": "engineering-suite-debug",
+      "name": "engineering-suite-build",
       "role": "engineering",
       "status": "loaded",
-      "reason": "Isolate browser timeline failure and implement scoped UI",
-      "basis": "Scoped review in this session using engineering-suite-debug and checkout at f6770271a1a1a0fe3f0209a8faada238331d3a3e",
+      "reason": "Implement and test sample commerce, catalogue and browser-only customization",
+      "basis": "Existing scoped workflow and verified GitHub checkout 703572a5009a66d9ce60f63aca737e86443fda91 with the pinned Design OS.",
       "actions": [
         {
           "kind": "read",
@@ -90,7 +90,7 @@
       "role": "verification",
       "status": "loaded",
       "reason": "Source and browser regression review",
-      "basis": "Scoped review in this session using verification-before-completion and checkout at f6770271a1a1a0fe3f0209a8faada238331d3a3e",
+      "basis": "Existing scoped workflow and verified GitHub checkout 703572a5009a66d9ce60f63aca737e86443fda91 with the pinned Design OS.",
       "actions": [
         {
           "kind": "read",
@@ -103,7 +103,7 @@
       "role": "repository",
       "status": "loaded",
       "reason": "GitHub source and authorized direct-main commits",
-      "basis": "GitHub connector and local Git checkout at a0453a0c3ab5eb0327828bb6c2ca83b97777dad0",
+      "basis": "Existing scoped workflow and verified GitHub checkout 703572a5009a66d9ce60f63aca737e86443fda91 with the pinned Design OS.",
       "actions": [
         {
           "kind": "read",
@@ -112,7 +112,7 @@
         {
           "kind": "repo-write",
           "target": "AzrielChoerulHakim/lazarusdev",
-          "authorization": "Owner explicitly instructed direct commit to lazarusdev main for R42–R47. No force push or independent deployment."
+          "authorization": "Explicit owner instruction to commit the next Lazarus Dev improvements directly to main without a force push or separate deployment."
         }
       ]
     },
@@ -121,7 +121,7 @@
       "role": "visual-review",
       "status": "manual",
       "reason": "Twelve rendered dimensions",
-      "basis": "Scoped review in this session using lazarus-anti-generic and checkout at f6770271a1a1a0fe3f0209a8faada238331d3a3e",
+      "basis": "Existing scoped workflow and verified GitHub checkout 703572a5009a66d9ce60f63aca737e86443fda91 with the pinned Design OS.",
       "actions": [
         {
           "kind": "read",
@@ -134,7 +134,7 @@
       "role": "mobile",
       "status": "manual",
       "reason": "Every affected section at 320 and 390",
-      "basis": "Scoped review in this session using lazarus-mobile-integrity and checkout at f6770271a1a1a0fe3f0209a8faada238331d3a3e",
+      "basis": "Existing scoped workflow and verified GitHub checkout 703572a5009a66d9ce60f63aca737e86443fda91 with the pinned Design OS.",
       "actions": [
         {
           "kind": "read",
@@ -147,7 +147,7 @@
       "role": "typography",
       "status": "manual",
       "reason": "Manrope and display roles, text stress",
-      "basis": "Scoped review in this session using lazarus-type-director and checkout at f6770271a1a1a0fe3f0209a8faada238331d3a3e",
+      "basis": "Existing scoped workflow and verified GitHub checkout 703572a5009a66d9ce60f63aca737e86443fda91 with the pinned Design OS.",
       "actions": [
         {
           "kind": "read",
@@ -160,7 +160,7 @@
       "role": "scroll",
       "status": "manual",
       "reason": "Native evidence stages and fallback",
-      "basis": "Scoped review in this session using lazarus-scroll-director and checkout at f6770271a1a1a0fe3f0209a8faada238331d3a3e",
+      "basis": "Existing scoped workflow and verified GitHub checkout 703572a5009a66d9ce60f63aca737e86443fda91 with the pinned Design OS.",
       "actions": [
         {
           "kind": "read",
@@ -173,7 +173,7 @@
       "role": "reference",
       "status": "manual",
       "reason": "Avoid additional mechanisms",
-      "basis": "Scoped review in this session using lazarus-reference-atlas and checkout at f6770271a1a1a0fe3f0209a8faada238331d3a3e",
+      "basis": "Existing scoped workflow and verified GitHub checkout 703572a5009a66d9ce60f63aca737e86443fda91 with the pinned Design OS.",
       "actions": [
         {
           "kind": "read",
@@ -192,7 +192,7 @@
         }
       ],
       "reason": "Indonesian project and order copy",
-      "basis": "Scoped review in this session using lazarus-voice-director and checkout at f6770271a1a1a0fe3f0209a8faada238331d3a3e"
+      "basis": "Existing scoped workflow and verified GitHub checkout 703572a5009a66d9ce60f63aca737e86443fda91 with the pinned Design OS."
     },
     {
       "name": "skillquiver-writing-plans",
@@ -205,7 +205,7 @@
         }
       ],
       "reason": "Use supplied checkpoints in order",
-      "basis": "Scoped review in this session using skillquiver-writing-plans and checkout at f6770271a1a1a0fe3f0209a8faada238331d3a3e"
+      "basis": "Existing scoped workflow and verified GitHub checkout 703572a5009a66d9ce60f63aca737e86443fda91 with the pinned Design OS."
     },
     {
       "name": "product-design",
@@ -218,7 +218,7 @@
         }
       ],
       "reason": "Evaluate gallery through checkout",
-      "basis": "Scoped review in this session using product-design and checkout at f6770271a1a1a0fe3f0209a8faada238331d3a3e"
+      "basis": "Existing scoped workflow and verified GitHub checkout 703572a5009a66d9ce60f63aca737e86443fda91 with the pinned Design OS."
     },
     {
       "name": "engineering-suite-taste",
@@ -231,316 +231,60 @@
         }
       ],
       "reason": "Retain portal and remove competing frames",
-      "basis": "Scoped review in this session using engineering-suite-taste and checkout at f6770271a1a1a0fe3f0209a8faada238331d3a3e"
+      "basis": "Existing scoped workflow and verified GitHub checkout 703572a5009a66d9ce60f63aca737e86443fda91 with the pinned Design OS."
     }
   ],
   "delivery": {
     "mode": "direct-main",
-    "authorization": "Owner explicitly instructed direct commit to lazarusdev main for R42–R47. No force push or independent deployment."
+    "authorization": "Explicit owner instruction to commit the next Lazarus Dev improvements directly to main without a force push or separate deployment."
   },
   "qa": {
-    "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
-    "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+    "commit": "",
+    "environment": "Node 22 and local Chromium. Pending source verification.",
     "limitations": [
-      "Single-agent self-review. No independent reviewer or physical mobile device. Chromium emulation only. Visibility was simulated.",
-      "Local synthetic timing with software rendering. No field INP, production Core Web Vitals or conversion result. No deployment requested.",
-      "The Ninth Meridian hosted photo area showed its credit fallback. Some hosted demos and local examples differ. No new client evidence was published.",
-      "Orders were inspected through their prepared WhatsApp URLs. No message sent."
+      "No independent review or physical device. No field performance data."
     ],
-    "checks": [
-      {
-        "id": "scope-diff",
-        "status": "pass",
-        "notes": "Reviewed all changed paths against a0453a0. Original demo internals, three QR files, package terms, shared renderer and Closing assets match baseline.",
-        "evidence": "qa/verification.json"
-      },
-      {
-        "id": "project-checks",
-        "status": "pass",
-        "notes": "The smoke checks, static build, motion model, browser suites, media decode and all four continuous scroll sizes passed.",
-        "evidence": "qa/verification.json"
-      },
-      {
-        "id": "acceptance-review",
-        "status": "pass",
-        "notes": "Checked the five environments, poster layout, one shared renderer, order costs and all 7 routes. Synthetic timing remains diagnostic.",
-        "evidence": "qa/verification.json"
-      },
-      {
-        "id": "focused-regression",
-        "status": "pass",
-        "notes": "At 390 CSS px both cloud timelines and matrices pause and advance in ten returns per height at 667, 731 and 844.",
-        "evidence": "qa/verification.json"
-      },
-      {
-        "id": "rendered-desktop-mobile",
-        "status": "pass",
-        "notes": "Reviewed desktop, short landscape, ultrawide and mobile captures. Each mobile section was checked at 320 and 390.",
-        "evidence": "qa/anti-generic.json"
-      },
-      {
-        "id": "accessibility",
-        "status": "pass",
-        "notes": "Keyboard and Escape focus restoration, 200% root type, spacing overrides, missing Manrope and no JS probes passed.",
-        "evidence": "qa/verification.json"
-      },
-      {
-        "id": "anti-generic",
-        "status": "pass",
-        "notes": "Reviewed the real portal, gallery, print sequence, action placement and price path against the previous treatment in 12 dimensions.",
-        "evidence": "qa/anti-generic.json"
-      },
-      {
-        "id": "core-flow",
-        "status": "pass",
-        "notes": "Each existing Lab slug reached its own order. Checked 7,834,368 calculation cases and 2,304 DOM drafts without sending any order.",
-        "evidence": "qa/verification.json"
-      },
-      {
-        "id": "motion-fallback",
-        "status": "pass",
-        "notes": "Three static steps, print illustrations and QR marks remain when motion is reduced. Tested Three.js failure and recovery.",
-        "evidence": "qa/verification.json"
-      },
-      {
-        "id": "voice-claims",
-        "status": "pass",
-        "notes": "The offer describes materials and price. No unverified client case, statistic or testimonial added.",
-        "evidence": "qa/anti-generic.json"
-      },
-      {
-        "id": "voice-consistency",
-        "status": "pass",
-        "notes": "Use cases and service actions use short second-person Indonesian copy. The two starting prices match the package page.",
-        "evidence": "qa/anti-generic.json"
-      },
-      {
-        "id": "mobile-visual-overlap",
-        "status": "pass",
-        "notes": "Separate poster, caption and controls. Zero horizontal overflow in the two-route stress matrix.",
-        "evidence": "qa/verification.json"
-      },
-      {
-        "id": "mobile-navigation-fit",
-        "status": "pass",
-        "notes": "Menu expands in flow. Escape returns focus. Horizontal swipe and tap on the selected Lab work on both narrow widths.",
-        "evidence": "qa/verification.json"
-      },
-      {
-        "id": "mobile-motion-stability",
-        "status": "pass",
-        "notes": "Checked two orientation cycles per phone and native forward and reverse passes. No extra renderer appeared.",
-        "evidence": "qa/verification.json"
-      },
-      {
-        "id": "mobile-art-direction",
-        "status": "pass",
-        "notes": "The lower portrait arch clears the headline and retains the mark. Short landscape places the offer to its left.",
-        "evidence": "qa/anti-generic.json"
-      }
-    ]
+    "checks": []
   },
   "engineering": {
     "version": 1,
     "risks": [
       {
-        "risk": "Compositor may still be pending at a wall-clock sample",
-        "mitigation": "Observe both animation timelines and transforms, bounded timeout with diagnostics."
+        "risk": "Confusion between sample purchase and real order",
+        "mitigation": "Fictional shop label, editable basket and unsent draft, separate service CTA."
       },
       {
-        "risk": "Art or large text can collide at narrow widths",
-        "mitigation": "Use in-flow typography, uncropped posters, section captures and 200% checks."
+        "risk": "Personal data leaks",
+        "mitigation": "Keep local photo in browser memory only, reset on close and reject invalid images."
       },
       {
-        "risk": "Lost design or incorrect quote",
-        "mitigation": "Test each slug, restored choices and package/add-on combinations."
+        "risk": "Stale artwork or metadata",
+        "mitigation": "Generate static share metadata and order samples from the actual catalogue. Test every slug."
       },
       {
-        "risk": "Viewport changes can steal scroll or leave a seam",
-        "mitigation": "Exercise native forward/reverse, resize handoff and motion fallback."
+        "risk": "Desk timing or focus regression",
+        "mitigation": "Keep geometry and renderer, verify inactive, reduced and modal states."
       },
       {
-        "risk": "Misleading client attribution",
-        "mitigation": "Label demonstrations and omit unapproved client evidence."
+        "risk": "Unapproved attribution",
+        "mitigation": "No external client evidence or fabricated endorsements."
       }
     ],
     "rollback": {
-      "sourceCommit": "a0453a0c3ab5eb0327828bb6c2ca83b97777dad0",
+      "sourceCommit": "703572a5009a66d9ce60f63aca737e86443fda91",
       "procedure": "Revert affected commits in reverse dependency order with git revert, retest commercial and scroll paths, retain history.",
       "trigger": "Any geometry, mobile, commerce, accessibility or visual regression.",
       "dataRecovery": "No user data changed."
     },
     "regression": {
       "mode": "red-green",
-      "reason": "At 390x731 baseline both CSS animations remained pending at the fixed 500ms checkpoint, then advanced on subsequent frames. Require both clocks and transforms to advance and pause.",
-      "evidence": "qa/verification.json"
+      "reason": "Baseline has no interactive bakery or personalized previews. Verify missing controls and reproduce order poster mismatch before adding tests.",
+      "evidence": ""
     },
-    "commands": [
-      {
-        "command": "node ../diag.mjs",
-        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
-        "commit": "a0453a0c3ab5eb0327828bb6c2ca83b97777dad0",
-        "exitCode": 1,
-        "outcome": "expected-failure",
-        "evidence": "qa/verification.json",
-        "reason": "At 390x731 baseline both CSS animations remained pending at the fixed 500ms checkpoint, then advanced on subsequent frames. Require both clocks and transforms to advance and pause."
-      },
-      {
-        "command": "npm run check",
-        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
-        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
-        "exitCode": 0,
-        "outcome": "pass",
-        "evidence": "qa/verification.json"
-      },
-      {
-        "command": "npm run build",
-        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
-        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
-        "exitCode": 0,
-        "outcome": "pass",
-        "evidence": "qa/verification.json"
-      },
-      {
-        "command": "node scripts/commercial-motion-model.mjs",
-        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
-        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
-        "exitCode": 0,
-        "outcome": "pass",
-        "evidence": "qa/verification.json"
-      },
-      {
-        "command": "node scripts/commercial-hero-startup.mjs",
-        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
-        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
-        "exitCode": 0,
-        "outcome": "pass",
-        "evidence": "qa/verification.json"
-      },
-      {
-        "command": "node scripts/commercial-coverage.mjs",
-        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
-        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
-        "exitCode": 0,
-        "outcome": "pass",
-        "evidence": "qa/verification.json"
-      },
-      {
-        "command": "node scripts/commercial-gallery.mjs",
-        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
-        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
-        "exitCode": 0,
-        "outcome": "pass",
-        "evidence": "qa/verification.json"
-      },
-      {
-        "command": "node scripts/commercial-desk.mjs",
-        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
-        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
-        "exitCode": 0,
-        "outcome": "pass",
-        "evidence": "qa/verification.json"
-      },
-      {
-        "command": "node scripts/commercial-desk-handoff.mjs",
-        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
-        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
-        "exitCode": 0,
-        "outcome": "pass",
-        "evidence": "qa/verification.json"
-      },
-      {
-        "command": "node scripts/commercial-browser.mjs",
-        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
-        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
-        "exitCode": 0,
-        "outcome": "pass",
-        "evidence": "qa/verification.json"
-      },
-      {
-        "command": "node scripts/commercial-closing-media.mjs",
-        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
-        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
-        "exitCode": 0,
-        "outcome": "pass",
-        "evidence": "qa/verification.json"
-      },
-      {
-        "command": "VIEWPORT=320x720 node scripts/commercial-scroll-integrity.mjs",
-        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
-        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
-        "exitCode": 0,
-        "outcome": "pass",
-        "evidence": "qa/verification.json"
-      },
-      {
-        "command": "VIEWPORT=390x844 node scripts/commercial-scroll-integrity.mjs",
-        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
-        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
-        "exitCode": 0,
-        "outcome": "pass",
-        "evidence": "qa/verification.json"
-      },
-      {
-        "command": "VIEWPORT=1440x900 node scripts/commercial-scroll-integrity.mjs",
-        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
-        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
-        "exitCode": 0,
-        "outcome": "pass",
-        "evidence": "qa/verification.json"
-      },
-      {
-        "command": "VIEWPORT=2560x1080 node scripts/commercial-scroll-integrity.mjs",
-        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
-        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
-        "exitCode": 0,
-        "outcome": "pass",
-        "evidence": "qa/verification.json"
-      },
-      {
-        "command": "node \"$OS/scripts/mobile-visual-audit.mjs\" \"$SITE_ORIGIN\" --output ../mobile",
-        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
-        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
-        "exitCode": 0,
-        "outcome": "pass",
-        "evidence": "qa/verification.json"
-      },
-      {
-        "command": "node \"$OS/scripts/mobile-visual-audit.mjs\" \"${SITE_ORIGIN}layanan.html\" --output ../services",
-        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
-        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
-        "exitCode": 0,
-        "outcome": "pass",
-        "evidence": "qa/verification.json"
-      },
-      {
-        "command": "node ../orders.mjs",
-        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
-        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
-        "exitCode": 0,
-        "outcome": "pass",
-        "evidence": "qa/verification.json"
-      },
-      {
-        "command": "node ../static.mjs",
-        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
-        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
-        "exitCode": 0,
-        "outcome": "pass",
-        "evidence": "qa/verification.json"
-      },
-      {
-        "command": "node ../stress.mjs",
-        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
-        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
-        "exitCode": 0,
-        "outcome": "pass",
-        "evidence": "qa/verification.json"
-      }
-    ],
+    "commands": [],
     "security": {
-      "notes": "Scoped review of changed files. No new credentials, remote destinations, data collection or runtime dependency. Catalogue links retain the existing seven origins. Design slug must match an available option. Local tests inspected drafts without sending them.",
-      "evidence": "qa/verification.json"
+      "notes": "Ephemeral local personalization and unsent bread orders. No new third-party data collection.",
+      "evidence": ""
     },
     "deployment": null
   },
@@ -553,167 +297,94 @@
         "agent": "agency-orchestrator",
         "provider": "lazarus-execution",
         "worker": "codex-main",
-        "basis": "Scope and pinned execution gates via local Git, Node 22 and Playwright. Sequential self-review."
+        "basis": "Scope and pinned execution gates in one sequential Codex session."
       },
       {
         "role": "engineering",
         "agent": "frontend-developer",
-        "provider": "engineering-suite-debug",
+        "provider": "engineering-suite-build",
         "worker": "codex-main",
-        "basis": "Isolate browser timeline failure and implement scoped UI via local Git, Node 22 and Playwright. Sequential self-review."
+        "basis": "Implement and test sample commerce, catalogue and browser-only customization in one sequential Codex session."
       },
       {
         "role": "verification",
         "agent": "reality-checker",
         "provider": "verification-before-completion",
         "worker": "codex-main",
-        "basis": "Source and browser regression review via local Git, Node 22 and Playwright. Sequential self-review."
+        "basis": "Source and browser regression review in one sequential Codex session."
       },
       {
         "role": "repository",
         "agent": "agency-orchestrator",
         "provider": "github",
         "worker": "codex-main",
-        "basis": "GitHub source and authorized direct-main commits via local Git, Node 22 and Playwright. Sequential self-review."
+        "basis": "GitHub source and authorized direct-main commits in one sequential Codex session."
       },
       {
         "role": "visual-review",
         "agent": "anti-generic-reviewer",
         "provider": "lazarus-anti-generic",
         "worker": "codex-main",
-        "basis": "Twelve rendered dimensions via local Git, Node 22 and Playwright. Sequential self-review."
+        "basis": "Twelve rendered dimensions in one sequential Codex session."
       },
       {
         "role": "mobile",
         "agent": "mobile-integrity-auditor",
         "provider": "lazarus-mobile-integrity",
         "worker": "codex-main",
-        "basis": "Every affected section at 320 and 390 via local Git, Node 22 and Playwright. Sequential self-review."
+        "basis": "Every affected section at 320 and 390 in one sequential Codex session."
       },
       {
         "role": "typography",
         "agent": "typography-director",
         "provider": "lazarus-type-director",
         "worker": "codex-main",
-        "basis": "Manrope and display roles, text stress via local Git, Node 22 and Playwright. Sequential self-review."
+        "basis": "Manrope and display roles, text stress in one sequential Codex session."
       },
       {
         "role": "scroll",
         "agent": "motion-director",
         "provider": "lazarus-scroll-director",
         "worker": "codex-main",
-        "basis": "Native evidence stages and fallback via local Git, Node 22 and Playwright. Sequential self-review."
+        "basis": "Native evidence stages and fallback in one sequential Codex session."
       },
       {
         "role": "reference",
         "agent": "motion-director",
         "provider": "lazarus-reference-atlas",
         "worker": "codex-main",
-        "basis": "Avoid additional mechanisms via local Git, Node 22 and Playwright. Sequential self-review."
+        "basis": "Avoid additional mechanisms in one sequential Codex session."
       },
       {
         "role": "voice",
         "agent": "voice-director",
         "provider": "lazarus-voice-director",
         "worker": "codex-main",
-        "basis": "Indonesian project and order copy via local Git, Node 22 and Playwright. Sequential self-review."
+        "basis": "Indonesian project and order copy in one sequential Codex session."
       },
       {
         "role": "planning",
         "agent": "project-shepherd",
         "provider": "skillquiver-writing-plans",
         "worker": "codex-main",
-        "basis": "Use supplied checkpoints in order via local Git, Node 22 and Playwright. Sequential self-review."
+        "basis": "Use supplied checkpoints in order in one sequential Codex session."
       },
       {
         "role": "ux",
         "agent": "ux-architect",
         "provider": "product-design",
         "worker": "codex-main",
-        "basis": "Evaluate gallery through checkout via local Git, Node 22 and Playwright. Sequential self-review."
+        "basis": "Evaluate gallery through checkout in one sequential Codex session."
       },
       {
         "role": "visual-consult",
         "agent": "creative-director",
         "provider": "engineering-suite-taste",
         "worker": "codex-main",
-        "basis": "Retain portal and remove competing frames via local Git, Node 22 and Playwright. Sequential self-review."
+        "basis": "Retain portal and remove competing frames in one sequential Codex session."
       }
     ],
-    "handoffs": [
-      {
-        "fromRole": "engineering",
-        "toRole": "visual-review",
-        "attempt": 1,
-        "status": "ready",
-        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
-        "notes": "Inspected captured pages after implementing the gallery, portal and pricing revisions.",
-        "checkIds": [
-          "rendered-desktop-mobile"
-        ]
-      },
-      {
-        "fromRole": "mobile",
-        "toRole": "visual-review",
-        "attempt": 1,
-        "status": "ready",
-        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
-        "notes": "Checked the portrait sections, state captures, short landscape and focus behavior.",
-        "checkIds": [
-          "mobile-visual-overlap",
-          "mobile-navigation-fit",
-          "mobile-art-direction"
-        ]
-      },
-      {
-        "fromRole": "visual-review",
-        "toRole": "verification",
-        "attempt": 1,
-        "status": "ready",
-        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
-        "notes": "Matched the visible offer, selected design, QR states and quote to the task.",
-        "checkIds": [
-          "anti-generic",
-          "voice-claims"
-        ]
-      },
-      {
-        "fromRole": "engineering",
-        "toRole": "verification",
-        "attempt": 1,
-        "status": "ready",
-        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
-        "notes": "Reviewed the full command results and source diff including screenshot retries on unchanged source.",
-        "checkIds": [
-          "project-checks",
-          "scope-diff",
-          "focused-regression",
-          "core-flow"
-        ]
-      }
-    ],
-    "review": {
-      "status": "pass",
-      "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
-      "independence": "self",
-      "notes": "Sequential self-review of rendered evidence and automated regression. Remote CI and deployment are outside this local record.",
-      "checkIds": [
-        "scope-diff",
-        "project-checks",
-        "acceptance-review",
-        "focused-regression",
-        "rendered-desktop-mobile",
-        "accessibility",
-        "anti-generic",
-        "core-flow",
-        "motion-fallback",
-        "voice-claims",
-        "voice-consistency",
-        "mobile-visual-overlap",
-        "mobile-navigation-fit",
-        "mobile-motion-stability",
-        "mobile-art-direction"
-      ]
-    }
+    "handoffs": [],
+    "review": null
   }
 }

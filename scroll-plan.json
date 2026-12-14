@@ -27,7 +27,7 @@
     {
       "id": "catalogue-sections",
       "claim": "Three Workshop chapters and three print cases in the five-scene landing, seven previews and direct links to the separate service route.",
-      "source": "index.html at a0453a0c3ab5eb0327828bb6c2ca83b97777dad0 and layanan.html",
+      "source": "index.html and layanan.html at 703572a5009a66d9ce60f63aca737e86443fda91",
       "status": "verified",
       "tags": [
         "verified-sections",
@@ -40,10 +40,10 @@
       "systemId": "sticky-evidence-exchange",
       "why": "Compare the three actual stages of website assembly and three physical specimens with the website each opens.",
       "readerBenefit": "Follow one transformation at a time while retaining the visual origin of each piece.",
-      "implementation": "One native sticky evidence exchange with workshop anchors .20, .50, 1 and the existing Desk camera. Keep short, text-stressed and reduced layouts in flow. The gallery changes only on deliberate input. Cloud drift is CSS only and pauses outside the viewport, under a modal and in a hidden document. No extra scroll distance or renderer.",
+      "implementation": "One native sticky evidence exchange with workshop anchors .20, .50, 1 and the existing Desk camera. Keep short, text-stressed and reduced layouts in flow. The gallery changes only on deliberate input. Cloud drift is CSS only and pauses outside the viewport, under a modal and in a hidden document. No extra scroll distance or renderer. Bakery opens only by explicit input and returns to the same print position.",
       "stateSource": "Native section geometry and one coalesced scheduler for #transformasi and #dari-cetak. CSS time for the decorative cloud layers only.",
       "sourceBasis": "docs-reviewed",
-      "sourceDescription": "Design OS f6770271a1a1a0fe3f0209a8faada238331d3a3e and existing native scroll implementation at a0453a0c3ab5eb0327828bb6c2ca83b97777dad0",
+      "sourceDescription": "Design OS f6770271a1a1a0fe3f0209a8faada238331d3a3e and the five-room native flow at 703572a5009a66d9ce60f63aca737e86443fda91",
       "evidenceIds": [
         "catalogue-sections"
       ],
@@ -65,7 +65,7 @@
       "implementation": "Existing single navigation receives aria-current=location from one active section; desktop sticky header only when sufficient width and height.",
       "stateSource": "Ordered main section IDs and the same coalesced scroll snapshot; anchors remain native, no hash rewriting.",
       "sourceBasis": "docs-reviewed",
-      "sourceDescription": "Design OS f6770271a1a1a0fe3f0209a8faada238331d3a3e and existing native scroll implementation at a0453a0c3ab5eb0327828bb6c2ca83b97777dad0",
+      "sourceDescription": "Design OS f6770271a1a1a0fe3f0209a8faada238331d3a3e and the five-room native flow at 703572a5009a66d9ce60f63aca737e86443fda91",
       "evidenceIds": [
         "catalogue-sections"
       ],
@@ -101,122 +101,122 @@
     }
   ],
   "qa": {
-    "reviewedCommit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
-    "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+    "reviewedCommit": "",
+    "environment": "Node 22 and local Chromium. Pending source verification.",
     "checks": [
       {
         "id": "no-js-content",
-        "status": "pass",
-        "notes": "With JS disabled at 320 and 390, all seven links, three story images and three QR codes remain. The order area provides a contact link.",
-        "evidencePath": "qa/verification.json"
+        "status": "not-tested",
+        "notes": "",
+        "evidencePath": ""
       },
       {
         "id": "reduced-motion",
-        "status": "pass",
-        "notes": "Static Workshop steps, complete paper examples and stationary closing poster are visible under reduced motion.",
-        "evidencePath": "qa/verification.json"
+        "status": "not-tested",
+        "notes": "",
+        "evidencePath": ""
       },
       {
         "id": "mobile-320",
-        "status": "pass",
-        "notes": "320x568 portrait section review plus 320x720 bidirectional scroll. No horizontal overflow.",
-        "evidencePath": "qa/verification.json"
+        "status": "not-tested",
+        "notes": "",
+        "evidencePath": ""
       },
       {
         "id": "mobile-390",
-        "status": "pass",
-        "notes": "390x844 section review, full scroll and ten cloud returns, plus 667 and 731 height repeats.",
-        "evidencePath": "qa/verification.json"
+        "status": "not-tested",
+        "notes": "",
+        "evidencePath": ""
       },
       {
         "id": "short-height",
-        "status": "pass",
-        "notes": "844x390 and 1024x600 use short-screen fallback where the pinned artwork cannot fit. Both passed coverage.",
-        "evidencePath": "qa/verification.json"
+        "status": "not-tested",
+        "notes": "",
+        "evidencePath": ""
       },
       {
         "id": "keyboard",
-        "status": "pass",
-        "notes": "Gallery arrows, wrap, Escape and menu focus return checked. Buttons remain available without swipe.",
-        "evidencePath": "qa/verification.json"
+        "status": "not-tested",
+        "notes": "",
+        "evidencePath": ""
       },
       {
         "id": "reverse-scroll",
-        "status": "pass",
-        "notes": "All four scroll traces traverse the atelier in both directions without width jumps or progress reversals.",
-        "evidencePath": "qa/verification.json"
+        "status": "not-tested",
+        "notes": "",
+        "evidencePath": ""
       },
       {
         "id": "touch",
-        "status": "pass",
-        "notes": "CDP horizontal touch gesture moved Storybook to Halfmile. Tapping through the Lab carried it to the order.",
-        "evidencePath": "qa/verification.json"
+        "status": "not-tested",
+        "notes": "",
+        "evidencePath": ""
       },
       {
         "id": "scroll-escape",
-        "status": "pass",
-        "notes": "Native scrolling reached Closing and returned to the top. Resize races did not trigger script scroll correction.",
-        "evidencePath": "qa/verification.json"
+        "status": "not-tested",
+        "notes": "",
+        "evidencePath": ""
       },
       {
         "id": "semantic-reading-order",
-        "status": "pass",
-        "notes": "Static stages read materials, arrangement and website in sequence. Each printed example is paired with its caption.",
-        "evidencePath": "qa/verification.json"
+        "status": "not-tested",
+        "notes": "",
+        "evidencePath": ""
       },
       {
         "id": "performance",
-        "status": "pass",
-        "notes": "Verified one renderer, gated cloud clocks and lazy Closing media. See the paired synthetic samples and measurement limits.",
-        "evidencePath": "qa/verification.json"
+        "status": "not-tested",
+        "notes": "",
+        "evidencePath": ""
       },
       {
         "id": "source-rights",
-        "status": "pass",
-        "notes": "Existing studio paintings, OFL Manrope and studio catalogue captures only. Unverified client case omitted.",
-        "evidencePath": "qa/verification.json"
+        "status": "not-tested",
+        "notes": "",
+        "evidencePath": ""
       },
       {
         "id": "focus-order",
-        "status": "pass",
-        "notes": "Closing the mobile menu returned focus to its button. The Lab restores focus to its opener.",
-        "evidencePath": "qa/verification.json"
+        "status": "not-tested",
+        "notes": "",
+        "evidencePath": ""
       },
       {
         "id": "reading-order",
-        "status": "pass",
-        "notes": "Five sections remain in source order. The short viewport does not require scrubbing to read the material.",
-        "evidencePath": "qa/verification.json"
+        "status": "not-tested",
+        "notes": "",
+        "evidencePath": ""
       },
       {
         "id": "resize",
-        "status": "pass",
-        "notes": "Normal and rapid resize at the Desk handoff did not introduce programmatic scroll calls. Two rotation cycles per narrow screen.",
-        "evidencePath": "qa/verification.json"
+        "status": "not-tested",
+        "notes": "",
+        "evidencePath": ""
       },
       {
         "id": "anchor-deeplink",
-        "status": "pass",
-        "notes": "Each actual design parameter arrived at the correct service order. Native #desain and #dari-cetak routes tested.",
-        "evidencePath": "qa/verification.json"
+        "status": "not-tested",
+        "notes": "",
+        "evidencePath": ""
       },
       {
         "id": "hash-history",
-        "status": "pass",
-        "notes": "Back and forward from the Halfmile selection retained the chosen slug and order after forward navigation.",
-        "evidencePath": "qa/verification.json"
+        "status": "not-tested",
+        "notes": "",
+        "evidencePath": ""
       },
       {
         "id": "active-state",
-        "status": "pass",
-        "notes": "One active catalogue slot, correct index and correct link for each selection including wrap. Three Workshop poses verified.",
-        "evidencePath": "qa/verification.json"
+        "status": "not-tested",
+        "notes": "",
+        "evidencePath": ""
       },
       {
         "id": "sticky-header",
-        "status": "pass",
-        "notes": "Short portrait uses the compact menu. Desktop section captures and anchor transitions retain the header offset.",
-        "evidencePath": "qa/verification.json"
+        "status": "not-tested",
+        "notes": "",
+        "evidencePath": ""
       }
     ]
   }

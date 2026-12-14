@@ -11,3 +11,7 @@ Keep the named seven studies. Demonstration copy reflects the specimen: fabric p
 ## R44 · Voice and evidence
 
 “Kamu” addresses the person showing their work or running a shop. Name the website and the materials the visitor already has. Keep the verbs specific to each destination. Distinguish studio demonstrations from commissions, the complete website from the local preview, and an order draft from a sent message. No new endorsements, performance figures or personal attribution.
+
+## R48–R54
+
+Use familiar Indonesian bakery terms and visibly identify a fictional shop before the menu. Use “Salin pesan” for the unsent text. Keep the business inquiry separate. Identify the personal version as a sample cover, explain the local image lifetime, and distinguish the experimental local demo from the official site. Keep user words out of analytics, shared links and order notes.

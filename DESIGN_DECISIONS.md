@@ -36,3 +36,11 @@ On narrow screens keep hero copy above the lower portal, transformasi in documen
 ### Catalogue proof
 
 All seven posters are first-viewport captures of the respective official Vercel destinations on 15 December 2026 WIB, at 1280 × 800 in Chrome for Testing 141 with reduced motion. Full-frame WebP at 896 × 560. No mock overlay or cropped work. Ninth Meridian returned the photographer credit fallback in the image area during capture. The local examples for e.g. Halfmile and Pencil Sketch Loader differ from the hosted work. Keep the two destinations distinct and preserve the footer notice in the lab. No changes to demo internals.
+
+## R48–R54 · The brochure opens
+
+The official first screen in each index.html catalogue entry is the art for the finder, quote and share link. Keep the original interaction studies available as explicitly separate samples. A private cover is a typesetting exercise for the visitor, never a final deliverable. No client evidence or new testimonials. Keep the three print cases, five rooms and one renderer. Define lamp light on the existing mark and paper edges through restrained shading.
+
+The fictional bakery on the third printed flyer becomes a working menu, reachable again from Business. The full basket and three bread closeups are synthetic editorial illustrations created for this demonstration. No third-party restaurant, sales, stock or order claims. A cinnamon spiral and the table linen inform its forms. Use the warm red of the cloth, loaf crust and paper with a deep brown ink. Blue and gold belongs to the studio. Charcoal obscures the warmth of the crumb. Avoid rows of generic product cards and floating badges. A menu and a tear-off ticket serve the two shopper tasks.
+
+On phones keep the short photographic introduction before three menu rows and a total in normal flow. The order sheet must fit short heights, scroll internally, dismiss on Escape and return to its button. On wide screens use the photograph as the facing page of the menu. Keep portrait, landscape, no script, reduced motion and long names readable. No new scroll interaction.
