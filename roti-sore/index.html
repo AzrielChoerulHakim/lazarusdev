@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="id">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#812318">
+  <title>Roti Sore — Demo toko roti oleh Lazarus Dev</title>
+  <meta name="description" content="Susun sekotak roti dan lihat contoh pesan WhatsApp di toko demonstrasi Lazarus Dev.">
+  <link rel="icon" href="cap.svg">
+  <link rel="stylesheet" href="menu.css">
+  <script defer src="pesanan.js"></script>
+</head>
+<body>
+  <aside class="studio"><a href="../#dari-cetak">Kembali ke studio</a><span>Demo toko fiktif</span></aside>
+  <main>
+    <header class="photo" data-lazarus-section="meja">
+      <img src="meja.webp" width="621" height="621" alt="Keranjang roti susu, kayu manis, dan cokelat di meja dekat jendela." fetchpriority="high">
+      <div class="brand"><img src="cap.svg" width="50" height="43" alt="">Roti Sore</div>
+      <h1>Roti untuk<br><em>sore hari.</em></h1>
+    </header>
+    <section class="menu" aria-labelledby="menu-title" data-lazarus-section="menu">
+      <header><h2 id="menu-title">Isi kotakmu</h2><p>Pilih satu rasa atau campur sesukamu.</p></header>
+      <ul id="breads">
+        <li data-price="16000">
+          <button disabled class="detail" aria-label="Lihat detail Roti susu" aria-haspopup="dialog"><img src="susu.webp" alt="Roti sobek keemasan dengan serat putih" width="448" height="448"></button>
+          <div><h3>Roti susu</h3><p>Empuk, berserat halus, dengan olesan mentega.</p><b>Rp16.000</b></div>
+        </li>
+        <li data-price="22000">
+          <button disabled class="detail" aria-label="Lihat detail Gulung kayu manis" aria-haspopup="dialog"><img src="kayu-manis.webp" alt="Gulungan kayu manis dengan lapisan gula" width="448" height="448"></button>
+          <div><h3>Gulung kayu manis</h3><p>Gula aren dan kayu manis di setiap lipatan.</p><b>Rp22.000</b></div>
+        </li>
+        <li data-price="20000">
+          <button disabled class="detail" aria-label="Lihat detail Roti cokelat" aria-haspopup="dialog"><img src="cokelat.webp" alt="Roti cokelat dengan isian cokelat leleh" width="448" height="448"></button>
+          <div><h3>Roti cokelat</h3><p>Adonan kakao dengan isian cokelat pekat.</p><b>Rp20.000</b></div>
+        </li>
+      </ul>
+      <div id="cart" hidden>
+        <div class="bill"><span id="count">Kotak masih kosong</span><strong id="total">Rp0</strong></div>
+        <button class="primary" id="review" disabled aria-haspopup="dialog">Periksa pesanan</button>
+        <p class="note">Simulasi saja. Tidak ada pembayaran atau pesanan yang dikirim.</p>
+      </div>
+      <noscript><p>Aktifkan JavaScript untuk mencoba keranjang dan membuat contoh pesan.</p></noscript>
+      <footer><span>Demo oleh Lazarus Dev</span><a href="../layanan.html#business">Lihat paket website usaha</a></footer>
+    </section>
+  </main>
+  <dialog id="product" aria-labelledby="flavour">
+    <button class="close" aria-label="Tutup detail" autofocus>×</button>
+    <img id="large" alt="" width="448" height="448">
+    <div class="inset"><h2 id="flavour"></h2><p id="taste"></p><button class="primary" id="add-one">Tambah satu</button></div>
+  </dialog>
+  <dialog id="ticket" aria-labelledby="receipt">
+    <div class="inset">
+      <button class="close" aria-label="Tutup nota">×</button>
+      <h2 id="receipt" tabindex="-1" autofocus>Nota Roti Sore</h2>
+      <p>Simulasi pesanan</p>
+      <ul id="lines"></ul>
+      <div class="bill"><span id="items"></span><strong id="sum"></strong></div>
+      <label for="pickup">Ambil di toko pukul</label>
+      <select id="pickup"><option>15.00</option><option>16.00</option><option>17.00</option><option>18.00</option></select>
+      <label for="draft">Contoh pesan WhatsApp</label>
+      <textarea id="draft" readonly rows="7"></textarea>
+      <button class="primary" id="copy">Salin pesan</button>
+      <p id="copy-status" class="note" role="status">Pesan ini tidak dikirim ke toko.</p>
+      <div class="actions"><button id="edit">Ubah isi</button><button id="clear">Kosongkan kotak</button></div>
+    </div>
+  </dialog>
+<script defer src="../assets/studio/measure.js"></script></body>
+</html>

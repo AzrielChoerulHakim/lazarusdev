@@ -7,6 +7,9 @@ on:
       - 'layanan.html'
       - 'studio.css'
       - 'assets/brand/**'
+      - 'assets/studio/**'
+      - 'roti-sore/**'
+      - 'bagikan/**'
       - 'assets/world/**'
       - 'assets/vendor/**'
       - 'assets/ascension.js'
@@ -85,6 +88,9 @@ jobs:
       - name: Responsive Gallery fitting and catalogue interactions
         if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
         run: node scripts/commercial-gallery.mjs
+      - name: Verify private covers, share pages and bakery cart
+        if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
+        run: node scripts/commercial-showroom.mjs
       - name: Desk composition and motion regression
         if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
         run: SITE_ORIGIN=http://127.0.0.1:4186/lazarusdev/ node scripts/commercial-desk.mjs

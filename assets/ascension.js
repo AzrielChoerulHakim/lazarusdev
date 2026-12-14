@@ -6,12 +6,12 @@
  const scene=new T.Scene(),camera=new T.PerspectiveCamera(34,1,.1,30);camera.position.set(0,0,6.1);
  const envScene=new T.Scene();envScene.background=new T.Color(0x24203a);
  const makePanel=(color,intensity,w,h,x,y,z)=>{const m=new T.Mesh(new T.PlaneGeometry(w,h),new T.MeshBasicMaterial({color:new T.Color(color).multiplyScalar(intensity),side:T.DoubleSide}));m.position.set(x,y,z);m.lookAt(0,0,0);envScene.add(m)};
- makePanel(0xe8e4ff,4.6,2.1,5.0,-3.4,3.4,3);makePanel(0xb1ffe2,2.8,2.6,4,4,1,1);makePanel(0x9682ff,3.5,4,1.1,-1,-3,-3);makePanel(0xffffff,5.6,.46,5,1.7,2.4,4.2);makePanel(0x100d24,1,3,4,-1.2,-1.5,4);makePanel(0xf0eaff,2.8,4.7,2.8,-.5,.9,5.0);makePanel(0xc8f6e1,1.8,2.5,3.5,2.6,-1,3.6);
+ makePanel(0xe8e4ff,4.6,2.1,5.0,-3.4,3.4,3);makePanel(0xb1ffe2,2.8,2.6,4,4,1,1);makePanel(0x9682ff,3.5,4,1.1,-1,-3,-3);makePanel(0xffd193,5.6,.46,5,1.7,2.4,4.2);makePanel(0x100d24,1,3,4,-1.2,-1.5,4);makePanel(0xf0eaff,2.8,4.7,2.8,-.5,.9,5.0);makePanel(0xc8f6e1,1.8,2.5,3.5,2.6,-1,3.6);
  let env;function refreshEnvironment(){const pmrem=new T.PMREMGenerator(renderer);try{const next=pmrem.fromScene(envScene,.035);env?.dispose();env=next;scene.environment=env.texture}finally{pmrem.dispose()}}refreshEnvironment();
  const group=new T.Group();scene.add(group);
  const geometry=(sign,depth,bevel)=>{const sh=new T.Shape();points.forEach((p,i)=>{const x=p[0]*sign,y=-p[1]*sign;i?sh.lineTo(x,y):sh.moveTo(x,y)});sh.closePath();const g=new T.ExtrudeGeometry(sh,{depth,bevelEnabled:true,bevelThickness:bevel,bevelSize:bevel,bevelSegments:6,curveSegments:8,steps:1});g.translate(0,0,-depth/2);return g};
  const pieces=[];for(const sign of [1,-1]){const material=new T.MeshPhysicalMaterial({color:sign===1?0xc8b9fc:0xb3efd8,metalness:.72,roughness:.27,clearcoat:.78,clearcoatRoughness:.19,envMapIntensity:1.30});const mesh=new T.Mesh(geometry(sign,.29,.075),material);group.add(mesh);const lamina=new T.Mesh(geometry(sign,.035,.018),new T.MeshPhysicalMaterial({color:sign===1?0xe3d6ff:0xc1f6e0,metalness:.65,roughness:.28,envMapIntensity:1.1}));group.add(lamina);pieces.push({sign,mesh,lamina});}
- const key=new T.DirectionalLight(0xf4eeff,3.1);key.position.set(-3,4,5);scene.add(key);const rim=new T.DirectionalLight(0xb0ffe2,3.1);rim.position.set(4,-2,-3);scene.add(rim);scene.add(new T.AmbientLight(0xa89bde,.42));
+ const key=new T.DirectionalLight(0xf4eeff,3.1);key.position.set(-3,4,5);scene.add(key);const rim=new T.DirectionalLight(0xffc588,3.1);rim.position.set(4,1,-3);scene.add(rim);scene.add(new T.AmbientLight(0xa89bde,.42));
 
  // The same stage carries real semantic inputs, their components, and the finished digital layout.
  let narrative=null,narrativeFrame=null;
@@ -61,6 +61,8 @@
  let storyAspect=-1,storyDistance=0;
  function applyPose(t,px,py,mode){ const split=mode==='hero'?Math.sin(t*Math.PI*.85)*.38:Math.sin(t*Math.PI)*.20;group.rotation.set(.28+py*.19,-.39+px*.24+t*.58,.454-t*.26);group.scale.setScalar(mode==='hero'?1.32:1.13);if(narrative)narrative.visible=mode==='story';group.visible=true;group.position.set(0,0,0);for(const a of pieces){a.mesh.material.opacity=1;a.mesh.material.transparent=false;a.mesh.material.depthWrite=true;a.lamina.material.opacity=1;a.lamina.material.transparent=false;}
  for(const a of pieces){a.mesh.position.set(0,a.sign*(.035+split),-split*.18);a.mesh.rotation.y=a.sign*split*.75;a.lamina.visible=mode==='story'?split>0:split>.045;a.lamina.scale.setScalar(mode==='story'?Math.min(1,split/.045):1);a.lamina.position.set(a.sign*split*.25,a.sign*(.035+split*1.4),.22+split*.95);a.lamina.rotation.y=a.sign*split*1.1}
+ // The arch has a warm right edge. Bring the lamp onto the existing paper as it opens.
+ key.color.setHex(mode==='story'?0xffebd3:0xf4eeff);
  if(mode==='story')narrativeFrame(t);
 
  }

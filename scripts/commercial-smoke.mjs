@@ -1,3 +1,4 @@
+import './commercial-catalogue.mjs';
 import assert from 'node:assert/strict';import {readFileSync,existsSync} from 'node:fs';import vm from 'node:vm';import {gzipSync} from 'node:zlib';
 const html=readFileSync('index.html','utf8'),service=readFileSync('layanan.html','utf8');
 for(const id of ['personal','desain','business','addons','alur','ketentuan','kontak','pesan','site-nav','menu-toggle','total','dp','balance','order-output','order-design','design-finder','finder-results','order-amount','order-payment'])assert.ok((id==='desain'||id==='site-nav'||id==='menu-toggle'?html:service).includes('id="'+id+'"'),id);

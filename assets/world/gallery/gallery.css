@@ -83,3 +83,9 @@
  #desain .theatre-plaque:not([hidden]){gap:4px 16px}
  #desain .theatre-actions{gap:12px}
 }
+
+#desain .gallery-tools{display:flex;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:0 clamp(14px,2vw,28px);margin:auto;max-width:94%}
+#desain .gallery-tools :is(button,a){font:600 .875rem/1.5 var(--font);margin:0;padding:10px 0;min-height:44px;background:none;border:none;color:#fff1dd;cursor:pointer;text-decoration:underline;text-underline-offset:.27em}
+#desain #share-feedback{font-size:.875rem;color:var(--ink)}
+#desain #share-fallback{width:min(94%,32rem);color:#231831;background:#fff6e4;padding:8px}
+@media(max-width:390px){#desain .theatre-actions{gap:4px 13px}#desain .theatre-actions>#exhibit-open{padding-inline:14px}#desain .gallery-tools :is(button,a){font-size:.8125rem}}

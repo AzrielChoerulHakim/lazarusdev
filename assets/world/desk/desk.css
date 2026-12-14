@@ -59,3 +59,6 @@
 @media(max-width:950px) and (orientation:landscape){#dari-cetak .desk-run:not([data-desk]) .desk-pin{background-image:url("./desk-desktop.webp")}}
 
 @media(prefers-reduced-motion:reduce){#dari-cetak .desk-atmosphere::before,#dari-cetak .desk-atmosphere::after{animation:none}}
+
+#dari-cetak #try-shop{align-self:flex-start;pointer-events:auto;background:none;border:0;color:#ffda9c;min-height:44px;padding:4px 0;text-decoration:underline;text-underline-offset:.28em;font-weight:700;cursor:pointer}
+#dari-cetak .print-physical>div{box-shadow:0 1px 0 #fff4cf99,0 5px 9px #180a135c,0 13px 22px #1d0e1647}
