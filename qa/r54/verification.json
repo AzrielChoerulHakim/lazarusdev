@@ -1,0 +1,1357 @@
+{
+  "source": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+  "baseline": "703572a5009a66d9ce60f63aca737e86443fda91",
+  "designOS": "f6770271a1a1a0fe3f0209a8faada238331d3a3e",
+  "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+  "limitations": [
+    "Sequential self-review without an independent reviewer. No physical mobile device or mobile Safari. Visibility changes were simulated.",
+    "Synthetic Chromium timings with software rendering. No field Web Vitals, orders sent, or conversion tracking.",
+    "Roti Sore is fictional. Its food images were created for this demo. No client case, business results or reviews published.",
+    "Social metadata, JPEG responses and sharing fallbacks were checked locally. No external messaging client or social cache inspection. Remote CI and any deployment are separate."
+  ],
+  "security": "Reviewed changed paths and browser behavior. Names and optional portraits stay in the local preview. MIME, size, decode failure and clear paths are tested. User input is rendered as text. File URLs are revoked. Orders carry the approved design only. The tab diagnostic is off by default and stores capped page categories, counts and timings in sessionStorage without an analytics endpoint. No added runtime packages or third-party commerce calls.",
+  "reproduction": {
+    "origin": "http://127.0.0.1:4186/lazarusdev/",
+    "setup": "Serve repository under /lazarusdev using the commercial workflow and isolated QA dependencies. Local launch selected the Chrome for Testing headless shell executable in place of the installed Chrome channel. No assertions, browser timeouts or frame clocks overridden.",
+    "commands": [
+      "npm run check",
+      "npm run build",
+      "node scripts/commercial-showroom.mjs",
+      "node scripts/commercial-motion-model.mjs",
+      "node scripts/commercial-hero-startup.mjs",
+      "node scripts/commercial-coverage.mjs",
+      "node scripts/commercial-gallery.mjs",
+      "node scripts/commercial-desk.mjs",
+      "node scripts/commercial-desk-handoff.mjs",
+      "node scripts/commercial-browser.mjs",
+      "node scripts/commercial-closing-media.mjs",
+      "VIEWPORT=320x720 node scripts/commercial-scroll-integrity.mjs",
+      "VIEWPORT=390x844 node scripts/commercial-scroll-integrity.mjs",
+      "VIEWPORT=1440x900 node scripts/commercial-scroll-integrity.mjs",
+      "VIEWPORT=2560x1080 node scripts/commercial-scroll-integrity.mjs",
+      "node \"$OS/scripts/mobile-visual-audit.mjs\" \"$SITE_ORIGIN\" --output ../mobile",
+      "node \"$OS/scripts/mobile-visual-audit.mjs\" \"${SITE_ORIGIN}layanan.html\" --output ../services",
+      "SITE_ORIGIN=\"${SITE_ORIGIN}dist/\" node ../bundled54.mjs",
+      "SITE_ORIGIN=\"${SITE_ORIGIN}dist/\" node ../finder54.mjs"
+    ],
+    "additionalProbes": "The temporary Playwright probes use process.env.SITE_ORIGIN with a trailing slash. For bundled54 and finder54 append dist/ after building. Two clipboard paths and simulated native sharing were tested on the build. Their code is included to reproduce the measurements. Run the baseline probe only against the baseline tree."
+  },
+  "scope": {
+    "files": [
+      ".github/workflows/commercial.yml",
+      "DESIGN_DECISIONS.md",
+      "TONE_OF_VOICE.md",
+      "TYPE_SPEC.md",
+      "assets/ascension.js",
+      "assets/studio/measure.js",
+      "assets/studio/showroom.js",
+      "assets/world/desk/desk.css",
+      "assets/world/gallery/gallery.css",
+      "bagikan/cullet/index.html",
+      "bagikan/cullet/sampul.jpg",
+      "bagikan/foreshore/index.html",
+      "bagikan/foreshore/sampul.jpg",
+      "bagikan/halfmile/index.html",
+      "bagikan/halfmile/sampul.jpg",
+      "bagikan/mode/index.html",
+      "bagikan/mode/sampul.jpg",
+      "bagikan/ninth-meridian/index.html",
+      "bagikan/ninth-meridian/sampul.jpg",
+      "bagikan/orbit-timeline/index.html",
+      "bagikan/orbit-timeline/sampul.jpg",
+      "bagikan/pencil-sketch/index.html",
+      "bagikan/pencil-sketch/sampul.jpg",
+      "execution-plan.json",
+      "index.html",
+      "layanan.html",
+      "qa/r47-anti-generic.json",
+      "reference-engineering-plan.json",
+      "roti-sore/cap.svg",
+      "roti-sore/cokelat.webp",
+      "roti-sore/index.html",
+      "roti-sore/kayu-manis.webp",
+      "roti-sore/meja.webp",
+      "roti-sore/menu.css",
+      "roti-sore/pesanan.js",
+      "roti-sore/susu.webp",
+      "scripts/build-static.mjs",
+      "scripts/commercial-catalogue.mjs",
+      "scripts/commercial-showroom.mjs",
+      "scripts/commercial-smoke.mjs",
+      "scroll-plan.json",
+      "studio.css"
+    ],
+    "unchanged": [
+      "desain/",
+      "assets/world/closing/",
+      "three print QR SVGs",
+      "package.json",
+      "personal, business (including add-ons), alur and ketentuan sections excluding the new demo link in business"
+    ],
+    "contrastOfSolidPairs": {
+      "882b19/fff6e4": 8.13,
+      "361c11/fff6e4": 14.69,
+      "241b30/f7d49c": 11.65,
+      "261b30/f5d49c": 11.53,
+      "261f36/faf7f2": 14.76,
+      "5c5365/faf7f2": 6.82,
+      "ffffff/593868": 9.59,
+      "ffda9c/352440": 10.67,
+      "fff1d6/211a34": 14.9
+    },
+    "contrastLimit": "sRGB relative luminance ratios on solid color pairs only. Painted backgrounds inspected in captures."
+  },
+  "feature": {
+    "builtBundle": [
+      "Closing { bottom: 843.828125, innerHeight: 844, hit: 'closing-actions' }",
+      "DIST_SHARE_FALLBACK_AND_FOCUS_PASS"
+    ],
+    "finder": [
+      "BUILT_FINDER_PASS 24 7"
+    ],
+    "finderMethod": "Four styles by three goals, two results each. The name, intended use, image and official URL must match the selected work.",
+    "before": {
+      "active": "foreshore",
+      "personal": false,
+      "bakery": false,
+      "config": "IKUTI\nRUTENYA."
+    },
+    "after": {
+      "active": "halfmile",
+      "personal": true,
+      "bakery": true,
+      "config": "./assets/brand/catalogue/halfmile.webp"
+    },
+    "showroom": [
+      "SHARE_TO_ORDER foreshore",
+      "SHARE_TO_ORDER halfmile",
+      "SHARE_TO_ORDER ninth-meridian",
+      "SHARE_TO_ORDER cullet",
+      "SHARE_TO_ORDER mode",
+      "SHARE_TO_ORDER pencil-sketch",
+      "SHARE_TO_ORDER orbit-timeline",
+      "PRIVATE_COVER_AND_DIAGNOSTIC_PASS",
+      "STOREFRONT_PASS 320 568",
+      "STOREFRONT_PASS 390 844",
+      "STOREFRONT_PASS 640 900",
+      "STOREFRONT_PASS 768 1024",
+      "STOREFRONT_PASS 844 390",
+      "STOREFRONT_PASS 1024 600",
+      "STOREFRONT_PASS 1440 900",
+      "STOREFRONT_PASS 2560 1080",
+      "SHOWROOM_PASS"
+    ],
+    "orderExample": "2 milk, 1 cinnamon and 1 chocolate at 17.00. The itemized ticket and copied draft agree at Rp74.000. Removing one milk bun gives Rp58.000. Emptying the order resets the total and disables review.",
+    "privatePreview": "The test checks invalid files, size and decode failures, a local blob, escaping, clearing, Escape, focus and the absence of preview content in the outgoing selection and browser storage. A 48-character name and 72-character field with 200% root size and increased spacing fit within the dialog at eight sizes.",
+    "measurement": "No default session. A click from the print example records bakery once after opt-in and the session key is removed on opt-out."
+  },
+  "motion": {
+    "candidate": {
+      "count": 30,
+      "cyclesByHeight": {
+        "667": 10,
+        "731": 10,
+        "844": 10
+      },
+      "samples": [
+        {
+          "paused": [
+            {
+              "name": "desk-cloud-near",
+              "time": 4649.745000000017,
+              "transform": "matrix(1, 0, 0, 1, 4.62928, -1.98291)"
+            },
+            {
+              "name": "desk-cloud-far",
+              "time": 4649.745000000017,
+              "transform": "matrix(1, 0, 0, 1, 7.26423, 0.216934)"
+            }
+          ],
+          "resumed": [
+            {
+              "name": "desk-cloud-near",
+              "time": 4666.425999999583,
+              "transform": "matrix(1, 0, 0, 1, 4.68579, -1.98758)"
+            },
+            {
+              "name": "desk-cloud-far",
+              "time": 4666.425999999583,
+              "transform": "matrix(1, 0, 0, 1, 7.23057, 0.219967)"
+            }
+          ],
+          "later": [
+            {
+              "name": "desk-cloud-near",
+              "time": 4683.025999999583,
+              "transform": "matrix(1, 0, 0, 1, 4.742, -1.99223)"
+            },
+            {
+              "name": "desk-cloud-far",
+              "time": 4683.025999999583,
+              "transform": "matrix(1, 0, 0, 1, 7.19705, 0.222987)"
+            }
+          ]
+        },
+        {
+          "paused": [
+            {
+              "name": "desk-cloud-near",
+              "time": 5333.06299999958,
+              "transform": "matrix(1, 0, 0, 1, 6.92272, -2.17261)"
+            },
+            {
+              "name": "desk-cloud-far",
+              "time": 5333.06299999958,
+              "transform": "matrix(1, 0, 0, 1, 5.87372, 0.342223)"
+            }
+          ],
+          "resumed": [
+            {
+              "name": "desk-cloud-near",
+              "time": 5349.8059999995985,
+              "transform": "matrix(1, 0, 0, 1, 6.97823, -2.1772)"
+            },
+            {
+              "name": "desk-cloud-far",
+              "time": 5349.8059999995985,
+              "transform": "matrix(1, 0, 0, 1, 5.83938, 0.345317)"
+            }
+          ],
+          "later": [
+            {
+              "name": "desk-cloud-near",
+              "time": 5366.471999999599,
+              "transform": "matrix(1, 0, 0, 1, 7.03344, -2.18176)"
+            },
+            {
+              "name": "desk-cloud-far",
+              "time": 5366.471999999599,
+              "transform": "matrix(1, 0, 0, 1, 5.80519, 0.348398)"
+            }
+          ]
+        },
+        {
+          "paused": [
+            {
+              "name": "desk-cloud-near",
+              "time": 7916.329999999789,
+              "transform": "matrix(1, 0, 0, 1, 14.7701, -4.70968)"
+            },
+            {
+              "name": "desk-cloud-far",
+              "time": 7916.329999999789,
+              "transform": "matrix(1, 0, 0, 1, 0.511072, 1.40643)"
+            }
+          ],
+          "resumed": [
+            {
+              "name": "desk-cloud-near",
+              "time": 7932.94399999939,
+              "transform": "matrix(1, 0, 0, 1, 14.8145, -4.71581)"
+            },
+            {
+              "name": "desk-cloud-far",
+              "time": 7932.94399999939,
+              "transform": "matrix(1, 0, 0, 1, 0.476615, 1.41172)"
+            }
+          ],
+          "later": [
+            {
+              "name": "desk-cloud-near",
+              "time": 8016.343999999391,
+              "transform": "matrix(1, 0, 0, 1, 15.0359, -4.74638)"
+            },
+            {
+              "name": "desk-cloud-far",
+              "time": 8016.343999999391,
+              "transform": "matrix(1, 0, 0, 1, 0.303744, 1.43826)"
+            }
+          ]
+        }
+      ],
+      "result": [
+        "[]"
+      ],
+      "assertion": "Check both paused clocks and transforms for 250ms, require non-pending running clocks AND changed matrices on resume. Recheck with modal, simulated visibility and reverse scroll."
+    },
+    "model": {
+      "first": {
+        "max": 11.160706047517177,
+        "at": 0.7873
+      },
+      "last": {
+        "max": 5.102040029302257,
+        "at": 0.3631
+      },
+      "samples": 20002,
+      "limit": 12
+    },
+    "handoff": [
+      {
+        "width": 320,
+        "height": 720,
+        "name": "normal",
+        "before": {
+          "y": 5900,
+          "offset": 3.8,
+          "on": true,
+          "start": 2956.78125,
+          "travel": 585,
+          "closingTop": -0.21875,
+          "closingStart": 5899.78125,
+          "calls": []
+        },
+        "after": {
+          "y": 5223,
+          "offset": 3.8,
+          "on": true,
+          "start": 2639.875,
+          "travel": 513.421052631579,
+          "closingTop": 0.171875,
+          "closingStart": 5223.171875,
+          "calls": []
+        }
+      },
+      {
+        "width": 320,
+        "height": 720,
+        "name": "rapid",
+        "before": {
+          "y": 5900,
+          "offset": 3.8,
+          "on": true,
+          "start": 2956.78125,
+          "travel": 585,
+          "closingTop": -0.21875,
+          "closingStart": 5899.78125,
+          "calls": []
+        },
+        "after": {
+          "y": 5223,
+          "offset": 3.8,
+          "on": true,
+          "start": 2639.875,
+          "travel": 513.421052631579,
+          "closingTop": 0.171875,
+          "closingStart": 5223.171875,
+          "calls": []
+        }
+      },
+      {
+        "width": 320,
+        "height": 720,
+        "name": "rapid-touch",
+        "before": {
+          "y": 5900,
+          "offset": 1.69952,
+          "on": true,
+          "start": 2956.78125,
+          "travel": 585,
+          "closingTop": -0.21875,
+          "closingStart": 5899.78125,
+          "calls": []
+        },
+        "after": {
+          "y": 5223,
+          "offset": 3.8,
+          "on": true,
+          "start": 2639.875,
+          "travel": 513.421052631579,
+          "closingTop": 0.171875,
+          "closingStart": 5223.171875,
+          "calls": []
+        }
+      },
+      {
+        "width": 320,
+        "height": 720,
+        "name": "reverse",
+        "before": {
+          "y": 2707,
+          "offset": 1.69952,
+          "on": true,
+          "start": 2956.78125,
+          "travel": 585,
+          "closingTop": 3192.78125,
+          "closingStart": 5899.78125,
+          "calls": []
+        },
+        "after": {
+          "y": 2426,
+          "offset": 0,
+          "on": true,
+          "start": 2639.875,
+          "travel": 513.421052631579,
+          "closingTop": 2797.171875,
+          "closingStart": 5223.171875,
+          "calls": []
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "name": "normal",
+        "before": {
+          "y": 6926,
+          "offset": 3.8,
+          "on": true,
+          "start": 3476.34375,
+          "travel": 685.7894736842105,
+          "closingTop": 0.1875,
+          "closingStart": 6926.1875,
+          "calls": []
+        },
+        "after": {
+          "y": 6198,
+          "offset": 3.8,
+          "on": true,
+          "start": 3107.578125,
+          "travel": 614.2105263157895,
+          "closingTop": -0.28125,
+          "closingStart": 6197.71875,
+          "calls": []
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "name": "rapid",
+        "before": {
+          "y": 6926,
+          "offset": 1.69973,
+          "on": true,
+          "start": 3476.34375,
+          "travel": 685.7894736842105,
+          "closingTop": 0.1875,
+          "closingStart": 6926.1875,
+          "calls": []
+        },
+        "after": {
+          "y": 6198,
+          "offset": 3.8,
+          "on": true,
+          "start": 3107.578125,
+          "travel": 614.2105263157895,
+          "closingTop": -0.28125,
+          "closingStart": 6197.71875,
+          "calls": []
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "name": "rapid-touch",
+        "before": {
+          "y": 6926,
+          "offset": 1.69973,
+          "on": true,
+          "start": 3476.34375,
+          "travel": 685.7894736842105,
+          "closingTop": 0.1875,
+          "closingStart": 6926.1875,
+          "calls": []
+        },
+        "after": {
+          "y": 6198,
+          "offset": 3.8,
+          "on": true,
+          "start": 3107.578125,
+          "travel": 614.2105263157895,
+          "closingTop": -0.28125,
+          "closingStart": 6197.71875,
+          "calls": []
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "name": "reverse",
+        "before": {
+          "y": 3226,
+          "offset": 1.69973,
+          "on": true,
+          "start": 3476.34375,
+          "travel": 685.7894736842105,
+          "closingTop": 3700.1875,
+          "closingStart": 6926.1875,
+          "calls": []
+        },
+        "after": {
+          "y": 2946,
+          "offset": 0,
+          "on": true,
+          "start": 3107.578125,
+          "travel": 614.2105263157895,
+          "closingTop": 3251.71875,
+          "closingStart": 6197.71875,
+          "calls": []
+        }
+      }
+    ],
+    "closing": [
+      {
+        "variant": "desktop",
+        "width": 1280,
+        "height": 720,
+        "count": 240,
+        "fps": "24/1",
+        "firstIndex": 0,
+        "lastIndex": 239,
+        "loop": 1.5694440827546297,
+        "adjacentBefore": 0.3095891203703704,
+        "adjacentAfter": 0.5017455150462963,
+        "limit": 3.5,
+        "pass": true
+      },
+      {
+        "variant": "mobile",
+        "width": 720,
+        "height": 1280,
+        "count": 240,
+        "fps": "24/1",
+        "firstIndex": 0,
+        "lastIndex": 239,
+        "loop": 1.2529419849537038,
+        "adjacentBefore": 0.18639033564814814,
+        "adjacentAfter": 0.35588650173611114,
+        "limit": 3.5,
+        "pass": true
+      }
+    ]
+  },
+  "browser": {
+    "startup": [
+      "COLD HERO PASS 320 568 {\"scroll\":0,\"ready\":\"interactive\",\"engine\":\"webgl\",\"scene\":\"hero\",\"progress\":0,\"pixels\":6308,\"overflow\":false}",
+      "COLD HERO PASS 360 640 {\"scroll\":0,\"ready\":\"interactive\",\"engine\":\"webgl\",\"scene\":\"hero\",\"progress\":0,\"pixels\":7905,\"overflow\":false}",
+      "COLD HERO PASS 390 844 {\"scroll\":0,\"ready\":\"interactive\",\"engine\":\"webgl\",\"scene\":\"hero\",\"progress\":0,\"pixels\":9292,\"overflow\":false}",
+      "COLD HERO PASS 430 932 {\"scroll\":0,\"ready\":\"interactive\",\"engine\":\"webgl\",\"scene\":\"hero\",\"progress\":0,\"pixels\":11424,\"overflow\":false}",
+      "COLD HERO PASS 844 390 {\"scroll\":0,\"ready\":\"interactive\",\"engine\":\"webgl\",\"scene\":\"hero\",\"progress\":0,\"pixels\":33096,\"overflow\":false}",
+      "COLD HERO PASS 1440 900 {\"scroll\":0,\"ready\":\"interactive\",\"engine\":\"webgl\",\"scene\":\"hero\",\"progress\":0,\"pixels\":61870,\"overflow\":false}",
+      "BIRTH_DELAYED_LOAD_PASS",
+      "HERO_OVERLAP_HANDOFF_PASS"
+    ],
+    "coverage": [
+      "R34 COVERAGE PASS 1024 600 {\"desk\":false,\"workshop\":false,\"ending\":{\"h\":600,\"viewport\":600,\"fit\":\"cover\",\"within\":true}}",
+      "R34 COVERAGE PASS 1366 600 {\"desk\":false,\"workshop\":false,\"ending\":{\"h\":768.375,\"viewport\":600,\"fit\":\"cover\",\"within\":true}}",
+      "R34 COVERAGE PASS 1366 720 {\"desk\":true,\"workshop\":true,\"ending\":{\"h\":768.375,\"viewport\":720,\"fit\":\"cover\",\"within\":true}}",
+      "R34 COVERAGE PASS 1366 768 {\"desk\":true,\"workshop\":true,\"ending\":{\"h\":768.375,\"viewport\":768,\"fit\":\"cover\",\"within\":true}}",
+      "R34 COVERAGE PASS 1440 900 {\"desk\":true,\"workshop\":true,\"ending\":{\"h\":900,\"viewport\":900,\"fit\":\"cover\",\"within\":true}}",
+      "R34 COVERAGE PASS 1920 1080 {\"desk\":true,\"workshop\":true,\"ending\":{\"h\":1080,\"viewport\":1080,\"fit\":\"cover\",\"within\":true}}",
+      "R34 COVERAGE PASS 2560 1080 {\"desk\":true,\"workshop\":true,\"ending\":{\"h\":1440,\"viewport\":1080,\"fit\":\"cover\",\"within\":true}}",
+      "R34 COVERAGE PASS 3440 1440 {\"desk\":true,\"workshop\":true,\"ending\":{\"h\":1935,\"viewport\":1440,\"fit\":\"cover\",\"within\":true}}",
+      "R34 COVERAGE PASS 390 844 {\"desk\":true,\"workshop\":false,\"ending\":{\"h\":844,\"viewport\":844,\"fit\":\"cover\",\"within\":true}}",
+      "R34 COVERAGE PASS 768 1024 {\"desk\":true,\"workshop\":false,\"ending\":{\"h\":1365.328125,\"viewport\":1024,\"fit\":\"cover\",\"within\":true}}",
+      "R34 COVERAGE PASS 844 390 {\"desk\":false,\"workshop\":false,\"ending\":{\"h\":474.75,\"viewport\":390,\"fit\":\"cover\",\"within\":true}}"
+    ],
+    "gallery": [
+      {
+        "width": 320,
+        "height": 612.984375,
+        "hallHeight": 612.984375,
+        "viewport": 568,
+        "header": 60,
+        "repeat": "no-repeat",
+        "size": "cover",
+        "nested": "none",
+        "deskFloor": "none",
+        "within": true,
+        "maxHeightDelta": 0
+      },
+      {
+        "width": 320,
+        "height": 660,
+        "hallHeight": 660,
+        "viewport": 720,
+        "header": 60,
+        "repeat": "no-repeat",
+        "size": "cover",
+        "nested": "none",
+        "deskFloor": "none",
+        "within": true,
+        "maxHeightDelta": 0
+      },
+      {
+        "width": 390,
+        "height": 784,
+        "hallHeight": 784,
+        "viewport": 844,
+        "header": 60,
+        "repeat": "no-repeat",
+        "size": "cover",
+        "nested": "none",
+        "deskFloor": "none",
+        "within": true,
+        "maxHeightDelta": 0
+      },
+      {
+        "width": 430,
+        "height": 872,
+        "hallHeight": 872,
+        "viewport": 932,
+        "header": 60,
+        "repeat": "no-repeat",
+        "size": "cover",
+        "nested": "none",
+        "deskFloor": "none",
+        "within": true,
+        "maxHeightDelta": 0
+      },
+      {
+        "width": 640,
+        "height": 840,
+        "hallHeight": 840,
+        "viewport": 900,
+        "header": 60,
+        "repeat": "no-repeat",
+        "size": "cover",
+        "nested": "none",
+        "deskFloor": "none",
+        "within": true,
+        "maxHeightDelta": 0
+      },
+      {
+        "width": 768,
+        "height": 958,
+        "hallHeight": 958,
+        "viewport": 1024,
+        "header": 66,
+        "repeat": "no-repeat",
+        "size": "cover",
+        "nested": "none",
+        "deskFloor": "none",
+        "within": true,
+        "maxHeightDelta": 0
+      },
+      {
+        "width": 844,
+        "height": 808.5625,
+        "hallHeight": 808.5625,
+        "viewport": 390,
+        "header": 66,
+        "repeat": "no-repeat",
+        "size": "cover",
+        "nested": "none",
+        "deskFloor": "none",
+        "within": true,
+        "maxHeightDelta": 0
+      },
+      {
+        "width": 1024,
+        "height": 771.984375,
+        "hallHeight": 771.984375,
+        "viewport": 600,
+        "header": 68,
+        "repeat": "no-repeat",
+        "size": "cover",
+        "nested": "none",
+        "deskFloor": "none",
+        "within": true,
+        "maxHeightDelta": 0
+      },
+      {
+        "width": 1366,
+        "height": 898.65625,
+        "hallHeight": 898.65625,
+        "viewport": 768,
+        "header": 68,
+        "repeat": "no-repeat",
+        "size": "cover",
+        "nested": "none",
+        "deskFloor": "none",
+        "within": true,
+        "maxHeightDelta": 0
+      },
+      {
+        "width": 1440,
+        "height": 937.6875,
+        "hallHeight": 937.6875,
+        "viewport": 900,
+        "header": 68,
+        "repeat": "no-repeat",
+        "size": "cover",
+        "nested": "none",
+        "deskFloor": "none",
+        "within": true,
+        "maxHeightDelta": 0
+      },
+      {
+        "width": 2560,
+        "height": 1487.296875,
+        "hallHeight": 1487.296875,
+        "viewport": 1080,
+        "header": 68,
+        "repeat": "no-repeat",
+        "size": "cover",
+        "nested": "none",
+        "deskFloor": "none",
+        "within": true,
+        "maxHeightDelta": 0
+      },
+      {
+        "width": 3440,
+        "height": 1897.21875,
+        "hallHeight": 1897.21875,
+        "viewport": 1440,
+        "header": 68,
+        "repeat": "no-repeat",
+        "size": "cover",
+        "nested": "none",
+        "deskFloor": "none",
+        "within": true,
+        "maxHeightDelta": 0
+      }
+    ],
+    "continuousScroll": [
+      {
+        "width": 320,
+        "height": 720,
+        "boundary": {
+          "checked": 5,
+          "max": 0.2358245849609375
+        },
+        "frames": 494,
+        "step": 24,
+        "end": 5900,
+        "frameWidthStep": 0,
+        "frameWidthAt": 0,
+        "docMin": 6620,
+        "docMax": 6620,
+        "reverseCount": 122,
+        "reverseMax": 0,
+        "deskMaxStep": 180.88000000000005,
+        "deskStepAt": 3888,
+        "progressBacktracks": 0,
+        "overflowCount": 0,
+        "errors": [],
+        "modes": [
+          "on"
+        ],
+        "sampleInterval": {
+          "median": 33,
+          "p95": 200,
+          "max": 1850,
+          "over50": 162
+        },
+        "seam": [
+          {
+            "section": "single-closing-seam",
+            "pass": true
+          }
+        ],
+        "gallery": {
+          "samples": 39,
+          "failures": []
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "boundary": {
+          "checked": 5,
+          "max": 0.401885986328125
+        },
+        "frames": 580,
+        "step": 24,
+        "end": 6926,
+        "frameWidthStep": 0,
+        "frameWidthAt": 0,
+        "docMin": 7770,
+        "docMax": 7770,
+        "reverseCount": 144,
+        "reverseMax": 0,
+        "deskMaxStep": 207.17999999999995,
+        "deskStepAt": 5256,
+        "progressBacktracks": 0,
+        "overflowCount": 0,
+        "errors": [],
+        "modes": [
+          "on"
+        ],
+        "sampleInterval": {
+          "median": 33,
+          "p95": 400,
+          "max": 1967,
+          "over50": 198
+        },
+        "seam": [
+          {
+            "section": "single-closing-seam",
+            "pass": true
+          }
+        ],
+        "gallery": {
+          "samples": 39,
+          "failures": []
+        }
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "boundary": {
+          "checked": 5,
+          "max": 0.43463134765625
+        },
+        "frames": 364,
+        "step": 40,
+        "end": 7226,
+        "frameWidthStep": 0,
+        "frameWidthAt": 0,
+        "docMin": 8126,
+        "docMax": 8126,
+        "reverseCount": 78,
+        "reverseMax": 0,
+        "deskMaxStep": 516.46,
+        "deskStepAt": 5000,
+        "progressBacktracks": 0,
+        "overflowCount": 0,
+        "errors": [],
+        "modes": [
+          "on"
+        ],
+        "sampleInterval": {
+          "median": 33,
+          "p95": 350,
+          "max": 1817,
+          "over50": 114
+        },
+        "seam": [
+          {
+            "section": "single-closing-seam",
+            "pass": true
+          }
+        ],
+        "gallery": {
+          "samples": 39,
+          "failures": []
+        }
+      },
+      {
+        "width": 2560,
+        "height": 1080,
+        "boundary": {
+          "checked": 5,
+          "max": 0.3865966796875
+        },
+        "frames": 488,
+        "step": 40,
+        "end": 9718,
+        "frameWidthStep": 0,
+        "frameWidthAt": 0,
+        "docMin": 10798,
+        "docMax": 10798,
+        "reverseCount": 87,
+        "reverseMax": 0,
+        "deskMaxStep": 504.06000000000006,
+        "deskStepAt": 7520,
+        "progressBacktracks": 0,
+        "overflowCount": 0,
+        "errors": [],
+        "modes": [
+          "on"
+        ],
+        "sampleInterval": {
+          "median": 33,
+          "p95": 933,
+          "max": 1817,
+          "over50": 160
+        },
+        "seam": [
+          {
+            "section": "single-closing-seam",
+            "pass": true
+          }
+        ],
+        "gallery": {
+          "samples": 39,
+          "failures": []
+        }
+      }
+    ],
+    "fullRegression": [
+      "ORDER_DRAFT_PASS 2304",
+      "MOBILE HERO EXIT PASS",
+      "IMMERSION_MOBILE 320 720 {\"seen\":[\"0\",\"1\",\"2\"],\"hostCount\":1,\"cameraDistances\":[\"6.24124\"],\"monotonic\":true,\"maxGap\":381,\"height\":1577,\"overlap\":false,\"overflow\":false}",
+      "IMMERSION_MOBILE 390 844 {\"seen\":[\"0\",\"1\",\"2\"],\"hostCount\":1,\"cameraDistances\":[\"6.21016\"],\"monotonic\":true,\"maxGap\":219,\"height\":1848,\"overlap\":false,\"overflow\":false}",
+      "IMMERSION_MOBILE 390 680 {\"seen\":[\"0\",\"1\",\"2\"],\"hostCount\":1,\"cameraDistances\":[\"6.21016\"],\"monotonic\":true,\"maxGap\":366,\"height\":1489,\"overlap\":false,\"overflow\":false}",
+      "IMMERSION_MOBILE 430 932 {\"seen\":[\"0\",\"1\",\"2\"],\"hostCount\":1,\"cameraDistances\":[\"6.20511\"],\"monotonic\":true,\"maxGap\":270,\"height\":2041,\"overlap\":false,\"overflow\":false}",
+      "ART_FRAME {\"l\":39,\"r\":452,\"t\":131,\"b\":316,\"w\":492,\"h\":442,\"count\":59147}",
+      "ART_FRAME {\"l\":46,\"r\":458,\"t\":49,\"b\":402,\"w\":492,\"h\":442,\"count\":58267}",
+      "ART_FRAME {\"l\":77,\"r\":446,\"t\":79,\"b\":378,\"w\":492,\"h\":442,\"count\":99793}",
+      "BIRTH_GPU_FALLBACK_PASS",
+      "Commercial browser QA passed"
+    ],
+    "mobileAudit": {
+      "mobile": {
+        "viewportCount": 7,
+        "flaggedViewports": 0,
+        "manualReviewRequired": true
+      },
+      "service": {
+        "viewportCount": 7,
+        "flaggedViewports": 0,
+        "manualReviewRequired": true
+      }
+    },
+    "visual": [
+      "verified 320 568 18 []",
+      "verified 390 844 36 []",
+      "verified 844 390 37 []",
+      "verified 1440 900 40 []",
+      "verified 640 900 41 []",
+      "verified 768 1024 42 []",
+      "verified 1024 600 43 []",
+      "verified 2560 1080 44 []"
+    ],
+    "stress": [
+      "done 320",
+      "done 390",
+      "done 640",
+      "done 768",
+      "done 844",
+      "done 1024",
+      "done 1440",
+      "done 2560"
+    ],
+    "static": [
+      "Aborted Manrope",
+      "320 { overflow: 0, fonts: [ [ 'Manrope', 'error' ] ], check: true }",
+      "Aborted Manrope",
+      "390 { overflow: 0, fonts: [ [ 'Manrope', 'error' ] ], check: true }",
+      "STATIC_FONT_FALLBACK_PASS"
+    ],
+    "notes": [
+      "Reviewed all five environments and six service sections on both narrow screens plus bakery, receipt and personalized covers. Element screenshots can exceed the viewport.",
+      "All three routes were exercised at eight sizes under default, 200% root size and text spacing overrides separately. The probe reports horizontal overflow or clipped elements before each done line. The embedded dialogs also have dedicated checks in commercial-showroom."
+    ]
+  },
+  "commercial": {
+    "localLinks": {
+      "index.html": {
+        "verifiedLocalReferences": 33,
+        "broken": [],
+        "duplicateIds": [],
+        "externalReferenceCount": 12
+      },
+      "layanan.html": {
+        "verifiedLocalReferences": 34,
+        "broken": [],
+        "duplicateIds": [],
+        "externalReferenceCount": 15
+      },
+      "roti-sore/index.html": {
+        "verifiedLocalReferences": 11,
+        "broken": [],
+        "duplicateIds": [],
+        "externalReferenceCount": 0
+      },
+      "bagikan/cullet/index.html": {
+        "verifiedLocalReferences": 2,
+        "broken": [],
+        "duplicateIds": [],
+        "externalReferenceCount": 1
+      },
+      "bagikan/halfmile/index.html": {
+        "verifiedLocalReferences": 2,
+        "broken": [],
+        "duplicateIds": [],
+        "externalReferenceCount": 1
+      },
+      "bagikan/pencil-sketch/index.html": {
+        "verifiedLocalReferences": 2,
+        "broken": [],
+        "duplicateIds": [],
+        "externalReferenceCount": 1
+      },
+      "bagikan/mode/index.html": {
+        "verifiedLocalReferences": 2,
+        "broken": [],
+        "duplicateIds": [],
+        "externalReferenceCount": 1
+      },
+      "bagikan/foreshore/index.html": {
+        "verifiedLocalReferences": 2,
+        "broken": [],
+        "duplicateIds": [],
+        "externalReferenceCount": 1
+      },
+      "bagikan/orbit-timeline/index.html": {
+        "verifiedLocalReferences": 2,
+        "broken": [],
+        "duplicateIds": [],
+        "externalReferenceCount": 1
+      },
+      "bagikan/ninth-meridian/index.html": {
+        "verifiedLocalReferences": 2,
+        "broken": [],
+        "duplicateIds": [],
+        "externalReferenceCount": 1
+      }
+    },
+    "pricingMatrix": [
+      "7834368"
+    ],
+    "orderDrafts": [
+      "2304"
+    ],
+    "routeSelection": [
+      "ORDER_ROUTE foreshore Storybook Kartun PASS",
+      "ORDER_ROUTE halfmile Halfmile PASS",
+      "ORDER_ROUTE ninth-meridian Ninth Meridian PASS",
+      "ORDER_ROUTE cullet Cullet PASS",
+      "ORDER_ROUTE mode MØDE PASS",
+      "ORDER_ROUTE pencil-sketch Pencil Sketch Loader PASS",
+      "ORDER_ROUTE orbit-timeline Orbit Timeline PASS"
+    ],
+    "catalogue": "Official studio WebP posters reused in the order and finder. Seven static sharing pages served their own JPEG and selected the correct work. The original local demos remain distinct."
+  },
+  "build": [
+    "91 files / 4453395 bytes; core 1188199; lazy posters 99186; responsive hero art 545228; workshop art 288308; gallery art 282589; lazy Storybook 300665; desk art 295635; lazy Closing media 981680"
+  ],
+  "timing": {
+    "method": "Local /r47/ serves 703572a and /lazarusdev/ serves the reviewed revision. Three new browser contexts per viewport per version, same local HTTP server, no emulated network or CPU throttling. Compare medians. LCP and event durations in ms. cls sums shifts without recent input during this short test. event is the largest observed Event Timing duration with an interactionId across the two clicks. It is a diagnostic proxy, not field INP. Slow events above 200 ms warrant device testing.",
+    "r47": {
+      "commit": "703572a5009a66d9ce60f63aca737e86443fda91",
+      "samples": [
+        {
+          "width": 390,
+          "height": 844,
+          "i": 0,
+          "lcp": 228,
+          "cls": 0,
+          "event": 248
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "i": 1,
+          "lcp": 280,
+          "cls": 0,
+          "event": 32
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "i": 2,
+          "lcp": 128,
+          "cls": 0,
+          "event": 32
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "i": 0,
+          "lcp": 96,
+          "cls": 0.04722222222222222,
+          "event": 48
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "i": 1,
+          "lcp": 136,
+          "cls": 0,
+          "event": 48
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "i": 2,
+          "lcp": 136,
+          "cls": 0,
+          "event": 40
+        }
+      ],
+      "medians": {
+        "390": {
+          "lcp": 228,
+          "cls": 0,
+          "event": 32
+        },
+        "1440": {
+          "lcp": 136,
+          "cls": 0,
+          "event": 48
+        }
+      }
+    },
+    "lazarusdev": {
+      "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+      "samples": [
+        {
+          "width": 390,
+          "height": 844,
+          "i": 0,
+          "lcp": 312,
+          "cls": 0,
+          "event": 136
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "i": 1,
+          "lcp": 120,
+          "cls": 0,
+          "event": 40
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "i": 2,
+          "lcp": 132,
+          "cls": 0,
+          "event": 40
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "i": 0,
+          "lcp": 148,
+          "cls": 0,
+          "event": 40
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "i": 1,
+          "lcp": 144,
+          "cls": 0,
+          "event": 40
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "i": 2,
+          "lcp": 160,
+          "cls": 0,
+          "event": 40
+        }
+      ],
+      "medians": {
+        "390": {
+          "lcp": 132,
+          "cls": 0,
+          "event": 40
+        },
+        "1440": {
+          "lcp": 148,
+          "cls": 0,
+          "event": 40
+        }
+      }
+    }
+  },
+  "probes": {
+    "red54": [
+      "import {chromium} from 'playwright';",
+      "const b=await chromium.launch({args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});",
+      "try{",
+      " const p=await b.newPage({viewport:{width:390,height:844},reducedMotion:'reduce'}),root=process.env.SITE_ORIGIN;",
+      " await p.goto(root+'?preview=halfmile#desain');",
+      " const state=await p.evaluate(()=>({active:document.querySelector('[data-slot=\"0\"]').dataset.direction,personal:!!document.querySelector('#try-name'),bakery:!!document.querySelector('#try-shop')}));",
+      " await p.goto(root+'layanan.html?design=halfmile#pesan');",
+      " state.config=await p.locator('#configuration-stage').evaluate(e=>e.querySelector('img')?.getAttribute('src')||e.innerText);",
+      " console.log(JSON.stringify(state));if(state.active!=='halfmile'||!state.personal||!state.bakery||!state.config.endsWith('halfmile.webp'))process.exitCode=1;",
+      "}finally{await b.close()}"
+    ],
+    "bundled54": [
+      "import { chromium } from 'playwright';",
+      "import assert from 'node:assert/strict';",
+      "import sharp from 'sharp';",
+      "const b=await chromium.launch({args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});",
+      "const root=process.env.SITE_ORIGIN;",
+      "try {",
+      " const errors=[];",
+      " const p=await b.newPage({viewport:{width:390,height:844},hasTouch:true,reducedMotion:'reduce'});",
+      " p.on('pageerror',e=>errors.push(e.message));",
+      " p.on('response',r=>{if(r.url().startsWith(root)&&r.status()>=400)errors.push(r.url())});",
+      " await p.addInitScript(()=>{",
+      "  Object.defineProperty(navigator,'share',{configurable:true,value:async arg=>window.shared=arg});",
+      "  Object.defineProperty(navigator,'clipboard',{configurable:true,value:{writeText:async()=>{throw new Error('test refusal')}}});",
+      " });",
+      " await p.goto(root+'bagikan/halfmile/',{waitUntil:'commit'});",
+      " await p.waitForURL(root+'?preview=halfmile#desain');",
+      " await p.locator('#share-design').tap();",
+      " assert.deepEqual(await p.evaluate(()=>shared),{url:root+'bagikan/halfmile/',title:'Halfmile · Lazarus Dev'});",
+      " await p.evaluate(()=>{delete navigator.share;Object.defineProperty(navigator,'share',{value:undefined})});",
+      " await p.locator('#share-design').tap();",
+      " assert.equal(await p.inputValue('#share-fallback'),root+'bagikan/halfmile/');",
+      " await p.locator('#exhibit-next').tap();",
+      " await p.locator('#share-fallback').waitFor({state:'hidden'});",
+      " await p.locator('#try-name').tap();",
+      " await p.fill('#visitor-name','Contoh');",
+      " await p.keyboard.press('Escape');",
+      " await p.waitForFunction(()=>document.querySelector('#visitor-name').value==='');",
+      " await p.goto(root);",
+      " await p.evaluate(()=>{scrollTo({top:document.documentElement.scrollHeight,behavior:'instant'})});",
+      " await p.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});",
+      " console.log('Closing',await p.evaluate(()=>({bottom:document.querySelector('#closing').getBoundingClientRect().bottom,innerHeight,hit:document.elementFromPoint(25,innerHeight-1)?.className})));",
+      " await p.screenshot({path:'../end54.png'});",
+      " await p.goto(root+'roti-sore/');",
+      " await p.click('.step button:last-child');",
+      " await p.click('#review');",
+      " await p.click('#copy');",
+      " assert.ok((await p.textContent('#copy-status')).includes('Teks dipilih'));",
+      " assert.ok(await p.locator('#draft').evaluate(e=>e.selectionStart===0&&e.selectionEnd===e.value.length));",
+      " await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>document.activeElement.id),'review');",
+      " await p.goto(root+'layanan.html#business');",
+      " await p.click('.bakery-link');",
+      " await p.waitForSelector('#cart');",
+      " assert.ok(await p.isDisabled('#review'));",
+      " const raw=await b.newPage({viewport:{width:320,height:568},javaScriptEnabled:false});",
+      " await raw.goto(root+'roti-sore/');",
+      " assert.equal(await raw.locator('.detail:disabled').count(),3);",
+      " assert.deepEqual(errors,[]);",
+      " console.log('DIST_SHARE_FALLBACK_AND_FOCUS_PASS');",
+      "}finally{await b.close()}"
+    ],
+    "finder54": [
+      "import { chromium } from 'playwright';import assert from 'node:assert/strict';import sharp from 'sharp';",
+      "const b=await chromium.launch({args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});",
+      "try{",
+      "const p=await b.newPage({viewport:{width:1024,height:900},reducedMotion:'reduce'});",
+      "const errors=[];p.on('pageerror',e=>errors.push(e.message));const root=process.env.SITE_ORIGIN;",
+      "await p.goto(root+'#desain');const works=await p.locator('.design-entry').evaluateAll(els=>Object.fromEntries(els.map(e=>[e.dataset.direction,{name:e.querySelector('h3').textContent,use:e.querySelector('p').textContent,url:e.querySelector('.design-preview').href,image:e.querySelector('.catalogue-poster').src}])));await p.click('#try-name');await p.fill('#visitor-name','Ayu Permata');await p.fill('#visitor-role','Desainer grafis');",
+      "for(let i=0;i<7;i++){await p.selectOption('#lab-direction',{index:i});await p.locator('#official-cover').evaluate(el=>el.decode());await sharp(await p.locator('#cover').screenshot()).webp().toFile('../final-look'+i+'.webp')}",
+      "await p.keyboard.press('Escape');",
+      "await p.goto(root+'layanan.html#design-finder');await p.locator('#design-finder').evaluate(e=>e.open=true);await p.locator('#finder-results .live-thumb img').first().waitFor();await sharp(await p.locator('#design-finder').screenshot()).webp().toFile('../final-find.webp');",
+      "",
+      "let count=0;const seen=new Set();",
+      "for (const style of ['editorial','film','structured','object']) for (const goal of ['personal','business','project']) {",
+      " await p.selectOption('#finder-style',style);await p.selectOption('#finder-purpose',goal);",
+      " const choices=await p.locator('.finder-result').evaluateAll(els=>els.map(e=>[e.querySelector('button').dataset.chooseDesign,{name:e.querySelector('strong').textContent,use:e.querySelector('p').textContent,url:e.querySelector('a').href,image:e.querySelector('img').src}]));",
+      " assert.equal(choices.length,2);assert.notEqual(choices[0][0],choices[1][0]);",
+      " for(const [slug,fields] of choices){assert.deepEqual(fields,works[slug]);seen.add(slug);count++}",
+      "}",
+      "assert.equal(seen.size,7);assert.deepEqual(errors,[]);",
+      "console.log('BUILT_FINDER_PASS',count,seen.size)",
+      "}finally{await b.close()}"
+    ],
+    "perf": [
+      "import {chromium} from 'playwright';",
+      "const b=await chromium.launch({args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});",
+      "for(const [width,height] of [[390,844],[1440,900]])for(let i=0;i<3;i++){",
+      " const p=await b.newPage({viewport:{width,height}});await p.addInitScript(()=>{window.stat={lcp:0,cls:0,event:0};for(const type of ['largest-contentful-paint','layout-shift','event'])new PerformanceObserver(l=>{for(const e of l.getEntries()){if(type==='event'&&e.interactionId)stat.event=Math.max(stat.event,e.duration);if(type==='layout-shift'&&!e.hadRecentInput)stat.cls+=e.value;if(type==='largest-contentful-paint')stat.lcp=e.startTime}}).observe({type,buffered:true,durationThreshold:16})});await p.goto(process.env.SITE_ORIGIN);await p.waitForFunction(()=>document.querySelector('.rebirth-field').dataset.engine==='webgl');await p.waitForTimeout(1200);if(i===0)await p.screenshot({path:'../'+process.argv[2]+width+'.png'});await p.locator('.hero-actions .btn').click();await p.waitForTimeout(1100);await p.locator('#exhibit-next').click();await p.waitForTimeout(540);console.log(JSON.stringify({width,height,i,...await p.evaluate(()=>stat)}));await p.close()",
+      "}await b.close()"
+    ],
+    "orders": [
+      "import {chromium} from 'playwright';import assert from 'node:assert/strict';",
+      "const b=await chromium.launch({args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});",
+      "try{",
+      "const p=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'}),errors=[];p.on('pageerror',e=>errors.push(e.message));",
+      "for(const [i,slug] of ['foreshore','halfmile','ninth-meridian','cullet','mode','pencil-sketch','orbit-timeline'].entries()){",
+      " await p.goto(process.env.SITE_ORIGIN+'#desain');await p.locator('[data-exhibit-index=\"'+i+'\"]').tap();await p.locator('#open-design-lab').tap();",
+      " assert.equal(await p.locator('#lab-direction').inputValue(),slug);",
+      " const req=p.waitForRequest(r=>r.isNavigationRequest()&&r.frame()===p.mainFrame()&&r.url().includes('layanan.html'));await p.locator('#lab-choose').tap();const request=await req;",
+      " assert.equal(new URL(request.url()).search,'?design='+slug);",
+      " await p.locator('#order-design').waitFor();assert.equal(new URL(p.url()).hash,'#pesan');assert.equal(await p.locator('#order-design').inputValue(),slug);",
+      " assert.equal(await p.locator('#configuration-visual').getAttribute('data-material-direction'),slug);",
+      " const name=await p.locator('#order-design option:checked').textContent();assert.ok((await p.locator('#order-output').inputValue()).includes('Arah desain: '+name));console.log('ORDER_ROUTE',slug,name,'PASS')",
+      "}assert.deepEqual(errors,[]);",
+      "}finally{await b.close()}"
+    ],
+    "static": [
+      "import { chromium } from 'playwright';",
+      "import fs from 'node:fs';",
+      "import assert from 'node:assert/strict';",
+      "import sharp from 'sharp';",
+      "const root=process.env.SITE_ORIGIN,dir='../proof/';",
+      "fs.mkdirSync(dir,{recursive:true});",
+      "const b=await chromium.launch({args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});",
+      "const shots=[],failures=[];",
+      "try{",
+      "for(const width of [320,390]){",
+      " const page=await b.newPage({viewport:{width,height:width===320?568:844},javaScriptEnabled:false});",
+      " await page.goto(root);assert.equal(await page.locator('.design-preview:visible').count(),7);assert.equal(await page.locator('.print-qr:visible').count(),3);assert.equal(await page.locator('.story-visual:visible').count(),3);",
+      " await page.goto(root+'layanan.html#pesan');assert.ok(await page.locator('#pesan noscript a').isVisible());await page.close();",
+      " const f=await b.newPage({viewport:{width,height:844},reducedMotion:'reduce'});await f.route(/Manrope\\.ttf/,r=>{console.log('Aborted Manrope');return r.abort()});await f.goto(root);await f.evaluate(()=>document.fonts.ready);const status=await f.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,fonts:[...document.fonts].map(x=>[x.family,x.status]),check:document.fonts.check('16px Manrope')}));console.log(width,status);assert.ok(status.overflow<=1&&status.fonts.some(([f,s])=>f==='Manrope'&&s==='error'));await f.close();",
+      "}",
+      "console.log('STATIC_FONT_FALLBACK_PASS');assert.deepEqual(failures,[])",
+      "}finally{await b.close()}"
+    ],
+    "stress54": [
+      "import {chromium} from 'playwright';",
+      "const browser=await chromium.launch({args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});",
+      "for(const [width,height] of [[320,568],[390,844],[640,900],[768,1024],[844,390],[1024,600],[1440,900],[2560,1080]]){",
+      " const p=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});p.on('pageerror',e=>console.log('error',e.message));",
+      " for(const path of ['','layanan.html','roti-sore/']){",
+      " await p.goto(process.env.SITE_ORIGIN+path);await p.evaluate(()=>document.fonts.ready);",
+      " for(const [test,css] of [['default',''],['enlarged','html{font-size:200%!important}'],['spacing','*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}']]){",
+      " const style=await p.addStyleTag({content:css||\"html{}\"});await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));",
+      " const result=await p.evaluate(()=>{",
+      " const overflow=document.documentElement.scrollWidth-innerWidth,failures=[];",
+      " for(const el of document.querySelectorAll('h1,h2,h3,p,a,button,label,select,summary,dt,dd,output,textarea,input,strong')){",
+      " if(!el.offsetWidth||el.closest('dialog:not([open]),.design-entry,.print-scene,.story-visual,.configuration-stage,.exhibition-meter,[hidden]')||getComputedStyle(el).visibility!=='visible')continue;",
+      " const r=el.getBoundingClientRect(),outside=r.right>innerWidth+1||r.left< -1;",
+      " if(outside||el.scrollWidth>el.clientWidth+2&&el.clientWidth>1&&!el.matches('input,select,textarea'))failures.push([el.id||el.className||el.nodeName,el.textContent.trim().slice(0,13),Math.round(r.x),Math.round(r.right),el.scrollWidth-el.clientWidth]);",
+      " }",
+      " return {overflow,failures:failures.slice(0,6)}",
+      " });if(result.overflow||result.failures.length)console.log(width,path||'home',test,JSON.stringify(result));",
+      " if(width<400&&test!=='default')await p.screenshot({path:'../'+test+width+(path?'svc':'home')+'.png'});",
+      " await style.evaluate(e=>e.remove());",
+      " }",
+      " }",
+      " await p.close();console.log('done',width)",
+      "}await browser.close()"
+    ],
+    "review54": [
+      "import { chromium } from 'playwright';",
+      "import fs from 'node:fs';",
+      "import assert from 'node:assert/strict';",
+      "import sharp from 'sharp';",
+      "const root=process.env.SITE_ORIGIN,dir='../proof54/';",
+      "fs.mkdirSync(dir,{recursive:true});",
+      "const b=await chromium.launch({args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});",
+      "const shots=[],failures=[];",
+      "try{",
+      "for(const [width,height] of [[320,568],[390,844],[844,390],[1440,900],[640,900],[768,1024],[1024,600],[2560,1080]]){",
+      " const p=await b.newPage({viewport:{width,height},deviceScaleFactor:1,hasTouch:width<951,isMobile:width<951,reducedMotion:'reduce'});",
+      " p.on('pageerror',e=>failures.push([width,e.message]));",
+      " p.on('response',r=>{if(r.url().startsWith(root)&&r.status()>=400)failures.push([width,r.url(),r.status()])});",
+      " const settle=()=>p.evaluate(async()=>{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)))});",
+      " async function shot(surface,state,selector){",
+      "  const name=[width,surface,state].filter(Boolean).join('-')+'.webp';",
+      "  await settle();const raw=selector?await p.locator(selector).screenshot({scale:'css',timeout:30000}):await p.screenshot({scale:'css'});",
+      "  await sharp(raw).webp({quality:72,effort:4}).toFile(dir+name);",
+      "  shots.push({width,height,surface,state,path:'qa/r54/'+name});fs.writeFileSync('../shots54.json',JSON.stringify(shots));",
+      "  const overflow=await p.evaluate(()=>document.documentElement.scrollWidth-innerWidth);assert.ok(overflow<=1,name+' overflow '+overflow);",
+      " }",
+      " await p.goto(root);await p.waitForFunction(()=>document.querySelector('.rebirth-field').dataset.engine==='webgl');await settle();",
+      " const narrow=width<=390;",
+      " if(narrow){",
+      "  for(const s of ['hero','transformasi','desain','dari-cetak','closing']){",
+      "   await shot(s,s==='hero'?'reduced-motion':'','#'+s);",
+      "  }",
+      "  await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await p.locator('#menu-toggle').tap();await shot('mast','navigation-touch');await p.keyboard.press('Escape');",
+      "  assert.ok(await p.locator('#menu-toggle').evaluate(e=>e===document.activeElement));",
+      "  for(const [test,content] of [['text-resize','html{font-size:200%!important}'],['spacing-override','*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}']]){",
+      "   const style=await p.addStyleTag({content});await shot('hero',test,'#hero');await style.evaluate(e=>e.remove());",
+      "  }",
+      "  await p.locator('[data-exhibit-index=\"5\"]').tap();await shot('desain','long-content','#desain');",
+      "  await p.locator('[data-exhibit-index=\"0\"]').tap();",
+      "  const track=p.locator('#exhibition-track');await track.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));await settle();",
+      "  const client=await p.context().newCDPSession(p);const box=await track.boundingBox();",
+      "  const send=(type,x)=>client.send('Input.dispatchTouchEvent',{type,touchPoints:x?[{x:Math.round(width*x),y:Math.round(box.y+box.height/2)}]:[]});",
+      "  await send('touchStart',.78);for(const x of [.67,.53,.37,.24])await send('touchMove',x);await send('touchEnd');",
+      "  await p.waitForFunction(()=>document.querySelector('[data-slot=\"0\"]').dataset.direction==='halfmile',null,{timeout:5000});",
+      "  await p.locator('[data-slot=\"0\"] img').evaluate(e=>e.decode());",
+      "  await shot('desain','swipe','#desain');",
+      "  await client.detach();",
+      "  await p.locator('#open-design-lab').tap();await p.locator('#lab-choose').tap();await p.waitForURL('**/layanan.html*');await p.locator('#order-design').waitFor();assert.equal(await p.locator('#order-design').inputValue(),'halfmile');",
+      "  await p.goBack();await p.locator('#desain').waitFor();await p.goForward();await p.locator('#order-design').waitFor();assert.equal(await p.locator('#order-design').inputValue(),'halfmile');",
+      "  await p.goto(root+'layanan.html');await settle();await shot('service-intro','', '.service-intro');",
+      "  for(const s of ['personal','business','alur','ketentuan','kontak'])await shot(s,'','#'+s);",
+      "  await p.emulateMedia({reducedMotion:'no-preference'});await p.goto(root);await p.waitForFunction(()=>document.querySelector('.rebirth-field').dataset.engine==='webgl');",
+      "  await shot('hero','normal-scroll');",
+      "  await p.evaluate(()=>{let e=document.querySelector('#transformasi');scrollTo({top:scrollY+e.getBoundingClientRect().top+e.offsetHeight*.41,behavior:'instant'})});await settle();await shot('transformasi','motion-stability');",
+      "  for(const [w,h] of [[height,width],[width,height],[height,width],[width,height]]){await p.setViewportSize({width:w,height:h});await settle();assert.ok(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1&&document.querySelectorAll('canvas.ascension-render').length<=1))}",
+      " }else{",
+      "  await shot('hero',width===844?'landscape':'');",
+      "  if(width===1440){await shot('desain','','#desain');await p.goto(root+'layanan.html');await shot('service-intro','');}",
+      " }",
+      " console.log('verified',width,height,shots.length,failures);",
+      " await p.close();",
+      "}",
+      "assert.deepEqual(failures,[]); }finally{await b.close()}"
+    ]
+  }
+}

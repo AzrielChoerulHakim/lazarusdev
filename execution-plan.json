@@ -240,12 +240,106 @@
     "authorization": "Explicit owner instruction to commit the next Lazarus Dev improvements directly to main without a force push or separate deployment."
   },
   "qa": {
-    "commit": "",
-    "environment": "Node 22 and local Chromium. Pending source verification.",
+    "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+    "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
     "limitations": [
-      "No independent review or physical device. No field performance data."
+      "Sequential self-review without an independent reviewer. No physical mobile device or mobile Safari. Visibility changes were simulated.",
+      "Synthetic Chromium timings with software rendering. No field Web Vitals, orders sent, or conversion tracking.",
+      "Roti Sore is fictional. Its food images were created for this demo. No client case, business results or reviews published.",
+      "Social metadata, JPEG responses and sharing fallbacks were checked locally. No external messaging client or social cache inspection. Remote CI and any deployment are separate."
     ],
-    "checks": []
+    "checks": [
+      {
+        "id": "scope-diff",
+        "status": "pass",
+        "notes": "Reviewed all paths against 703572a. One renderer with revised lighting. Demo internals, QR, fees, terms and Closing remain unchanged.",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "id": "project-checks",
+        "status": "pass",
+        "notes": "The smoke checks, static build, motion model, browser suites, media decode and all four continuous scroll sizes passed.",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "id": "acceptance-review",
+        "status": "pass",
+        "notes": "Checked shared previews, private input, 7 order paths, bakery menu and draft, keyboard and opt-in diagnostics. Client case withheld.",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "id": "focused-regression",
+        "status": "pass",
+        "notes": "Baseline missed Halfmile, bakery and personalization. The same test now passes. At 390 CSS px both cloud timelines and matrices pause and advance in ten returns per height at 667, 731 and 844.",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "id": "rendered-desktop-mobile",
+        "status": "pass",
+        "notes": "Reviewed desktop, short landscape, ultrawide and mobile captures. Each mobile section was checked at 320 and 390.",
+        "evidence": "qa/anti-generic.json"
+      },
+      {
+        "id": "accessibility",
+        "status": "pass",
+        "notes": "Keyboard and Escape focus restoration, 200% root type, spacing overrides, missing Manrope and no JS probes passed.",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "id": "anti-generic",
+        "status": "pass",
+        "notes": "Reviewed the gallery, cover, brochure, shop, ticket and service route in 12 dimensions.",
+        "evidence": "qa/anti-generic.json"
+      },
+      {
+        "id": "core-flow",
+        "status": "pass",
+        "notes": "Each existing Lab slug reached its own order. Checked 7,834,368 calculation cases and 2,304 DOM drafts without sending any order.",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "id": "motion-fallback",
+        "status": "pass",
+        "notes": "Three static steps, print illustrations and QR marks remain when motion is reduced. Tested Three.js failure and recovery.",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "id": "voice-claims",
+        "status": "pass",
+        "notes": "The offer describes materials and price. No unverified client case, statistic or testimonial added.",
+        "evidence": "qa/anti-generic.json"
+      },
+      {
+        "id": "voice-consistency",
+        "status": "pass",
+        "notes": "Use cases and service actions use short second-person Indonesian copy. The two starting prices match the package page.",
+        "evidence": "qa/anti-generic.json"
+      },
+      {
+        "id": "mobile-visual-overlap",
+        "status": "pass",
+        "notes": "Separate poster, caption and controls. Zero horizontal overflow in the three-route stress matrix.",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "id": "mobile-navigation-fit",
+        "status": "pass",
+        "notes": "Menu expands in flow. Escape returns focus. Horizontal swipe and tap on the selected Lab work on both narrow widths.",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "id": "mobile-motion-stability",
+        "status": "pass",
+        "notes": "Checked two orientation cycles per phone and native forward and reverse passes. No extra renderer appeared.",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "id": "mobile-art-direction",
+        "status": "pass",
+        "notes": "The lower portrait arch clears the headline and retains the mark. Short landscape places the offer to its left.",
+        "evidence": "qa/anti-generic.json"
+      }
+    ]
   },
   "engineering": {
     "version": 1,
@@ -280,12 +374,214 @@
     "regression": {
       "mode": "red-green",
       "reason": "Baseline has no interactive bakery or personalized previews. Verify missing controls and reproduce order poster mismatch before adding tests.",
-      "evidence": ""
+      "evidence": "qa/r54/verification.json"
     },
-    "commands": [],
+    "commands": [
+      {
+        "command": "node ../red54.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "703572a5009a66d9ce60f63aca737e86443fda91",
+        "exitCode": 1,
+        "outcome": "expected-failure",
+        "evidence": "qa/r54/verification.json",
+        "reason": "Baseline has no interactive bakery or personalized previews. Verify missing controls and reproduce order poster mismatch before adding tests."
+      },
+      {
+        "command": "npm run check",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "command": "npm run build",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "command": "node scripts/commercial-showroom.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "command": "node scripts/commercial-motion-model.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "command": "node scripts/commercial-hero-startup.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "command": "node scripts/commercial-coverage.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "command": "node scripts/commercial-gallery.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "command": "node scripts/commercial-desk.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "command": "node scripts/commercial-desk-handoff.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "command": "node scripts/commercial-browser.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "command": "node scripts/commercial-closing-media.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "command": "VIEWPORT=320x720 node scripts/commercial-scroll-integrity.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "command": "VIEWPORT=390x844 node scripts/commercial-scroll-integrity.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "command": "VIEWPORT=1440x900 node scripts/commercial-scroll-integrity.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "command": "VIEWPORT=2560x1080 node scripts/commercial-scroll-integrity.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "command": "node \"$OS/scripts/mobile-visual-audit.mjs\" \"$SITE_ORIGIN\" --output ../mobile",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "command": "node \"$OS/scripts/mobile-visual-audit.mjs\" \"${SITE_ORIGIN}layanan.html\" --output ../services",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "command": "SITE_ORIGIN=\"${SITE_ORIGIN}dist/\" node ../bundled54.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "command": "SITE_ORIGIN=\"${SITE_ORIGIN}dist/\" node ../finder54.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "command": "node ../orders.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "command": "node ../static.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "command": "node ../stress54.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "command": "node ../review54.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/r54/verification.json"
+      },
+      {
+        "command": "node ../red54.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/r54/verification.json"
+      }
+    ],
     "security": {
-      "notes": "Ephemeral local personalization and unsent bread orders. No new third-party data collection.",
-      "evidence": ""
+      "notes": "Reviewed changed paths and browser behavior. Names and optional portraits stay in the local preview. MIME, size, decode failure and clear paths are tested. User input is rendered as text. File URLs are revoked. Orders carry the approved design only. The tab diagnostic is off by default and stores capped page categories, counts and timings in sessionStorage without an analytics endpoint. No added runtime packages or third-party commerce calls.",
+      "evidence": "qa/r54/verification.json"
     },
     "deployment": null
   },
@@ -385,7 +681,80 @@
         "basis": "Retain portal and remove competing frames in one sequential Codex session."
       }
     ],
-    "handoffs": [],
-    "review": null
+    "handoffs": [
+      {
+        "fromRole": "engineering",
+        "toRole": "visual-review",
+        "attempt": 1,
+        "status": "ready",
+        "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+        "notes": "Inspected captured pages after implementing the cover, share and bakery flows.",
+        "checkIds": [
+          "rendered-desktop-mobile"
+        ]
+      },
+      {
+        "fromRole": "mobile",
+        "toRole": "visual-review",
+        "attempt": 1,
+        "status": "ready",
+        "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+        "notes": "Checked the portrait sections, state captures, short landscape and focus behavior.",
+        "checkIds": [
+          "mobile-visual-overlap",
+          "mobile-navigation-fit",
+          "mobile-art-direction"
+        ]
+      },
+      {
+        "fromRole": "visual-review",
+        "toRole": "verification",
+        "attempt": 1,
+        "status": "ready",
+        "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+        "notes": "Matched the visible offer, selected design, QR states and quote to the task.",
+        "checkIds": [
+          "anti-generic",
+          "voice-claims"
+        ]
+      },
+      {
+        "fromRole": "engineering",
+        "toRole": "verification",
+        "attempt": 1,
+        "status": "ready",
+        "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+        "notes": "Reviewed the full command results and source diff against the original catalogue, pricing and demo contracts.",
+        "checkIds": [
+          "project-checks",
+          "scope-diff",
+          "focused-regression",
+          "core-flow"
+        ]
+      }
+    ],
+    "review": {
+      "status": "pass",
+      "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
+      "independence": "self",
+      "notes": "Sequential self-review of rendered evidence and automated regression. Remote CI and deployment are outside this local record.",
+      "checkIds": [
+        "scope-diff",
+        "project-checks",
+        "acceptance-review",
+        "focused-regression",
+        "rendered-desktop-mobile",
+        "accessibility",
+        "anti-generic",
+        "core-flow",
+        "motion-fallback",
+        "voice-claims",
+        "voice-consistency",
+        "mobile-visual-overlap",
+        "mobile-navigation-fit",
+        "mobile-motion-stability",
+        "mobile-art-direction"
+      ]
+    }
   }
 }
