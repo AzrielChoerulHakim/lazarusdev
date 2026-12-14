@@ -90,8 +90,13 @@ const printAtlas=new Image();window.lazarusPrintAtlas=printAtlas;printAtlas.src=
 const desk=document.querySelector('.desk-run'),deskPin=desk.querySelector('.desk-pin');
 const deskWorld=deskPin.querySelector('.desk-world'),deskWindow=deskWorld.querySelector('.desk-window'),deskPlane=deskWorld.querySelector('.desk-plane'),deskAtmosphere=deskPin.querySelector('.desk-atmosphere');
 let deskCloudVisible=false;
-function syncDeskCloud(){desk.toggleAttribute('data-cloud-live',deskCloudVisible&&!document.hidden&&!lab.open);}
-if('IntersectionObserver'in window)new IntersectionObserver(([entry])=>{deskCloudVisible=entry.isIntersecting;syncDeskCloud()}).observe(deskPin);
+function syncDeskCloud(){desk.toggleAttribute('data-cloud-live',deskCloudVisible&&!document.hidden&&!lab.open&&desk.dataset.desk==='on');}
+if('IntersectionObserver'in window)new IntersectionObserver(entries=>{
+ // Rapid exits and returns can arrive together in a single delivery.
+ const last=entries[entries.length-1];
+ deskCloudVisible=last.isIntersecting;
+ syncDeskCloud();
+}).observe(deskPin);
 const printCases=[...desk.querySelectorAll('[data-print-case]')].map(el=>({el,scene:el.querySelector('.print-scene'),figure:el.querySelector('.print-physical'),paper:el.querySelector('.print-physical').firstElementChild,qr:el.querySelector('.print-qr'),copy:el.querySelector('.print-copy'),track:el.querySelector('.print-stage-track'),geometry:null,phase:-1}));
 const printMedia=matchMedia('(min-width:320px) and (min-height:660px) and (prefers-reduced-motion:no-preference)');
 let deskActive=-2,deskGeometry=null,deskLayoutKey='',deskViewport=null,deskTouch=false,deskInputAt=-Infinity;
@@ -136,7 +141,7 @@ function parkPaper(c,m,lift=0){
  c.figure.style.transform=deskCSSMatrix(from.map((v,i)=>mix(v,to[i],lift)));
 }
 function resetDesk(){
- deskActive=-2;deskGeometry=null;delete desk.dataset.desk;delete desk.dataset.deskView;delete desk.dataset.deskProgress;delete desk.dataset.deskOffset;deskAtmosphere.removeAttribute('style');deskWorld.hidden=true;deskWindow.style.removeProperty('transform');deskPlane.style.removeProperty('transform');
+ deskActive=-2;deskGeometry=null;delete desk.dataset.desk;syncDeskCloud();delete desk.dataset.deskView;delete desk.dataset.deskProgress;delete desk.dataset.deskOffset;deskAtmosphere.removeAttribute('style');deskWorld.hidden=true;deskWindow.style.removeProperty('transform');deskPlane.style.removeProperty('transform');
  for(const key of ['--copy-y','--copy-height','--desk-scene-top','--desk-scene-h'])desk.style.removeProperty(key);
  for(const c of printCases)resetPrint(c);
 }
@@ -153,7 +158,7 @@ function configurePrint(){
  if(enabled&&samePortrait&&deskGeometry&&deskViewport.font===font&&deskViewport.fontStatus===document.fonts?.status&&Math.abs(priorPin.height-deskViewport.pinHeight)<.5&&Math.abs(priorTravel-deskViewport.travel)<.5){deskLayoutKey=key;return;}
  const preserve=enabled&&samePortrait&&height!==deskViewport.height&&Math.abs(height-deskViewport.height)<=120&&deskGeometry&&deskAnchorAllowed(priorRun,priorPin,priorTop,oldOffset,priorTravel,closingField.getBoundingClientRect().top,deskTouch||performance.now()-deskInputAt<500);
  deskLayoutKey=key;deskViewport={width,height,header,font,fontStatus:document.fonts?.status};resetDesk();if(!enabled)return;
- desk.dataset.desk='on';deskWorld.hidden=false;let fits=true;
+ desk.dataset.desk='on';syncDeskCloud();deskWorld.hidden=false;let fits=true;
  const pin=deskPin.getBoundingClientRect(),aw=deskPlane.offsetWidth,ah=deskPlane.offsetHeight+deskWindow.offsetHeight,style=getComputedStyle(desk),horizon=deskWindow.offsetHeight,edge=ah*Number(style.getPropertyValue('--desk-edge')),mobile=matchMedia('(max-width:950px)').matches;
  if(!aw||!ah||edge<=horizon||!pin.width||!pin.height){resetDesk();return;}
  const world={w:pin.width,h:pin.height,aw,ah,horizon,edge,depth:edge-horizon,mobile,openTop:Math.max(pin.width*(mobile?1.12:1.45),aw*(mobile?1.12:1.45)),openBottom:Math.max(pin.width*(mobile?1.05:1.34),aw*(mobile?1.05:1.34))};

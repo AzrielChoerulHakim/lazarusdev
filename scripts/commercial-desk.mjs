@@ -46,13 +46,42 @@ for(const [w,h,dpr,mobile] of cases){
   const rest=await scroll(3.8);check(Math.abs(rest.section[5]-rest.closing[1])<=2,w+' contiguous desk and Closing');
   check(Math.abs(rest.cloud[1]-rest.pin[1]-Math.max(0,Math.min(rest.planeBounds[5]-rest.pin[1],rest.pin[3]-Math.min(96,rest.pin[3]*.12))))<=2,w+' cloud anchor at painted apron');
   if(w===390){
-   await p.waitForFunction(()=>document.querySelector('.desk-run').hasAttribute('data-cloud-live'));
-   const before=await measure(p);await p.waitForTimeout(850);const after=await measure(p);
+   // CSS playState can be running before the compositor resolves startTime.
+   // Require both actual timelines and both painted transforms to advance.
+   const clouds=async (live,previous=null)=>{
+    const result=await p.waitForFunction(({live,previous})=>{
+     const bank=document.querySelector('.desk-atmosphere'),run=bank.closest('.desk-run');
+     if(run.hasAttribute('data-cloud-live')!==live)return false;
+     const layers=bank.getAnimations({subtree:true});
+     const sample=['::before','::after'].map((pseudo,i)=>{
+      const css=getComputedStyle(bank,pseudo),a=layers.find(x=>x.animationName===css.animationName);
+      if(!a||a.pending||a.currentTime==null||a.playState!==(live?'running':'paused')||a.playState!==css.animationPlayState)return null;
+      if(previous&&(a.currentTime<=previous[i].time||css.transform===previous[i].transform))return null;
+      return {name:a.animationName,time:a.currentTime,transform:css.transform};
+     });
+     return sample.every(Boolean)&&sample[0].name!==sample[1].name?sample:false;
+    },{live,previous},{timeout:5000}).catch(async error=>{
+     console.error('CLOUD_TIMEOUT',{w,h,live,previous,state:await measure(p)});throw error;
+    });
+    const sample=await result.jsonValue();await result.dispose();return sample;
+   };
+   const moving=await clouds(true),before=await measure(p);await p.waitForTimeout(850);await clouds(true,moving);const after=await measure(p);
    check(before.scroll===after.scroll&&before.offset===after.offset&&before.demoProgress===after.demoProgress&&dist(before.scene,after.scene)<.5&&dist(before.frame,after.frame)<.5,w+' stationary demo geometry');
    check(before.cloudMotion.every((x,i)=>x.play==='running'&&x.transform!==after.cloudMotion[i].transform),w+' both clouds move at rest');await shot(p,w+'-idle-cloud');
-   await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await p.waitForFunction(()=>!document.querySelector('.desk-run').hasAttribute('data-cloud-live'));
-   const paused=await measure(p);await p.waitForTimeout(250);const still=await measure(p);check(paused.cloudMotion.every((x,i)=>x.play==='paused'&&x.transform===still.cloudMotion[i].transform),w+' offscreen pause');
-   await scroll(3.8);await p.waitForFunction(()=>document.querySelector('.desk-run').hasAttribute('data-cloud-live'));const resumed=await measure(p);await p.waitForTimeout(500);const later=await measure(p);check(resumed.cloudMotion.every((x,i)=>x.play==='running'&&x.transform!==later.cloudMotion[i].transform),w+' resume');
+   for(let cycle=1;cycle<=10;cycle++){
+    await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}));
+    const paused=await clouds(false);await p.waitForTimeout(250);assert.deepEqual(await clouds(false),paused,'offscreen pause');
+    await scroll(3.8);const resumed=await clouds(true),later=await clouds(true,resumed);
+    assert.ok(later.every((x,i)=>x.time>paused[i].time&&x.transform!==resumed[i].transform),'both clouds resume');
+    console.log('CLOUD_RESUME',w,h,cycle,JSON.stringify({paused,resumed,later}));
+   }
+   await p.evaluate(()=>document.querySelector('#open-design-lab').click());
+   await clouds(false);await p.keyboard.press('Escape');await clouds(true,await clouds(true));
+   // Simulated visibility transition, independent of headless window management.
+   await p.evaluate(()=>{Object.defineProperty(document,'hidden',{configurable:true,value:true});document.dispatchEvent(new Event('visibilitychange'))});
+   await clouds(false);
+   await p.evaluate(()=>{delete document.hidden;document.dispatchEvent(new Event('visibilitychange'))});
+   await clouds(true,await clouds(true));
   }
   const reverse=await scroll(3.75);check(Math.abs(reverse.cloud[1]-rest.cloud[1])<=2&&reverse.active==='brosur'&&reverse.phase==='3',w+' reverse preserves anchor');
   d=await scroll(.01);check(d.view==='intro'&&d.parked===3,w+' reverse to overhead');
