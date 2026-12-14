@@ -9,8 +9,8 @@
 #dari-cetak .desk-run:not([data-desk=on]) .print-stage-track{grid-row:1;width:min(100%,760px)}
 #dari-cetak .desk-run:not([data-desk=on]) .print-copy{grid-row:2;width:min(88%,680px)}
 /* Same architectural frame grammar as the preceding Workshop, using the desk painting as its border material. */
-#dari-cetak .print-copy{--arch-rise:14px;color:#f4e9d8;border:2px solid transparent;border-radius:48% 52% 5px 5px/var(--arch-rise) var(--arch-rise) 5px 5px;background:linear-gradient(145deg,#211b38fa,#262348f7) padding-box,linear-gradient(135deg,#c0a78b40,#6c628b22) border-box,var(--desk-art) 45% 8%/220% auto border-box;box-shadow:0 0 0 1px #c6ad9366,inset 0 0 0 1px #b3a1c14d;padding:18px clamp(18px,2vw,24px)}
-#dari-cetak .print-copy h3{font-size:clamp(1.5rem,2vw,1.875rem);line-height:1.16;max-width:none;margin:0 0 6px;letter-spacing:-.035em}
+#dari-cetak .print-copy{color:#fff1d6;background:#211a34ed;padding:16px clamp(18px,2vw,24px)}
+#dari-cetak .print-copy h3{font-family:Georgia,serif;font-weight:400;font-size:clamp(1.5rem,2vw,1.875rem);line-height:1.16;max-width:none;margin:0 0 6px;letter-spacing:-.035em}
 #dari-cetak .print-copy p{color:#efe7f4;font-size:clamp(1rem,1.1vw,1.125rem);line-height:1.5;max-width:none}
 #dari-cetak .print-scene{background:#38293aaf;border:0;box-shadow:none}
 #dari-cetak :is(.print-qr,.print-phone){pointer-events:none;cursor:default}
@@ -23,9 +23,10 @@
 #dari-cetak .desk-atmosphere{position:absolute;inset:auto 0 0;height:clamp(96px,16vh,180px);z-index:1;overflow:hidden;pointer-events:none;background:#332843;mask-image:linear-gradient(to bottom,transparent,#000 42px);--cloud-source:url("./desk-cloud-bank.webp")}
 #dari-cetak .desk-atmosphere::before,#dari-cetak .desk-atmosphere::after{content:"";position:absolute;background:var(--cloud-source) center/cover no-repeat;pointer-events:none}
 #dari-cetak .desk-atmosphere::before{inset:-8% -12%;min-height:180px;animation:desk-cloud-near 22s ease-in-out infinite alternate;animation-delay:-7s;animation-play-state:paused}
-#dari-cetak .desk-atmosphere::after{inset:24% -12% -10%;min-height:120px;background-position:center bottom;mask-image:linear-gradient(to bottom,transparent,#000 68%);opacity:.74;animation:desk-cloud-far 36s ease-in-out infinite alternate;animation-delay:-11s;animation-play-state:paused}
+#dari-cetak .desk-atmosphere::after{inset:24% -12% -10%;min-height:120px;background-position:center bottom;mask-image:linear-gradient(to bottom,transparent,#000 68%);opacity:.48;animation:desk-cloud-far 36s ease-in-out infinite alternate;animation-delay:-11s;animation-play-state:paused}
 #dari-cetak [data-desk=on] .desk-atmosphere{inset:0 0 auto;height:max(0px,calc(100% - var(--desk-cloud-y,100%)));transform:translate3d(0,var(--desk-cloud-y,100%),0)}
 #dari-cetak .desk-run[data-desk=on][data-cloud-live] .desk-atmosphere::before,#dari-cetak .desk-run[data-desk=on][data-cloud-live] .desk-atmosphere::after{animation-play-state:running}
+#dari-cetak [data-desk-view=demo] .desk-atmosphere::before{opacity:.72}
 @keyframes desk-cloud-near{from{transform:translate3d(-4%,0,0)}to{transform:translate3d(5%,-2%,0)}}
 @keyframes desk-cloud-far{from{transform:translate3d(5%,-1%,0)}to{transform:translate3d(-4%,2%,0)}}
 #dari-cetak .print-examples{position:relative;z-index:2}
@@ -51,7 +52,7 @@
  #dari-cetak .desk-pin{background-image:url("./desk-mobile.webp")}
  #dari-cetak .desk-run{--desk-art:url("./desk-mobile.webp");--desk-horizon:.366;--desk-edge:.89;--desk-art-w:min(var(--world-w,100vw),calc(var(--desk-h)*2/3));--desk-art-h:calc(var(--desk-art-w)*1.5);--desk-scene-top:min(calc(var(--desk-art-h)*.36),calc(var(--desk-h)*.29));--desk-scene-h:min(calc(var(--desk-art-h)*.40),calc(var(--desk-h)*.34));--copy-w:min(88%,620px);--copy-x:calc((100% - var(--copy-w))/2)}
  #dari-cetak [data-desk=on] .print-stage-track{left:50%;transform:translateX(-50%);width:min(calc(100% - 32px),calc(var(--desk-art-w)*.85),580px)}
- #dari-cetak .print-copy{--arch-rise:12px;padding:14px 16px}
+ #dari-cetak .print-copy{padding:14px 16px}
  #dari-cetak .print-copy h3{font-size:clamp(1.25rem,5.5vw,1.5rem)}
  #dari-cetak .print-copy p{font-size:clamp(.9375rem,4vw,1rem)}
 }
