@@ -1,0 +1,1235 @@
+{
+  "source": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
+  "baseline": "a0453a0c3ab5eb0327828bb6c2ca83b97777dad0",
+  "designOS": "f6770271a1a1a0fe3f0209a8faada238331d3a3e",
+  "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+  "limitations": [
+    "Single-agent self-review. No independent reviewer or physical mobile device. Chromium emulation only. Visibility was simulated.",
+    "Local synthetic timing with software rendering. No field INP, production Core Web Vitals or conversion result. No deployment requested.",
+    "The Ninth Meridian hosted photo area showed its credit fallback. Some hosted demos and local examples differ. No new client evidence was published.",
+    "Orders were inspected through their prepared WhatsApp URLs. No message sent."
+  ],
+  "security": "Scoped review of changed files. No new credentials, remote destinations, data collection or runtime dependency. Catalogue links retain the existing seven origins. Design slug must match an available option. Local tests inspected drafts without sending them.",
+  "reproduction": {
+    "origin": "http://127.0.0.1:4186/lazarusdev/",
+    "setup": "Serve repository under /lazarusdev using the commercial workflow and isolated QA dependencies. Local launch selected the Chrome for Testing headless shell executable in place of the installed Chrome channel. No assertions, browser timeouts or frame clocks overridden.",
+    "commands": [
+      "npm run check",
+      "npm run build",
+      "node scripts/commercial-motion-model.mjs",
+      "node scripts/commercial-hero-startup.mjs",
+      "node scripts/commercial-coverage.mjs",
+      "node scripts/commercial-gallery.mjs",
+      "node scripts/commercial-desk.mjs",
+      "node scripts/commercial-desk-handoff.mjs",
+      "node scripts/commercial-browser.mjs",
+      "node scripts/commercial-closing-media.mjs",
+      "VIEWPORT=320x720 node scripts/commercial-scroll-integrity.mjs",
+      "VIEWPORT=390x844 node scripts/commercial-scroll-integrity.mjs",
+      "VIEWPORT=1440x900 node scripts/commercial-scroll-integrity.mjs",
+      "VIEWPORT=2560x1080 node scripts/commercial-scroll-integrity.mjs",
+      "node \"$OS/scripts/mobile-visual-audit.mjs\" \"$SITE_ORIGIN\" --output ../mobile",
+      "node \"$OS/scripts/mobile-visual-audit.mjs\" \"${SITE_ORIGIN}layanan.html\" --output ../services"
+    ],
+    "additionalProbes": "The temporary Playwright probes below use process.env.SITE_ORIGIN with a trailing slash. Their code is included to reproduce the measurements. Run the baseline probe only against the baseline tree."
+  },
+  "scope": {
+    "files": [
+      ".github/workflows/commercial.yml",
+      "DESIGN_DECISIONS.md",
+      "TONE_OF_VOICE.md",
+      "TYPE_SPEC.md",
+      "assets/brand/catalogue/cullet.webp",
+      "assets/brand/catalogue/foreshore.webp",
+      "assets/brand/catalogue/halfmile.webp",
+      "assets/brand/catalogue/mode.webp",
+      "assets/brand/catalogue/ninth-meridian.webp",
+      "assets/brand/catalogue/orbit-timeline.webp",
+      "assets/brand/catalogue/pencil-sketch.webp",
+      "assets/world/desk/desk.css",
+      "assets/world/gallery/gallery.css",
+      "assets/world/workshop/atelier.css",
+      "execution-plan.json",
+      "index.html",
+      "layanan.html",
+      "reference-engineering-plan.json",
+      "scripts/commercial-browser.mjs",
+      "scripts/commercial-desk.mjs",
+      "scripts/commercial-gallery.mjs",
+      "scripts/commercial-smoke.mjs",
+      "scroll-plan.json",
+      "studio.css"
+    ],
+    "unchanged": [
+      "desain/",
+      "assets/ascension.js",
+      "assets/world/closing/",
+      "three print QR SVGs",
+      "package.json",
+      "personal, business (including add-ons), alur and ketentuan sections after removing QA identifiers"
+    ],
+    "contrastOfSolidPairs": {
+      "241b30/f7d49c": 11.65,
+      "261b30/f5d49c": 11.53,
+      "261f36/faf7f2": 14.76,
+      "5c5365/faf7f2": 6.82,
+      "ffffff/593868": 9.59,
+      "ffda9c/352440": 10.67,
+      "fff1d6/211a34": 14.9
+    },
+    "contrastLimit": "sRGB relative luminance ratios on solid color pairs only. Painted backgrounds inspected in captures."
+  },
+  "motion": {
+    "baseline": {
+      "originalSingleRun": "Passed locally. The fixed sample failed in one repeated 390x731 return to the Desk.",
+      "cycles": 30,
+      "misses": [
+        {
+          "h": 731,
+          "i": 0,
+          "ok": false,
+          "off": {
+            "time": 540,
+            "y": 0,
+            "pin": 3128.078125,
+            "visible": 0,
+            "live": false,
+            "motion": [
+              [
+                "paused",
+                false,
+                33.3530000000411,
+                null
+              ],
+              [
+                "paused",
+                false,
+                33.3530000000411,
+                null
+              ]
+            ],
+            "matrix": [
+              "matrix(1, 0, 0, 1, -10.0683, -0.76721)",
+              "matrix(1, 0, 0, 1, 15.6625, -0.495506)"
+            ]
+          },
+          "a": {
+            "time": 573,
+            "y": 5385,
+            "pin": 0,
+            "visible": 1,
+            "live": true,
+            "motion": [
+              [
+                "running",
+                true,
+                33.3530000000411,
+                null
+              ],
+              [
+                "running",
+                true,
+                33.3530000000411,
+                null
+              ]
+            ],
+            "matrix": [
+              "matrix(1, 0, 0, 1, -10.0683, -0.786124)",
+              "matrix(1, 0, 0, 1, 15.6625, -0.564606)"
+            ]
+          },
+          "c": {
+            "time": 1089,
+            "y": 5385,
+            "pin": 0,
+            "visible": 1,
+            "live": true,
+            "motion": [
+              [
+                "running",
+                true,
+                33.3530000000411,
+                null
+              ],
+              [
+                "running",
+                true,
+                33.3530000000411,
+                null
+              ]
+            ],
+            "matrix": [
+              "matrix(1, 0, 0, 1, -10.0683, -0.786124)",
+              "matrix(1, 0, 0, 1, 15.6625, -0.564606)"
+            ]
+          },
+          "later": {
+            "time": 2032,
+            "y": 5385,
+            "pin": 0,
+            "visible": 1,
+            "live": true,
+            "motion": [
+              [
+                "running",
+                false,
+                1466.5860000000673,
+                547.2139999999326
+              ],
+              [
+                "running",
+                false,
+                1466.5860000000673,
+                547.2139999999326
+              ]
+            ],
+            "matrix": [
+              "matrix(1, 0, 0, 1, -5.9398, -1.13603)",
+              "matrix(1, 0, 0, 1, 13.2932, -0.341301)"
+            ]
+          }
+        }
+      ],
+      "sampleKey": "h is viewport height at 390px width. off is outside, a is visible, c is after 500ms and later is two further animation frames. Each motion entry records play state, pending, currentTime and startTime. Milliseconds.",
+      "diagnosis": "Both layers had running CSS but pending clocks. The same matrices at the wall-clock sample changed after the compositor committed. This reproduces the symptom locally. The remote runner was not instrumented."
+    },
+    "candidate": {
+      "count": 30,
+      "cyclesByHeight": {
+        "667": 10,
+        "731": 10,
+        "844": 10
+      },
+      "samples": [
+        {
+          "paused": [
+            {
+              "name": "desk-cloud-near",
+              "time": 5233.036999999937,
+              "transform": "matrix(1, 0, 0, 1, 6.59031, -2.14511)"
+            },
+            {
+              "name": "desk-cloud-far",
+              "time": 5233.036999999937,
+              "transform": "matrix(1, 0, 0, 1, 6.07862, 0.297213)"
+            }
+          ],
+          "resumed": [
+            {
+              "name": "desk-cloud-near",
+              "time": 5249.7179999998025,
+              "transform": "matrix(1, 0, 0, 1, 6.64584, -2.1497)"
+            },
+            {
+              "name": "desk-cloud-far",
+              "time": 5249.7179999998025,
+              "transform": "matrix(1, 0, 0, 1, 6.04448, 0.300037)"
+            }
+          ],
+          "later": [
+            {
+              "name": "desk-cloud-near",
+              "time": 5266.417999999802,
+              "transform": "matrix(1, 0, 0, 1, 6.70139, -2.1543)"
+            },
+            {
+              "name": "desk-cloud-far",
+              "time": 5266.417999999802,
+              "transform": "matrix(1, 0, 0, 1, 6.01028, 0.302865)"
+            }
+          ]
+        },
+        {
+          "paused": [
+            {
+              "name": "desk-cloud-near",
+              "time": 6549.771000000202,
+              "transform": "matrix(1, 0, 0, 1, 10.8261, -2.49547)"
+            },
+            {
+              "name": "desk-cloud-far",
+              "time": 6549.771000000202,
+              "transform": "matrix(1, 0, 0, 1, 3.35608, 0.546621)"
+            }
+          ],
+          "resumed": [
+            {
+              "name": "desk-cloud-near",
+              "time": 6633.094000000326,
+              "transform": "matrix(1, 0, 0, 1, 11.0817, -2.51661)"
+            },
+            {
+              "name": "desk-cloud-far",
+              "time": 6633.094000000326,
+              "transform": "matrix(1, 0, 0, 1, 3.18257, 0.561638)"
+            }
+          ],
+          "later": [
+            {
+              "name": "desk-cloud-near",
+              "time": 6649.764000000327,
+              "transform": "matrix(1, 0, 0, 1, 11.1326, -2.52082)"
+            },
+            {
+              "name": "desk-cloud-far",
+              "time": 6649.764000000327,
+              "transform": "matrix(1, 0, 0, 1, 3.14784, 0.564643)"
+            }
+          ]
+        },
+        {
+          "paused": [
+            {
+              "name": "desk-cloud-near",
+              "time": 6799.732000000037,
+              "transform": "matrix(1, 0, 0, 1, 11.5875, -4.2703)"
+            },
+            {
+              "name": "desk-cloud-far",
+              "time": 6799.732000000037,
+              "transform": "matrix(1, 0, 0, 1, 2.83539, 1.04959)"
+            }
+          ],
+          "resumed": [
+            {
+              "name": "desk-cloud-near",
+              "time": 6816.336000000106,
+              "transform": "matrix(1, 0, 0, 1, 11.6375, -4.2772)"
+            },
+            {
+              "name": "desk-cloud-far",
+              "time": 6816.336000000106,
+              "transform": "matrix(1, 0, 0, 1, 2.80078, 1.0549)"
+            }
+          ],
+          "later": [
+            {
+              "name": "desk-cloud-near",
+              "time": 6833.002000000106,
+              "transform": "matrix(1, 0, 0, 1, 11.6876, -4.28412)"
+            },
+            {
+              "name": "desk-cloud-far",
+              "time": 6833.002000000106,
+              "transform": "matrix(1, 0, 0, 1, 2.76605, 1.06023)"
+            }
+          ]
+        }
+      ],
+      "result": [
+        "[]"
+      ],
+      "assertion": "Check both paused clocks and transforms for 250ms, require non-pending running clocks AND changed matrices on resume. Recheck with modal, simulated visibility and reverse scroll."
+    },
+    "model": {
+      "first": {
+        "max": 11.160706047517177,
+        "at": 0.7873
+      },
+      "last": {
+        "max": 5.102040029302257,
+        "at": 0.3631
+      },
+      "samples": 20002,
+      "limit": 12
+    },
+    "handoff": [
+      {
+        "width": 320,
+        "height": 720,
+        "name": "normal",
+        "before": {
+          "y": 5900,
+          "offset": 3.8,
+          "on": true,
+          "start": 2956.78125,
+          "travel": 585,
+          "closingTop": -0.21875,
+          "closingStart": 5899.78125,
+          "calls": []
+        },
+        "after": {
+          "y": 5227,
+          "offset": 3.8,
+          "on": true,
+          "start": 2643.625,
+          "travel": 513.421052631579,
+          "closingTop": -0.078125,
+          "closingStart": 5226.921875,
+          "calls": []
+        }
+      },
+      {
+        "width": 320,
+        "height": 720,
+        "name": "rapid",
+        "before": {
+          "y": 5900,
+          "offset": 1.69952,
+          "on": true,
+          "start": 2956.78125,
+          "travel": 585,
+          "closingTop": -0.21875,
+          "closingStart": 5899.78125,
+          "calls": []
+        },
+        "after": {
+          "y": 5227,
+          "offset": 3.8,
+          "on": true,
+          "start": 2643.625,
+          "travel": 513.421052631579,
+          "closingTop": -0.078125,
+          "closingStart": 5226.921875,
+          "calls": []
+        }
+      },
+      {
+        "width": 320,
+        "height": 720,
+        "name": "rapid-touch",
+        "before": {
+          "y": 5900,
+          "offset": 1.69952,
+          "on": true,
+          "start": 2956.78125,
+          "travel": 585,
+          "closingTop": -0.21875,
+          "closingStart": 5899.78125,
+          "calls": []
+        },
+        "after": {
+          "y": 5227,
+          "offset": 3.8,
+          "on": true,
+          "start": 2643.625,
+          "travel": 513.421052631579,
+          "closingTop": -0.078125,
+          "closingStart": 5226.921875,
+          "calls": []
+        }
+      },
+      {
+        "width": 320,
+        "height": 720,
+        "name": "reverse",
+        "before": {
+          "y": 2707,
+          "offset": 1.69952,
+          "on": true,
+          "start": 2956.78125,
+          "travel": 585,
+          "closingTop": 3192.78125,
+          "closingStart": 5899.78125,
+          "calls": []
+        },
+        "after": {
+          "y": 2426,
+          "offset": 0,
+          "on": true,
+          "start": 2643.625,
+          "travel": 513.421052631579,
+          "closingTop": 2800.921875,
+          "closingStart": 5226.921875,
+          "calls": []
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "name": "normal",
+        "before": {
+          "y": 6926,
+          "offset": 3.8,
+          "on": true,
+          "start": 3476.34375,
+          "travel": 685.7894736842105,
+          "closingTop": 0.1875,
+          "closingStart": 6926.1875,
+          "calls": []
+        },
+        "after": {
+          "y": 6198,
+          "offset": 3.8,
+          "on": true,
+          "start": 3107.578125,
+          "travel": 614.2105263157895,
+          "closingTop": -0.28125,
+          "closingStart": 6197.71875,
+          "calls": []
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "name": "rapid",
+        "before": {
+          "y": 6926,
+          "offset": 1.69973,
+          "on": true,
+          "start": 3476.34375,
+          "travel": 685.7894736842105,
+          "closingTop": 0.1875,
+          "closingStart": 6926.1875,
+          "calls": []
+        },
+        "after": {
+          "y": 6198,
+          "offset": 3.8,
+          "on": true,
+          "start": 3107.578125,
+          "travel": 614.2105263157895,
+          "closingTop": -0.28125,
+          "closingStart": 6197.71875,
+          "calls": []
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "name": "rapid-touch",
+        "before": {
+          "y": 6926,
+          "offset": 1.69973,
+          "on": true,
+          "start": 3476.34375,
+          "travel": 685.7894736842105,
+          "closingTop": 0.1875,
+          "closingStart": 6926.1875,
+          "calls": []
+        },
+        "after": {
+          "y": 6198,
+          "offset": 3.8,
+          "on": true,
+          "start": 3107.578125,
+          "travel": 614.2105263157895,
+          "closingTop": -0.28125,
+          "closingStart": 6197.71875,
+          "calls": []
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "name": "reverse",
+        "before": {
+          "y": 3226,
+          "offset": 1.69973,
+          "on": true,
+          "start": 3476.34375,
+          "travel": 685.7894736842105,
+          "closingTop": 3700.1875,
+          "closingStart": 6926.1875,
+          "calls": []
+        },
+        "after": {
+          "y": 2946,
+          "offset": 0,
+          "on": true,
+          "start": 3107.578125,
+          "travel": 614.2105263157895,
+          "closingTop": 3251.71875,
+          "closingStart": 6197.71875,
+          "calls": []
+        }
+      }
+    ],
+    "closing": [
+      {
+        "variant": "desktop",
+        "width": 1280,
+        "height": 720,
+        "count": 240,
+        "fps": "24/1",
+        "firstIndex": 0,
+        "lastIndex": 239,
+        "loop": 1.5694440827546297,
+        "adjacentBefore": 0.3095891203703704,
+        "adjacentAfter": 0.5017455150462963,
+        "limit": 3.5,
+        "pass": true
+      },
+      {
+        "variant": "mobile",
+        "width": 720,
+        "height": 1280,
+        "count": 240,
+        "fps": "24/1",
+        "firstIndex": 0,
+        "lastIndex": 239,
+        "loop": 1.2529419849537038,
+        "adjacentBefore": 0.18639033564814814,
+        "adjacentAfter": 0.35588650173611114,
+        "limit": 3.5,
+        "pass": true
+      }
+    ]
+  },
+  "browser": {
+    "startup": [
+      "COLD HERO PASS 320 568 {\"scroll\":0,\"ready\":\"interactive\",\"engine\":\"webgl\",\"scene\":\"hero\",\"progress\":0,\"pixels\":6308,\"overflow\":false}",
+      "COLD HERO PASS 360 640 {\"scroll\":0,\"ready\":\"interactive\",\"engine\":\"webgl\",\"scene\":\"hero\",\"progress\":0,\"pixels\":7905,\"overflow\":false}",
+      "COLD HERO PASS 390 844 {\"scroll\":0,\"ready\":\"interactive\",\"engine\":\"webgl\",\"scene\":\"hero\",\"progress\":0,\"pixels\":9292,\"overflow\":false}",
+      "COLD HERO PASS 430 932 {\"scroll\":0,\"ready\":\"interactive\",\"engine\":\"webgl\",\"scene\":\"hero\",\"progress\":0,\"pixels\":11424,\"overflow\":false}",
+      "COLD HERO PASS 844 390 {\"scroll\":0,\"ready\":\"interactive\",\"engine\":\"webgl\",\"scene\":\"hero\",\"progress\":0,\"pixels\":33096,\"overflow\":false}",
+      "COLD HERO PASS 1440 900 {\"scroll\":0,\"ready\":\"interactive\",\"engine\":\"webgl\",\"scene\":\"hero\",\"progress\":0,\"pixels\":61870,\"overflow\":false}",
+      "BIRTH_DELAYED_LOAD_PASS",
+      "HERO_OVERLAP_HANDOFF_PASS"
+    ],
+    "coverage": [
+      "R34 COVERAGE PASS 1024 600 {\"desk\":false,\"workshop\":false,\"ending\":{\"h\":600,\"viewport\":600,\"fit\":\"cover\",\"within\":true}}",
+      "R34 COVERAGE PASS 1366 600 {\"desk\":false,\"workshop\":false,\"ending\":{\"h\":768.375,\"viewport\":600,\"fit\":\"cover\",\"within\":true}}",
+      "R34 COVERAGE PASS 1366 720 {\"desk\":true,\"workshop\":true,\"ending\":{\"h\":768.375,\"viewport\":720,\"fit\":\"cover\",\"within\":true}}",
+      "R34 COVERAGE PASS 1366 768 {\"desk\":true,\"workshop\":true,\"ending\":{\"h\":768.375,\"viewport\":768,\"fit\":\"cover\",\"within\":true}}",
+      "R34 COVERAGE PASS 1440 900 {\"desk\":true,\"workshop\":true,\"ending\":{\"h\":900,\"viewport\":900,\"fit\":\"cover\",\"within\":true}}",
+      "R34 COVERAGE PASS 1920 1080 {\"desk\":true,\"workshop\":true,\"ending\":{\"h\":1080,\"viewport\":1080,\"fit\":\"cover\",\"within\":true}}",
+      "R34 COVERAGE PASS 2560 1080 {\"desk\":true,\"workshop\":true,\"ending\":{\"h\":1440,\"viewport\":1080,\"fit\":\"cover\",\"within\":true}}",
+      "R34 COVERAGE PASS 3440 1440 {\"desk\":true,\"workshop\":true,\"ending\":{\"h\":1935,\"viewport\":1440,\"fit\":\"cover\",\"within\":true}}",
+      "R34 COVERAGE PASS 390 844 {\"desk\":true,\"workshop\":false,\"ending\":{\"h\":844,\"viewport\":844,\"fit\":\"cover\",\"within\":true}}",
+      "R34 COVERAGE PASS 768 1024 {\"desk\":true,\"workshop\":false,\"ending\":{\"h\":1365.328125,\"viewport\":1024,\"fit\":\"cover\",\"within\":true}}",
+      "R34 COVERAGE PASS 844 390 {\"desk\":false,\"workshop\":false,\"ending\":{\"h\":474.75,\"viewport\":390,\"fit\":\"cover\",\"within\":true}}"
+    ],
+    "gallery": [
+      {
+        "width": 320,
+        "height": 616.734375,
+        "hallHeight": 616.734375,
+        "viewport": 568,
+        "header": 60,
+        "repeat": "no-repeat",
+        "size": "cover",
+        "nested": "none",
+        "deskFloor": "none",
+        "within": true,
+        "maxHeightDelta": 0
+      },
+      {
+        "width": 320,
+        "height": 660,
+        "hallHeight": 660,
+        "viewport": 720,
+        "header": 60,
+        "repeat": "no-repeat",
+        "size": "cover",
+        "nested": "none",
+        "deskFloor": "none",
+        "within": true,
+        "maxHeightDelta": 0
+      },
+      {
+        "width": 390,
+        "height": 784,
+        "hallHeight": 784,
+        "viewport": 844,
+        "header": 60,
+        "repeat": "no-repeat",
+        "size": "cover",
+        "nested": "none",
+        "deskFloor": "none",
+        "within": true,
+        "maxHeightDelta": 0
+      },
+      {
+        "width": 430,
+        "height": 872,
+        "hallHeight": 872,
+        "viewport": 932,
+        "header": 60,
+        "repeat": "no-repeat",
+        "size": "cover",
+        "nested": "none",
+        "deskFloor": "none",
+        "within": true,
+        "maxHeightDelta": 0
+      },
+      {
+        "width": 640,
+        "height": 840,
+        "hallHeight": 840,
+        "viewport": 900,
+        "header": 60,
+        "repeat": "no-repeat",
+        "size": "cover",
+        "nested": "none",
+        "deskFloor": "none",
+        "within": true,
+        "maxHeightDelta": 0
+      },
+      {
+        "width": 768,
+        "height": 958,
+        "hallHeight": 958,
+        "viewport": 1024,
+        "header": 66,
+        "repeat": "no-repeat",
+        "size": "cover",
+        "nested": "none",
+        "deskFloor": "none",
+        "within": true,
+        "maxHeightDelta": 0
+      },
+      {
+        "width": 844,
+        "height": 807.0625,
+        "hallHeight": 807.0625,
+        "viewport": 390,
+        "header": 66,
+        "repeat": "no-repeat",
+        "size": "cover",
+        "nested": "none",
+        "deskFloor": "none",
+        "within": true,
+        "maxHeightDelta": 0
+      },
+      {
+        "width": 1024,
+        "height": 770.484375,
+        "hallHeight": 770.484375,
+        "viewport": 600,
+        "header": 68,
+        "repeat": "no-repeat",
+        "size": "cover",
+        "nested": "none",
+        "deskFloor": "none",
+        "within": true,
+        "maxHeightDelta": 0
+      },
+      {
+        "width": 1366,
+        "height": 897.15625,
+        "hallHeight": 897.15625,
+        "viewport": 768,
+        "header": 68,
+        "repeat": "no-repeat",
+        "size": "cover",
+        "nested": "none",
+        "deskFloor": "none",
+        "within": true,
+        "maxHeightDelta": 0
+      },
+      {
+        "width": 1440,
+        "height": 936.1875,
+        "hallHeight": 936.1875,
+        "viewport": 900,
+        "header": 68,
+        "repeat": "no-repeat",
+        "size": "cover",
+        "nested": "none",
+        "deskFloor": "none",
+        "within": true,
+        "maxHeightDelta": 0
+      },
+      {
+        "width": 2560,
+        "height": 1485.796875,
+        "hallHeight": 1485.796875,
+        "viewport": 1080,
+        "header": 68,
+        "repeat": "no-repeat",
+        "size": "cover",
+        "nested": "none",
+        "deskFloor": "none",
+        "within": true,
+        "maxHeightDelta": 0
+      },
+      {
+        "width": 3440,
+        "height": 1895.71875,
+        "hallHeight": 1895.71875,
+        "viewport": 1440,
+        "header": 68,
+        "repeat": "no-repeat",
+        "size": "cover",
+        "nested": "none",
+        "deskFloor": "none",
+        "within": true,
+        "maxHeightDelta": 0
+      }
+    ],
+    "continuousScroll": [
+      {
+        "width": 320,
+        "height": 720,
+        "boundary": {
+          "checked": 5,
+          "max": 0.2358245849609375
+        },
+        "frames": 494,
+        "step": 24,
+        "end": 5900,
+        "frameWidthStep": 0,
+        "frameWidthAt": 0,
+        "docMin": 6620,
+        "docMax": 6620,
+        "reverseCount": 122,
+        "reverseMax": 0,
+        "deskMaxStep": 180.88000000000005,
+        "deskStepAt": 3888,
+        "progressBacktracks": 0,
+        "overflowCount": 0,
+        "errors": [],
+        "modes": [
+          "on"
+        ],
+        "sampleInterval": {
+          "median": 33,
+          "p95": 250,
+          "max": 1733,
+          "over50": 186
+        },
+        "seam": [
+          {
+            "section": "single-closing-seam",
+            "pass": true
+          }
+        ],
+        "gallery": {
+          "samples": 39,
+          "failures": []
+        }
+      },
+      {
+        "width": 390,
+        "height": 844,
+        "boundary": {
+          "checked": 5,
+          "max": 0.401885986328125
+        },
+        "frames": 580,
+        "step": 24,
+        "end": 6926,
+        "frameWidthStep": 0,
+        "frameWidthAt": 0,
+        "docMin": 7770,
+        "docMax": 7770,
+        "reverseCount": 144,
+        "reverseMax": 0,
+        "deskMaxStep": 207.17999999999995,
+        "deskStepAt": 5256,
+        "progressBacktracks": 0,
+        "overflowCount": 0,
+        "errors": [],
+        "modes": [
+          "on"
+        ],
+        "sampleInterval": {
+          "median": 50,
+          "p95": 333,
+          "max": 2233,
+          "over50": 262
+        },
+        "seam": [
+          {
+            "section": "single-closing-seam",
+            "pass": true
+          }
+        ],
+        "gallery": {
+          "samples": 39,
+          "failures": []
+        }
+      },
+      {
+        "width": 1440,
+        "height": 900,
+        "boundary": {
+          "checked": 5,
+          "max": 0.421234130859375
+        },
+        "frames": 364,
+        "step": 40,
+        "end": 7224,
+        "frameWidthStep": 0,
+        "frameWidthAt": 0,
+        "docMin": 8124,
+        "docMax": 8124,
+        "reverseCount": 78,
+        "reverseMax": 0,
+        "deskMaxStep": 528.24,
+        "deskStepAt": 5000,
+        "progressBacktracks": 0,
+        "overflowCount": 0,
+        "errors": [],
+        "modes": [
+          "on"
+        ],
+        "sampleInterval": {
+          "median": 83,
+          "p95": 650,
+          "max": 2583,
+          "over50": 211
+        },
+        "seam": [
+          {
+            "section": "single-closing-seam",
+            "pass": true
+          }
+        ],
+        "gallery": {
+          "samples": 39,
+          "failures": []
+        }
+      },
+      {
+        "width": 2560,
+        "height": 1080,
+        "boundary": {
+          "checked": 5,
+          "max": 0.735107421875
+        },
+        "frames": 488,
+        "step": 40,
+        "end": 9716,
+        "frameWidthStep": 0,
+        "frameWidthAt": 0,
+        "docMin": 10796,
+        "docMax": 10796,
+        "reverseCount": 87,
+        "reverseMax": 0,
+        "deskMaxStep": 494.1400000000001,
+        "deskStepAt": 7520,
+        "progressBacktracks": 0,
+        "overflowCount": 0,
+        "errors": [],
+        "modes": [
+          "on"
+        ],
+        "sampleInterval": {
+          "median": 50,
+          "p95": 1133,
+          "max": 2317,
+          "over50": 229
+        },
+        "seam": [
+          {
+            "section": "single-closing-seam",
+            "pass": true
+          }
+        ],
+        "gallery": {
+          "samples": 39,
+          "failures": []
+        }
+      }
+    ],
+    "fullRegression": [
+      "ORDER_DRAFT_PASS 2304",
+      "MOBILE HERO EXIT PASS",
+      "IMMERSION_MOBILE 320 720 {\"seen\":[\"0\",\"1\",\"2\"],\"hostCount\":1,\"cameraDistances\":[\"6.24124\"],\"monotonic\":true,\"maxGap\":224,\"height\":1577,\"overlap\":false,\"overflow\":false}",
+      "IMMERSION_MOBILE 390 844 {\"seen\":[\"0\",\"1\",\"2\"],\"hostCount\":1,\"cameraDistances\":[\"6.21016\"],\"monotonic\":true,\"maxGap\":135,\"height\":1848,\"overlap\":false,\"overflow\":false}",
+      "IMMERSION_MOBILE 390 680 {\"seen\":[\"0\",\"1\",\"2\"],\"hostCount\":1,\"cameraDistances\":[\"6.21016\"],\"monotonic\":true,\"maxGap\":42,\"height\":1489,\"overlap\":false,\"overflow\":false}",
+      "IMMERSION_MOBILE 430 932 {\"seen\":[\"0\",\"1\",\"2\"],\"hostCount\":1,\"cameraDistances\":[\"6.20511\"],\"monotonic\":true,\"maxGap\":134,\"height\":2041,\"overlap\":false,\"overflow\":false}",
+      "ART_FRAME {\"l\":39,\"r\":452,\"t\":131,\"b\":316,\"w\":492,\"h\":442,\"count\":59147}",
+      "ART_FRAME {\"l\":46,\"r\":458,\"t\":49,\"b\":402,\"w\":492,\"h\":442,\"count\":58267}",
+      "ART_FRAME {\"l\":77,\"r\":446,\"t\":79,\"b\":378,\"w\":492,\"h\":442,\"count\":99793}",
+      "BIRTH_GPU_FALLBACK_PASS",
+      "Commercial browser QA passed"
+    ],
+    "mobileAudit": {
+      "mobile": {
+        "viewportCount": 7,
+        "flaggedViewports": 0,
+        "manualReviewRequired": true
+      },
+      "service": {
+        "viewportCount": 7,
+        "flaggedViewports": 0,
+        "manualReviewRequired": true
+      }
+    },
+    "visual": [
+      "verified 320 568 18 []",
+      "verified 390 844 36 []",
+      "verified 844 390 37 []",
+      "verified 1440 900 40 []",
+      "verified 640 900 41 []",
+      "verified 768 1024 42 []",
+      "verified 1024 600 43 []",
+      "verified 2560 1080 44 []"
+    ],
+    "stress": [
+      "done 320",
+      "done 390",
+      "done 640",
+      "done 768",
+      "done 844",
+      "done 1024",
+      "done 1440",
+      "done 2560"
+    ],
+    "static": [
+      "Aborted Manrope",
+      "320 { overflow: 0, fonts: [ [ 'Manrope', 'error' ] ], check: true }",
+      "Aborted Manrope",
+      "390 { overflow: 0, fonts: [ [ 'Manrope', 'error' ] ], check: true }",
+      "STATIC_FONT_FALLBACK_PASS"
+    ],
+    "notes": [
+      "The first concurrent run hit the unmodified 30s screenshot limit at the Workshop and on the 2560px scroll proof. Both suites were rerun with less contention using identical commands.",
+      "The screenshot probe completed all eight viewports with no reported local resource failures or page errors. A subsequent font assertion used document.fonts.check, which returned true even after the face failed. The separate static probe verifies the aborted request, FontFace error state and zero overflow at both widths.",
+      "200% root size and WCAG spacing overrides each ran on both routes at all eight sizes. The stress probe logs any overflow or element flags before each done line."
+    ]
+  },
+  "commercial": {
+    "localLinks": {
+      "index.html": {
+        "verifiedLocalReferences": 31,
+        "broken": [],
+        "duplicateIds": [],
+        "externalReferenceCount": 12
+      },
+      "layanan.html": {
+        "verifiedLocalReferences": 25,
+        "broken": [],
+        "duplicateIds": [],
+        "externalReferenceCount": 8
+      }
+    },
+    "pricingMatrix": [
+      "7834368"
+    ],
+    "orderDrafts": [
+      "2304"
+    ],
+    "routeSelection": [
+      "ORDER_ROUTE foreshore Storybook Kartun PASS",
+      "ORDER_ROUTE halfmile Halfmile PASS",
+      "ORDER_ROUTE ninth-meridian Ninth Meridian PASS",
+      "ORDER_ROUTE cullet Cullet PASS",
+      "ORDER_ROUTE mode MØDE PASS",
+      "ORDER_ROUTE pencil-sketch Pencil Sketch Loader PASS",
+      "ORDER_ROUTE orbit-timeline Orbit Timeline PASS"
+    ],
+    "officialResponses": [
+      "https://lazarus-cullet.vercel.app/ 200",
+      "https://lazarus-mode.vercel.app/ 200",
+      "https://lazarus-ninthmeridian.vercel.app/ 200",
+      "https://lazarus-pencilsketchloader.vercel.app/ 200",
+      "https://lazarus-foreshore.vercel.app/ 200",
+      "https://lazarus-halfmile.vercel.app/ 200",
+      "https://lazarus-orbittimeline.vercel.app/ 200"
+    ],
+    "poster": "Existing official sites, first 1280x800 viewport, reduced motion. Full-frame 896x560 WebP. See DESIGN_DECISIONS.md."
+  },
+  "build": [
+    "67 files / 3962308 bytes; core 1170043; lazy posters 99186; responsive hero art 545228; workshop art 288308; gallery art 281887; lazy Storybook 300665; desk art 295311; lazy Closing media 981680"
+  ],
+  "timing": {
+    "method": "Three new browser contexts per viewport per version, same local HTTP server, no emulated network or CPU throttling. Compare medians. LCP and event durations in ms. cls sums shifts without recent input during this short test. event is the largest observed Event Timing duration with an interactionId across the two clicks. It is a diagnostic proxy, not field INP. Slow events above 200 ms warrant device testing.",
+    "baseline": {
+      "commit": "a0453a0c3ab5eb0327828bb6c2ca83b97777dad0",
+      "samples": [
+        {
+          "width": 390,
+          "height": 844,
+          "i": 0,
+          "lcp": 504,
+          "cls": 0,
+          "event": 720
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "i": 1,
+          "lcp": 136,
+          "cls": 0,
+          "event": 120
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "i": 2,
+          "lcp": 132,
+          "cls": 0,
+          "event": 120
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "i": 0,
+          "lcp": 196,
+          "cls": 0,
+          "event": 152
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "i": 1,
+          "lcp": 140,
+          "cls": 0,
+          "event": 176
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "i": 2,
+          "lcp": 148,
+          "cls": 0,
+          "event": 136
+        }
+      ],
+      "medians": {
+        "390": {
+          "lcp": 136,
+          "cls": 0,
+          "event": 120
+        },
+        "1440": {
+          "lcp": 148,
+          "cls": 0,
+          "event": 152
+        }
+      }
+    },
+    "lazarusdev": {
+      "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
+      "samples": [
+        {
+          "width": 390,
+          "height": 844,
+          "i": 0,
+          "lcp": 240,
+          "cls": 0,
+          "event": 144
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "i": 1,
+          "lcp": 168,
+          "cls": 0,
+          "event": 40
+        },
+        {
+          "width": 390,
+          "height": 844,
+          "i": 2,
+          "lcp": 320,
+          "cls": 0,
+          "event": 48
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "i": 0,
+          "lcp": 288,
+          "cls": 0,
+          "event": 40
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "i": 1,
+          "lcp": 132,
+          "cls": 0,
+          "event": 40
+        },
+        {
+          "width": 1440,
+          "height": 900,
+          "i": 2,
+          "lcp": 124,
+          "cls": 0,
+          "event": 40
+        }
+      ],
+      "medians": {
+        "390": {
+          "lcp": 240,
+          "cls": 0,
+          "event": 48
+        },
+        "1440": {
+          "lcp": 132,
+          "cls": 0,
+          "event": 40
+        }
+      }
+    }
+  },
+  "probes": {
+    "diag": [
+      "import {chromium} from 'playwright';",
+      "const b=await chromium.launch({args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});",
+      "for(const h of [667,731,844]){",
+      "const p=await b.newPage({viewport:{width:390,height:h},isMobile:true,hasTouch:true,deviceScaleFactor:h===844?2.75:2});await p.goto(process.env.SITE_ORIGIN+'#dari-cetak');await p.evaluate(()=>document.fonts.ready);",
+      "await p.waitForFunction(()=>document.querySelector('.desk-run').dataset.desk==='on');",
+      "await p.evaluate(()=>{window.D=document.querySelector('.desk-run');window.P=D.querySelector('.desk-pin');window.A=P.querySelector('.desk-atmosphere');new IntersectionObserver(es=>window.vis=es.at(-1).intersectionRatio).observe(P);window.sample=()=>({time:Math.round(performance.now()),y:scrollY,pin:P.getBoundingClientRect().top,visible:window.vis,live:D.hasAttribute('data-cloud-live'),motion:A.getAnimations({subtree:true}).map(a=>[a.playState,a.pending,a.currentTime,a.startTime]),matrix:['::before','::after'].map(x=>getComputedStyle(A,x).transform)})});",
+      "for(let i=0;i<10;i++){",
+      " await p.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await p.waitForFunction(()=>!D.hasAttribute('data-cloud-live'));await p.waitForTimeout(250);",
+      " const off=await p.evaluate(()=>sample());",
+      " await p.evaluate(()=>scrollTo({top:scrollY+D.getBoundingClientRect().bottom-P.offsetHeight-parseFloat(getComputedStyle(P).top),behavior:'instant'}));await p.waitForFunction(()=>D.hasAttribute('data-cloud-live')&&Math.abs(+D.dataset.deskOffset-3.8)<.004);",
+      " const a=await p.evaluate(()=>sample());await p.waitForTimeout(500);const c=await p.evaluate(()=>sample());let ok=a.matrix.every((x,j)=>x!==c.matrix[j]);console.log(JSON.stringify({h,i,ok,off,a,c,...(!ok?{later:await p.evaluate(async()=>{await new Promise(requestAnimationFrame);await new Promise(requestAnimationFrame);return sample()})}:{})}));if(!ok)process.exitCode=1",
+      "}await p.close()}await b.close()"
+    ],
+    "perf": [
+      "import {chromium} from 'playwright';",
+      "const b=await chromium.launch({args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});",
+      "for(const [width,height] of [[390,844],[1440,900]])for(let i=0;i<3;i++){",
+      " const p=await b.newPage({viewport:{width,height}});await p.addInitScript(()=>{window.stat={lcp:0,cls:0,event:0};for(const type of ['largest-contentful-paint','layout-shift','event'])new PerformanceObserver(l=>{for(const e of l.getEntries()){if(type==='event'&&e.interactionId)stat.event=Math.max(stat.event,e.duration);if(type==='layout-shift'&&!e.hadRecentInput)stat.cls+=e.value;if(type==='largest-contentful-paint')stat.lcp=e.startTime}}).observe({type,buffered:true,durationThreshold:16})});await p.goto(process.env.SITE_ORIGIN);await p.waitForFunction(()=>document.querySelector('.rebirth-field').dataset.engine==='webgl');await p.waitForTimeout(1200);if(i===0)await p.screenshot({path:'../'+process.argv[2]+width+'.png'});await p.locator('.hero-actions .btn').click();await p.waitForTimeout(1100);await p.locator('#exhibit-next').click();await p.waitForTimeout(540);console.log(JSON.stringify({width,height,i,...await p.evaluate(()=>stat)}));await p.close()",
+      "}await b.close()"
+    ],
+    "orders": [
+      "import {chromium} from 'playwright';import assert from 'node:assert/strict';",
+      "const b=await chromium.launch({args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});",
+      "try{",
+      "const p=await b.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,reducedMotion:'reduce'}),errors=[];p.on('pageerror',e=>errors.push(e.message));",
+      "for(const [i,slug] of ['foreshore','halfmile','ninth-meridian','cullet','mode','pencil-sketch','orbit-timeline'].entries()){",
+      " await p.goto(process.env.SITE_ORIGIN+'#desain');await p.locator('[data-exhibit-index=\"'+i+'\"]').tap();await p.locator('#open-design-lab').tap();",
+      " assert.equal(await p.locator('#lab-direction').inputValue(),slug);",
+      " const req=p.waitForRequest(r=>r.isNavigationRequest()&&r.frame()===p.mainFrame()&&r.url().includes('layanan.html'));await p.locator('#lab-choose').tap();const request=await req;",
+      " assert.equal(new URL(request.url()).search,'?design='+slug);",
+      " await p.locator('#order-design').waitFor();assert.equal(new URL(p.url()).hash,'#pesan');assert.equal(await p.locator('#order-design').inputValue(),slug);",
+      " assert.equal(await p.locator('#configuration-visual').getAttribute('data-material-direction'),slug);",
+      " const name=await p.locator('#order-design option:checked').textContent();assert.ok((await p.locator('#order-output').inputValue()).includes('Arah desain: '+name));console.log('ORDER_ROUTE',slug,name,'PASS')",
+      "}assert.deepEqual(errors,[]);",
+      "}finally{await b.close()}"
+    ],
+    "static": [
+      "import { chromium } from 'playwright';",
+      "import fs from 'node:fs';",
+      "import assert from 'node:assert/strict';",
+      "import sharp from 'sharp';",
+      "const root=process.env.SITE_ORIGIN,dir='../proof/';",
+      "fs.mkdirSync(dir,{recursive:true});",
+      "const b=await chromium.launch({args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});",
+      "const shots=[],failures=[];",
+      "try{",
+      "for(const width of [320,390]){",
+      " const page=await b.newPage({viewport:{width,height:width===320?568:844},javaScriptEnabled:false});",
+      " await page.goto(root);assert.equal(await page.locator('.design-preview:visible').count(),7);assert.equal(await page.locator('.print-qr:visible').count(),3);assert.equal(await page.locator('.story-visual:visible').count(),3);",
+      " await page.goto(root+'layanan.html#pesan');assert.ok(await page.locator('#pesan noscript a').isVisible());await page.close();",
+      " const f=await b.newPage({viewport:{width,height:844},reducedMotion:'reduce'});await f.route(/Manrope\\.ttf/,r=>{console.log('Aborted Manrope');return r.abort()});await f.goto(root);await f.evaluate(()=>document.fonts.ready);const status=await f.evaluate(()=>({overflow:document.documentElement.scrollWidth-innerWidth,fonts:[...document.fonts].map(x=>[x.family,x.status]),check:document.fonts.check('16px Manrope')}));console.log(width,status);assert.ok(status.overflow<=1&&status.fonts.some(([f,s])=>f==='Manrope'&&s==='error'));await f.close();",
+      "}",
+      "console.log('STATIC_FONT_FALLBACK_PASS');assert.deepEqual(failures,[])",
+      "}finally{await b.close()}"
+    ],
+    "stress": [
+      "import {chromium} from 'playwright';",
+      "const browser=await chromium.launch({args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});",
+      "for(const [width,height] of [[320,568],[390,844],[640,900],[768,1024],[844,390],[1024,600],[1440,900],[2560,1080]]){",
+      " const p=await browser.newPage({viewport:{width,height},reducedMotion:'reduce'});p.on('pageerror',e=>console.log('error',e.message));",
+      " for(const path of ['','layanan.html']){",
+      " await p.goto(process.env.SITE_ORIGIN+path);await p.evaluate(()=>document.fonts.ready);",
+      " for(const [test,css] of [['default',''],['enlarged','html{font-size:200%!important}'],['spacing','*{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}p{margin-bottom:2em!important}']]){",
+      " const style=await p.addStyleTag({content:css||\"html{}\"});await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));",
+      " const result=await p.evaluate(()=>{",
+      " const overflow=document.documentElement.scrollWidth-innerWidth,failures=[];",
+      " for(const el of document.querySelectorAll('h1,h2,h3,p,a,button,label,select,summary,dt,dd,output,textarea,input,strong')){",
+      " if(!el.offsetWidth||el.closest('dialog:not([open]),.design-entry,.print-scene,.story-visual,.configuration-stage,.exhibition-meter,[hidden]')||getComputedStyle(el).visibility!=='visible')continue;",
+      " const r=el.getBoundingClientRect(),outside=r.right>innerWidth+1||r.left< -1;",
+      " if(outside||el.scrollWidth>el.clientWidth+2&&el.clientWidth>1&&!el.matches('input,select,textarea'))failures.push([el.id||el.className||el.nodeName,el.textContent.trim().slice(0,13),Math.round(r.x),Math.round(r.right),el.scrollWidth-el.clientWidth]);",
+      " }",
+      " return {overflow,failures:failures.slice(0,6)}",
+      " });if(result.overflow||result.failures.length)console.log(width,path||'home',test,JSON.stringify(result));",
+      " if(width<400&&test!=='default')await p.screenshot({path:'../'+test+width+(path?'svc':'home')+'.png'});",
+      " await style.evaluate(e=>e.remove());",
+      " }",
+      " }",
+      " await p.close();console.log('done',width)",
+      "}await browser.close()"
+    ]
+  }
+}

@@ -239,11 +239,105 @@
     "authorization": "Owner explicitly instructed direct commit to lazarusdev main for R42–R47. No force push or independent deployment."
   },
   "qa": {
-    "commit": "",
-    "environment": "Local Chrome for Testing, Playwright 1.56.1, Sharp 0.34.3 and Node 22. Source verification pending.",
-    "checks": [],
+    "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
+    "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
     "limitations": [
-      "No physical devices or independent reviewer. No production deployment or field metrics."
+      "Single-agent self-review. No independent reviewer or physical mobile device. Chromium emulation only. Visibility was simulated.",
+      "Local synthetic timing with software rendering. No field INP, production Core Web Vitals or conversion result. No deployment requested.",
+      "The Ninth Meridian hosted photo area showed its credit fallback. Some hosted demos and local examples differ. No new client evidence was published.",
+      "Orders were inspected through their prepared WhatsApp URLs. No message sent."
+    ],
+    "checks": [
+      {
+        "id": "scope-diff",
+        "status": "pass",
+        "notes": "Reviewed all changed paths against a0453a0. Original demo internals, three QR files, package terms, shared renderer and Closing assets match baseline.",
+        "evidence": "qa/verification.json"
+      },
+      {
+        "id": "project-checks",
+        "status": "pass",
+        "notes": "The smoke checks, static build, motion model, browser suites, media decode and all four continuous scroll sizes passed.",
+        "evidence": "qa/verification.json"
+      },
+      {
+        "id": "acceptance-review",
+        "status": "pass",
+        "notes": "Checked the five environments, poster layout, one shared renderer, order costs and all 7 routes. Synthetic timing remains diagnostic.",
+        "evidence": "qa/verification.json"
+      },
+      {
+        "id": "focused-regression",
+        "status": "pass",
+        "notes": "At 390 CSS px both cloud timelines and matrices pause and advance in ten returns per height at 667, 731 and 844.",
+        "evidence": "qa/verification.json"
+      },
+      {
+        "id": "rendered-desktop-mobile",
+        "status": "pass",
+        "notes": "Reviewed desktop, short landscape, ultrawide and mobile captures. Each mobile section was checked at 320 and 390.",
+        "evidence": "qa/anti-generic.json"
+      },
+      {
+        "id": "accessibility",
+        "status": "pass",
+        "notes": "Keyboard and Escape focus restoration, 200% root type, spacing overrides, missing Manrope and no JS probes passed.",
+        "evidence": "qa/verification.json"
+      },
+      {
+        "id": "anti-generic",
+        "status": "pass",
+        "notes": "Reviewed the real portal, gallery, print sequence, action placement and price path against the previous treatment in 12 dimensions.",
+        "evidence": "qa/anti-generic.json"
+      },
+      {
+        "id": "core-flow",
+        "status": "pass",
+        "notes": "Each existing Lab slug reached its own order. Checked 7,834,368 calculation cases and 2,304 DOM drafts without sending any order.",
+        "evidence": "qa/verification.json"
+      },
+      {
+        "id": "motion-fallback",
+        "status": "pass",
+        "notes": "Three static steps, print illustrations and QR marks remain when motion is reduced. Tested Three.js failure and recovery.",
+        "evidence": "qa/verification.json"
+      },
+      {
+        "id": "voice-claims",
+        "status": "pass",
+        "notes": "The offer describes materials and price. No unverified client case, statistic or testimonial added.",
+        "evidence": "qa/anti-generic.json"
+      },
+      {
+        "id": "voice-consistency",
+        "status": "pass",
+        "notes": "Use cases and service actions use short second-person Indonesian copy. The two starting prices match the package page.",
+        "evidence": "qa/anti-generic.json"
+      },
+      {
+        "id": "mobile-visual-overlap",
+        "status": "pass",
+        "notes": "Separate poster, caption and controls. Zero horizontal overflow in the two-route stress matrix.",
+        "evidence": "qa/verification.json"
+      },
+      {
+        "id": "mobile-navigation-fit",
+        "status": "pass",
+        "notes": "Menu expands in flow. Escape returns focus. Horizontal swipe and tap on the selected Lab work on both narrow widths.",
+        "evidence": "qa/verification.json"
+      },
+      {
+        "id": "mobile-motion-stability",
+        "status": "pass",
+        "notes": "Checked two orientation cycles per phone and native forward and reverse passes. No extra renderer appeared.",
+        "evidence": "qa/verification.json"
+      },
+      {
+        "id": "mobile-art-direction",
+        "status": "pass",
+        "notes": "The lower portrait arch clears the headline and retains the mark. Short landscape places the offer to its left.",
+        "evidence": "qa/anti-generic.json"
+      }
     ]
   },
   "engineering": {
@@ -279,12 +373,174 @@
     "regression": {
       "mode": "red-green",
       "reason": "At 390x731 baseline both CSS animations remained pending at the fixed 500ms checkpoint, then advanced on subsequent frames. Require both clocks and transforms to advance and pause.",
-      "evidence": ""
+      "evidence": "qa/verification.json"
     },
-    "commands": [],
+    "commands": [
+      {
+        "command": "node ../diag.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "a0453a0c3ab5eb0327828bb6c2ca83b97777dad0",
+        "exitCode": 1,
+        "outcome": "expected-failure",
+        "evidence": "qa/verification.json",
+        "reason": "At 390x731 baseline both CSS animations remained pending at the fixed 500ms checkpoint, then advanced on subsequent frames. Require both clocks and transforms to advance and pause."
+      },
+      {
+        "command": "npm run check",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/verification.json"
+      },
+      {
+        "command": "npm run build",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/verification.json"
+      },
+      {
+        "command": "node scripts/commercial-motion-model.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/verification.json"
+      },
+      {
+        "command": "node scripts/commercial-hero-startup.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/verification.json"
+      },
+      {
+        "command": "node scripts/commercial-coverage.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/verification.json"
+      },
+      {
+        "command": "node scripts/commercial-gallery.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/verification.json"
+      },
+      {
+        "command": "node scripts/commercial-desk.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/verification.json"
+      },
+      {
+        "command": "node scripts/commercial-desk-handoff.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/verification.json"
+      },
+      {
+        "command": "node scripts/commercial-browser.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/verification.json"
+      },
+      {
+        "command": "node scripts/commercial-closing-media.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/verification.json"
+      },
+      {
+        "command": "VIEWPORT=320x720 node scripts/commercial-scroll-integrity.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/verification.json"
+      },
+      {
+        "command": "VIEWPORT=390x844 node scripts/commercial-scroll-integrity.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/verification.json"
+      },
+      {
+        "command": "VIEWPORT=1440x900 node scripts/commercial-scroll-integrity.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/verification.json"
+      },
+      {
+        "command": "VIEWPORT=2560x1080 node scripts/commercial-scroll-integrity.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/verification.json"
+      },
+      {
+        "command": "node \"$OS/scripts/mobile-visual-audit.mjs\" \"$SITE_ORIGIN\" --output ../mobile",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/verification.json"
+      },
+      {
+        "command": "node \"$OS/scripts/mobile-visual-audit.mjs\" \"${SITE_ORIGIN}layanan.html\" --output ../services",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/verification.json"
+      },
+      {
+        "command": "node ../orders.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/verification.json"
+      },
+      {
+        "command": "node ../static.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/verification.json"
+      },
+      {
+        "command": "node ../stress.mjs",
+        "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/verification.json"
+      }
+    ],
     "security": {
-      "notes": "No external data, new dependency or destination.",
-      "evidence": ""
+      "notes": "Scoped review of changed files. No new credentials, remote destinations, data collection or runtime dependency. Catalogue links retain the existing seven origins. Design slug must match an available option. Local tests inspected drafts without sending them.",
+      "evidence": "qa/verification.json"
     },
     "deployment": null
   },
@@ -384,7 +640,80 @@
         "basis": "Retain portal and remove competing frames via local Git, Node 22 and Playwright. Sequential self-review."
       }
     ],
-    "handoffs": [],
-    "review": null
+    "handoffs": [
+      {
+        "fromRole": "engineering",
+        "toRole": "visual-review",
+        "attempt": 1,
+        "status": "ready",
+        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
+        "notes": "Inspected captured pages after implementing the gallery, portal and pricing revisions.",
+        "checkIds": [
+          "rendered-desktop-mobile"
+        ]
+      },
+      {
+        "fromRole": "mobile",
+        "toRole": "visual-review",
+        "attempt": 1,
+        "status": "ready",
+        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
+        "notes": "Checked the portrait sections, state captures, short landscape and focus behavior.",
+        "checkIds": [
+          "mobile-visual-overlap",
+          "mobile-navigation-fit",
+          "mobile-art-direction"
+        ]
+      },
+      {
+        "fromRole": "visual-review",
+        "toRole": "verification",
+        "attempt": 1,
+        "status": "ready",
+        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
+        "notes": "Matched the visible offer, selected design, QR states and quote to the task.",
+        "checkIds": [
+          "anti-generic",
+          "voice-claims"
+        ]
+      },
+      {
+        "fromRole": "engineering",
+        "toRole": "verification",
+        "attempt": 1,
+        "status": "ready",
+        "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
+        "notes": "Reviewed the full command results and source diff including screenshot retries on unchanged source.",
+        "checkIds": [
+          "project-checks",
+          "scope-diff",
+          "focused-regression",
+          "core-flow"
+        ]
+      }
+    ],
+    "review": {
+      "status": "pass",
+      "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
+      "independence": "self",
+      "notes": "Sequential self-review of rendered evidence and automated regression. Remote CI and deployment are outside this local record.",
+      "checkIds": [
+        "scope-diff",
+        "project-checks",
+        "acceptance-review",
+        "focused-regression",
+        "rendered-desktop-mobile",
+        "accessibility",
+        "anti-generic",
+        "core-flow",
+        "motion-fallback",
+        "voice-claims",
+        "voice-consistency",
+        "mobile-visual-overlap",
+        "mobile-navigation-fit",
+        "mobile-motion-stability",
+        "mobile-art-direction"
+      ]
+    }
   }
 }

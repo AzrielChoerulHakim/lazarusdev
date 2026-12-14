@@ -1,0 +1,738 @@
+{
+  "schemaVersion": 1,
+  "project": "AzrielChoerulHakim/lazarusdev",
+  "commit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
+  "scope": "R42–R47. Living Atelier, five environments, catalogue and layanan through the prepared order.",
+  "reviewer": "Codex, sequential self-review",
+  "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+  "comparison": {
+    "status": "observed",
+    "notes": "Compared rendered a0453a0 with the candidate. The former front panel and miniature framed layouts drew attention away from the arch and made the product hard to inspect. A direct view of the hosted work now occupies most of the mobile hall. The hero still reads as the same painted portal."
+  },
+  "screenshots": [
+    {
+      "width": 320,
+      "height": 568,
+      "surface": "hero",
+      "state": "reduced-motion",
+      "path": "qa/320-hero-reduced-motion.webp"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "surface": "transformasi",
+      "path": "qa/320-transformasi.webp"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "surface": "desain",
+      "path": "qa/320-desain.webp"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "surface": "dari-cetak",
+      "path": "qa/320-dari-cetak.webp"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "surface": "closing",
+      "path": "qa/320-closing.webp"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "surface": "mast",
+      "state": "navigation-touch",
+      "path": "qa/320-mast-navigation-touch.webp"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "surface": "hero",
+      "state": "text-resize",
+      "path": "qa/320-hero-text-resize.webp"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "surface": "hero",
+      "state": "spacing-override",
+      "path": "qa/320-hero-spacing-override.webp"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "surface": "desain",
+      "state": "long-content",
+      "path": "qa/320-desain-long-content.webp"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "surface": "desain",
+      "state": "swipe",
+      "path": "qa/320-desain-swipe.webp"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "surface": "service-intro",
+      "path": "qa/320-service-intro.webp"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "surface": "personal",
+      "path": "qa/320-personal.webp"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "surface": "business",
+      "path": "qa/320-business.webp"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "surface": "alur",
+      "path": "qa/320-alur.webp"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "surface": "ketentuan",
+      "path": "qa/320-ketentuan.webp"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "surface": "kontak",
+      "path": "qa/320-kontak.webp"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "surface": "hero",
+      "state": "normal-scroll",
+      "path": "qa/320-hero-normal-scroll.webp"
+    },
+    {
+      "width": 320,
+      "height": 568,
+      "surface": "transformasi",
+      "state": "motion-stability",
+      "path": "qa/320-transformasi-motion-stability.webp"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "surface": "hero",
+      "state": "reduced-motion",
+      "path": "qa/390-hero-reduced-motion.webp"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "surface": "transformasi",
+      "path": "qa/390-transformasi.webp"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "surface": "desain",
+      "path": "qa/390-desain.webp"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "surface": "dari-cetak",
+      "path": "qa/390-dari-cetak.webp"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "surface": "closing",
+      "path": "qa/390-closing.webp"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "surface": "mast",
+      "state": "navigation-touch",
+      "path": "qa/390-mast-navigation-touch.webp"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "surface": "hero",
+      "state": "text-resize",
+      "path": "qa/390-hero-text-resize.webp"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "surface": "hero",
+      "state": "spacing-override",
+      "path": "qa/390-hero-spacing-override.webp"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "surface": "desain",
+      "state": "long-content",
+      "path": "qa/390-desain-long-content.webp"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "surface": "desain",
+      "state": "swipe",
+      "path": "qa/390-desain-swipe.webp"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "surface": "service-intro",
+      "path": "qa/390-service-intro.webp"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "surface": "personal",
+      "path": "qa/390-personal.webp"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "surface": "business",
+      "path": "qa/390-business.webp"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "surface": "alur",
+      "path": "qa/390-alur.webp"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "surface": "ketentuan",
+      "path": "qa/390-ketentuan.webp"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "surface": "kontak",
+      "path": "qa/390-kontak.webp"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "surface": "hero",
+      "state": "normal-scroll",
+      "path": "qa/390-hero-normal-scroll.webp"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "surface": "transformasi",
+      "state": "motion-stability",
+      "path": "qa/390-transformasi-motion-stability.webp"
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "surface": "hero",
+      "state": "landscape",
+      "path": "qa/844-hero-landscape.webp"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "surface": "hero",
+      "path": "qa/1440-hero.webp"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "surface": "desain",
+      "path": "qa/1440-desain.webp"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "surface": "service-intro",
+      "path": "qa/1440-service-intro.webp"
+    },
+    {
+      "width": 640,
+      "height": 900,
+      "surface": "hero",
+      "path": "qa/640-hero.webp"
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "surface": "hero",
+      "path": "qa/768-hero.webp"
+    },
+    {
+      "width": 1024,
+      "height": 600,
+      "surface": "hero",
+      "path": "qa/1024-hero.webp"
+    },
+    {
+      "width": 2560,
+      "height": 1080,
+      "surface": "hero",
+      "path": "qa/2560-hero.webp"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "identity",
+      "status": "pass",
+      "element": "Portal, mint mark and its return in the film",
+      "observation": "On a wide screen the mark floats inside the illuminated stone. On phones the same arch opens below the offer. The closing figure returns to that light.",
+      "rationale": "The studio can be identified across different crops even with the wordmark covered.",
+      "action": "Keep the original paintings, mark and closing poster.",
+      "screenshots": [
+        "qa/1440-hero.webp",
+        "qa/320-hero-normal-scroll.webp",
+        "qa/390-closing.webp"
+      ]
+    },
+    {
+      "id": "structure",
+      "status": "pass",
+      "element": "Workshop to exhibition to printed outcome",
+      "observation": "The three states of the page lead into a single centered work. A printed sheet and the corresponding phone occupy the following room.",
+      "rationale": "These rooms explain what visitors can make and how to share it. A grid of seven equal tiles would obscure that handoff.",
+      "action": "Retain the five-room sequence and move exhibition metadata below the work.",
+      "screenshots": [
+        "qa/390-transformasi.webp",
+        "qa/390-desain.webp",
+        "qa/390-dari-cetak.webp"
+      ]
+    },
+    {
+      "id": "palette",
+      "status": "pass",
+      "element": "Moonlight, violet stone and paper",
+      "observation": "Warm links on the dark service header pick up the portal light. Packages continue onto an ivory reading surface.",
+      "rationale": "It preserves the visual relationship while keeping prices and comparison rows legible.",
+      "action": "Use solid surfaces on the order route. Keep the changing light on the landing page.",
+      "screenshots": [
+        "qa/1440-hero.webp",
+        "qa/1440-service-intro.webp",
+        "qa/320-business.webp"
+      ]
+    },
+    {
+      "id": "purpose-noise",
+      "status": "pass",
+      "element": "Exhibition stage and desk",
+      "observation": "The complete 8:5 image stands clear of its caption and the moon. On mobile there is one bright work and a small index. Paper edges and QR marks remain distinct below.",
+      "rationale": "An additional arch and motion labels would take space from the demo.",
+      "action": "Retire miniature mockups and nested trim. Keep quieter clouds and the actual gallery floor.",
+      "screenshots": [
+        "qa/1440-desain.webp",
+        "qa/320-desain-swipe.webp",
+        "qa/320-dari-cetak.webp"
+      ]
+    },
+    {
+      "id": "typography",
+      "status": "pass",
+      "element": "Display italic, body and controls",
+      "observation": "The accented second phrase is distinct above the plain service description. At 200% the two actions stack. The long gallery title stays above its description.",
+      "rationale": "The visible hierarchy survives narrower lines. The local Manrope face remains useful for labels and prices.",
+      "action": "Keep Manrope and the existing serif stack. Let the hero and caption grow.",
+      "screenshots": [
+        "qa/390-hero-text-resize.webp",
+        "qa/320-hero-spacing-override.webp",
+        "qa/320-desain-long-content.webp"
+      ]
+    },
+    {
+      "id": "svg-illustration",
+      "status": "pass",
+      "element": "Printed QR marks, device and illustrated scenes",
+      "observation": "All three distinct square codes occupy paper corners and their phone examples remain separate. The studio mark keeps its cutout silhouette.",
+      "rationale": "These illustrations locate the physical link to a site and identify the atelier.",
+      "action": "Preserve the QR assets and original scenery. No decorative vector layer added.",
+      "screenshots": [
+        "qa/390-dari-cetak.webp",
+        "qa/320-dari-cetak.webp",
+        "qa/1440-hero.webp"
+      ]
+    },
+    {
+      "id": "asset-rights",
+      "status": "pass",
+      "element": "Existing studio catalogue and media",
+      "observation": "Storybook and Halfmile show the deployed opening screens. The Pencil Sketch Loader poster shows the hosted architectural example. The full URLs are listed in verification.json.",
+      "rationale": "These are the studio’s existing official catalogue destinations in the approved scope. The hosted and local variants can differ. No outside portfolio claim is warranted.",
+      "action": "Use full first-viewport captures, retain embedded credits and existing font license. Do not publish an unapproved client case. Rights review is limited to this project and the supplied catalogue.",
+      "screenshots": [
+        "qa/390-desain.webp",
+        "qa/390-desain-swipe.webp",
+        "qa/390-desain-long-content.webp"
+      ]
+    },
+    {
+      "id": "motion",
+      "status": "pass",
+      "element": "Workshop pose, offscreen clouds and film",
+      "observation": "At the second beat the page is assembled in the arch. Under reduced motion all three illustrations instead appear alongside the steps. Both cloud clocks restart in the repeated trace.",
+      "rationale": "The transformation conveys the making process and the static reading order carries the same content.",
+      "action": "Keep the three anchors and one shared renderer. Gate cloud and movie work by visibility.",
+      "screenshots": [
+        "qa/390-transformasi-motion-stability.webp",
+        "qa/390-transformasi.webp",
+        "qa/320-closing.webp"
+      ]
+    },
+    {
+      "id": "cohesion",
+      "status": "pass",
+      "element": "Stone, moon, paper, closing arch",
+      "observation": "The golden workshop roof gives way to the moonlit gallery overhead. The violet floor and lamp tones reappear around the print samples.",
+      "rationale": "Recurring surfaces keep the product and the print demonstration in the same setting.",
+      "action": "Retain the painted transitions and single closing seam. Check them in both scroll directions.",
+      "screenshots": [
+        "qa/320-transformasi.webp",
+        "qa/320-desain.webp",
+        "qa/320-dari-cetak.webp",
+        "qa/320-closing.webp"
+      ]
+    },
+    {
+      "id": "usability",
+      "status": "pass",
+      "element": "Navigation, Lab and order draft",
+      "observation": "The expanded menu exposes package and order links. A real horizontal touch gesture selects Halfmile and the chosen name appears in the order preview.",
+      "rationale": "Visitors can move from a full image to a quote without re-entering the design.",
+      "action": "Preserve visible previous and next buttons, keyboard focus return, direct demo links and the local Lab.",
+      "screenshots": [
+        "qa/390-mast-navigation-touch.webp",
+        "qa/390-desain-swipe.webp",
+        "qa/390-kontak.webp"
+      ]
+    },
+    {
+      "id": "voice",
+      "status": "pass",
+      "element": "Offer, use cases and package amounts",
+      "observation": "The headline speaks to the visitor. The next sentence names portfolio and business sites and the materials to supply. The services introduction gives both entry prices.",
+      "rationale": "A prospective buyer can identify the service and the cost before exploring the animation.",
+      "action": "Keep short Indonesian labels and concrete uses. Omit unverified performance and client claims.",
+      "screenshots": [
+        "qa/390-hero-normal-scroll.webp",
+        "qa/320-desain-swipe.webp",
+        "qa/320-service-intro.webp"
+      ]
+    },
+    {
+      "id": "mobile",
+      "status": "pass",
+      "element": "Portrait stacking and short landscape",
+      "observation": "At 320 the design fills the track with a separate control row and at 390 the portrait hero leaves sky for the headline. At 844 by 390 the logo moves beside it.",
+      "rationale": "Independent placement keeps the CTA and art accessible when the height changes.",
+      "action": "Retain the portrait composition and natural vertical flow for short screens. Monitor real device font rendering.",
+      "screenshots": [
+        "qa/320-desain.webp",
+        "qa/390-hero-normal-scroll.webp",
+        "qa/844-hero-landscape.webp"
+      ]
+    }
+  ],
+  "mobile": {
+    "schemaVersion": 1,
+    "device": {
+      "mode": "emulated",
+      "details": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/. Touch input via Playwright and Chromium touch events. Element captures can exceed viewport height.",
+      "limitations": "No physical handset, mobile Safari or actual browser chrome measurement. Document visibility changes were simulated."
+    },
+    "sections": [
+      "hero",
+      "transformasi",
+      "desain",
+      "dari-cetak",
+      "closing",
+      "service-intro",
+      "personal",
+      "business",
+      "alur",
+      "ketentuan",
+      "kontak"
+    ],
+    "inspections": [
+      {
+        "width": 320,
+        "path": "qa/320-hero-reduced-motion.webp",
+        "status": "pass",
+        "section": "hero",
+        "notes": "Offer and actions fit above the illuminated portal. The mark remains inside the opening."
+      },
+      {
+        "width": 320,
+        "path": "qa/320-transformasi.webp",
+        "status": "pass",
+        "section": "transformasi",
+        "notes": "Each of the three static steps has its own illustration and readable caption in source order."
+      },
+      {
+        "width": 320,
+        "path": "qa/320-desain.webp",
+        "status": "pass",
+        "section": "desain",
+        "notes": "The entire Storybook capture is visible. The index, actions and navigation have their own rows."
+      },
+      {
+        "width": 320,
+        "path": "qa/320-dari-cetak.webp",
+        "status": "pass",
+        "section": "dari-cetak",
+        "notes": "The CV, card and brochure each retain a square QR, adjacent phone and caption below."
+      },
+      {
+        "width": 320,
+        "path": "qa/320-closing.webp",
+        "status": "pass",
+        "section": "closing",
+        "notes": "The silhouette stays above the order action. The three contact links fit beneath it."
+      },
+      {
+        "width": 320,
+        "path": "qa/320-service-intro.webp",
+        "status": "pass",
+        "section": "service-intro",
+        "notes": "Both starting prices appear before the package links. The links can wrap without covering the prices."
+      },
+      {
+        "width": 320,
+        "path": "qa/320-personal.webp",
+        "status": "pass",
+        "section": "personal",
+        "notes": "Both packages retain prices and separate selection buttons. The comparison labels stay in their columns."
+      },
+      {
+        "width": 320,
+        "path": "qa/320-business.webp",
+        "status": "pass",
+        "section": "business",
+        "notes": "Base price, add-on controls and total follow one another vertically. Quantity and amount stay separate."
+      },
+      {
+        "width": 320,
+        "path": "qa/320-alur.webp",
+        "status": "pass",
+        "section": "alur",
+        "notes": "Seven numbered steps have a separate number column and wrapped descriptions."
+      },
+      {
+        "width": 320,
+        "path": "qa/320-ketentuan.webp",
+        "status": "pass",
+        "section": "ketentuan",
+        "notes": "The open policy remains in flow. Longer summaries leave room for their expand controls."
+      },
+      {
+        "width": 320,
+        "path": "qa/320-kontak.webp",
+        "status": "pass",
+        "section": "kontak",
+        "notes": "Selected design, preview, draft and WhatsApp action stay inside the contact area."
+      },
+      {
+        "width": 390,
+        "path": "qa/390-hero-reduced-motion.webp",
+        "status": "pass",
+        "section": "hero",
+        "notes": "Offer and actions fit above the illuminated portal. The mark remains inside the opening."
+      },
+      {
+        "width": 390,
+        "path": "qa/390-transformasi.webp",
+        "status": "pass",
+        "section": "transformasi",
+        "notes": "Each of the three static steps has its own illustration and readable caption in source order."
+      },
+      {
+        "width": 390,
+        "path": "qa/390-desain.webp",
+        "status": "pass",
+        "section": "desain",
+        "notes": "The entire Storybook capture is visible. The index, actions and navigation have their own rows."
+      },
+      {
+        "width": 390,
+        "path": "qa/390-dari-cetak.webp",
+        "status": "pass",
+        "section": "dari-cetak",
+        "notes": "The CV, card and brochure each retain a square QR, adjacent phone and caption below."
+      },
+      {
+        "width": 390,
+        "path": "qa/390-closing.webp",
+        "status": "pass",
+        "section": "closing",
+        "notes": "The silhouette stays above the order action. The three contact links fit beneath it."
+      },
+      {
+        "width": 390,
+        "path": "qa/390-service-intro.webp",
+        "status": "pass",
+        "section": "service-intro",
+        "notes": "Both starting prices appear before the package links. The links can wrap without covering the prices."
+      },
+      {
+        "width": 390,
+        "path": "qa/390-personal.webp",
+        "status": "pass",
+        "section": "personal",
+        "notes": "Both packages retain prices and separate selection buttons. The comparison labels stay in their columns."
+      },
+      {
+        "width": 390,
+        "path": "qa/390-business.webp",
+        "status": "pass",
+        "section": "business",
+        "notes": "Base price, add-on controls and total follow one another vertically. Quantity and amount stay separate."
+      },
+      {
+        "width": 390,
+        "path": "qa/390-alur.webp",
+        "status": "pass",
+        "section": "alur",
+        "notes": "Seven numbered steps have a separate number column and wrapped descriptions."
+      },
+      {
+        "width": 390,
+        "path": "qa/390-ketentuan.webp",
+        "status": "pass",
+        "section": "ketentuan",
+        "notes": "The open policy remains in flow. Longer summaries leave room for their expand controls."
+      },
+      {
+        "width": 390,
+        "path": "qa/390-kontak.webp",
+        "status": "pass",
+        "section": "kontak",
+        "notes": "Selected design, preview, draft and WhatsApp action stay inside the contact area."
+      }
+    ],
+    "states": [
+      {
+        "width": 320,
+        "path": "qa/320-hero-reduced-motion.webp",
+        "status": "pass",
+        "id": "reduced-motion",
+        "notes": "The stationary entry preserves the full offer. Static workshop and print states remain available below."
+      },
+      {
+        "width": 320,
+        "path": "qa/320-mast-navigation-touch.webp",
+        "status": "pass",
+        "id": "navigation-touch",
+        "notes": "Opening the menu moves the headline down. Escape returns focus to the toggle."
+      },
+      {
+        "width": 320,
+        "path": "qa/320-hero-text-resize.webp",
+        "status": "pass",
+        "id": "text-resize",
+        "notes": "At 200% root size, actions stack and the text grows down without horizontal scrolling."
+      },
+      {
+        "width": 320,
+        "path": "qa/320-hero-spacing-override.webp",
+        "status": "pass",
+        "id": "spacing-override",
+        "notes": "Increased line, letter, word and paragraph spacing leaves the actions clear."
+      },
+      {
+        "width": 320,
+        "path": "qa/320-desain-long-content.webp",
+        "status": "pass",
+        "id": "long-content",
+        "notes": "Pencil Sketch Loader and 06 / 07 fit above the architecture use case."
+      },
+      {
+        "width": 320,
+        "path": "qa/320-hero-normal-scroll.webp",
+        "status": "pass",
+        "id": "normal-scroll",
+        "notes": "Normal motion opens with two clear actions and a single logo in the portal."
+      },
+      {
+        "width": 320,
+        "path": "qa/320-transformasi-motion-stability.webp",
+        "status": "pass",
+        "id": "motion-stability",
+        "notes": "Step 02 and its assembly remain distinct. Rotating twice did not introduce a second canvas or horizontal overflow."
+      },
+      {
+        "width": 390,
+        "path": "qa/390-hero-reduced-motion.webp",
+        "status": "pass",
+        "id": "reduced-motion",
+        "notes": "The stationary entry preserves the full offer. Static workshop and print states remain available below."
+      },
+      {
+        "width": 390,
+        "path": "qa/390-mast-navigation-touch.webp",
+        "status": "pass",
+        "id": "navigation-touch",
+        "notes": "Opening the menu moves the headline down. Escape returns focus to the toggle."
+      },
+      {
+        "width": 390,
+        "path": "qa/390-hero-text-resize.webp",
+        "status": "pass",
+        "id": "text-resize",
+        "notes": "At 200% root size, actions stack and the text grows down without horizontal scrolling."
+      },
+      {
+        "width": 390,
+        "path": "qa/390-hero-spacing-override.webp",
+        "status": "pass",
+        "id": "spacing-override",
+        "notes": "Increased line, letter, word and paragraph spacing leaves the actions clear."
+      },
+      {
+        "width": 390,
+        "path": "qa/390-desain-long-content.webp",
+        "status": "pass",
+        "id": "long-content",
+        "notes": "Pencil Sketch Loader and 06 / 07 fit above the architecture use case."
+      },
+      {
+        "width": 390,
+        "path": "qa/390-hero-normal-scroll.webp",
+        "status": "pass",
+        "id": "normal-scroll",
+        "notes": "Normal motion opens with two clear actions and a single logo in the portal."
+      },
+      {
+        "width": 390,
+        "path": "qa/390-transformasi-motion-stability.webp",
+        "status": "pass",
+        "id": "motion-stability",
+        "notes": "Step 02 and its assembly remain distinct. Rotating twice did not introduce a second canvas or horizontal overflow."
+      },
+      {
+        "width": 844,
+        "path": "qa/844-hero-landscape.webp",
+        "status": "pass",
+        "id": "landscape",
+        "notes": "The actions sit left of the arch on a short viewport. The menu stays visible at the top."
+      }
+    ]
+  }
+}

@@ -101,103 +101,122 @@
     }
   ],
   "qa": {
-    "reviewedCommit": "",
-    "environment": "Local Chrome for Testing, Playwright 1.56.1, Sharp 0.34.3 and Node 22. Source verification pending.",
+    "reviewedCommit": "f72b8cec039c80672c6fbcfe94aa84166fcc1f54",
+    "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
     "checks": [
       {
         "id": "no-js-content",
-        "status": "not-tested",
-        "evidencePath": ""
+        "status": "pass",
+        "notes": "With JS disabled at 320 and 390, all seven links, three story images and three QR codes remain. The order area provides a contact link.",
+        "evidencePath": "qa/verification.json"
       },
       {
         "id": "reduced-motion",
-        "status": "not-tested",
-        "evidencePath": ""
+        "status": "pass",
+        "notes": "Static Workshop steps, complete paper examples and stationary closing poster are visible under reduced motion.",
+        "evidencePath": "qa/verification.json"
       },
       {
         "id": "mobile-320",
-        "status": "not-tested",
-        "evidencePath": ""
+        "status": "pass",
+        "notes": "320x568 portrait section review plus 320x720 bidirectional scroll. No horizontal overflow.",
+        "evidencePath": "qa/verification.json"
       },
       {
         "id": "mobile-390",
-        "status": "not-tested",
-        "evidencePath": ""
+        "status": "pass",
+        "notes": "390x844 section review, full scroll and ten cloud returns, plus 667 and 731 height repeats.",
+        "evidencePath": "qa/verification.json"
       },
       {
         "id": "short-height",
-        "status": "not-tested",
-        "evidencePath": ""
+        "status": "pass",
+        "notes": "844x390 and 1024x600 use short-screen fallback where the pinned artwork cannot fit. Both passed coverage.",
+        "evidencePath": "qa/verification.json"
       },
       {
         "id": "keyboard",
-        "status": "not-tested",
-        "evidencePath": ""
+        "status": "pass",
+        "notes": "Gallery arrows, wrap, Escape and menu focus return checked. Buttons remain available without swipe.",
+        "evidencePath": "qa/verification.json"
       },
       {
         "id": "reverse-scroll",
-        "status": "not-tested",
-        "evidencePath": ""
+        "status": "pass",
+        "notes": "All four scroll traces traverse the atelier in both directions without width jumps or progress reversals.",
+        "evidencePath": "qa/verification.json"
       },
       {
         "id": "touch",
-        "status": "not-tested",
-        "evidencePath": ""
+        "status": "pass",
+        "notes": "CDP horizontal touch gesture moved Storybook to Halfmile. Tapping through the Lab carried it to the order.",
+        "evidencePath": "qa/verification.json"
       },
       {
         "id": "scroll-escape",
-        "status": "not-tested",
-        "evidencePath": ""
+        "status": "pass",
+        "notes": "Native scrolling reached Closing and returned to the top. Resize races did not trigger script scroll correction.",
+        "evidencePath": "qa/verification.json"
       },
       {
         "id": "semantic-reading-order",
-        "status": "not-tested",
-        "evidencePath": ""
+        "status": "pass",
+        "notes": "Static stages read materials, arrangement and website in sequence. Each printed example is paired with its caption.",
+        "evidencePath": "qa/verification.json"
       },
       {
         "id": "performance",
-        "status": "not-tested",
-        "evidencePath": ""
+        "status": "pass",
+        "notes": "Verified one renderer, gated cloud clocks and lazy Closing media. See the paired synthetic samples and measurement limits.",
+        "evidencePath": "qa/verification.json"
       },
       {
         "id": "source-rights",
-        "status": "not-tested",
-        "evidencePath": ""
+        "status": "pass",
+        "notes": "Existing studio paintings, OFL Manrope and studio catalogue captures only. Unverified client case omitted.",
+        "evidencePath": "qa/verification.json"
       },
       {
         "id": "focus-order",
-        "status": "not-tested",
-        "evidencePath": ""
+        "status": "pass",
+        "notes": "Closing the mobile menu returned focus to its button. The Lab restores focus to its opener.",
+        "evidencePath": "qa/verification.json"
       },
       {
         "id": "reading-order",
-        "status": "not-tested",
-        "evidencePath": ""
+        "status": "pass",
+        "notes": "Five sections remain in source order. The short viewport does not require scrubbing to read the material.",
+        "evidencePath": "qa/verification.json"
       },
       {
         "id": "resize",
-        "status": "not-tested",
-        "evidencePath": ""
+        "status": "pass",
+        "notes": "Normal and rapid resize at the Desk handoff did not introduce programmatic scroll calls. Two rotation cycles per narrow screen.",
+        "evidencePath": "qa/verification.json"
       },
       {
         "id": "anchor-deeplink",
-        "status": "not-tested",
-        "evidencePath": ""
+        "status": "pass",
+        "notes": "Each actual design parameter arrived at the correct service order. Native #desain and #dari-cetak routes tested.",
+        "evidencePath": "qa/verification.json"
       },
       {
         "id": "hash-history",
-        "status": "not-tested",
-        "evidencePath": ""
+        "status": "pass",
+        "notes": "Back and forward from the Halfmile selection retained the chosen slug and order after forward navigation.",
+        "evidencePath": "qa/verification.json"
       },
       {
         "id": "active-state",
-        "status": "not-tested",
-        "evidencePath": ""
+        "status": "pass",
+        "notes": "One active catalogue slot, correct index and correct link for each selection including wrap. Three Workshop poses verified.",
+        "evidencePath": "qa/verification.json"
       },
       {
         "id": "sticky-header",
-        "status": "not-tested",
-        "evidencePath": ""
+        "status": "pass",
+        "notes": "Short portrait uses the compact menu. Desktop section captures and anchor transitions retain the header offset.",
+        "evidencePath": "qa/verification.json"
       }
     ]
   }
