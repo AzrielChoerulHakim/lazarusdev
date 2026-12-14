@@ -1,72 +1,85 @@
-/* R40 — One painted room per aspect ratio. No repeated floor, extra environment or scroll-linked background geometry. */
-#desain{--theatre-gold:#e5c18a;--theatre-ink:#f7e8ce;isolation:isolate;position:relative;overflow:clip;padding:0;border:0;color:var(--theatre-ink);background:#382743 url("./gallery-desktop.webp") center center/cover no-repeat;--gallery-stage:clamp(190px,36svh,440px)}
-#desain>.theatre-hall{width:100%;max-width:none;min-height:calc(100svh - var(--header,0px));margin:0;position:relative;padding:clamp(20px,3svh,38px) 0;display:flex;flex-direction:column;justify-content:center;gap:clamp(4px,1svh,12px);background:none}
-#desain .section-head{display:block;text-align:center;margin:0 auto;position:relative;z-index:1;max-width:780px;padding:0 18px 4px;text-shadow:0 2px 7px #1b142c,0 0 24px #1b142c}
-#desain .section-head h2{font:400 clamp(2.2rem,4.1vw,5rem)/1.03 Georgia,serif;letter-spacing:-.045em;color:var(--theatre-ink);margin:0 0 8px}
-#desain .section-head p{max-width:58ch;margin:auto;color:#f8eddf;font-size:clamp(.88rem,1.12vw,1.1rem);line-height:1.5}
-#desain .gallery-exhibits{position:relative;min-width:0}
-#desain .design-collection{gap:16px;padding:16px;max-width:100%;scroll-snap-type:x mandatory;scrollbar-color:#b89262 #382743}
-#desain .design-entry{flex:0 0 min(78%,460px);min-width:0}
-#desain .design-frame{border:6px solid transparent;border-radius:2px;aspect-ratio:1.46;background:linear-gradient(#241e33,#241e33) padding-box,linear-gradient(135deg,#74451e,#f4d69c 24%,#966333 52%,#e4b879 77%,#633b21) border-box;box-shadow:0 2px 0 #f5d295,0 7px 15px #130e28a8;overflow:hidden}
-#desain .design-frame .catalogue-poster{object-fit:contain;object-position:center}
-#desain .design-preview h3{font:400 1.3rem/1.1 Georgia,serif;color:var(--theatre-ink);margin:10px 0 4px}
-#desain .design-entry p,#desain .exhibit-label{color:#f2e0cf}
-#desain .design-preview:focus-visible{outline:3px solid #fff4ce;outline-offset:5px}
-#desain .design-preview:hover .design-frame,#desain .design-preview:focus-visible .design-frame{transform:none;box-shadow:0 0 0 2px #ffdc8b,0 7px 25px #100a20b0}
-#desain .design-collection[data-theatre=ready]{display:block;position:relative;height:var(--gallery-stage);padding:0;overflow:clip;perspective:1200px;touch-action:pan-y;scroll-snap-type:none;scrollbar-width:none}
-#desain [data-theatre=ready] .design-entry{--spot:50%;--scale:1;--turn:0deg;--level:0%;--z:8;position:absolute;left:var(--spot);top:calc(50% + var(--level));width:min(34%,calc(var(--gallery-stage)*1.32),580px);max-width:580px;margin:0;transform:translate(-50%,-50%) rotateY(var(--turn)) scale(var(--scale));transform-origin:center bottom;z-index:var(--z);transition:left .36s cubic-bezier(.22,.7,.22,1),top .36s cubic-bezier(.22,.7,.22,1),transform .36s cubic-bezier(.22,.7,.22,1),filter .30s ease;filter:brightness(.83)}
-#desain [data-theatre=ready] .design-entry[data-slot="0"]{filter:brightness(1.07)}
-#desain [data-theatre=ready] .design-entry:is([data-slot="-1"],[data-slot="1"]){--scale:.58;--level:3%;--z:6}
-#desain [data-theatre=ready] .design-entry:is([data-slot="-2"],[data-slot="2"]){--scale:.46;--level:1%;--z:4}
-#desain [data-theatre=ready] .design-entry:is([data-slot="-3"],[data-slot="3"]){--scale:.38;--level:-2%;--z:2}
-#desain [data-theatre=ready] [data-slot="-1"]{--spot:25%;--turn:21deg}
-#desain [data-theatre=ready] [data-slot="1"]{--spot:75%;--turn:-21deg}
-#desain [data-theatre=ready] [data-slot="-2"]{--spot:11%;--turn:28deg}
-#desain [data-theatre=ready] [data-slot="2"]{--spot:89%;--turn:-28deg}
-#desain [data-theatre=ready] [data-slot="-3"]{--spot:7%;--turn:34deg}
-#desain [data-theatre=ready] [data-slot="3"]{--spot:93%;--turn:-34deg}
-#desain [data-theatre=ready] .design-entry[data-slot="0"] .design-frame{border-width:clamp(7px,.85vw,14px);box-shadow:0 0 0 1px #ffdf9b,0 0 30px #ffc46d40,0 12px 20px #180e2688}
-#desain [data-theatre=ready] .design-entry .design-frame::after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(125deg,#ffd7950c,transparent 35%)}
-#desain [data-theatre=ready] .design-entry p,#desain [data-theatre=ready] .exhibit-label,#desain [data-theatre=ready] .design-preview h3{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
-#desain .theatre-plaque:not([hidden]){position:relative;z-index:9;display:grid;gap:9px;width:min(calc(100% - 36px),580px);margin:0 auto;padding:18px clamp(14px,3vw,32px) 8px;color:#f8e6cb;text-align:center;border:4px solid transparent;border-radius:46% 54% 3px 3px/21px 21px 3px 3px;background:linear-gradient(145deg,#271d35f8,#352741f8) padding-box,linear-gradient(140deg,#8a5b38,#e7c792 35%,#956943 70%,#dbb574) border-box;box-shadow:0 7px 14px #21142d88}
-#desain .exhibition-controls:not([hidden]){display:grid;grid-template-columns:44px minmax(0,1fr) 44px;gap:9px;align-items:center;margin:0;padding:0;border:0}
-#desain .exhibition-controls>button{font:400 2rem/1 Georgia,serif;color:#f3d7a9;background:#2d223d;border:1px solid #d2ab75;border-radius:50%;width:44px;height:44px;cursor:pointer}
-#desain .exhibition-index{display:grid;gap:2px;justify-items:center}
-#desain .exhibition-index #exhibit-number{font-size:.72rem;color:#e6c18a}
-#desain .exhibition-index strong{font:400 clamp(1.15rem,2.1vw,1.85rem)/1.13 Georgia,serif;color:#f8e9d1}
-#desain .exhibit-character{color:#e8c99f;border:0;padding:0;font-size:.74rem}
-#desain #exhibit-description{min-height:4.35em;color:#efdfd2;font-size:.87rem;line-height:1.45}
-#desain .theatre-actions{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
-#desain .theatre-actions .btn{min-height:44px;padding:8px 18px;border:1px solid #d5af78;border-radius:2px;background:#f0d5a2;color:#2d223a;font-size:.88rem;text-decoration:none}
-#desain .lab-invite:not([hidden]){display:block;margin:0;padding:0;border:0}
-#desain .lab-invite .btn{background:transparent;color:#f2ddb9}
-#desain .exhibition-meter:not([hidden]){display:flex;justify-content:center;gap:0;margin:0;padding:0}
-#desain .exhibition-meter button{width:clamp(30px,9vw,44px);height:44px;padding:0;min-height:44px;display:grid;place-items:center;color:#e6c18a}
-#desain .exhibition-meter button::before{position:static;width:8px;height:8px;border:1px solid #d6b77f;background:transparent;transform:rotate(45deg)}
-#desain .exhibition-meter button[aria-pressed=true]::before{height:9px;background:#f4d390;box-shadow:0 0 6px #e9bc73}
-#desain .exhibition-meter button span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
-#desain .catalogue-note,#desain .gallery-help{display:block;text-align:center;font-size:.78rem;color:#f4e2ca;text-shadow:0 1px 5px #1a1428;margin:0;padding:10px 16px 0}
-#desain .gallery-help{min-height:44px;text-decoration:underline;text-underline-offset:3px}
-@media(max-width:950px) and (orientation:portrait){
- #desain{background-image:url("./gallery-mobile.webp");--gallery-stage:clamp(180px,60vw,400px)}
- #desain>.theatre-hall{padding:clamp(18px,3svh,34px) 0}
- #desain .section-head{padding:0 18px 4px;background:none}
- #desain .section-head h2{font-size:clamp(2.15rem,7.5vw,3.6rem)}
- #desain .design-collection[data-theatre=ready]{height:var(--gallery-stage);min-height:0;background:none}
- #desain [data-theatre=ready] .design-entry{width:min(70%,calc(var(--gallery-stage)*1.32),480px);top:50%}
- #desain [data-theatre=ready] .design-entry:is([data-slot="-1"],[data-slot="1"]){--scale:.60}
- #desain [data-theatre=ready] [data-slot="-1"]{--spot:4%}
- #desain [data-theatre=ready] [data-slot="1"]{--spot:96%}
- #desain [data-theatre=ready] .design-entry:is([data-slot="-2"],[data-slot="2"],[data-slot="-3"],[data-slot="3"]){visibility:hidden}
- #desain .theatre-plaque:not([hidden]){margin:0 auto;padding-top:16px}
- #desain .exhibition-index strong{min-height:2.26em;display:grid;place-items:center}
- #desain #exhibit-description{min-height:5.8em}
+/* One painted room, one print at full brightness. The floor carries the caption. */
+#desain{
+ --print:clamp(56vw,calc(78vw - 30svh),74vw);
+ --ink:#fff4df;--light:#f5ce92;
+ isolation:isolate;position:relative;overflow:clip;padding:0;border:0;color:var(--ink);
+ background:#382743 url("./gallery-desktop.webp") center center/cover no-repeat;
 }
-@media(max-width:950px) and (orientation:landscape) and (max-height:550px){
- #desain{--gallery-stage:clamp(170px,42svh,250px)}
- #desain>.theatre-hall{padding:16px 0}
- #desain [data-theatre=ready] .design-entry{width:min(40%,calc(var(--gallery-stage)*1.32),580px)}
+#desain::before{content:"";position:absolute;inset:0;z-index:-1;background:linear-gradient(#191328a8,transparent 29%,#20172855 52%,#1e152dec 78%,#21192dd6 93%,transparent)}
+#desain>.theatre-hall{width:100%;max-width:none;min-height:calc(100svh - var(--header,0px));margin:0;padding:clamp(32px,6svh,82px) 0;display:flex;flex-direction:column;justify-content:center;gap:clamp(16px,3svh,40px);background:none}
+#desain .section-head{display:block;text-align:left;width:min(var(--print),1050px);max-width:none;margin:0 auto;text-shadow:0 1px 4px #170d24,0 2px 14px #180f27}
+#desain .section-head h2{font:400 clamp(2rem,3.6vw,3.5rem)/1.12 Georgia,serif;letter-spacing:-.035em;color:var(--ink);margin:0}
+#desain .gallery-exhibits{min-width:0;position:relative;text-align:center}
+#desain .design-collection{gap:16px;padding:16px;max-width:100%;scrollbar-color:#b89262 #382743}
+#desain .design-entry{flex:0 0 min(90%,640px);min-width:0}
+#desain .design-frame{display:block;aspect-ratio:8/5;border:0;padding:0;border-radius:0;background:#221c29;box-shadow:0 0 0 1px #ffe0aa88,0 9px 23px #140e26a6;overflow:hidden}
+#desain .catalogue-poster{width:100%;height:100%;object-fit:contain;object-position:center}
+#desain .design-preview h3{font:400 1.5rem/1.2 Georgia,serif;color:var(--ink);margin:6px 0}
+#desain .design-entry p,#desain .exhibit-label span{color:var(--ink)}
+#desain :focus-visible{outline:3px solid #fff1bf;outline-offset:4px}
+#desain .design-preview:hover .design-frame,#desain .design-preview:focus-visible .design-frame{transform:none;outline:2px solid var(--light);outline-offset:2px}
+#desain .design-collection[data-theatre=ready]{display:block;position:relative;height:calc(var(--print) * .625 + 16px);padding:0;overflow:clip;touch-action:pan-y;scroll-snap-type:none;scrollbar-width:none}
+#desain [data-theatre=ready] .design-entry{
+ position:absolute;top:50%;left:50%;width:var(--print);margin:0;opacity:0;pointer-events:none;
+ transform:translate(-50%,-50%) translateX(var(--shift,0%)) scale(var(--scale,1));
+ transition:transform .36s cubic-bezier(.22,.7,.22,1),opacity .24s ease;
+}
+#desain [data-theatre=ready] [data-slot="0"]{z-index:2;opacity:1;pointer-events:auto}
+#desain [data-theatre=ready] :is([data-slot="-1"],[data-slot="1"]){--scale:.54;opacity:1;filter:brightness(.48)}
+#desain [data-theatre=ready] [data-slot^="-"]{--shift:-82%}
+#desain [data-theatre=ready] :is([data-slot="1"],[data-slot="2"],[data-slot="3"]){--shift:82%}
+#desain [data-theatre=ready] .design-entry[data-wrap-jump]{transition:none}
+#desain [data-theatre=ready] :is(.design-entry p,.exhibit-label,.design-preview h3),#desain .exhibition-meter span{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#desain .theatre-plaque:not([hidden]){
+ width:min(var(--print),1050px);margin:clamp(10px,2svh,28px) auto 0;text-align:left;
+ display:grid;align-items:center;grid-template-columns:minmax(0,1fr) auto;gap:4px 24px;
+ grid-template-areas:"title action" "description action" "nav nav";text-shadow:0 1px 5px #150d24;
+}
+#desain .exhibition-controls:not([hidden]){display:contents}
+#desain .exhibition-index{grid-area:title;display:flex;gap:6px 16px;align-items:baseline;justify-content:space-between}
+#desain #exhibit-name{font:400 clamp(1.5rem,2.65vw,2.5rem)/1.15 Georgia,serif;letter-spacing:-.025em;order:-1}
+#desain #exhibit-number{font-size:.875rem;line-height:1.5;color:var(--light);white-space:nowrap;letter-spacing:.03em}
+#desain #exhibit-description{grid-area:description;color:#fff1dd;font-size:1rem;line-height:1.5}
+#desain .theatre-actions{grid-area:action;display:flex;flex-wrap:wrap;align-items:center;gap:6px clamp(14px,2vw,28px)}
+#desain .lab-invite:not([hidden]){display:block;margin:0;padding:0;border:0}
+#desain .theatre-actions .btn{min-height:46px;padding:10px 20px;border:0;border-radius:3px;background:#f5d49c;color:#261b30;font-size:.9375rem;text-decoration:none;text-shadow:none;line-height:1.4}
+#desain .theatre-actions .btn:hover{background:#fff1cd}
+#desain .lab-invite .btn{padding-inline:2px;background:none;color:var(--ink);text-decoration:underline;text-underline-offset:.34em}
+#desain .lab-invite .btn:hover{background:none;color:white}
+#desain .exhibition-meter:not([hidden]){grid-area:nav;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:0;margin:12px auto 0;width:min(100% - 92px,308px)}
+#desain .exhibition-meter button{height:44px;padding:0;display:grid;place-items:center}
+#desain .exhibition-meter button::before{position:static;width:60%;height:2px;background:#cdbba9}
+#desain .exhibition-meter button[aria-pressed=true]::before{height:4px;background:#ffda91}
+#desain .exhibition-controls>button{grid-area:nav;align-self:end;justify-self:start;position:relative;z-index:1;display:grid;place-items:center;width:44px;height:44px;color:var(--ink);background:none;border:0;cursor:pointer;font:400 2.15rem/1 Georgia,serif}
+#desain #exhibit-next{justify-self:end}
+#desain .exhibition-controls>button:hover{color:var(--light)}
+#desain .catalogue-note,#desain .gallery-help{display:inline-block;margin:0 10px;max-width:94%;font-size:.875rem;color:var(--ink);text-shadow:0 1px 5px #130c20;padding:10px 0;line-height:1.6}
+#desain .gallery-help{min-height:44px;text-decoration:underline;text-underline-offset:.26em}
+@media(min-width:951px) and (max-width:1200px){#desain{--print:70vw}}
+@media(max-width:950px) and (orientation:portrait){#desain{background-image:url("./gallery-mobile.webp")}}
+@media(max-width:950px){
+ #desain{--print:86vw}
+ #desain .theatre-plaque:not([hidden]){grid-template-columns:minmax(0,1fr);grid-template-areas:"title" "description" "action" "nav";row-gap:6px}
+ #desain .theatre-actions{margin-top:8px;gap:8px 24px}
+ #desain .exhibition-meter:not([hidden]){margin-top:0}
+}
+@media(max-width:560px){
+ #desain{--print:92vw}
+ #desain .section-head{width:89vw;margin-top:48px}
+ #desain .section-head h2{font-size:1.875rem}
+ #desain .theatre-plaque:not([hidden]){width:89vw}
+ #desain #exhibit-description{font-size:.9375rem;min-height:3em}
+ #desain #exhibit-name{font-size:clamp(1.5rem,6.5vw,1.875rem)}
+ #desain .exhibition-index{gap:6px}
+ #desain .catalogue-note{display:none}
+ #desain .gallery-help{margin-top:6px}
+ #desain::before{background:linear-gradient(#1c152eaa,transparent 29%,#21182e80 46%,#1b132ad9 58%,#1b132aea 86%,transparent)}
 }
 @media(prefers-reduced-motion:reduce){#desain [data-theatre=ready] .design-entry{transition:none}}
-
-#desain [data-theatre=ready] .design-entry[data-wrap-jump]{transition:none}
+@media(min-width:561px) and (max-width:950px) and (orientation:portrait){
+ #desain .section-head{margin-top:78px}
+}
+@media(min-width:951px) and (max-width:1250px){
+ #desain .theatre-plaque:not([hidden]){gap:4px 16px}
+ #desain .theatre-actions{gap:12px}
+}
