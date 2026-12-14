@@ -1,20 +1,20 @@
 /* Threshold: final approved art, frame and portal geometry. */
-#hero{--atelier-paper:#f4e9d8;--atelier-night:#201c40;--hero-art-h:66.6666667vw;--hero-art-image:url('../hero/hero-desktop.webp');--hero-sky-image:url('../hero/hero-desktop-sky.webp');background:#202052;overflow:clip;border:0;isolation:isolate}
-#hero::before{display:block;inset:0;z-index:-2;mask-image:none;-webkit-mask-image:none;background-image:var(--hero-art-image),var(--hero-sky-image);background-position:center bottom,center top;background-size:100% auto,100% max(0px,calc(100% - var(--hero-art-h)));background-repeat:no-repeat}
-#hero::after,#hero .hero-art::after{display:none}
+#hero{--atelier-paper:#f4e9d8;--atelier-night:#201c40;--hero-art-h:66.6666667vw;--hero-art-image:url('../hero/hero-desktop.webp');background:#202052;overflow:clip;border:0;isolation:isolate}
+#hero::before{display:block;inset:auto 0 0;z-index:-2;height:var(--hero-art-h);background:var(--hero-art-image) center bottom/100% auto no-repeat;mask-image:linear-gradient(transparent,#000 14%)}
+#hero .hero-art::after{display:none}
+#hero::after{background:linear-gradient(180deg,#161432d9,transparent 17%),linear-gradient(90deg,#181531ed 0%,#191630b8 34%,transparent 67%)}
 #hero .hero-stage{min-height:max(100svh,var(--hero-art-h));padding:var(--hero-mast-h) 0 0}
-#hero .hero-copy{
- --arch-rise:clamp(46px,6vw,88px);position:relative;isolation:isolate;box-sizing:border-box;
- border:6px solid transparent;border-radius:48% 52% 5px 5px / var(--arch-rise) var(--arch-rise) 5px 5px;
- background:linear-gradient(145deg,#211b38f7,#262348f5) padding-box,linear-gradient(135deg,#c0a78b40,#6c628b22) border-box,url("../hero/hero-mobile.webp") 83% 67%/180% auto border-box;
- box-shadow:0 0 0 1px #c6ad9366,inset 0 0 0 1px #b3a1c14d;
- padding:calc(var(--arch-rise) * .82 + 12px) clamp(22px,3vw,42px) clamp(27px,3vw,42px);
- margin-block:clamp(18px,3vw,44px);align-self:center;color:var(--atelier-paper);
-}
-#hero .hero-copy h1{font-size:clamp(3rem,5.5vw,6.6rem);letter-spacing:-.065em}
-#hero .hero-copy .studio-index{color:#e8cba7}
-#hero .hero-copy>p:not(.studio-index){color:#f0edf9;text-shadow:none}
-#hero .hero-copy::after{content:"";position:absolute;z-index:2;right:3%;top:calc(var(--arch-rise) * .20 - 22px);width:clamp(36px,5vw,62px);aspect-ratio:133/113;background:url("./paper-butterfly.webp") center/contain no-repeat;transform:rotate(9deg);pointer-events:none}
+#hero .hero-copy{width:min(54%,680px);gap:clamp(18px,2vw,32px);padding-block:48px;align-self:center;color:var(--atelier-paper)}
+#hero .hero-copy h1{font:400 clamp(3.5rem,6.05vw,5.5rem)/1.04 Georgia,"Times New Roman",serif;letter-spacing:-.04em;max-width:none}
+#hero .type-line{overflow:visible;margin:0;padding:0}
+#hero .type-line>span{animation:none;overflow-wrap:anywhere}
+#hero .hero-copy h1 em{font-style:italic;color:#f6d198}
+#hero .hero-copy>p{color:#fff8ef;font-size:clamp(1rem,1.25vw,1.125rem);line-height:1.6;max-width:37ch;text-shadow:0 1px 6px #181330}
+#hero .hero-actions .btn{color:#241b30;background:#f7d49c;border:0;border-radius:3px;box-shadow:none;min-height:46px;padding:11px 22px;font-size:1rem}
+#hero .hero-actions .btn:hover{background:#fff0cc}
+#hero .hero-actions .text-link{color:#fff6e7;text-decoration:underline;text-underline-offset:.34em;min-height:44px;display:inline-flex;align-items:center}
+#hero .hero-actions :focus-visible{outline:3px solid white;outline-offset:5px}
+:root:not(.js) #rebirth-core::after{content:"";position:absolute;inset:24%;background:url('../../brand/favicon.svg') center/contain no-repeat}
 #hero .hero-art{position:absolute;inset:auto 15% calc(var(--hero-art-h) * .33) 69%;width:auto;height:calc(var(--hero-art-h) * .28);min-height:0;aspect-ratio:auto;margin:0;background:none;overflow:visible;pointer-events:none;z-index:1}
 #hero #rebirth-core{position:absolute;inset:0;width:100%;height:100%;min-height:0}
 :root:has(#hero){--hero-mast-h:var(--header,0px)}
@@ -27,17 +27,23 @@
  :root:has(#hero) .menu-toggle{border:0;border-bottom:1px solid #d9b58b99;border-radius:0;background:none;color:#f4e9d8;gap:8px;padding:7px 3px;min-height:44px}
  :root:has(#hero) .menu-toggle::before{content:"";width:15px;height:10px;border-block:1px solid #d9b58b;transform:skewX(-18deg)}
  :root:has(#hero) .menu-toggle[aria-expanded=true]::before{transform:rotate(45deg);width:10px;height:10px;border:1px solid #d9b58b}
- #hero{--hero-art-h:115.75vw;--hero-art-image:url('../hero/hero-mobile.webp');--hero-sky-image:url('../hero/hero-mobile-sky.webp')}
+ #hero{--hero-art-h:115.75vw;--hero-art-image:url('../hero/hero-mobile.webp');}
  #hero .hero-stage{display:flow-root;position:static;min-height:max(100svh,var(--hero-art-h));padding:var(--hero-mast-h) 0 calc(var(--hero-art-h) * .48)}
- #hero .hero-copy{--arch-rise:clamp(48px,15vw,86px);width:min(100%,620px);margin:18px auto 0;padding:calc(var(--arch-rise) * .85 + 8px) clamp(20px,5.8vw,40px) 28px;z-index:3}
- #hero .hero-copy h1{font-size:clamp(2.15rem,9.7vw,4.8rem);line-height:1.04}
+ #hero::after{background:linear-gradient(180deg,#161431ad,#1a17468c 48%,transparent 73%)}
+ #hero .hero-copy{width:min(100%,620px);margin:clamp(24px,6svh,75px) auto 0;padding:0;gap:20px}
+ #hero .hero-copy h1{font-size:clamp(2.35rem,10.8vw,4.5rem)}
  #hero .hero-art{inset:auto 24% calc(var(--hero-art-h) * .21) 57%;height:calc(var(--hero-art-h) * .18)}
 }
-@media(max-width:640px){#hero .hero-copy{margin-top:16px;gap:12px}}
+@media(max-width:640px){
+ #hero .hero-copy{margin-top:clamp(20px,calc(22svh - 95px),120px);gap:18px}
+ #hero .hero-actions{gap:8px 20px}
+ #hero .hero-actions .btn{padding-inline:16px}
+}
 @media(max-width:950px) and (orientation:landscape) and (max-height:550px){
- #hero{--hero-art-h:66.6666667vw;--hero-art-image:url('../hero/hero-desktop.webp');--hero-sky-image:url('../hero/hero-desktop-sky.webp')}
+ #hero{--hero-art-h:66.6666667vw;--hero-art-image:url('../hero/hero-desktop.webp');}
  #hero .hero-stage{padding-bottom:20px}
- #hero .hero-copy{--arch-rise:38px;width:min(53%,500px);margin:16px 0 0;padding:42px 20px 20px}
+ #hero::after{background:linear-gradient(#171534c9,transparent 25%),linear-gradient(90deg,#171534ed,#171533ac 43%,transparent 69%)}
+ #hero .hero-copy{width:min(56%,500px);margin:32px 0 0;gap:14px}
  #hero .hero-copy h1{font-size:clamp(2rem,5vw,3.4rem)}
  #hero .hero-art{inset:auto 15% calc(var(--hero-art-h) * .33) 69%;height:calc(var(--hero-art-h) * .28)}
 }
@@ -129,7 +135,7 @@
 .scroll-enhanced:not(.birth-static) #transformasi .story-beat:nth-child(1){height:calc(var(--pin-h)*var(--work-first))}
 .scroll-enhanced:not(.birth-static) #transformasi .story-beat:nth-child(2){height:calc(var(--pin-h)*var(--work-second))}
 .scroll-enhanced:not(.birth-static) #transformasi .story-beat:nth-child(3){height:calc(var(--pin-h)*var(--work-third))}
-#hero .rebirth-field .light-field{background:radial-gradient(ellipse at 50% 67%,#e0af6540,transparent 68%)}
+#hero .rebirth-field .light-field{inset:-12%;background:radial-gradient(ellipse 47% 42% at 50% 57%,#e0af6550,transparent)}
 
 /* R34: full-width painted stage and a common vertical crop for portal/reading anchors. */
 .scroll-enhanced:not(.birth-static) #transformasi .workshop-reading{top:var(--reading-y);min-height:min(calc(var(--art-h)*.45),calc(var(--pin-h) - var(--reading-y) - 12px))}

@@ -7,3 +7,7 @@ Evidence: Taruh QR di pojok CV. Perekrut bisa melihat karya yang tidak muat di h
 Action: Coba desainnya.
 
 Keep the named seven studies. Demonstration copy reflects the specimen: fabric patterns, a fictional walk to a gallery, architecture projects, images and making. These are illustrations, not delivered client work or live data. Text in desktop WebGL, mobile canvas and HTML specimens uses the same register. Specific copy awaits owner review.
+
+## R44 · Voice and evidence
+
+“Kamu” addresses the person showing their work or running a shop. Name the website and the materials the visitor already has. Keep the verbs specific to each destination. Distinguish studio demonstrations from commissions, the complete website from the local preview, and an order draft from a sent message. No new endorsements, performance figures or personal attribution.
