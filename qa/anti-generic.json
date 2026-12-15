@@ -1,0 +1,514 @@
+{
+  "schemaVersion": 1,
+  "project": "AzrielChoerulHakim/lazarusdev",
+  "commit": "639b2d653b8954de4e84f37d60a9b599341d8da3",
+  "scope": "Storefront palette across product and service pages, menu, dark scroll, catalogue, comparison, prices, closing and order form.",
+  "reviewer": "Codex, single-agent self-review",
+  "environment": "Ubuntu GitHub Actions, Node 22, Playwright 1.56.1, headless Chrome, static dist served on loopback",
+  "comparison": {
+    "status": "observed",
+    "notes": "Compared against the celadon and mulberry store at c5baedf, then tested cyan, vermilion and yellow on the same Halfmile image in run 49500116279. Yellow keeps clear separation from the photography. Dark green replaces the competing violet order styling."
+  },
+  "screenshots": [
+    {
+      "width": 390,
+      "height": 844,
+      "state": "normal-scroll",
+      "path": "qa/palette/390-opening.jpg",
+      "surface": "hero"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "state": "motion-stability",
+      "path": "qa/palette/390-transition.jpg",
+      "surface": "hero"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "state": "navigation-touch",
+      "path": "qa/palette/390-menu.jpg",
+      "surface": "navigation"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "state": "compare",
+      "path": "qa/palette/390-compare.jpg",
+      "surface": "design-lab"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "state": "photo",
+      "path": "qa/palette/390-photo.jpg",
+      "surface": "design-lab"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "state": "long-content",
+      "path": "qa/palette/390-long.jpg",
+      "surface": "design-lab"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "state": "reduced-motion",
+      "path": "qa/palette/390-reduced.jpg",
+      "surface": "hero"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "state": "text-resize",
+      "path": "qa/palette/390-resize.jpg",
+      "surface": "hero"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "state": "spacing-override",
+      "path": "qa/palette/390-spacing.jpg",
+      "surface": "hero"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "state": "normal-scroll",
+      "path": "qa/palette/1440-opening.jpg",
+      "surface": "hero"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "state": "motion-stability",
+      "path": "qa/palette/1440-transition.jpg",
+      "surface": "hero"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "state": "compare",
+      "path": "qa/palette/1440-compare.jpg",
+      "surface": "design-lab"
+    },
+    {
+      "width": 320,
+      "height": 720,
+      "state": "normal-scroll",
+      "path": "qa/palette/320-opening.jpg",
+      "surface": "hero"
+    },
+    {
+      "width": 320,
+      "height": 720,
+      "state": "motion-stability",
+      "path": "qa/palette/320-transition.jpg",
+      "surface": "hero"
+    },
+    {
+      "width": 320,
+      "height": 720,
+      "state": "navigation-touch",
+      "path": "qa/palette/320-menu.jpg",
+      "surface": "navigation"
+    },
+    {
+      "width": 320,
+      "height": 720,
+      "state": "compare",
+      "path": "qa/palette/320-compare.jpg",
+      "surface": "design-lab"
+    },
+    {
+      "width": 320,
+      "height": 720,
+      "state": "photo",
+      "path": "qa/palette/320-photo.jpg",
+      "surface": "design-lab"
+    },
+    {
+      "width": 320,
+      "height": 720,
+      "state": "long-content",
+      "path": "qa/palette/320-long.jpg",
+      "surface": "design-lab"
+    },
+    {
+      "width": 320,
+      "height": 720,
+      "state": "reduced-motion",
+      "path": "qa/palette/320-reduced.jpg",
+      "surface": "hero"
+    },
+    {
+      "width": 320,
+      "height": 720,
+      "state": "text-resize",
+      "path": "qa/palette/320-resize.jpg",
+      "surface": "hero"
+    },
+    {
+      "width": 320,
+      "height": 720,
+      "state": "spacing-override",
+      "path": "qa/palette/320-spacing.jpg",
+      "surface": "hero"
+    },
+    {
+      "width": 640,
+      "height": 360,
+      "state": "landscape",
+      "path": "qa/palette/640-reduced.jpg",
+      "surface": "hero"
+    },
+    {
+      "path": "qa/palette/1440-services.jpg",
+      "width": 1440,
+      "height": 900,
+      "surface": "services",
+      "state": "services"
+    },
+    {
+      "path": "qa/palette/1440-catalogue.jpg",
+      "width": 1440,
+      "height": 900,
+      "surface": "desain",
+      "state": "catalogue"
+    },
+    {
+      "path": "qa/palette/1440-closing-hover.jpg",
+      "width": 1440,
+      "height": 900,
+      "surface": "closing",
+      "state": "closing-hover"
+    },
+    {
+      "path": "qa/palette/390-rates.jpg",
+      "width": 390,
+      "height": 844,
+      "surface": "harga",
+      "state": "rates"
+    },
+    {
+      "path": "qa/palette/1440-rates.jpg",
+      "width": 1440,
+      "height": 900,
+      "surface": "harga",
+      "state": "rates"
+    },
+    {
+      "path": "qa/palette/1440-order.jpg",
+      "width": 1440,
+      "height": 900,
+      "surface": "pesan",
+      "state": "order"
+    },
+    {
+      "path": "qa/palette/390-order.jpg",
+      "width": 390,
+      "height": 844,
+      "surface": "pesan",
+      "state": "order"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "identity",
+      "status": "pass",
+      "element": "Studio mark and headline",
+      "observation": "The green-black wordmark, strong sans title and italic descriptor read on one yellow sheet.",
+      "rationale": "The warm opening sets off the black-and-white photography.",
+      "action": "Keep the printed composition and change the studio inks only.",
+      "screenshots": [
+        "qa/palette/1440-opening.jpg",
+        "qa/palette/390-opening.jpg"
+      ]
+    },
+    {
+      "id": "structure",
+      "status": "pass",
+      "element": "Two covers",
+      "observation": "Matched left and right sheets stack in selection order on phones.",
+      "rationale": "The same content makes differences visible.",
+      "action": "Share one edit form.",
+      "screenshots": [
+        "qa/palette/1440-compare.jpg",
+        "qa/palette/320-compare.jpg"
+      ]
+    },
+    {
+      "id": "palette",
+      "status": "pass",
+      "element": "Opening, dark tour and services",
+      "observation": "Yellow and ink give 10.09 to 1 on the main opening. The active tab uses darker oxide on yellow then yellow on ink.",
+      "rationale": "A bright red active rule had only 2.4 to 1 on yellow.",
+      "action": "Keep vermilion in the print edge and threshold artwork. Use oxide for the selected rule.",
+      "screenshots": [
+        "qa/palette/390-opening.jpg",
+        "qa/palette/390-transition.jpg",
+        "qa/palette/1440-services.jpg"
+      ]
+    },
+    {
+      "id": "purpose-noise",
+      "status": "pass",
+      "element": "Print and checkout",
+      "observation": "The selection remains visible as the form returns to white and the preview uses flat ink.",
+      "rationale": "The product should carry its own colours.",
+      "action": "Remove the old violet checkout gradient and keep the photo unchanged.",
+      "screenshots": [
+        "qa/palette/390-order.jpg",
+        "qa/palette/1440-order.jpg"
+      ]
+    },
+    {
+      "id": "typography",
+      "status": "pass",
+      "element": "Manrope and Georgia",
+      "observation": "The mobile opening retains a single first word with extra spacing. The heading and secondary text keep distinct contrast.",
+      "rationale": "Preserve the original typography during the palette change.",
+      "action": "Retest with font requests blocked and expanded spacing.",
+      "screenshots": [
+        "qa/palette/320-spacing.jpg",
+        "qa/palette/390-resize.jpg"
+      ]
+    },
+    {
+      "id": "svg-illustration",
+      "status": "pass",
+      "element": "Threshold mark",
+      "observation": "The split mark uses yellow and vermilion on the dark closing. The favicon uses the opening ink and paper.",
+      "rationale": "Retain the existing symbol across scales.",
+      "action": "Preserve the SVG path data and only update the fills.",
+      "screenshots": [
+        "qa/palette/1440-opening.jpg",
+        "qa/palette/1440-closing-hover.jpg"
+      ]
+    },
+    {
+      "id": "asset-rights",
+      "status": "pass",
+      "element": "Photo fixture",
+      "observation": "The shared test photo comes from roti-sore/susu.webp in this repository.",
+      "rationale": "Exercise private local images with existing project material.",
+      "action": "No new third-party artwork or outside image request added.",
+      "screenshots": [
+        "qa/palette/320-photo.jpg",
+        "qa/palette/390-photo.jpg"
+      ]
+    },
+    {
+      "id": "motion",
+      "status": "pass",
+      "element": "Shop switch",
+      "observation": "Manual choice survives forward and reverse travel. Static fallback retains controls.",
+      "rationale": "Respect visitor selection.",
+      "action": "Resume only on explicit request while touring.",
+      "screenshots": [
+        "qa/palette/390-transition.jpg",
+        "qa/palette/390-reduced.jpg"
+      ]
+    },
+    {
+      "id": "cohesion",
+      "status": "pass",
+      "element": "Commercial journey",
+      "observation": "Grey stock separates prices from the yellow instructions. The closing mark repeats the two print colours.",
+      "rationale": "Visitors need a quieter reading surface for exact prices.",
+      "action": "Use the same ink in the form, closing and pricing.",
+      "screenshots": [
+        "qa/palette/390-rates.jpg",
+        "qa/palette/1440-closing-hover.jpg",
+        "qa/palette/390-order.jpg"
+      ]
+    },
+    {
+      "id": "usability",
+      "status": "pass",
+      "element": "Selection order",
+      "observation": "The primary label follows a swap and both previews share the same image.",
+      "rationale": "Visitors can verify which design continues to ordering.",
+      "action": "Send only the chosen design slug.",
+      "screenshots": [
+        "qa/palette/390-compare.jpg",
+        "qa/palette/390-photo.jpg"
+      ]
+    },
+    {
+      "id": "voice",
+      "status": "pass",
+      "element": "Comparison copy",
+      "observation": "Bandingkan sampul and Jadikan pilihan utama name the next action in Indonesian.",
+      "rationale": "Use concrete language without promises about delivery.",
+      "action": "Keep verbs visible beside the affected example.",
+      "screenshots": [
+        "qa/palette/320-opening.jpg",
+        "qa/palette/320-compare.jpg"
+      ]
+    },
+    {
+      "id": "mobile",
+      "status": "pass",
+      "element": "Mobile navigation",
+      "observation": "Menu expands in flow. Extended names increase print height.",
+      "rationale": "Keep controls and the photo clear at 320 pixels.",
+      "action": "Allow scrolling and natural wrap.",
+      "screenshots": [
+        "qa/palette/320-menu.jpg",
+        "qa/palette/320-long.jpg"
+      ]
+    }
+  ],
+  "mobile": {
+    "schemaVersion": 1,
+    "device": {
+      "mode": "emulated",
+      "details": "Touch Chrome pages at 320×720 and 390×844. Short landscape viewport at 640×360.",
+      "limitations": "No physical devices, WebKit or Firefox."
+    },
+    "sections": [
+      "hero",
+      "design-lab"
+    ],
+    "inspections": [
+      {
+        "width": 390,
+        "section": "hero",
+        "path": "qa/palette/390-opening.jpg",
+        "status": "pass",
+        "notes": "Catalogue and comparison links are distinct below both prices."
+      },
+      {
+        "width": 390,
+        "section": "design-lab",
+        "path": "qa/palette/390-compare.jpg",
+        "status": "pass",
+        "notes": "Top-to-bottom comparison keeps each poster at full column width. Swap stays below the second print."
+      },
+      {
+        "width": 320,
+        "section": "hero",
+        "path": "qa/palette/320-opening.jpg",
+        "status": "pass",
+        "notes": "Catalogue and comparison links are distinct below both prices."
+      },
+      {
+        "width": 320,
+        "section": "design-lab",
+        "path": "qa/palette/320-compare.jpg",
+        "status": "pass",
+        "notes": "Top-to-bottom comparison keeps each poster at full column width. Swap stays below the second print."
+      }
+    ],
+    "states": [
+      {
+        "width": 390,
+        "id": "normal-scroll",
+        "path": "qa/palette/390-opening.jpg",
+        "status": "pass",
+        "notes": "Catalogue and comparison links are distinct below both prices."
+      },
+      {
+        "width": 390,
+        "id": "motion-stability",
+        "path": "qa/palette/390-transition.jpg",
+        "status": "pass",
+        "notes": "On dark ink the selected sample has a yellow underline and the secondary controls are light."
+      },
+      {
+        "width": 390,
+        "id": "navigation-touch",
+        "path": "qa/palette/390-menu.jpg",
+        "status": "pass",
+        "notes": "Open menu pushes heading down. Escape collapses it."
+      },
+      {
+        "width": 390,
+        "id": "long-content",
+        "path": "qa/palette/390-long.jpg",
+        "status": "pass",
+        "notes": "Long unbroken strings wrap within both covers, with vertical scrolling."
+      },
+      {
+        "width": 390,
+        "id": "reduced-motion",
+        "path": "qa/palette/390-reduced.jpg",
+        "status": "pass",
+        "notes": "Static display keeps comparison reachable."
+      },
+      {
+        "width": 390,
+        "id": "text-resize",
+        "path": "qa/palette/390-resize.jpg",
+        "status": "pass",
+        "notes": "200% root font size stacks prices without horizontal overflow."
+      },
+      {
+        "width": 390,
+        "id": "spacing-override",
+        "path": "qa/palette/390-spacing.jpg",
+        "status": "pass",
+        "notes": "Heading stays on one line with .12em tracking and .16em word spacing."
+      },
+      {
+        "width": 320,
+        "id": "normal-scroll",
+        "path": "qa/palette/320-opening.jpg",
+        "status": "pass",
+        "notes": "Catalogue and comparison links are distinct below both prices."
+      },
+      {
+        "width": 320,
+        "id": "motion-stability",
+        "path": "qa/palette/320-transition.jpg",
+        "status": "pass",
+        "notes": "On dark ink the selected sample has a yellow underline and the secondary controls are light."
+      },
+      {
+        "width": 320,
+        "id": "navigation-touch",
+        "path": "qa/palette/320-menu.jpg",
+        "status": "pass",
+        "notes": "Open menu pushes heading down. Escape collapses it."
+      },
+      {
+        "width": 320,
+        "id": "long-content",
+        "path": "qa/palette/320-long.jpg",
+        "status": "pass",
+        "notes": "Long unbroken strings wrap within both covers, with vertical scrolling."
+      },
+      {
+        "width": 320,
+        "id": "reduced-motion",
+        "path": "qa/palette/320-reduced.jpg",
+        "status": "pass",
+        "notes": "Static display keeps comparison reachable."
+      },
+      {
+        "width": 320,
+        "id": "text-resize",
+        "path": "qa/palette/320-resize.jpg",
+        "status": "pass",
+        "notes": "200% root font size stacks prices without horizontal overflow."
+      },
+      {
+        "width": 320,
+        "id": "spacing-override",
+        "path": "qa/palette/320-spacing.jpg",
+        "status": "pass",
+        "notes": "Heading stays on one line with .12em tracking and .16em word spacing."
+      },
+      {
+        "width": 640,
+        "id": "landscape",
+        "path": "qa/palette/640-reduced.jpg",
+        "status": "pass",
+        "notes": "Short viewport flows vertically with no pinned tour."
+      }
+    ]
+  }
+}

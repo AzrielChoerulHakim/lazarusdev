@@ -230,11 +230,103 @@
     "authorization": "Owner instructed commit main for this same Lazarus Dev revision, then requested one further fix to its palette. Test on the comparison branch before fast-forwarding only this revision."
   },
   "qa": {
-    "commit": "",
-    "environment": "",
-    "checks": [],
+    "commit": "639b2d653b8954de4e84f37d60a9b599341d8da3",
+    "environment": "Ubuntu GitHub Actions, Node 22, Playwright 1.56.1, headless Chrome, static dist served on loopback",
     "limitations": [
-      "Awaiting browser validation on the exact revised source."
+      "Single-agent self-review without independent validation. Chrome emulation only. Solid rendered text samples exclude photographic pixels, shadows, transitions between samples and native OS popups. These are source checks before publication.",
+      "Scoped checks only. Three pre-existing failures on main require separate reconciliation. No live order submitted."
+    ],
+    "checks": [
+      {
+        "id": "scope-diff",
+        "status": "pass",
+        "notes": "Compared against c5baedf. All edits are in the declared presentation, test and evidence paths. No storefront JavaScript or pricing change.",
+        "evidence": "qa/palette/verification.json"
+      },
+      {
+        "id": "project-checks",
+        "status": "pass",
+        "notes": "Build succeeded with 69 files. Catalogue and pricing matrix passed.",
+        "evidence": "qa/palette/verification.json"
+      },
+      {
+        "id": "acceptance-review",
+        "status": "pass",
+        "notes": "Reviewed three chromatic studies, two display modes, order fields and hover. The seven cover palettes stayed independent.",
+        "evidence": "qa/palette/verification.json"
+      },
+      {
+        "id": "focused-regression",
+        "status": "pass",
+        "notes": "On moving stages, select Usaha at .33, scroll to .53, .87 and back to .32. The shop link stays until resume.",
+        "evidence": "qa/palette/verification.json"
+      },
+      {
+        "id": "rendered-desktop-mobile",
+        "status": "pass",
+        "notes": "Chrome covered seven viewports. Reviewed hero and comparison captures on desktop and narrow phones.",
+        "evidence": "qa/palette/verification.json"
+      },
+      {
+        "id": "accessibility",
+        "status": "pass",
+        "notes": "Measured solid foreground/background text samples at 1440 and 390 with a 4.5 threshold, checked focus, wide spacing, keyboard, blocked font fallback and reduced motion.",
+        "evidence": "qa/palette/verification.json"
+      },
+      {
+        "id": "anti-generic",
+        "status": "pass",
+        "notes": "Checked the opening against the baseline. Rejected the cyan and red studies and inspected the new palette through checkout.",
+        "evidence": "qa/anti-generic.json"
+      },
+      {
+        "id": "core-flow",
+        "status": "pass",
+        "notes": "After swapping, navigation requests layanan.html?design=mode and the order selector contains mode.",
+        "evidence": "qa/palette/verification.json"
+      },
+      {
+        "id": "motion-fallback",
+        "status": "pass",
+        "notes": "Disabling motion removes the pinned sequence. Catalogue and comparison remain available.",
+        "evidence": "qa/palette/verification.json"
+      },
+      {
+        "id": "voice-claims",
+        "status": "pass",
+        "notes": "No new commercial promises. Existing starting prices remain visible.",
+        "evidence": "qa/palette/verification.json"
+      },
+      {
+        "id": "voice-consistency",
+        "status": "pass",
+        "notes": "Short Indonesian action labels explain comparison and primary selection.",
+        "evidence": "qa/palette/verification.json"
+      },
+      {
+        "id": "mobile-visual-overlap",
+        "status": "pass",
+        "notes": "Long names and professions wrap in each sheet at 320 and 390. No document or dialog horizontal overflow detected.",
+        "evidence": "qa/palette/verification.json"
+      },
+      {
+        "id": "mobile-navigation-fit",
+        "status": "pass",
+        "notes": "Touch menu expands before the title and Escape closes it.",
+        "evidence": "qa/palette/verification.json"
+      },
+      {
+        "id": "mobile-motion-stability",
+        "status": "pass",
+        "notes": "Checked dark state during scroll and static reduced-motion layout.",
+        "evidence": "qa/palette/verification.json"
+      },
+      {
+        "id": "mobile-art-direction",
+        "status": "pass",
+        "notes": "Same editorial hierarchy, full-width stacked covers and restrained secondary link.",
+        "evidence": "qa/palette/verification.json"
+      }
     ]
   },
   "engineering": {
@@ -258,12 +350,45 @@
     "regression": {
       "mode": "existing-regression",
       "reason": "Existing cover comparison browser suite plus targeted colour, navigation and order checks. The baseline mixes mulberry with violet configuration panels and peach controls.",
-      "evidence": ""
+      "evidence": "qa/palette/verification.json"
     },
-    "commands": [],
+    "commands": [
+      {
+        "command": "npm run check",
+        "environment": "Ubuntu GitHub Actions, Node 22, Playwright 1.56.1, headless Chrome, static dist served on loopback",
+        "commit": "639b2d653b8954de4e84f37d60a9b599341d8da3",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/palette/verification.json"
+      },
+      {
+        "command": "npm run build",
+        "environment": "Ubuntu GitHub Actions, Node 22, Playwright 1.56.1, headless Chrome, static dist served on loopback",
+        "commit": "639b2d653b8954de4e84f37d60a9b599341d8da3",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/palette/verification.json"
+      },
+      {
+        "command": "node scripts/commercial-covers.mjs",
+        "environment": "Ubuntu GitHub Actions, Node 22, Playwright 1.56.1, headless Chrome, static dist served on loopback",
+        "commit": "639b2d653b8954de4e84f37d60a9b599341d8da3",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/palette/verification.json"
+      },
+      {
+        "command": "node scripts/commercial-palette.mjs",
+        "environment": "Ubuntu GitHub Actions, Node 22, Playwright 1.56.1, headless Chrome, static dist served on loopback",
+        "commit": "639b2d653b8954de4e84f37d60a9b599341d8da3",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/palette/verification.json"
+      }
+    ],
     "security": {
       "notes": "Static presentation and theme metadata only in production. No changes to data, telemetry, upload, pricing or checkout scripts.",
-      "evidence": ""
+      "evidence": "qa/palette/verification.json"
     },
     "deployment": null
   },
@@ -363,7 +488,55 @@
         "basis": "Scoped visual-consult for the storefront palette revision."
       }
     ],
-    "handoffs": [],
-    "review": null
+    "handoffs": [
+      {
+        "fromRole": "engineering",
+        "toRole": "verification",
+        "attempt": 1,
+        "commit": "639b2d653b8954de4e84f37d60a9b599341d8da3",
+        "status": "ready",
+        "checkIds": [
+          "scope-diff",
+          "project-checks",
+          "acceptance-review",
+          "focused-regression",
+          "rendered-desktop-mobile",
+          "accessibility",
+          "anti-generic",
+          "core-flow",
+          "motion-fallback",
+          "voice-claims",
+          "voice-consistency",
+          "mobile-visual-overlap",
+          "mobile-navigation-fit",
+          "mobile-motion-stability",
+          "mobile-art-direction"
+        ],
+        "notes": "Self-review of scoped source diff, build, interaction checks and actual screenshots."
+      }
+    ],
+    "review": {
+      "status": "pass",
+      "independence": "self",
+      "commit": "639b2d653b8954de4e84f37d60a9b599341d8da3",
+      "checkIds": [
+        "scope-diff",
+        "project-checks",
+        "acceptance-review",
+        "focused-regression",
+        "rendered-desktop-mobile",
+        "accessibility",
+        "anti-generic",
+        "core-flow",
+        "motion-fallback",
+        "voice-claims",
+        "voice-consistency",
+        "mobile-visual-overlap",
+        "mobile-navigation-fit",
+        "mobile-motion-stability",
+        "mobile-art-direction"
+      ],
+      "notes": "Scoped visual and functional checks only. Legacy main workflows and live order processing are outside this review."
+    }
   }
 }
