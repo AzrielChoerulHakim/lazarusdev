@@ -17,9 +17,9 @@
 @media(max-height:500px) and (min-width:641px){.estimate{position:static}}
 @media(max-width:1099px),(max-height:719px),(prefers-reduced-motion:reduce){.process-evidence{display:none!important}.scroll-enhanced .process-layout{grid-template-columns:1fr}.scroll-enhanced .mast{position:static}.scroll-enhanced{scroll-padding-top:20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.steps li[data-active=true]{border-color:var(--line)}}
-.configuration-visual{background:var(--ink);border:1px solid var(--edge)}.configuration-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font-weight:650;font-size:.92rem}.configuration-stage{background:var(--ink)}.configuration-stage .live-thumb{width:100%;height:100%;aspect-ratio:1.6;border-radius:0}.config-placeholder{display:grid;justify-items:center;gap:15px;padding:16px;color:var(--silver);text-align:center;font-size:.87rem}.config-placeholder .brand-symbol{width:75px;height:75px}.configuration-readout{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}.configuration-readout>div{min-width:0;border-top:1px solid #ffffff24;padding-top:10px;display:grid;gap:3px}.configuration-readout span{color:var(--silver);font-size:.74rem}.configuration-readout strong{font-weight:650;font-size:.93rem;overflow-wrap:anywhere}.configuration-readout>div:last-child strong{color:var(--yellow);font-size:1.25rem}.config-caption{font-size:.75rem;color:var(--silver)}
+.configuration-visual{background:var(--ink);border:1px solid var(--edge);border-radius:16px;padding:clamp(15px,2vw,26px);display:grid;gap:17px;min-width:0}.configuration-head{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;font-weight:650;font-size:.92rem}.configuration-stage{min-width:0;aspect-ratio:1.6;display:grid;place-items:center;background:var(--ink);overflow:hidden}.configuration-stage .live-thumb{width:100%;height:100%;aspect-ratio:1.6;border-radius:0}.config-placeholder{display:grid;justify-items:center;gap:15px;padding:16px;color:var(--silver);text-align:center;font-size:.87rem}.config-placeholder .brand-symbol{width:75px;height:75px}.configuration-readout{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}.configuration-readout>div{min-width:0;border-top:1px solid #ffffff24;padding-top:10px;display:grid;gap:3px}.configuration-readout span{color:var(--silver);font-size:.74rem}.configuration-readout strong{font-weight:650;font-size:.93rem;overflow-wrap:anywhere}.configuration-readout>div:last-child strong{color:var(--yellow);font-size:1.25rem}.config-caption{font-size:.75rem;color:var(--silver)}
 @media(prefers-reduced-motion:no-preference){@keyframes ascend{from{transform:translateY(105%);opacity:.25}to{transform:none;opacity:1}}.btn:active{scale:.98}.design-preview:active .design-frame{transform:scale(.99)}}
-@media(max-width:640px){.configuration-visual{gap:12px}.configuration-stage{aspect-ratio:1.55}}.order-form .configuration-visual{color:#f7f7fb;margin:7px 0 12px}.order-form .configuration-stage{aspect-ratio:1.85}.order-form .configuration-readout strong{color:#f7f7fb}.order-form .configuration-readout>div:last-child strong{color:var(--yellow)}.order-form .configuration-head{font-size:.84rem}.order-form .configuration-stage .live-thumb{aspect-ratio:1.85}
+@media(max-width:640px){.configuration-visual{gap:12px}.configuration-stage{aspect-ratio:1.55}}.order-form .configuration-visual{color:white;margin:7px 0 12px}.order-form .configuration-stage{aspect-ratio:1.85}.order-form .configuration-readout strong{color:#f7f7fb}.order-form .configuration-readout>div:last-child strong{color:var(--yellow)}.order-form .configuration-head{font-size:.84rem}.order-form .configuration-stage .live-thumb{aspect-ratio:1.85}
 @media(max-width:640px){.configuration-stage{min-height:0}}
 
 
@@ -35,7 +35,7 @@
 
 
 .rate-head h3{letter-spacing:-.055em}.rate-head .price,.order-amount,.configuration-readout>div:last-child strong{font-variant-numeric:tabular-nums}.rate-heads{border-bottom:1px solid var(--line)}.rate-row:first-child{border-top:0}.rate-row dd:last-child{color:var(--ink)}.rate-row:focus-within{background:var(--silver)}
-.configuration-stage{background:var(--ink);border:1px solid var(--edge)}.configuration-readout>div:last-child{border-top-color:var(--edge)}.configuration-readout>div:last-child strong{letter-spacing:-.035em}.config-caption{line-height:1.5}
+.configuration-stage{border:1px solid var(--edge);border-radius:6px;background:var(--ink)}.configuration-readout>div:last-child{border-top-color:var(--edge)}.configuration-readout>div:last-child strong{letter-spacing:-.035em}.config-caption{line-height:1.5}
 @media(prefers-reduced-motion:no-preference){.configuration-stage>.live-thumb{animation:specimen-in .24s cubic-bezier(.2,.7,.2,1) both}@keyframes specimen-in{from{opacity:.65;transform:translateY(4px) scale(.985)}to{opacity:1;transform:none}}}
 @media(max-width:640px){.design-frame{border-radius:8px}.configuration-visual{border-radius:10px}.rate-heads{padding-top:20px;padding-bottom:20px}}
 
@@ -59,10 +59,10 @@
 :root{--specimen-light:#c8f6e1;--specimen-mid:#568c91;--specimen-dark:#24554f;--specimen-paper:#f1f3f8;--specimen-ink:#5545ad;--continuum-rule:#bcb0f6}
 .design-entry .design-frame{border:1px solid #211e361a}
 .design-collection .design-entry:focus-within .design-frame{outline:2px solid var(--specimen-ink);outline-offset:-2px}
-.lab-shell{border-top:3px solid var(--specimen-mid)}
-.configuration-visual{border-top:2px solid var(--specimen-mid)}
+.lab-shell{border-top:3px solid var(--yellow)}
+.configuration-visual{border-top:2px solid var(--yellow)}
 .continuity-label{display:inline-flex;align-items:center;gap:8px;min-width:0}
-.continuity-label::before{content:"";display:block;flex:0 0 20px;width:20px;height:20px;background:linear-gradient(145deg,#bcb0f6 0 47%,var(--specimen-light) 53% 100%);mask:url('./assets/brand/threshold.svg') center/contain no-repeat}
+.continuity-label::before{content:"";display:block;flex:0 0 20px;width:20px;height:20px;background:var(--yellow);mask:url('./assets/brand/threshold.svg') center/contain no-repeat}
 .configuration-stage{background:#153e37}
 .config-placeholder .brand-symbol{background:var(--yellow)}
 .order{background:var(--ink)}
@@ -152,7 +152,7 @@
 .services .order-selection,.services .addon-control,.services .rate-head,.services .builder>*{min-width:0}
 .services .rate-head .btn{white-space:normal;text-align:center}
 .services .service-jump a,.services .service-intro .text-link{color:var(--yellow);text-underline-offset:.32em}
-.services :focus-visible{outline:3px solid var(--ink);outline-offset:2px;box-shadow:0 0 0 6px white}
+
 .services .service-jump a:hover,.services .nav a:hover{color:#fff}
 :root:not(.js) .services .order-form>:not(h3,noscript){display:none}
 @media(max-width:40rem){
@@ -194,7 +194,7 @@
 #personal-view input{min-width:0;width:100%;border:1px solid var(--edge);border-radius:4px;background:white;color:var(--ink);font-size:1rem;padding:9px 12px;min-height:44px}
 #personal-view input[type=file]{background:none;padding:5px;font-size:.88rem}
 #personal-view input::file-selector-button{padding:8px;background:#372741;color:#fffbe8;border:none;border-radius:2px;cursor:pointer}
-#personal-view p{color:var(--muted)}
+#personal-view p{font-size:.87rem;line-height:1.5;color:var(--muted)}
 #personal-view #photo-status{color:var(--accent)}
 #personal-view #photo-status:empty{display:none}
 #clear-cover{background:none;color:var(--accent);border:0;min-height:44px;width:fit-content;padding:0;text-decoration:underline;cursor:pointer;font-weight:650}
@@ -567,8 +567,8 @@ body:is(.edition,.services) :focus-visible,#personal-view .photo-control:focus-w
   #personal-view .cover-text{font-size:7.35cqw}
 }
 
-/* Only the registration edge and the current tab carry red on the opening sheet. */
-.stage .show .switch [aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -4px var(--vermilion)}
+/* Reserve bright red for the print edge. Dark oxide marks the active tab on yellow. */
+.stage .show .switch [aria-pressed=true]{color:var(--ink);box-shadow:inset 0 -4px var(--accent)}
 .stage.taken .show .switch [aria-pressed=true]{color:var(--yellow);box-shadow:inset 0 -4px currentColor}
 #harga .tariff[open] summary:after,#harga .tariff[open] b{color:var(--accent)}
 #closing .buy:hover{background:white;color:var(--ink)}

@@ -58,13 +58,21 @@ try{
     await page.locator('#try-pair').focus();
     await page.keyboard.press('Tab');
     await sample(page,'focus',':focus-visible');
+    await page.emulateMedia({reducedMotion:'no-preference'});
+    if(await page.locator('#hero.moving').count()){
+      await page.evaluate(()=>{const h=document.querySelector('#hero');scrollTo({top:h.offsetTop+.20*(h.offsetHeight-innerHeight),behavior:'instant'})});
+      await page.waitForSelector('.stage.taken');
+      await sample(page,'dark-switch','.switch button,.caption,.caption b');
+    }
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.waitForSelector('#hero:not(.moving)');
     await sample(page,'catalogue','.design-entry h3,.design-entry p,.actions button,.actions a,.title a,.title h2');
     await sample(page,'rates','.tariff summary,.tariff b,#dari-cetak p,#dari-cetak a,#cara a,#cara h2,#closing a,#closing h2');
     if(width>500)await shot('catalogue','#desain');
     await shot('rates','#harga');
     await page.locator('#closing .buy').hover();
     await sample(page,'closing-hover','#closing .buy');
-    if(width>500)await shot('closing','#closing');
+    if(width>500)await shot('closing-hover','#closing');
     await page.goto(base+'layanan.html');await page.evaluate(()=>document.fonts.ready);
     await sample(page,'services','.service-intro h1,.service-intro p,.service-jump a,.section-head h2,.section-head p,.rate-head .btn,.price,.rate-row dt,.rate-row dd,.addon p,.business-spec dt,.bakery-link strong,.terms summary span,.estimate .btn,.steps li p');
     await sample(page,'order','#pesan label,#pesan select,#pesan textarea,#pesan .btn,#pesan .note,.order-amount,.configuration-readout span,.configuration-readout strong,.contact-directory small,.finder-controls select,.finder-note,.footer p');
