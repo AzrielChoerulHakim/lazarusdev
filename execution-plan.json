@@ -3,12 +3,12 @@
   "orchestrationVersion": 1,
   "project": {
     "repository": "AzrielChoerulHakim/lazarusdev",
-    "baseCommit": "9fc6a49a08fbbcd233714a0cc146eb44c68c55cb",
+    "baseCommit": "c5baedf49832318c4d35ce49f1a0db2e28586f31",
     "osRevision": "f6770271a1a1a0fe3f0209a8faada238331d3a3e"
   },
   "task": {
-    "type": "feature",
-    "objective": "Compare two real catalogue covers with a single private draft and preserve manual product choice during native scrolling.",
+    "type": "visual-revision",
+    "objective": "Give the storefront a distinctive print palette across the home, preview, pricing and order surfaces. Preserve product artwork and interactions.",
     "surfaces": [
       "ui",
       "motion",
@@ -16,30 +16,31 @@
     ],
     "paths": [
       "index.html",
+      "layanan.html",
       "studio.css",
-      "assets/studio/showroom.js",
-      "assets/studio/scroll-director.js",
+      "assets/brand/favicon.svg",
       "scripts/commercial-covers.mjs",
+      "scripts/commercial-palette.mjs",
       ".github/workflows/cover-comparison.yml",
+      "DESIGN_DECISIONS.md",
       "execution-plan.json",
-      "scroll-plan.json",
       "reference-engineering-plan.json",
+      "scroll-plan.json",
       "qa/"
     ],
     "preserve": [
-      "All seven catalogue entries, price and purchase routes, local-only photo handling, anonymous studio, celadon and mulberry identity."
+      "Original shapes, type, scroll interaction, seven catalogue artworks, Roti Sore, pricing and order flow."
     ],
     "acceptance": [
-      "Keep manual selection during forward and reverse scroll. Maintain readable active controls during colour changes.",
-      "Compare two distinct designs, swap, edit, clear, then send only the selected slug to the order page.",
-      "Check narrow screens, keyboard and touch, reduced motion, fallback and commercial integrity."
+      "Compare three chromatic studies on actual hero content. Keep the original poster colours and one coherent set of control states.",
+      "Inspect dark and light transitions, focus, navigation and order form. Measure contrast and rerun responsive checks."
     ]
   },
   "visual": {
     "directionId": "existing",
-    "existingIdentity": "Lazarus Dev — celadon and mulberry print edition",
+    "existingIdentity": "Lazarus Dev editorial print edition, Manrope and italic Georgia, folded threshold symbol",
     "priorDirectionId": "existing",
-    "rationale": "Use a two-page proof with the existing seven poster compositions and one set of visitor data. Keep the Manrope and Georgia hierarchy. Avoid new palettes, generic card grids and extraneous carousel animation.",
+    "rationale": "The owner requested a palette correction. Test competing ink and paper relationships against real designs, while retaining the existing visual family and print composition.",
     "changeAuthorization": "",
     "designContract": "",
     "conceptMap": []
@@ -49,7 +50,7 @@
       "name": "lazarus-execution",
       "role": "orchestration",
       "status": "manual",
-      "reason": "Scoped orchestration for the printed covers comparison and hero corrections.",
+      "reason": "Scoped orchestration for the storefront palette revision.",
       "basis": "Sequential review and implementation using the pinned Lazarus SOP, GitHub source and observed Chromium baseline.",
       "actions": [
         {
@@ -62,7 +63,7 @@
       "name": "engineering-suite-build",
       "role": "engineering",
       "status": "loaded",
-      "reason": "Scoped engineering for the printed covers comparison and hero corrections.",
+      "reason": "Scoped engineering for the storefront palette revision.",
       "basis": "Incremental implementation read via cloud skills. Scoped to this revision, with the pinned Lazarus SOP taking precedence.",
       "actions": [
         {
@@ -79,7 +80,7 @@
       "name": "verification-before-completion",
       "role": "verification",
       "status": "loaded",
-      "reason": "Scoped verification for the printed covers comparison and hero corrections.",
+      "reason": "Scoped verification for the storefront palette revision.",
       "basis": "Verification before completion read via cloud skills. Scoped to this revision, with the pinned Lazarus SOP taking precedence.",
       "actions": [
         {
@@ -92,7 +93,7 @@
       "name": "github",
       "role": "repository",
       "status": "loaded",
-      "reason": "Scoped repository for the printed covers comparison and hero corrections.",
+      "reason": "Scoped repository for the storefront palette revision.",
       "basis": "GitHub connector read the exact main SHA and created the scoped branch.",
       "actions": [
         {
@@ -102,7 +103,7 @@
         {
           "kind": "repo-write",
           "target": "AzrielChoerulHakim/lazarusdev",
-          "authorization": "User requested direct repository fixes and a visual enhancement. Scoped development branch only."
+          "authorization": "Owner instructed commit main for this same Lazarus Dev revision, then requested one further fix to its palette. Test on the comparison branch before fast-forwarding only this revision."
         }
       ]
     },
@@ -110,7 +111,7 @@
       "name": "lazarus-anti-generic",
       "role": "visual-review",
       "status": "manual",
-      "reason": "Scoped visual-review for the printed covers comparison and hero corrections.",
+      "reason": "Scoped visual-review for the storefront palette revision.",
       "basis": "Sequential review and implementation using the pinned Lazarus SOP, GitHub source and observed Chromium baseline.",
       "actions": [
         {
@@ -123,7 +124,7 @@
       "name": "lazarus-mobile-integrity",
       "role": "mobile",
       "status": "manual",
-      "reason": "Scoped mobile for the printed covers comparison and hero corrections.",
+      "reason": "Scoped mobile for the storefront palette revision.",
       "basis": "Sequential review and implementation using the pinned Lazarus SOP, GitHub source and observed Chromium baseline.",
       "actions": [
         {
@@ -136,7 +137,7 @@
       "name": "lazarus-type-director",
       "role": "typography",
       "status": "manual",
-      "reason": "Scoped typography for the printed covers comparison and hero corrections.",
+      "reason": "Scoped typography for the storefront palette revision.",
       "basis": "Sequential review and implementation using the pinned Lazarus SOP, GitHub source and observed Chromium baseline.",
       "actions": [
         {
@@ -149,7 +150,7 @@
       "name": "lazarus-scroll-director",
       "role": "scroll",
       "status": "manual",
-      "reason": "Scoped scroll for the printed covers comparison and hero corrections.",
+      "reason": "Scoped scroll for the storefront palette revision.",
       "basis": "Sequential review and implementation using the pinned Lazarus SOP, GitHub source and observed Chromium baseline.",
       "actions": [
         {
@@ -162,7 +163,7 @@
       "name": "lazarus-reference-atlas",
       "role": "reference",
       "status": "manual",
-      "reason": "Scoped reference for the printed covers comparison and hero corrections.",
+      "reason": "Scoped reference for the storefront palette revision.",
       "basis": "Sequential review and implementation using the pinned Lazarus SOP, GitHub source and observed Chromium baseline.",
       "actions": [
         {
@@ -181,7 +182,7 @@
           "target": "AzrielChoerulHakim/lazarusdev"
         }
       ],
-      "reason": "Scoped voice for the printed covers comparison and hero corrections.",
+      "reason": "Scoped voice for the storefront palette revision.",
       "basis": "Sequential review and implementation using the pinned Lazarus SOP, GitHub source and observed Chromium baseline."
     },
     {
@@ -194,7 +195,7 @@
           "target": "AzrielChoerulHakim/lazarusdev"
         }
       ],
-      "reason": "Scoped planning for the printed covers comparison and hero corrections.",
+      "reason": "Scoped planning for the storefront palette revision.",
       "basis": "Writing plans read via cloud skills. Scoped to this revision, with the pinned Lazarus SOP taking precedence."
     },
     {
@@ -207,7 +208,7 @@
           "target": "AzrielChoerulHakim/lazarusdev"
         }
       ],
-      "reason": "Scoped ux for the printed covers comparison and hero corrections.",
+      "reason": "Scoped ux for the storefront palette revision.",
       "basis": "Product Design ideation read via cloud skills. Scoped to this revision, with the pinned Lazarus SOP taking precedence."
     },
     {
@@ -220,166 +221,49 @@
           "target": "AzrielChoerulHakim/lazarusdev"
         }
       ],
-      "reason": "Scoped visual-consult for the printed covers comparison and hero corrections.",
+      "reason": "Scoped visual-consult for the storefront palette revision.",
       "basis": "Frontend UI engineering read via cloud skills. Scoped to this revision, with the pinned Lazarus SOP taking precedence."
     }
   ],
   "delivery": {
-    "mode": "branch",
-    "authorization": "User requested direct repository fixes and a visual enhancement. Scoped development branch only."
+    "mode": "direct-main",
+    "authorization": "Owner instructed commit main for this same Lazarus Dev revision, then requested one further fix to its palette. Test on the comparison branch before fast-forwarding only this revision."
   },
   "qa": {
-    "commit": "2f4d61746c687a29e1ff5b531a15074806cd14fb",
-    "environment": "Ubuntu GitHub Actions, Node 22, Playwright 1.56.1, headless Chrome, static dist served on loopback",
+    "commit": "",
+    "environment": "",
+    "checks": [],
     "limitations": [
-      "Single-agent self-review without independent validation. Chrome emulation only. No physical device or production smoke test.",
-      "Scoped checks only. Three pre-existing failures on main require separate reconciliation. No live order submitted."
-    ],
-    "checks": [
-      {
-        "id": "scope-diff",
-        "status": "pass",
-        "notes": "Compared the reviewed tree against 9fc6a49. Ten scoped changes including archival of the prior visual review.",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "id": "project-checks",
-        "status": "pass",
-        "notes": "Build succeeded with 69 files. Catalogue and pricing matrix passed.",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "id": "acceptance-review",
-        "status": "pass",
-        "notes": "Verified manual choice, resume, two distinct covers, local edit, swap, clear and order handoff.",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "id": "focused-regression",
-        "status": "pass",
-        "notes": "On moving stages, select Usaha at .33, scroll to .53, .87 and back to .32. The shop link stays until resume.",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "id": "rendered-desktop-mobile",
-        "status": "pass",
-        "notes": "Chrome covered seven viewports. Reviewed hero and comparison captures on desktop and narrow phones.",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "id": "accessibility",
-        "status": "pass",
-        "notes": "Tested Tab, Enter, Escape, focus return, reduced motion, enlarged root text and wider spacing.",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "id": "anti-generic",
-        "status": "pass",
-        "notes": "Reviewed the paired posters, original type system, contrast and mobile states.",
-        "evidence": "qa/anti-generic.json"
-      },
-      {
-        "id": "core-flow",
-        "status": "pass",
-        "notes": "After swapping, navigation requests layanan.html?design=mode and the order selector contains mode.",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "id": "motion-fallback",
-        "status": "pass",
-        "notes": "Disabling motion removes the pinned sequence. Catalogue and comparison remain available.",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "id": "voice-claims",
-        "status": "pass",
-        "notes": "No new commercial promises. Existing starting prices remain visible.",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "id": "voice-consistency",
-        "status": "pass",
-        "notes": "Short Indonesian action labels explain comparison and primary selection.",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "id": "mobile-visual-overlap",
-        "status": "pass",
-        "notes": "Long names and professions wrap in each sheet at 320 and 390. No document or dialog horizontal overflow detected.",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "id": "mobile-navigation-fit",
-        "status": "pass",
-        "notes": "Touch menu expands before the title and Escape closes it.",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "id": "mobile-motion-stability",
-        "status": "pass",
-        "notes": "Checked dark state during scroll and static reduced-motion layout.",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "id": "mobile-art-direction",
-        "status": "pass",
-        "notes": "Same editorial hierarchy, full-width stacked covers and restrained secondary link.",
-        "evidence": "qa/covers/verification.json"
-      }
+      "Awaiting browser validation on the exact revised source."
     ]
   },
   "engineering": {
     "version": 1,
     "risks": [
       {
-        "risk": "Personal data leaks",
-        "mitigation": "Keep local photo in browser memory only, reset on close and reject invalid images."
+        "risk": "A changed fill can swallow focus or reduce text contrast.",
+        "mitigation": "Measure rendered text and interactive states. Provide a two-tone focus ring."
       },
       {
-        "risk": "Order may use the wrong side of the comparison.",
-        "mitigation": "One primary selection. Check the exact destination after a swap."
+        "risk": "Storefront colours may leak into product artwork.",
+        "mitigation": "Keep cover-specific colours, poster images and demo routes unchanged."
       }
     ],
     "rollback": {
-      "sourceCommit": "9fc6a49a08fbbcd233714a0cc146eb44c68c55cb",
+      "sourceCommit": "c5baedf49832318c4d35ce49f1a0db2e28586f31",
       "procedure": "Revert affected commits in reverse dependency order with git revert, retest commercial and scroll paths, retain history.",
       "trigger": "Any geometry, mobile, commerce, accessibility or visual regression.",
       "dataRecovery": "No user data changed."
     },
     "regression": {
-      "mode": "manual-observation",
-      "reason": "Chrome on 1440×900 and 390×844 reset Usaha to Karya when scrolling from 33% to 53%. At 18% dark labels disappear on mulberry.",
-      "evidence": "qa/covers/verification.json"
+      "mode": "existing-regression",
+      "reason": "Existing cover comparison browser suite plus targeted colour, navigation and order checks. The baseline mixes mulberry with violet configuration panels and peach controls.",
+      "evidence": ""
     },
-    "commands": [
-      {
-        "command": "npm run check",
-        "environment": "Ubuntu GitHub Actions, Node 22, Playwright 1.56.1, headless Chrome, static dist served on loopback",
-        "commit": "2f4d61746c687a29e1ff5b531a15074806cd14fb",
-        "exitCode": 0,
-        "outcome": "pass",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "command": "npm run build",
-        "environment": "Ubuntu GitHub Actions, Node 22, Playwright 1.56.1, headless Chrome, static dist served on loopback",
-        "commit": "2f4d61746c687a29e1ff5b531a15074806cd14fb",
-        "exitCode": 0,
-        "outcome": "pass",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "command": "node scripts/commercial-covers.mjs",
-        "environment": "Ubuntu GitHub Actions, Node 22, Playwright 1.56.1, headless Chrome, static dist served on loopback",
-        "commit": "2f4d61746c687a29e1ff5b531a15074806cd14fb",
-        "exitCode": 0,
-        "outcome": "pass",
-        "evidence": "qa/covers/verification.json"
-      }
-    ],
+    "commands": [],
     "security": {
-      "notes": "Keep the object URL local to the dialog, revoke it on reset or close. No new service.",
-      "evidence": "qa/covers/verification.json"
+      "notes": "Static presentation and theme metadata only in production. No changes to data, telemetry, upload, pricing or checkout scripts.",
+      "evidence": ""
     },
     "deployment": null
   },
@@ -392,142 +276,94 @@
         "agent": "agency-orchestrator",
         "provider": "lazarus-execution",
         "worker": "codex-main",
-        "basis": "Scoped orchestration for the printed covers comparison and hero corrections."
+        "basis": "Scoped orchestration for the storefront palette revision."
       },
       {
         "role": "engineering",
         "agent": "frontend-developer",
         "provider": "engineering-suite-build",
         "worker": "codex-main",
-        "basis": "Scoped engineering for the printed covers comparison and hero corrections."
+        "basis": "Scoped engineering for the storefront palette revision."
       },
       {
         "role": "verification",
         "agent": "reality-checker",
         "provider": "verification-before-completion",
         "worker": "codex-main",
-        "basis": "Scoped verification for the printed covers comparison and hero corrections."
+        "basis": "Scoped verification for the storefront palette revision."
       },
       {
         "role": "repository",
         "agent": "agency-orchestrator",
         "provider": "github",
         "worker": "codex-main",
-        "basis": "Scoped repository for the printed covers comparison and hero corrections."
+        "basis": "Scoped repository for the storefront palette revision."
       },
       {
         "role": "visual-review",
         "agent": "anti-generic-reviewer",
         "provider": "lazarus-anti-generic",
         "worker": "codex-main",
-        "basis": "Scoped visual-review for the printed covers comparison and hero corrections."
+        "basis": "Scoped visual-review for the storefront palette revision."
       },
       {
         "role": "mobile",
         "agent": "mobile-integrity-auditor",
         "provider": "lazarus-mobile-integrity",
         "worker": "codex-main",
-        "basis": "Scoped mobile for the printed covers comparison and hero corrections."
+        "basis": "Scoped mobile for the storefront palette revision."
       },
       {
         "role": "typography",
         "agent": "typography-director",
         "provider": "lazarus-type-director",
         "worker": "codex-main",
-        "basis": "Scoped typography for the printed covers comparison and hero corrections."
+        "basis": "Scoped typography for the storefront palette revision."
       },
       {
         "role": "scroll",
         "agent": "motion-director",
         "provider": "lazarus-scroll-director",
         "worker": "codex-main",
-        "basis": "Scoped scroll for the printed covers comparison and hero corrections."
+        "basis": "Scoped scroll for the storefront palette revision."
       },
       {
         "role": "reference",
         "agent": "motion-director",
         "provider": "lazarus-reference-atlas",
         "worker": "codex-main",
-        "basis": "Scoped reference for the printed covers comparison and hero corrections."
+        "basis": "Scoped reference for the storefront palette revision."
       },
       {
         "role": "voice",
         "agent": "voice-director",
         "provider": "lazarus-voice-director",
         "worker": "codex-main",
-        "basis": "Scoped voice for the printed covers comparison and hero corrections."
+        "basis": "Scoped voice for the storefront palette revision."
       },
       {
         "role": "planning",
         "agent": "project-shepherd",
         "provider": "skillquiver-writing-plans",
         "worker": "codex-main",
-        "basis": "Scoped planning for the printed covers comparison and hero corrections."
+        "basis": "Scoped planning for the storefront palette revision."
       },
       {
         "role": "ux",
         "agent": "ux-architect",
         "provider": "product-design",
         "worker": "codex-main",
-        "basis": "Scoped ux for the printed covers comparison and hero corrections."
+        "basis": "Scoped ux for the storefront palette revision."
       },
       {
         "role": "visual-consult",
         "agent": "creative-director",
         "provider": "engineering-suite-taste",
         "worker": "codex-main",
-        "basis": "Scoped visual-consult for the printed covers comparison and hero corrections."
+        "basis": "Scoped visual-consult for the storefront palette revision."
       }
     ],
-    "handoffs": [
-      {
-        "fromRole": "engineering",
-        "toRole": "verification",
-        "attempt": 1,
-        "commit": "2f4d61746c687a29e1ff5b531a15074806cd14fb",
-        "status": "ready",
-        "checkIds": [
-          "scope-diff",
-          "project-checks",
-          "acceptance-review",
-          "focused-regression",
-          "rendered-desktop-mobile",
-          "accessibility",
-          "anti-generic",
-          "core-flow",
-          "motion-fallback",
-          "voice-claims",
-          "voice-consistency",
-          "mobile-visual-overlap",
-          "mobile-navigation-fit",
-          "mobile-motion-stability",
-          "mobile-art-direction"
-        ],
-        "notes": "Self-review of scoped source diff, build, interaction checks and actual screenshots."
-      }
-    ],
-    "review": {
-      "status": "pass",
-      "independence": "self",
-      "commit": "2f4d61746c687a29e1ff5b531a15074806cd14fb",
-      "checkIds": [
-        "scope-diff",
-        "project-checks",
-        "acceptance-review",
-        "focused-regression",
-        "rendered-desktop-mobile",
-        "accessibility",
-        "anti-generic",
-        "core-flow",
-        "motion-fallback",
-        "voice-claims",
-        "voice-consistency",
-        "mobile-visual-overlap",
-        "mobile-navigation-fit",
-        "mobile-motion-stability",
-        "mobile-art-direction"
-      ],
-      "notes": "Scoped visual and functional checks only. Legacy main workflows and live order processing are outside this review."
-    }
+    "handoffs": [],
+    "review": null
   }
 }
