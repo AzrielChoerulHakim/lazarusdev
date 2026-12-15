@@ -59,11 +59,11 @@ try{
     await page.keyboard.press('Tab');
     await sample(page,'focus',':focus-visible');
     await page.emulateMedia({reducedMotion:'no-preference'});
-    if(await page.locator('#hero.moving').count()){
-      await page.evaluate(()=>{const h=document.querySelector('#hero');scrollTo({top:h.offsetTop+.20*(h.offsetHeight-innerHeight),behavior:'instant'})});
-      await page.waitForSelector('.stage.taken');
-      await sample(page,'dark-switch','.switch button,.caption,.caption b');
-    }
+    // Both sampled viewports fit the tour. Wait for the media-query change handler.
+    await page.waitForSelector('#hero.moving');
+    await page.evaluate(()=>{const h=document.querySelector('#hero');scrollTo({top:h.offsetTop+.20*(h.offsetHeight-innerHeight),behavior:'instant'})});
+    await page.waitForSelector('.stage.taken');
+    await sample(page,'dark-switch','.switch button,.caption,.caption b');
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForSelector('#hero:not(.moving)');
     await sample(page,'catalogue','.design-entry h3,.design-entry p,.actions button,.actions a,.title a,.title h2');
