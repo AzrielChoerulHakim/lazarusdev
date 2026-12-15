@@ -67,8 +67,99 @@
     }
   ],
   "qa": {
-    "reviewedCommit": "",
-    "environment": "",
-    "checks": []
+    "reviewedCommit": "2f4d61746c687a29e1ff5b531a15074806cd14fb",
+    "environment": "Ubuntu GitHub Actions, Node 22, Playwright 1.56.1, headless Chrome, static dist served on loopback",
+    "checks": [
+      {
+        "id": "keyboard",
+        "status": "pass",
+        "notes": "Tested Tab, Enter, Escape, focus return, reduced motion, enlarged root text and wider spacing.",
+        "evidencePath": "qa/covers/verification.json"
+      },
+      {
+        "id": "reduced-motion",
+        "status": "pass",
+        "notes": "Disabling motion removes the pinned sequence. Catalogue and comparison remain available.",
+        "evidencePath": "qa/covers/verification.json"
+      },
+      {
+        "id": "no-js-content",
+        "status": "pass",
+        "notes": "At both phone sizes with scripting disabled the seven previews and catalogue link remain visible. The comparison launcher is hidden.",
+        "evidencePath": "qa/covers/verification.json"
+      },
+      {
+        "id": "mobile-320",
+        "status": "pass",
+        "notes": "320×720 checked with touch, long names, menu, wide spacing, 200% root font and stacked covers.",
+        "evidencePath": "qa/covers/verification.json"
+      },
+      {
+        "id": "mobile-390",
+        "status": "pass",
+        "notes": "390×844 checked with touch, dark transition, local photo, menu, zoom stress and comparison.",
+        "evidencePath": "qa/covers/verification.json"
+      },
+      {
+        "id": "short-height",
+        "status": "pass",
+        "notes": "640×360 and 1366×650 completed order preselection with no page errors.",
+        "evidencePath": "qa/covers/verification.json"
+      },
+      {
+        "id": "reverse-scroll",
+        "status": "pass",
+        "notes": "On moving stages, select Usaha at .33, scroll to .53, .87 and back to .32. The shop link stays until resume.",
+        "evidencePath": "qa/covers/verification.json"
+      },
+      {
+        "id": "touch",
+        "status": "pass",
+        "notes": "Touch menu expands before the title and Escape closes it.",
+        "evidencePath": "qa/covers/verification.json"
+      },
+      {
+        "id": "scroll-escape",
+        "status": "pass",
+        "notes": "The proof link reaches #desain and the catalogue enters the viewport.",
+        "evidencePath": "qa/covers/verification.json"
+      },
+      {
+        "id": "semantic-reading-order",
+        "status": "pass",
+        "notes": "Source keeps the title and starting prices before the live preview and catalogue. The secondary proof follows the first in DOM order.",
+        "evidencePath": "qa/covers/verification.json"
+      },
+      {
+        "id": "performance",
+        "status": "pass",
+        "notes": "Static build core is 430396 bytes. Demo iframe is present at .74 and removed by .99 when the tour is active. Frame timing was not measured.",
+        "evidencePath": "qa/covers/verification.json"
+      },
+      {
+        "id": "focus-order",
+        "status": "pass",
+        "notes": "Tab from catalogue reaches comparison. Enter opens it and Escape returns focus to its launcher.",
+        "evidencePath": "qa/covers/verification.json"
+      },
+      {
+        "id": "reading-order",
+        "status": "pass",
+        "notes": "Stacked covers show the current choice before the alternative and editing controls.",
+        "evidencePath": "qa/covers/verification.json"
+      },
+      {
+        "id": "resize",
+        "status": "pass",
+        "notes": "Rotated the dialog viewport and returned to the original dimensions, checking horizontal overflow.",
+        "evidencePath": "qa/covers/verification.json"
+      },
+      {
+        "id": "source-rights",
+        "status": "pass",
+        "notes": "No new third-party assets. The artwork and test image are local project files.",
+        "evidencePath": "qa/covers/verification.json"
+      }
+    ]
   }
 }

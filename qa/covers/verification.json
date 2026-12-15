@@ -1,0 +1,61 @@
+{
+  "commit": "2f4d61746c687a29e1ff5b531a15074806cd14fb",
+  "environment": "Ubuntu GitHub Actions, Node 22, Playwright 1.56.1, headless Chrome, static dist served on loopback",
+  "run": "https://github.com/AzrielChoerulHakim/lazarusdev/actions/runs/49498492659",
+  "results": [
+    "CATALOGUE_SYNC_PASS 7",
+    "PRICING_MATRIX_PASS 7834368",
+    "Static production: 69 files / 1302152 bytes; core 430396; lazy posters 99186; responsive hero art 0; workshop art 0; gallery art 0; lazy Storybook 300665; desk art 0; lazy Closing media 0",
+    "COVERS PASS 390 844",
+    "COVERS PASS 1440 900",
+    "COVERS PASS 320 720",
+    "COVERS PASS 640 360",
+    "COVERS PASS 768 1024",
+    "COVERS PASS 1024 768",
+    "COVERS PASS 1366 650"
+  ],
+  "checks": {
+    "scope-diff": "Compared the reviewed tree against 9fc6a49. Ten scoped changes including archival of the prior visual review.",
+    "project-checks": "Build succeeded with 69 files. Catalogue and pricing matrix passed.",
+    "acceptance-review": "Verified manual choice, resume, two distinct covers, local edit, swap, clear and order handoff.",
+    "focused-regression": "On moving stages, select Usaha at .33, scroll to .53, .87 and back to .32. The shop link stays until resume.",
+    "rendered-desktop-mobile": "Chrome covered seven viewports. Reviewed hero and comparison captures on desktop and narrow phones.",
+    "accessibility": "Tested Tab, Enter, Escape, focus return, reduced motion, enlarged root text and wider spacing.",
+    "anti-generic": "Reviewed the paired posters, original type system, contrast and mobile states.",
+    "core-flow": "After swapping, navigation requests layanan.html?design=mode and the order selector contains mode.",
+    "motion-fallback": "Disabling motion removes the pinned sequence. Catalogue and comparison remain available.",
+    "voice-claims": "No new commercial promises. Existing starting prices remain visible.",
+    "voice-consistency": "Short Indonesian action labels explain comparison and primary selection.",
+    "mobile-visual-overlap": "Long names and professions wrap in each sheet at 320 and 390. No document or dialog horizontal overflow detected.",
+    "mobile-navigation-fit": "Touch menu expands before the title and Escape closes it.",
+    "mobile-motion-stability": "Checked dark state during scroll and static reduced-motion layout.",
+    "mobile-art-direction": "Same editorial hierarchy, full-width stacked covers and restrained secondary link."
+  },
+  "notes": {
+    "data-authenticity": "Only a fictional visitor name and a repository pastry photo were used as fixtures. Seven designs are read from the existing catalogue.",
+    "source-rights": "No new third-party assets. The artwork and test image are local project files.",
+    "non-imitation": "Reused the existing Lazarus poster compositions and marketplace typography. No reference layouts were imported.",
+    "keyboard": "Tested Tab, Enter, Escape, focus return, reduced motion, enlarged root text and wider spacing.",
+    "reduced-motion": "Disabling motion removes the pinned sequence. Catalogue and comparison remain available.",
+    "no-js-content": "At both phone sizes with scripting disabled the seven previews and catalogue link remain visible. The comparison launcher is hidden.",
+    "mobile-320": "320×720 checked with touch, long names, menu, wide spacing, 200% root font and stacked covers.",
+    "mobile-390": "390×844 checked with touch, dark transition, local photo, menu, zoom stress and comparison.",
+    "short-height": "640×360 and 1366×650 completed order preselection with no page errors.",
+    "reverse-scroll": "On moving stages, select Usaha at .33, scroll to .53, .87 and back to .32. The shop link stays until resume.",
+    "touch": "Touch menu expands before the title and Escape closes it.",
+    "scroll-escape": "The proof link reaches #desain and the catalogue enters the viewport.",
+    "semantic-reading-order": "Source keeps the title and starting prices before the live preview and catalogue. The secondary proof follows the first in DOM order.",
+    "performance": "Static build core is 430396 bytes. Demo iframe is present at .74 and removed by .99 when the tour is active. Frame timing was not measured.",
+    "focus-order": "Tab from catalogue reaches comparison. Enter opens it and Escape returns focus to its launcher.",
+    "reading-order": "Stacked covers show the current choice before the alternative and editing controls.",
+    "resize": "Rotated the dialog viewport and returned to the original dimensions, checking horizontal overflow."
+  },
+  "baseline": "Chrome on 1440×900 and 390×844 reset Usaha to Karya when scrolling from 33% to 53%. At 18% dark labels disappear on mulberry.",
+  "privacy": "Source review and browser test. Both sheets share one object URL. Reset removes blob sources. Closing clears the name and second sheet. The order navigation carries the primary slug alone.",
+  "limitations": [
+    "Single-agent self-review without independent validation. Chrome emulation only. No physical device or production smoke test.",
+    "Scoped checks only. Three pre-existing failures on main require separate reconciliation. No live order submitted."
+  ],
+  "previousRun": "https://github.com/AzrielChoerulHakim/lazarusdev/actions/runs/49497870348",
+  "identicalScreenshots": 21
+}
