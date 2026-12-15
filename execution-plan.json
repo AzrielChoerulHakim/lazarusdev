@@ -61,9 +61,9 @@
     {
       "name": "engineering-suite-build",
       "role": "engineering",
-      "status": "manual",
+      "status": "loaded",
       "reason": "Scoped engineering for the printed covers comparison and hero corrections.",
-      "basis": "Sequential review and implementation using the pinned Lazarus SOP, GitHub source and observed Chromium baseline.",
+      "basis": "Incremental implementation read via cloud skills. Scoped to this revision, with the pinned Lazarus SOP taking precedence.",
       "actions": [
         {
           "kind": "read",
@@ -78,9 +78,9 @@
     {
       "name": "verification-before-completion",
       "role": "verification",
-      "status": "manual",
+      "status": "loaded",
       "reason": "Scoped verification for the printed covers comparison and hero corrections.",
-      "basis": "Sequential review and implementation using the pinned Lazarus SOP, GitHub source and observed Chromium baseline.",
+      "basis": "Verification before completion read via cloud skills. Scoped to this revision, with the pinned Lazarus SOP taking precedence.",
       "actions": [
         {
           "kind": "read",
@@ -187,7 +187,7 @@
     {
       "name": "skillquiver-writing-plans",
       "role": "planning",
-      "status": "manual",
+      "status": "loaded",
       "actions": [
         {
           "kind": "read",
@@ -195,12 +195,12 @@
         }
       ],
       "reason": "Scoped planning for the printed covers comparison and hero corrections.",
-      "basis": "Sequential review and implementation using the pinned Lazarus SOP, GitHub source and observed Chromium baseline."
+      "basis": "Writing plans read via cloud skills. Scoped to this revision, with the pinned Lazarus SOP taking precedence."
     },
     {
       "name": "product-design",
       "role": "ux",
-      "status": "manual",
+      "status": "loaded",
       "actions": [
         {
           "kind": "read",
@@ -208,12 +208,12 @@
         }
       ],
       "reason": "Scoped ux for the printed covers comparison and hero corrections.",
-      "basis": "Sequential review and implementation using the pinned Lazarus SOP, GitHub source and observed Chromium baseline."
+      "basis": "Product Design ideation read via cloud skills. Scoped to this revision, with the pinned Lazarus SOP taking precedence."
     },
     {
       "name": "engineering-suite-taste",
       "role": "visual-consult",
-      "status": "manual",
+      "status": "loaded",
       "actions": [
         {
           "kind": "read",
@@ -221,7 +221,7 @@
         }
       ],
       "reason": "Scoped visual-consult for the printed covers comparison and hero corrections.",
-      "basis": "Sequential review and implementation using the pinned Lazarus SOP, GitHub source and observed Chromium baseline."
+      "basis": "Frontend UI engineering read via cloud skills. Scoped to this revision, with the pinned Lazarus SOP taking precedence."
     }
   ],
   "delivery": {
