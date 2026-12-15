@@ -41,6 +41,7 @@ try {
       await step(.87);await step(.32);
       assert.ok((await page.locator('#feature').getAttribute('href')).includes('roti-sore'));
       await page.locator('#resume-tour').click();
+      await page.waitForSelector('[data-slug=orbit-timeline][aria-pressed=true]');
       assert.equal(await page.locator('[data-slug=orbit-timeline]').getAttribute('aria-pressed'),'true');
       await step(.74);await page.waitForSelector('#resize-demo iframe');
       await step(.99);assert.equal(await page.locator('#resize-demo iframe').count(),0);
@@ -55,7 +56,7 @@ try {
     await page.fill('#visitor-role','Fotografer perjalanan');
     await page.locator('#compare-toggle').click();
     await page.selectOption('#other-direction','cullet');
-    await check();await shot('compare');
+    await page.locator('dialog').evaluate(d=>d.scrollTop=0);await check();await shot('compare');
     assert.equal(await page.locator('#other-cover .cover-text strong').innerText().then(t=>t.toLowerCase()),'nara');
     await page.locator('#use-other').click();
     assert.equal(await page.inputValue('#lab-direction'),'cullet');

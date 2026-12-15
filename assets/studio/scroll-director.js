@@ -28,8 +28,9 @@
     manual=false;
     resume.hidden=true;
     active=-1;
-    schedule();
-    requestAnimationFrame(()=>buttons.find(b=>b.getAttribute('aria-pressed')==='true')?.focus({preventScroll:true}));
+    if(raf)cancelAnimationFrame(raf);
+    draw();
+    buttons.find(b=>b.getAttribute('aria-pressed')==='true')?.focus({preventScroll:true});
   };
   for(const b of buttons)b.addEventListener('click',e=>{
     if(!e.isTrusted)return;

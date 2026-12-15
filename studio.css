@@ -370,7 +370,7 @@ body .mast .nav .buy,body .mast .nav .nav-contact,.edition .buy{border-radius:0 
 .edition main{width:100%;max-width:none}
 #hero{display:block;padding:0}
 .stage{--t:0;--exit:0;position:relative;isolation:isolate;overflow:clip;padding:2vw 5vw 5vw;display:grid;grid-template-columns:38% 58%;gap:3vw 4%;align-items:center}
-.stage:before{content:"";position:absolute;inset:0;background:var(--ink);clip-path:inset(0 0 0 calc(100% - var(--t)*100%));z-index:-1}
+.stage:before{content:"";position:absolute;inset:0;background:var(--ink);clip-path:inset(0 0 0 max(0%,calc(100% - var(--t)*154%)));z-index:-1}
 .stage h1{grid-column:1/-1;display:flex;align-items:center;gap:4vw;line-height:.9;margin:0;letter-spacing:-.068em;font-weight:800;font-size:min(15.7vw,24svh);transform:translateY(calc(-115% * var(--t)));opacity:calc(1 - var(--t)*1.45)}
 .stage h1 em{font:italic 400 .42em/.84 Georgia,serif;letter-spacing:-.04em}
 .stage .lead{opacity:calc(1 - var(--t)*1.6);transform:translateX(calc(-40% * var(--t)));align-self:center}
@@ -477,7 +477,7 @@ body .mast .nav .buy,body .mast .nav .nav-contact,.edition .buy{border-radius:0 
 .show .switch button{color:inherit;min-width:44px}
 .show .switch #resume-tour{font-size:.85rem;text-decoration:underline;text-underline-offset:4px}
 .show .caption{padding:7px 4px}
-.stage.taken .proof{background:var(--ink);padding:12px 14px}
+.stage.taken .proof{padding:12px 14px}
 .stage.taken .proof a:hover{color:var(--mint)}
 .stage.taken .proof a{display:inline-block;min-height:44px;padding-block:7px}
 .stage h1{max-width:none;min-width:0}

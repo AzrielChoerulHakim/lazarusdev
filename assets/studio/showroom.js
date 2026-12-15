@@ -128,7 +128,7 @@
   let current = 'halfmile';
   for (const button of document.querySelectorAll('[data-slug]')) button.onclick=()=>{
     current=button.dataset.slug;
-    for(const option of button.parentElement.children) option.setAttribute('aria-pressed',option===button);
+    for(const option of button.parentElement.querySelectorAll("[data-slug]")) option.setAttribute('aria-pressed',option===button);
     const tile=find(current), img=feature.querySelector('img');
     img.hidden=!tile;
     feature.querySelector('.bread').hidden=!!tile;
