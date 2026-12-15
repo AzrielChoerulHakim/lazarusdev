@@ -229,103 +229,11 @@
     "authorization": "User requested direct repository fixes and a visual enhancement. Scoped development branch only."
   },
   "qa": {
-    "commit": "6e9da5f9030a669cc68a447d27e56191e54f5d87",
-    "environment": "Ubuntu GitHub Actions, Node 22, Playwright 1.56.1, headless Chrome, static dist served on loopback",
+    "commit": "",
+    "environment": "",
+    "checks": [],
     "limitations": [
-      "Single-agent self-review without independent validation. Chrome emulation only. No physical device or production smoke test.",
-      "Scoped checks only. Three pre-existing failures on main require separate reconciliation. No live order submitted."
-    ],
-    "checks": [
-      {
-        "id": "scope-diff",
-        "status": "pass",
-        "notes": "Compared the reviewed tree against 9fc6a49. Nine scoped files changed before evidence.",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "id": "project-checks",
-        "status": "pass",
-        "notes": "Build succeeded with 69 files. Catalogue and pricing matrix passed.",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "id": "acceptance-review",
-        "status": "pass",
-        "notes": "Verified manual choice, resume, two distinct covers, local edit, swap, clear and order handoff.",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "id": "focused-regression",
-        "status": "pass",
-        "notes": "On moving stages, select Usaha at .33, scroll to .53, .87 and back to .32. The shop link stays until resume.",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "id": "rendered-desktop-mobile",
-        "status": "pass",
-        "notes": "Chrome covered seven viewports. Reviewed hero and comparison captures on desktop and narrow phones.",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "id": "accessibility",
-        "status": "pass",
-        "notes": "Tested Tab, Enter, Escape, focus return, reduced motion, enlarged root text and wider spacing.",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "id": "anti-generic",
-        "status": "pass",
-        "notes": "Reviewed the paired posters, original type system, contrast and mobile states.",
-        "evidence": "qa/anti-generic.json"
-      },
-      {
-        "id": "core-flow",
-        "status": "pass",
-        "notes": "After swapping, navigation requests layanan.html?design=mode and the order selector contains mode.",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "id": "motion-fallback",
-        "status": "pass",
-        "notes": "Disabling motion removes the pinned sequence. Catalogue and comparison remain available.",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "id": "voice-claims",
-        "status": "pass",
-        "notes": "No new commercial promises. Existing starting prices remain visible.",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "id": "voice-consistency",
-        "status": "pass",
-        "notes": "Short Indonesian action labels explain comparison and primary selection.",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "id": "mobile-visual-overlap",
-        "status": "pass",
-        "notes": "Long names and professions wrap in each sheet at 320 and 390. No document or dialog horizontal overflow detected.",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "id": "mobile-navigation-fit",
-        "status": "pass",
-        "notes": "Touch menu expands before the title and Escape closes it.",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "id": "mobile-motion-stability",
-        "status": "pass",
-        "notes": "Checked dark state during scroll and static reduced-motion layout.",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "id": "mobile-art-direction",
-        "status": "pass",
-        "notes": "Same editorial hierarchy, full-width stacked covers and restrained secondary link.",
-        "evidence": "qa/covers/verification.json"
-      }
+      "Baseline inspected in Chrome on Windows. Remote validation required after workspace disconnected. No physical device or production verification."
     ]
   },
   "engineering": {
@@ -347,39 +255,14 @@
       "dataRecovery": "No user data changed."
     },
     "regression": {
-      "mode": "manual-observation",
+      "mode": "red-green",
       "reason": "Chrome on 1440×900 and 390×844 reset Usaha to Karya when scrolling from 33% to 53%. At 18% dark labels disappear on mulberry.",
-      "evidence": "qa/covers/verification.json"
+      "evidence": ""
     },
-    "commands": [
-      {
-        "command": "npm run check",
-        "environment": "Ubuntu GitHub Actions, Node 22, Playwright 1.56.1, headless Chrome, static dist served on loopback",
-        "commit": "6e9da5f9030a669cc68a447d27e56191e54f5d87",
-        "exitCode": 0,
-        "outcome": "pass",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "command": "npm run build",
-        "environment": "Ubuntu GitHub Actions, Node 22, Playwright 1.56.1, headless Chrome, static dist served on loopback",
-        "commit": "6e9da5f9030a669cc68a447d27e56191e54f5d87",
-        "exitCode": 0,
-        "outcome": "pass",
-        "evidence": "qa/covers/verification.json"
-      },
-      {
-        "command": "node scripts/commercial-covers.mjs",
-        "environment": "Ubuntu GitHub Actions, Node 22, Playwright 1.56.1, headless Chrome, static dist served on loopback",
-        "commit": "6e9da5f9030a669cc68a447d27e56191e54f5d87",
-        "exitCode": 0,
-        "outcome": "pass",
-        "evidence": "qa/covers/verification.json"
-      }
-    ],
+    "commands": [],
     "security": {
       "notes": "Keep the object URL local to the dialog, revoke it on reset or close. No new service.",
-      "evidence": "qa/covers/verification.json"
+      "evidence": ""
     },
     "deployment": null
   },
@@ -479,55 +362,7 @@
         "basis": "Scoped visual-consult for the printed covers comparison and hero corrections."
       }
     ],
-    "handoffs": [
-      {
-        "fromRole": "engineering",
-        "toRole": "verification",
-        "attempt": 1,
-        "commit": "6e9da5f9030a669cc68a447d27e56191e54f5d87",
-        "status": "ready",
-        "checkIds": [
-          "scope-diff",
-          "project-checks",
-          "acceptance-review",
-          "focused-regression",
-          "rendered-desktop-mobile",
-          "accessibility",
-          "anti-generic",
-          "core-flow",
-          "motion-fallback",
-          "voice-claims",
-          "voice-consistency",
-          "mobile-visual-overlap",
-          "mobile-navigation-fit",
-          "mobile-motion-stability",
-          "mobile-art-direction"
-        ],
-        "notes": "Self-review of scoped source diff, build, interaction checks and actual screenshots."
-      }
-    ],
-    "review": {
-      "status": "pass",
-      "independence": "self",
-      "commit": "6e9da5f9030a669cc68a447d27e56191e54f5d87",
-      "checkIds": [
-        "scope-diff",
-        "project-checks",
-        "acceptance-review",
-        "focused-regression",
-        "rendered-desktop-mobile",
-        "accessibility",
-        "anti-generic",
-        "core-flow",
-        "motion-fallback",
-        "voice-claims",
-        "voice-consistency",
-        "mobile-visual-overlap",
-        "mobile-navigation-fit",
-        "mobile-motion-stability",
-        "mobile-art-direction"
-      ],
-      "notes": "Scoped visual and functional checks only. Legacy main workflows and live order processing are outside this review."
-    }
+    "handoffs": [],
+    "review": null
   }
 }
