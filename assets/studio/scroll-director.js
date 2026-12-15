@@ -11,7 +11,7 @@
   function removeFrame(){frame?.remove();frame=null;viewport.hidden=true}
   document.addEventListener('stop-proof',removeFrame);
   const steps=[
-    ['halfmile',''],
+    ['halfmile','Dari satu foto ke cerita perjalananmu.'],
     ['orbit-timeline','Dari CV ke riwayat kerja yang bisa dijelajahi.'],
     ['halfmile','Biarkan foto membuka cerita perjalananmu.'],
     ['shop','Satu toko, dari layar lebar ke ponsel.'],
@@ -23,9 +23,18 @@
     const button=buttons.find(b=>b.dataset.slug===slug);
     if(button.getAttribute('aria-pressed')!=='true')button.click();
   }
+  const resume=document.querySelector('#resume-tour');
+  resume.onclick=()=>{
+    manual=false;
+    resume.hidden=true;
+    active=-1;
+    schedule();
+    requestAnimationFrame(()=>buttons.find(b=>b.getAttribute('aria-pressed')==='true')?.focus({preventScroll:true}));
+  };
   for(const b of buttons)b.addEventListener('click',e=>{
     if(!e.isTrusted)return;
     manual=true;
+    resume.hidden=!enabled;
     removeFrame();
     proof.textContent=steps.find(([slug,label])=>slug===b.dataset.slug&&label&&slug!=='shop')?.[1]||steps[4][1];
     schedule();
@@ -37,16 +46,16 @@
     if(rect.bottom<0||rect.top>innerHeight){removeFrame();return}
     const p=clamp(-rect.top/Math.max(1,rect.height-stage.offsetHeight));
     const i=p<.28?0:p<.46?1:p<.62?2:p<.86?3:4;
-    if(active!==i){
+    if(!manual&&active!==i){
       active=i; manual=false; choose(i);
       if(i)feature.querySelector('.print').animate?.([{clipPath:'inset(0 0 0 85%)'},{clipPath:'inset(0)'}],{duration:360,easing:'ease-out'});
     }
-    const take=ease(p/.255);
+    const take=ease(p/.21);
     stage.style.setProperty('--t',take);
     stage.style.setProperty('--exit',ease((p-.9)/.1));
-    stage.classList.toggle('taken',p>=.24);
-    hero.querySelector('.lead').inert=p>=.24;
-    stage.querySelector('.proof').inert=p<.24;
+    stage.classList.toggle('taken',p>=.125);
+    hero.querySelector('.lead').inert=p>=.125;
+    stage.querySelector('.proof').inert=p<.125;
     if(i===3&&!manual){
       if(!frame){
         frame=document.createElement('iframe');
@@ -73,14 +82,19 @@
       stage.style.setProperty('--t',0);
       stage.style.setProperty('--shift',(stage.clientHeight*.5-show.offsetTop-show.offsetHeight*.34)+'px');
     }
-    if(enabled&&(stage.scrollHeight>stage.clientHeight+4||stage.scrollWidth>stage.clientWidth+4)){
+    const heading=stage.querySelector('h1');
+    if(enabled&&(heading.scrollWidth>stage.clientWidth*.94||stage.scrollHeight>stage.clientHeight+4||stage.scrollWidth>stage.clientWidth+4)){
       enabled=false;hero.classList.remove('moving');
     }
+    resume.hidden=!manual||!enabled;
     if(!enabled){
       removeFrame();stage.removeAttribute('style');stage.classList.remove('taken');
-      hero.querySelector('.lead').inert=false;active=-1;
+      hero.querySelector('.lead').inert=false;
+      stage.querySelector('.proof').inert=false;
+      active=-1;
     }
-    schedule();
+    if(raf)cancelAnimationFrame(raf);
+    draw();
   }
   addEventListener('scroll',schedule,{passive:true});
   addEventListener('resize',setup);

@@ -4,31 +4,73 @@
   const gallery = by('exhibition-track'), lab = by('design-lab');
   const direction = by('lab-direction'), name = by('visitor-name'), role = by('visitor-role');
   const file = by('visitor-photo'), portrait = by('cover-image'), status = by('photo-status');
-  const cover = by('cover'), official = by('official-cover');
+  const cover = by('cover');
   const tiles = Array.from(gallery.querySelectorAll('.design-entry'));
   let imageUrl = '', revision = 0;
 
-  function update() {
-    const tile = tiles.find(el => el.dataset.direction === direction.value);
-    if (!tile || lab.dataset.mode !== 'personal') return;
-    const work = tile.querySelector('h3').textContent;
-    const poster = tile.querySelector('.catalogue-poster').src;
-    if (official.src !== poster) {
-      official.src = poster;
-      official.alt = 'Tampilan resmi '+work;
-      cover.style.setProperty('--work','url("'+poster+'")');
+  // Both sheets render a single in-memory draft. Only the primary slug goes to checkout.
+  const view=by('personal-view'), other=by('other-direction'), toggle=by('compare-toggle');
+  const alternate=cover.cloneNode(true);
+  alternate.id='other-cover';
+  alternate.querySelectorAll('[id]').forEach(node=>node.removeAttribute('id'));
+  alternate.setAttribute('aria-label','Sampul pembanding');
+  by('other-proof').insertBefore(alternate,by('use-other'));
+  other.replaceChildren(...Array.from(direction.options,o=>o.cloneNode(true)));
+
+  function paint(sheet,slug){
+    const tile=find(slug);
+    const work=tile.querySelector('h3').textContent;
+    const poster=tile.querySelector('.catalogue-poster').src;
+    const [original,custom]=sheet.children;
+    if(original.src!==poster){
+      original.src=poster;
+      original.alt='Tampilan resmi '+work;
+      sheet.style.setProperty('--work','url("'+poster+'")');
     }
-    const personal = !!(name.value.trim() || role.value.trim() || imageUrl);
-    cover.dataset.look = direction.value;
-    official.hidden = personal;
-    by('custom-cover').hidden = !personal;
-    const words = (name.value.trim() || work).split(/\s+/);
-    by('cover-first').textContent = words.shift();
-    by('cover-last').textContent = words.join(' ');
-    by('cover-role').textContent = role.value.trim() || tile.querySelector('p').textContent;
-    cover.classList.toggle('lengthy',name.value.length>20 || role.value.length>40);
-    cover.classList.toggle('with-photo',!!imageUrl);
+    const title=name.value.trim(), job=role.value.trim();
+    const personal=!!(title||job||imageUrl);
+    sheet.dataset.look=slug;
+    original.hidden=personal;
+    custom.hidden=!personal;
+    const words=(title||work).split(/\s+/);
+    const [first,last,line]=custom.querySelector('.cover-text').children;
+    first.textContent=words.shift();
+    last.textContent=words.join(' ');
+    line.textContent=job||tile.querySelector('p').textContent;
+    sheet.classList.toggle('lengthy',title.length>20||job.length>40);
+    sheet.classList.toggle('with-photo',!!imageUrl);
+    const photo=custom.querySelector('img');
+    photo.hidden=!imageUrl;
+    if(!imageUrl)photo.removeAttribute('src');
+    else if(photo.src!==imageUrl)photo.src=imageUrl;
   }
+
+  function update(){
+    if(lab.dataset.mode!=='personal')return;
+    paint(cover,direction.value);
+    if(!by('other-proof').hidden)paint(alternate,other.value);
+  }
+
+  function compare(on){
+    view.classList.toggle('comparing',on);
+    by('other-proof').hidden=by('primary-caption').hidden=!on;
+    toggle.setAttribute('aria-expanded',String(on));
+    toggle.textContent=on?'Satu sampul':'Bandingkan';
+    if(!on){
+      for(const node of alternate.querySelectorAll('.cover-text > *'))node.textContent='';
+      alternate.querySelector('.cover-art img').removeAttribute('src');
+    }
+  }
+
+  toggle.onclick=()=>{compare(by('other-proof').hidden);render()};
+  other.onchange=update;
+  by('use-other').onclick=()=>{
+    const previous=direction.value;
+    direction.value=other.value;
+    other.value=previous;
+    render();
+    by('primary-caption').scrollIntoView({block:'nearest'});
+  };
 
   function discard() {
     revision++;
@@ -79,7 +121,7 @@
   by('clear-cover').onclick = reset;
 
   for (const field of [name,role]) field.addEventListener('input',update);
-  lab.addEventListener('close',()=>{ reset(); by('lab-frame-host').replaceChildren(); });
+  lab.addEventListener('close',()=>{ compare(false); reset(); by('lab-frame-host').replaceChildren(); });
   window.addEventListener('pagehide',()=>{ lab.close(); reset(); });
   const find = slug => tiles.find(t=>t.dataset.direction===slug);
   const feature = by('feature');
@@ -124,7 +166,17 @@
     by('lab-viewport').hidden=personal;
     lab.querySelector('.lab-devices').hidden=personal;
     by('lab-explain').textContent=personal ? 'Simulasi sampul di perangkatmu.' : 'Demo lokal. Tampilan situs resmi bisa berbeda.';
-    if(personal) return update();
+    toggle.hidden=!personal;
+    const label=tile.querySelector('h3').textContent;
+    by('lab-choose').textContent=personal?'Pilih '+label:'Gunakan desain ini';
+    if(personal){
+      for(const option of other.options)option.disabled=option.value===direction.value;
+      if(other.value===direction.value||!other.value){
+        other.value=direction.value==='halfmile'?'cullet':'halfmile';
+      }
+      by('primary-caption').textContent='Pilihan utama · '+label;
+      return update();
+    }
     document.dispatchEvent(new Event("stop-proof"));
     const frame=document.createElement('iframe');
     frame.title=by('lab-title').textContent;
@@ -133,11 +185,14 @@
     frame.onload=()=>{by('lab-loading').hidden=true;};
     by('lab-frame-host').replaceChildren(frame);
   }
-  function open(tile,personal=false){
+  function open(tile,personal=false,pair=false){
+    compare(pair);
+    other.value="";
     lab.dataset.mode=personal?'personal':'preview';
     direction.value=tile.dataset.direction;
     render();
     lab.showModal();
+    lab.scrollTop=0;
   }
   by('lab-close').onclick=()=>lab.close();
   by('lab-choose').onclick=()=>location.assign('./layanan.html?design='+direction.value+'#pesan');
@@ -164,6 +219,10 @@
         setTimeout(()=>share.textContent='Bagikan',2500);
       }catch(e){if(e.name!=='AbortError')window.prompt('Salin tautan desain',url);}
     };
+  }
+  if(lab.showModal){
+    by('try-pair').hidden=false;
+    by('try-pair').onclick=()=>open(find(current)||find('halfmile'),true,true);
   }
   const shared=find(new URLSearchParams(location.search).get('preview'));
   if(shared)shared.querySelector('a').focus();

@@ -1,0 +1,86 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {mkdirSync} from 'node:fs';
+import {spawn} from 'node:child_process';
+import sharp from 'sharp';
+
+const out='artifacts/covers';
+mkdirSync(out,{recursive:true});
+const server=spawn('python3',['-m','http.server','4217','--bind','127.0.0.1','--directory','dist'],{stdio:'ignore'});
+const base='http://127.0.0.1:4217/';
+let browser;
+try {
+  browser=await chromium.launch({channel:'chrome',args:['--no-sandbox']});
+  for(const [width,height] of [[390,844],[1440,900],[320,720],[640,360],[768,1024],[1024,768],[1366,650]]){
+    const mobile=width<500;
+    const page=await browser.newPage({viewport:{width,height},hasTouch:mobile,isMobile:mobile});
+    page.setDefaultTimeout(5000);
+    const errors=[];
+    page.on('pageerror',e=>errors.push(e.message));
+    const shot=async name=>{
+      const buffer=await page.screenshot({path:out+'/'+width+'-'+name+'.png',animations:'disabled'});
+      if((width===390||width===1440)&&['compare','opening','transition'].includes(name)){
+        const jpg=await sharp(buffer).resize({width:Math.min(width,680)}).jpeg({quality:74}).toBuffer();
+        console.log('PROOF-'+width+'-'+name+' '+jpg.toString('base64'));
+      }
+    };
+    const check=async()=>assert.ok(await page.evaluate(()=>[document.documentElement,document.querySelector('dialog[open]')].filter(Boolean).every(el=>el.scrollWidth<=el.clientWidth+1)),width+' overflow');
+    const step=async progress=>{
+      await page.evaluate(p=>{const h=document.querySelector('#hero');window.scrollTo({top:h.offsetTop+p*(h.offsetHeight-innerHeight),behavior:'instant'})},progress);
+      await page.waitForTimeout(430);
+    };
+    await page.goto(base);await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(300);
+    await shot('opening');await check();
+    if(await page.locator('#hero.moving').count()){
+      await step(.18);await shot('transition');
+      await step(.33);
+      const shop=page.locator('[data-slug=shop]');
+      if(mobile)await shop.tap();else await shop.click();
+      await step(.53);
+      assert.equal(await shop.getAttribute('aria-pressed'),'true','manual choice is stable');
+      await step(.87);await step(.32);
+      assert.ok((await page.locator('#feature').getAttribute('href')).includes('roti-sore'));
+      await page.locator('#resume-tour').click();
+      assert.equal(await page.locator('[data-slug=orbit-timeline]').getAttribute('aria-pressed'),'true');
+      await step(.74);await page.waitForSelector('#resize-demo iframe');
+      await step(.99);assert.equal(await page.locator('#resize-demo iframe').count(),0);
+      await step(0);
+    }
+    if(mobile){
+      await page.tap('#menu-toggle');await shot('menu');await page.keyboard.press('Escape');
+      assert.equal(await page.getAttribute('#menu-toggle','aria-expanded'),'false');
+    }
+    await page.locator('[data-fit]').nth(1).click();
+    await page.fill('#visitor-name','Nara Prameswari');
+    await page.fill('#visitor-role','Fotografer perjalanan');
+    await page.locator('#compare-toggle').click();
+    await page.selectOption('#other-direction','cullet');
+    await check();await shot('compare');
+    assert.equal(await page.locator('#other-cover .cover-text strong').innerText().then(t=>t.toLowerCase()),'nara');
+    await page.locator('#use-other').click();
+    assert.equal(await page.inputValue('#lab-direction'),'cullet');
+    assert.equal(await page.inputValue('#other-direction'),'halfmile');
+    await page.setInputFiles('#visitor-photo','roti-sore/susu.webp');
+    await page.waitForSelector('#other-cover .cover-art img:not([hidden])');
+    assert.equal(await page.getAttribute('#cover-image','src'),await page.getAttribute('#other-cover .cover-art img','src'));
+    await page.fill('#visitor-name','W'.repeat(48));await page.fill('#visitor-role','P'.repeat(72));
+    await check();await shot('long');
+    await page.click('#clear-cover');assert.equal(await page.locator('#personal-view img[src^="blob:"]').count(),0);
+    await page.keyboard.press('Escape');await page.waitForTimeout(100);
+    assert.equal(await page.inputValue('#visitor-name'),'');
+    await page.emulateMedia({reducedMotion:'reduce'});
+    await page.waitForSelector('#hero:not(.moving)');await page.evaluate(()=>scrollTo(0,0));await shot('reduced');
+    for(const [id,css] of [['resize','html{font-size:200%}'],['spacing','*{letter-spacing:.12em!important;word-spacing:.16em!important;line-height:1.5!important}']]){
+      const style=await page.addStyleTag({content:css});await page.waitForTimeout(150);await shot(id);await check();await style.evaluate(el=>el.remove());
+    }
+    for(const id of ['desain','harga','cara','closing']){
+      await page.locator('#'+id).evaluate(el=>el.scrollIntoView({behavior:'instant'}));await shot(id);
+    }
+    await page.locator('[data-fit]').first().click();
+    await page.click('#compare-toggle');await page.selectOption('#other-direction','mode');await page.click('#use-other');
+    await page.click('#lab-choose');await page.waitForURL(base+'layanan.html?design=mode#pesan');
+    assert.equal(await page.inputValue('#order-design'),'mode');
+    assert.deepEqual(errors,[]);
+    console.log('COVERS PASS',width,height);await page.close();
+  }
+}finally{await browser?.close();server.kill()}
