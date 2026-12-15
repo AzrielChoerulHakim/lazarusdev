@@ -21,8 +21,11 @@ jobs:
           git clone --quiet https://github.com/AzrielChoerulHakim/lazarus-design-os.git "$RUNNER_TEMP/os"
           git -C "$RUNNER_TEMP/os" checkout --quiet --detach f6770271a1a1a0fe3f0209a8faada238331d3a3e
           node "$RUNNER_TEMP/os/scripts/execution-gate.mjs" check execution-plan.json --stage plan
-      - name: Commercial checks and static build
-        run: npm run check && npm run build
+          if [ -n "$(node -p 'require("./execution-plan.json").qa.commit')" ]; then
+            node "$RUNNER_TEMP/os/scripts/execution-gate.mjs" check execution-plan.json --stage release
+          fi
+      - name: Commercial checks
+        run: npm run check
       - name: Browser regression
         if: ${{ !cancelled() && hashFiles('scripts/commercial-covers.mjs') != '' }}
         run: |

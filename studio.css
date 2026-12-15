@@ -531,6 +531,7 @@ body .mast .nav .buy,body .mast .nav .nav-contact,.edition .buy{border-radius:0 
   #primary-caption{min-height:26px}
   .stage.taken .proof{padding:0 0 6px}
   .stage h1{font-size:22vw}
+  .stage h1 span{font-size:18vw;letter-spacing:-.035em}
   .stage h1 em{line-height:1.1;letter-spacing:-.04em}
   #design-lab .lab-controls label[for=lab-direction]{flex-basis:100%}
   #other-proof{grid-template-columns:minmax(0,1fr)}
