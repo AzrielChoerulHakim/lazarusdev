@@ -1,586 +1,313 @@
 {
   "schemaVersion": 1,
   "project": "AzrielChoerulHakim/lazarusdev",
-  "commit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
-  "scope": "R48–R54. Catalogue continuity, local cover, brochure to store demonstration, service order, shared light.",
-  "reviewer": "Codex, sequential self-review",
-  "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
+  "commit": "6e9da5f9030a669cc68a447d27e56191e54f5d87",
+  "scope": "Product hero, scroll sequence, comparison and selected order design",
+  "reviewer": "Codex, single-agent self-review",
+  "environment": "Ubuntu GitHub Actions, Node 22, Playwright 1.56.1, headless Chrome, static dist served on loopback",
   "comparison": {
     "status": "observed",
-    "notes": "The 703572a browser probe landed on Storybook for a Halfmile preview. The order showed a separate miniature. The reviewed candidate shows the same Halfmile art in the hall and quote. The brochure has a working menu and the optional cover uses the selected design. The studio retains its original rooms."
+    "notes": "In Chrome at 390 and 1440 the original dark transition obscured controls and a manual shop selection reverted to Karya. The controls now change with the background and manual choice survives reverse scrolling."
   },
   "screenshots": [
     {
-      "width": 320,
-      "height": 568,
-      "surface": "hero",
-      "state": "reduced-motion",
-      "path": "qa/r54/320-hero-reduced-motion.webp"
-    },
-    {
-      "width": 320,
-      "height": 568,
-      "surface": "transformasi",
-      "path": "qa/r54/320-transformasi.webp"
-    },
-    {
-      "width": 320,
-      "height": 568,
-      "surface": "desain",
-      "path": "qa/r54/320-desain.webp"
-    },
-    {
-      "width": 320,
-      "height": 568,
-      "surface": "dari-cetak",
-      "path": "qa/r54/320-dari-cetak.webp"
-    },
-    {
-      "width": 320,
-      "height": 568,
-      "surface": "closing",
-      "path": "qa/r54/320-closing.webp"
-    },
-    {
-      "width": 320,
-      "height": 568,
-      "surface": "mast",
-      "state": "navigation-touch",
-      "path": "qa/r54/320-mast-navigation-touch.webp"
-    },
-    {
-      "width": 320,
-      "height": 568,
-      "surface": "hero",
-      "state": "text-resize",
-      "path": "qa/r54/320-hero-text-resize.webp"
-    },
-    {
-      "width": 320,
-      "height": 568,
-      "surface": "hero",
-      "state": "spacing-override",
-      "path": "qa/r54/320-hero-spacing-override.webp"
-    },
-    {
-      "width": 320,
-      "height": 568,
-      "surface": "desain",
-      "state": "long-content",
-      "path": "qa/r54/320-desain-long-content.webp"
-    },
-    {
-      "width": 320,
-      "height": 568,
-      "surface": "desain",
-      "state": "swipe",
-      "path": "qa/r54/320-desain-swipe.webp"
-    },
-    {
-      "width": 320,
-      "height": 568,
-      "surface": "service-intro",
-      "path": "qa/r54/320-service-intro.webp"
-    },
-    {
-      "width": 320,
-      "height": 568,
-      "surface": "personal",
-      "path": "qa/r54/320-personal.webp"
-    },
-    {
-      "width": 320,
-      "height": 568,
-      "surface": "business",
-      "path": "qa/r54/320-business.webp"
-    },
-    {
-      "width": 320,
-      "height": 568,
-      "surface": "alur",
-      "path": "qa/r54/320-alur.webp"
-    },
-    {
-      "width": 320,
-      "height": 568,
-      "surface": "ketentuan",
-      "path": "qa/r54/320-ketentuan.webp"
-    },
-    {
-      "width": 320,
-      "height": 568,
-      "surface": "kontak",
-      "path": "qa/r54/320-kontak.webp"
-    },
-    {
-      "width": 320,
-      "height": 568,
-      "surface": "hero",
+      "width": 390,
+      "height": 844,
       "state": "normal-scroll",
-      "path": "qa/r54/320-hero-normal-scroll.webp"
+      "path": "qa/covers/390-opening.jpg",
+      "surface": "hero"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "state": "motion-stability",
+      "path": "qa/covers/390-transition.jpg",
+      "surface": "hero"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "state": "navigation-touch",
+      "path": "qa/covers/390-menu.jpg",
+      "surface": "navigation"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "state": "compare",
+      "path": "qa/covers/390-compare.jpg",
+      "surface": "design-lab"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "state": "photo",
+      "path": "qa/covers/390-photo.jpg",
+      "surface": "design-lab"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "state": "long-content",
+      "path": "qa/covers/390-long.jpg",
+      "surface": "design-lab"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "state": "reduced-motion",
+      "path": "qa/covers/390-reduced.jpg",
+      "surface": "hero"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "state": "text-resize",
+      "path": "qa/covers/390-resize.jpg",
+      "surface": "hero"
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "state": "spacing-override",
+      "path": "qa/covers/390-spacing.jpg",
+      "surface": "hero"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "state": "normal-scroll",
+      "path": "qa/covers/1440-opening.jpg",
+      "surface": "hero"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "state": "motion-stability",
+      "path": "qa/covers/1440-transition.jpg",
+      "surface": "hero"
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "state": "compare",
+      "path": "qa/covers/1440-compare.jpg",
+      "surface": "design-lab"
     },
     {
       "width": 320,
-      "height": 568,
-      "surface": "transformasi",
-      "state": "motion-stability",
-      "path": "qa/r54/320-transformasi-motion-stability.webp"
-    },
-    {
-      "width": 390,
-      "height": 844,
-      "surface": "hero",
-      "state": "reduced-motion",
-      "path": "qa/r54/390-hero-reduced-motion.webp"
-    },
-    {
-      "width": 390,
-      "height": 844,
-      "surface": "transformasi",
-      "path": "qa/r54/390-transformasi.webp"
-    },
-    {
-      "width": 390,
-      "height": 844,
-      "surface": "desain",
-      "path": "qa/r54/390-desain.webp"
-    },
-    {
-      "width": 390,
-      "height": 844,
-      "surface": "dari-cetak",
-      "path": "qa/r54/390-dari-cetak.webp"
-    },
-    {
-      "width": 390,
-      "height": 844,
-      "surface": "closing",
-      "path": "qa/r54/390-closing.webp"
-    },
-    {
-      "width": 390,
-      "height": 844,
-      "surface": "mast",
-      "state": "navigation-touch",
-      "path": "qa/r54/390-mast-navigation-touch.webp"
-    },
-    {
-      "width": 390,
-      "height": 844,
-      "surface": "hero",
-      "state": "text-resize",
-      "path": "qa/r54/390-hero-text-resize.webp"
-    },
-    {
-      "width": 390,
-      "height": 844,
-      "surface": "hero",
-      "state": "spacing-override",
-      "path": "qa/r54/390-hero-spacing-override.webp"
-    },
-    {
-      "width": 390,
-      "height": 844,
-      "surface": "desain",
-      "state": "long-content",
-      "path": "qa/r54/390-desain-long-content.webp"
-    },
-    {
-      "width": 390,
-      "height": 844,
-      "surface": "desain",
-      "state": "swipe",
-      "path": "qa/r54/390-desain-swipe.webp"
-    },
-    {
-      "width": 390,
-      "height": 844,
-      "surface": "service-intro",
-      "path": "qa/r54/390-service-intro.webp"
-    },
-    {
-      "width": 390,
-      "height": 844,
-      "surface": "personal",
-      "path": "qa/r54/390-personal.webp"
-    },
-    {
-      "width": 390,
-      "height": 844,
-      "surface": "business",
-      "path": "qa/r54/390-business.webp"
-    },
-    {
-      "width": 390,
-      "height": 844,
-      "surface": "alur",
-      "path": "qa/r54/390-alur.webp"
-    },
-    {
-      "width": 390,
-      "height": 844,
-      "surface": "ketentuan",
-      "path": "qa/r54/390-ketentuan.webp"
-    },
-    {
-      "width": 390,
-      "height": 844,
-      "surface": "kontak",
-      "path": "qa/r54/390-kontak.webp"
-    },
-    {
-      "width": 390,
-      "height": 844,
-      "surface": "hero",
+      "height": 720,
       "state": "normal-scroll",
-      "path": "qa/r54/390-hero-normal-scroll.webp"
+      "path": "qa/covers/320-opening.jpg",
+      "surface": "hero"
     },
     {
-      "width": 390,
-      "height": 844,
-      "surface": "transformasi",
+      "width": 320,
+      "height": 720,
       "state": "motion-stability",
-      "path": "qa/r54/390-transformasi-motion-stability.webp"
+      "path": "qa/covers/320-transition.jpg",
+      "surface": "hero"
     },
     {
-      "width": 844,
-      "height": 390,
-      "surface": "hero",
-      "state": "landscape",
-      "path": "qa/r54/844-hero-landscape.webp"
+      "width": 320,
+      "height": 720,
+      "state": "navigation-touch",
+      "path": "qa/covers/320-menu.jpg",
+      "surface": "navigation"
     },
     {
-      "width": 1440,
-      "height": 900,
-      "surface": "hero",
-      "path": "qa/r54/1440-hero.webp"
+      "width": 320,
+      "height": 720,
+      "state": "compare",
+      "path": "qa/covers/320-compare.jpg",
+      "surface": "design-lab"
     },
     {
-      "width": 1440,
-      "height": 900,
-      "surface": "desain",
-      "path": "qa/r54/1440-desain.webp"
+      "width": 320,
+      "height": 720,
+      "state": "photo",
+      "path": "qa/covers/320-photo.jpg",
+      "surface": "design-lab"
     },
     {
-      "width": 1440,
-      "height": 900,
-      "surface": "service-intro",
-      "path": "qa/r54/1440-service-intro.webp"
+      "width": 320,
+      "height": 720,
+      "state": "long-content",
+      "path": "qa/covers/320-long.jpg",
+      "surface": "design-lab"
+    },
+    {
+      "width": 320,
+      "height": 720,
+      "state": "reduced-motion",
+      "path": "qa/covers/320-reduced.jpg",
+      "surface": "hero"
+    },
+    {
+      "width": 320,
+      "height": 720,
+      "state": "text-resize",
+      "path": "qa/covers/320-resize.jpg",
+      "surface": "hero"
+    },
+    {
+      "width": 320,
+      "height": 720,
+      "state": "spacing-override",
+      "path": "qa/covers/320-spacing.jpg",
+      "surface": "hero"
     },
     {
       "width": 640,
-      "height": 900,
-      "surface": "hero",
-      "path": "qa/r54/640-hero.webp"
-    },
-    {
-      "width": 768,
-      "height": 1024,
-      "surface": "hero",
-      "path": "qa/r54/768-hero.webp"
-    },
-    {
-      "width": 1024,
-      "height": 600,
-      "surface": "hero",
-      "path": "qa/r54/1024-hero.webp"
-    },
-    {
-      "width": 2560,
-      "height": 1080,
-      "surface": "hero",
-      "path": "qa/r54/2560-hero.webp"
-    },
-    {
-      "width": 320,
-      "height": 568,
-      "surface": "roti-sore",
-      "path": "qa/r54/320-roti-sore.webp"
-    },
-    {
-      "width": 320,
-      "height": 568,
-      "surface": "nota",
-      "path": "qa/r54/320-nota.webp"
-    },
-    {
-      "width": 320,
-      "height": 568,
-      "surface": "personalisasi",
-      "path": "qa/r54/320-personalisasi.webp"
-    },
-    {
-      "width": 390,
-      "height": 844,
-      "surface": "roti-sore",
-      "path": "qa/r54/390-roti-sore.webp"
-    },
-    {
-      "width": 390,
-      "height": 844,
-      "surface": "nota",
-      "path": "qa/r54/390-nota.webp"
-    },
-    {
-      "width": 390,
-      "height": 844,
-      "surface": "personalisasi",
-      "path": "qa/r54/390-personalisasi.webp"
-    },
-    {
-      "width": 844,
-      "height": 390,
-      "surface": "roti-sore",
-      "path": "qa/r54/844-roti-sore.webp"
-    },
-    {
-      "width": 844,
-      "height": 390,
-      "surface": "nota",
-      "path": "qa/r54/844-nota.webp"
-    },
-    {
-      "width": 844,
-      "height": 390,
-      "surface": "personalisasi",
-      "path": "qa/r54/844-personalisasi.webp"
-    },
-    {
-      "width": 1440,
-      "height": 900,
-      "surface": "roti-sore",
-      "path": "qa/r54/1440-roti-sore.webp"
-    },
-    {
-      "width": 1440,
-      "height": 900,
-      "surface": "nota",
-      "path": "qa/r54/1440-nota.webp"
-    },
-    {
-      "width": 1440,
-      "height": 900,
-      "surface": "personalisasi",
-      "path": "qa/r54/1440-personalisasi.webp"
-    },
-    {
-      "width": 1024,
-      "height": 900,
-      "surface": "cover-foreshore",
-      "path": "qa/r54/1024-cover-foreshore.webp"
-    },
-    {
-      "width": 1024,
-      "height": 900,
-      "surface": "cover-halfmile",
-      "path": "qa/r54/1024-cover-halfmile.webp"
-    },
-    {
-      "width": 1024,
-      "height": 900,
-      "surface": "cover-ninth-meridian",
-      "path": "qa/r54/1024-cover-ninth-meridian.webp"
-    },
-    {
-      "width": 1024,
-      "height": 900,
-      "surface": "cover-cullet",
-      "path": "qa/r54/1024-cover-cullet.webp"
-    },
-    {
-      "width": 1024,
-      "height": 900,
-      "surface": "cover-mode",
-      "path": "qa/r54/1024-cover-mode.webp"
-    },
-    {
-      "width": 1024,
-      "height": 900,
-      "surface": "cover-pencil-sketch",
-      "path": "qa/r54/1024-cover-pencil-sketch.webp"
-    },
-    {
-      "width": 1024,
-      "height": 900,
-      "surface": "cover-orbit-timeline",
-      "path": "qa/r54/1024-cover-orbit-timeline.webp"
-    },
-    {
-      "width": 1024,
-      "height": 900,
-      "surface": "finder",
-      "path": "qa/r54/1024-finder.webp"
+      "height": 360,
+      "state": "landscape",
+      "path": "qa/covers/640-reduced.jpg",
+      "surface": "hero"
     }
   ],
   "dimensions": [
     {
       "id": "identity",
       "status": "pass",
-      "element": "Golden portal and returning mark",
-      "observation": "A mint and lilac mark is framed in the opening. Highlights along its upper edge catch the warm side of the arch. The same sky leads to the closing silhouette.",
-      "rationale": "The entrance and ending carry the studio identity even when the gallery changes.",
-      "action": "Keep the logo, painted background and film. Limit the bakery palette to its own route.",
+      "element": "Masthead",
+      "observation": "Bold sans title and italic descriptor keep the existing print hierarchy.",
+      "rationale": "Recognisable product opening.",
+      "action": "Keep the original type pairing.",
       "screenshots": [
-        "qa/r54/1440-hero.webp",
-        "qa/r54/390-hero-normal-scroll.webp",
-        "qa/r54/390-closing.webp"
+        "qa/covers/1440-opening.jpg",
+        "qa/covers/390-opening.jpg"
       ]
     },
     {
       "id": "structure",
       "status": "pass",
-      "element": "Paper, phone and working shop",
-      "observation": "The third paper example pairs a Roti Sore flyer with a phone and an invitation below it. Following it opens a menu. The order sheet itemizes a box.",
-      "rationale": "A visitor can actually use the website represented on paper. The menu belongs outside the five-room sequence.",
-      "action": "Keep the original three print artifacts and give the business offer another direct path to that shop.",
+      "element": "Two covers",
+      "observation": "Matched left and right sheets stack in selection order on phones.",
+      "rationale": "The same content makes differences visible.",
+      "action": "Share one edit form.",
       "screenshots": [
-        "qa/r54/390-dari-cetak.webp",
-        "qa/r54/390-roti-sore.webp",
-        "qa/r54/390-nota.webp",
-        "qa/r54/320-business.webp"
+        "qa/covers/1440-compare.jpg",
+        "qa/covers/320-compare.jpg"
       ]
     },
     {
       "id": "palette",
       "status": "pass",
-      "element": "Studio violet, bread crust and paper",
-      "observation": "One dark and gold language carries the offer to services. The shop changes to deep red, cream paper and chocolate ink. The cloth and the rule above the menu share a check.",
-      "rationale": "These cues distinguish a fictional shop from the service that builds it.",
-      "action": "Use solid reading surfaces for totals, message preview and price comparison.",
+      "element": "Tour controls",
+      "observation": "Warm underline and pale captions sit on mulberry.",
+      "rationale": "Prevent disappearing labels during the wipe.",
+      "action": "Bind foreground and background to the same state.",
       "screenshots": [
-        "qa/r54/1440-service-intro.webp",
-        "qa/r54/1440-roti-sore.webp",
-        "qa/r54/390-nota.webp"
+        "qa/covers/320-transition.jpg",
+        "qa/covers/1440-transition.jpg"
       ]
     },
     {
       "id": "purpose-noise",
       "status": "pass",
-      "element": "Catalogue stage and action rows",
-      "observation": "The full poster stays above its label. Two primary actions sit close to it, sharing and local testing stay on a quiet line under navigation. Controls are dense at 320 but distinct.",
-      "rationale": "Visitors should see the original website before considering a custom cover.",
-      "action": "Keep the extra actions off the image. Avoid further controls on the narrow row.",
+      "element": "Primary action",
+      "observation": "Catalogue button remains dominant over an underlined comparison.",
+      "rationale": "Avoid competing animated actions.",
+      "action": "Keep the comparison one tap away.",
       "screenshots": [
-        "qa/r54/320-desain.webp",
-        "qa/r54/390-desain-swipe.webp",
-        "qa/r54/1440-desain.webp"
+        "qa/covers/390-opening.jpg",
+        "qa/covers/1440-opening.jpg"
       ]
     },
     {
       "id": "typography",
       "status": "pass",
-      "element": "Display serif, name and receipt columns",
-      "observation": "The accented hero wraps with its actions at 200%. A two-part uppercase name has a clear rule above the profession. Item costs align with the heavier total.",
-      "rationale": "Short labels and tabular prices keep the draft easy to check against its menu.",
-      "action": "Keep the local Manrope face and the editorial serif stack. Allow the cover to grow with the name.",
+      "element": "Website title",
+      "observation": "Tracking stress keeps the first word intact on narrow phones.",
+      "rationale": "Prior split left a two-letter orphan.",
+      "action": "Use 18vw on the word in the narrow layout.",
       "screenshots": [
-        "qa/r54/320-hero-text-resize.webp",
-        "qa/r54/390-hero-spacing-override.webp",
-        "qa/r54/390-personalisasi.webp",
-        "qa/r54/390-nota.webp"
+        "qa/covers/320-spacing.jpg",
+        "qa/covers/390-spacing.jpg"
       ]
     },
     {
       "id": "svg-illustration",
       "status": "pass",
-      "element": "Bread mark and QR examples",
-      "observation": "The small loaf drawn beside the bakery name reads against the darker food crop. The existing QR squares remain on the original printed artifacts.",
-      "rationale": "The vector identifies the shop without crowding the menu. The three QR examples are original demonstration artwork.",
-      "action": "Keep the compact loaf and do not relabel the print codes as live checkout links.",
+      "element": "Cover artwork",
+      "observation": "The Cullet motif gives way to the visitor photo.",
+      "rationale": "Comparison needs the existing cover identity.",
+      "action": "Reuse the catalogue visual without new icons.",
       "screenshots": [
-        "qa/r54/1440-roti-sore.webp",
-        "qa/r54/320-roti-sore.webp",
-        "qa/r54/390-dari-cetak.webp"
+        "qa/covers/390-compare.jpg",
+        "qa/covers/390-photo.jpg"
       ]
     },
     {
       "id": "asset-rights",
       "status": "pass",
-      "element": "Original work and fictional store",
-      "observation": "The four illustrated bread views correspond to a named demo shop. The share cards reuse existing catalogue art, and the name exercise is labelled a sample.",
-      "rationale": "The food images were generated for this demonstration. They are not documentary client evidence. The preview uses an example name.",
-      "action": "Retain existing studio captures and font license. Keep the demo disclosure. No unapproved case or external portrait added. Rights check limited to this project.",
+      "element": "Photo fixture",
+      "observation": "The shared test photo comes from roti-sore/susu.webp in this repository.",
+      "rationale": "Exercise private local images with existing project material.",
+      "action": "No new third-party artwork or outside image request added.",
       "screenshots": [
-        "qa/r54/1440-roti-sore.webp",
-        "qa/r54/390-personalisasi.webp",
-        "qa/r54/390-desain-swipe.webp"
+        "qa/covers/320-photo.jpg",
+        "qa/covers/390-photo.jpg"
       ]
     },
     {
       "id": "motion",
       "status": "pass",
-      "element": "Workshop, Desk and separate menu",
-      "observation": "The second Workshop pose shows the assembly. Reduced motion presents the three stages and print examples in order. The brochure action also opens under normal mobile motion.",
-      "rationale": "The transformation explains the process. The shop needs direct controls and ordinary scrolling.",
-      "action": "Preserve the existing poses, one renderer, native travel, cloud lifecycle and visibility-gated film.",
+      "element": "Shop switch",
+      "observation": "Manual choice survives forward and reverse travel. Static fallback retains controls.",
+      "rationale": "Respect visitor selection.",
+      "action": "Resume only on explicit request while touring.",
       "screenshots": [
-        "qa/r54/390-transformasi-motion-stability.webp",
-        "qa/r54/390-transformasi.webp",
-        "qa/r54/390-dari-cetak.webp",
-        "qa/r54/320-roti-sore.webp"
+        "qa/covers/390-transition.jpg",
+        "qa/covers/390-reduced.jpg"
       ]
     },
     {
       "id": "cohesion",
       "status": "pass",
-      "element": "Halfmile from hall to estimate",
-      "observation": "The red and black photographic work keeps the same opening image in the gallery and quote. The personalized sample uses its red name accent and monochrome photo. At 1024 the seven name studies retain individual palettes, alignment and imagery. The finder pairs its two recommendations with the matching studio posters.",
-      "rationale": "The actual deliverable should remain recognizable when switching to a price decision.",
-      "action": "Retain the official cover in the quote and identify the local interactive example separately.",
+      "element": "Dialog header",
+      "observation": "Mulberry header and light paper match the hero.",
+      "rationale": "Keep the storefront consistent across seven very different covers.",
+      "action": "Retain the sticky close button.",
       "screenshots": [
-        "qa/r54/390-desain-swipe.webp",
-        "qa/r54/390-personalisasi.webp",
-        "qa/r54/390-kontak.webp",
-        "qa/r54/1024-finder.webp",
-        "qa/r54/1024-cover-foreshore.webp",
-        "qa/r54/1024-cover-halfmile.webp",
-        "qa/r54/1024-cover-ninth-meridian.webp",
-        "qa/r54/1024-cover-cullet.webp",
-        "qa/r54/1024-cover-mode.webp",
-        "qa/r54/1024-cover-pencil-sketch.webp",
-        "qa/r54/1024-cover-orbit-timeline.webp"
+        "qa/covers/320-compare.jpg",
+        "qa/covers/1440-compare.jpg"
       ]
     },
     {
       "id": "usability",
       "status": "pass",
-      "element": "Edits, receipt and prepared message",
-      "observation": "The receipt itemizes four buns, pickup time and total. The draft repeats the quantities and Rp74.000. The two edit paths sit below copy.",
-      "rationale": "A visitor can verify the example without a message leaving the browser.",
-      "action": "Preserve explicit copy, manual selection when clipboard access fails and Escape focus return.",
+      "element": "Selection order",
+      "observation": "The primary label follows a swap and both previews share the same image.",
+      "rationale": "Visitors can verify which design continues to ordering.",
+      "action": "Send only the chosen design slug.",
       "screenshots": [
-        "qa/r54/390-nota.webp",
-        "qa/r54/320-nota.webp",
-        "qa/r54/1440-nota.webp"
+        "qa/covers/390-compare.jpg",
+        "qa/covers/390-photo.jpg"
       ]
     },
     {
       "id": "voice",
       "status": "pass",
-      "element": "Offer, role and simulation labels",
-      "observation": "The studio names the two services and entry prices. The personalization note explains what is included. The bakery names itself fictional and identifies its receipt as a simulation.",
-      "rationale": "An illustrative shop should never suggest an available product or client result.",
-      "action": "Keep plain Indonesian for actions and the no-send notice near the draft.",
+      "element": "Comparison copy",
+      "observation": "Bandingkan sampul and Jadikan pilihan utama name the next action in Indonesian.",
+      "rationale": "Use concrete language without promises about delivery.",
+      "action": "Keep verbs visible beside the affected example.",
       "screenshots": [
-        "qa/r54/320-service-intro.webp",
-        "qa/r54/390-personalisasi.webp",
-        "qa/r54/390-roti-sore.webp",
-        "qa/r54/390-nota.webp"
+        "qa/covers/320-opening.jpg",
+        "qa/covers/320-compare.jpg"
       ]
     },
     {
       "id": "mobile",
       "status": "pass",
-      "element": "Short landscape and narrow reading order",
-      "observation": "A portrait photograph introduces the menu above its rows. Short landscape puts that photograph beside the menu. At 320 and 844 by 390 the receipt and cover scroll vertically inside the dialog.",
-      "rationale": "The full receipt cannot fit a short screen. Keeping the rest reachable by natural vertical movement preserves readable amounts.",
-      "action": "Keep the close control, tested internal scrolling and flexible width for long inputs. Check native file pickers separately on physical phones.",
+      "element": "Mobile navigation",
+      "observation": "Menu expands in flow. Extended names increase print height.",
+      "rationale": "Keep controls and the photo clear at 320 pixels.",
+      "action": "Allow scrolling and natural wrap.",
       "screenshots": [
-        "qa/r54/320-roti-sore.webp",
-        "qa/r54/844-roti-sore.webp",
-        "qa/r54/844-personalisasi.webp",
-        "qa/r54/844-nota.webp",
-        "qa/r54/390-personalisasi.webp"
+        "qa/covers/320-menu.jpg",
+        "qa/covers/320-long.jpg"
       ]
     }
   ],
@@ -588,328 +315,148 @@
     "schemaVersion": 1,
     "device": {
       "mode": "emulated",
-      "details": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/. Touch input via Playwright and Chromium touch events. Element captures can exceed viewport height.",
-      "limitations": "No physical handset, mobile Safari or actual browser chrome measurement. Document visibility changes were simulated."
+      "details": "Touch Chrome pages at 320×720 and 390×844. Short landscape viewport at 640×360.",
+      "limitations": "No physical devices, WebKit or Firefox."
     },
     "sections": [
       "hero",
-      "transformasi",
-      "desain",
-      "dari-cetak",
-      "closing",
-      "service-intro",
-      "personal",
-      "business",
-      "alur",
-      "ketentuan",
-      "kontak",
-      "roti-sore",
-      "nota",
-      "personalisasi"
+      "design-lab"
     ],
     "inspections": [
       {
-        "width": 320,
-        "path": "qa/r54/320-hero-reduced-motion.webp",
-        "status": "pass",
+        "width": 390,
         "section": "hero",
-        "notes": "Offer and actions fit above the illuminated portal. The mark remains inside the opening."
-      },
-      {
-        "width": 320,
-        "path": "qa/r54/320-transformasi.webp",
+        "path": "qa/covers/390-opening.jpg",
         "status": "pass",
-        "section": "transformasi",
-        "notes": "Each of the three static steps has its own illustration and readable caption in source order."
-      },
-      {
-        "width": 320,
-        "path": "qa/r54/320-desain.webp",
-        "status": "pass",
-        "section": "desain",
-        "notes": "The entire Storybook capture is visible. The index, actions and navigation have their own rows."
-      },
-      {
-        "width": 320,
-        "path": "qa/r54/320-dari-cetak.webp",
-        "status": "pass",
-        "section": "dari-cetak",
-        "notes": "The CV, card and brochure each retain a square QR, adjacent phone and caption below. The final caption links to the menu."
-      },
-      {
-        "width": 320,
-        "path": "qa/r54/320-closing.webp",
-        "status": "pass",
-        "section": "closing",
-        "notes": "The silhouette stays above the order action. The three contact links fit beneath it."
-      },
-      {
-        "width": 320,
-        "path": "qa/r54/320-service-intro.webp",
-        "status": "pass",
-        "section": "service-intro",
-        "notes": "Both starting prices appear before the package links. The links can wrap without covering the prices."
-      },
-      {
-        "width": 320,
-        "path": "qa/r54/320-personal.webp",
-        "status": "pass",
-        "section": "personal",
-        "notes": "Both packages retain prices and separate selection buttons. The comparison labels stay in their columns."
-      },
-      {
-        "width": 320,
-        "path": "qa/r54/320-business.webp",
-        "status": "pass",
-        "section": "business",
-        "notes": "Demo link, base price, add-on controls and total follow one another vertically. Quantity and amount stay separate."
-      },
-      {
-        "width": 320,
-        "path": "qa/r54/320-alur.webp",
-        "status": "pass",
-        "section": "alur",
-        "notes": "Seven numbered steps have a separate number column and wrapped descriptions."
-      },
-      {
-        "width": 320,
-        "path": "qa/r54/320-ketentuan.webp",
-        "status": "pass",
-        "section": "ketentuan",
-        "notes": "The open policy remains in flow. Longer summaries leave room for their expand controls."
-      },
-      {
-        "width": 320,
-        "path": "qa/r54/320-kontak.webp",
-        "status": "pass",
-        "section": "kontak",
-        "notes": "Selected Halfmile, matching poster, draft and WhatsApp action stay inside the contact area."
+        "notes": "Catalogue and comparison links are distinct below both prices."
       },
       {
         "width": 390,
-        "path": "qa/r54/390-hero-reduced-motion.webp",
+        "section": "design-lab",
+        "path": "qa/covers/390-compare.jpg",
         "status": "pass",
+        "notes": "Top-to-bottom comparison keeps each poster at full column width. Swap stays below the second print."
+      },
+      {
+        "width": 320,
         "section": "hero",
-        "notes": "Offer and actions fit above the illuminated portal. The mark remains inside the opening."
-      },
-      {
-        "width": 390,
-        "path": "qa/r54/390-transformasi.webp",
+        "path": "qa/covers/320-opening.jpg",
         "status": "pass",
-        "section": "transformasi",
-        "notes": "Each of the three static steps has its own illustration and readable caption in source order."
-      },
-      {
-        "width": 390,
-        "path": "qa/r54/390-desain.webp",
-        "status": "pass",
-        "section": "desain",
-        "notes": "The entire Storybook capture is visible. The index, actions and navigation have their own rows."
-      },
-      {
-        "width": 390,
-        "path": "qa/r54/390-dari-cetak.webp",
-        "status": "pass",
-        "section": "dari-cetak",
-        "notes": "The CV, card and brochure each retain a square QR, adjacent phone and caption below. The final caption links to the menu."
-      },
-      {
-        "width": 390,
-        "path": "qa/r54/390-closing.webp",
-        "status": "pass",
-        "section": "closing",
-        "notes": "The silhouette stays above the order action. The three contact links fit beneath it."
-      },
-      {
-        "width": 390,
-        "path": "qa/r54/390-service-intro.webp",
-        "status": "pass",
-        "section": "service-intro",
-        "notes": "Both starting prices appear before the package links. The links can wrap without covering the prices."
-      },
-      {
-        "width": 390,
-        "path": "qa/r54/390-personal.webp",
-        "status": "pass",
-        "section": "personal",
-        "notes": "Both packages retain prices and separate selection buttons. The comparison labels stay in their columns."
-      },
-      {
-        "width": 390,
-        "path": "qa/r54/390-business.webp",
-        "status": "pass",
-        "section": "business",
-        "notes": "Demo link, base price, add-on controls and total follow one another vertically. Quantity and amount stay separate."
-      },
-      {
-        "width": 390,
-        "path": "qa/r54/390-alur.webp",
-        "status": "pass",
-        "section": "alur",
-        "notes": "Seven numbered steps have a separate number column and wrapped descriptions."
-      },
-      {
-        "width": 390,
-        "path": "qa/r54/390-ketentuan.webp",
-        "status": "pass",
-        "section": "ketentuan",
-        "notes": "The open policy remains in flow. Longer summaries leave room for their expand controls."
-      },
-      {
-        "width": 390,
-        "path": "qa/r54/390-kontak.webp",
-        "status": "pass",
-        "section": "kontak",
-        "notes": "Selected Halfmile, matching poster, draft and WhatsApp action stay inside the contact area."
+        "notes": "Catalogue and comparison links are distinct below both prices."
       },
       {
         "width": 320,
-        "path": "qa/r54/320-roti-sore.webp",
+        "section": "design-lab",
+        "path": "qa/covers/320-compare.jpg",
         "status": "pass",
-        "section": "roti-sore",
-        "notes": "The large basket introduces three named breads. Prices and quantity controls are separate below the photograph. The fictional shop label remains visible."
-      },
-      {
-        "width": 320,
-        "path": "qa/r54/320-nota.webp",
-        "status": "pass",
-        "section": "nota",
-        "notes": "The receipt shows four buns, total and selected pickup. At short heights the draft and actions are reached by scrolling inside the sheet."
-      },
-      {
-        "width": 320,
-        "path": "qa/r54/320-personalisasi.webp",
-        "status": "pass",
-        "section": "personalisasi",
-        "notes": "The Halfmile name sample, portrait and two fields fit. Lower controls follow in the same scrollable dialog."
-      },
-      {
-        "width": 390,
-        "path": "qa/r54/390-roti-sore.webp",
-        "status": "pass",
-        "section": "roti-sore",
-        "notes": "The large basket introduces three named breads. Prices and quantity controls are separate below the photograph. The fictional shop label remains visible."
-      },
-      {
-        "width": 390,
-        "path": "qa/r54/390-nota.webp",
-        "status": "pass",
-        "section": "nota",
-        "notes": "The receipt shows four buns, total and selected pickup. At short heights the draft and actions are reached by scrolling inside the sheet."
-      },
-      {
-        "width": 390,
-        "path": "qa/r54/390-personalisasi.webp",
-        "status": "pass",
-        "section": "personalisasi",
-        "notes": "The Halfmile name sample, portrait and two fields fit. Lower controls follow in the same scrollable dialog."
+        "notes": "Top-to-bottom comparison keeps each poster at full column width. Swap stays below the second print."
       }
     ],
     "states": [
       {
-        "width": 320,
-        "path": "qa/r54/320-hero-reduced-motion.webp",
-        "status": "pass",
-        "id": "reduced-motion",
-        "notes": "The stationary entry preserves the full offer. Static workshop and print states remain available below."
-      },
-      {
-        "width": 320,
-        "path": "qa/r54/320-mast-navigation-touch.webp",
-        "status": "pass",
-        "id": "navigation-touch",
-        "notes": "Opening the menu moves the headline down. Escape returns focus to the toggle."
-      },
-      {
-        "width": 320,
-        "path": "qa/r54/320-hero-text-resize.webp",
-        "status": "pass",
-        "id": "text-resize",
-        "notes": "At 200% root size, actions stack and the text grows down without horizontal scrolling."
-      },
-      {
-        "width": 320,
-        "path": "qa/r54/320-hero-spacing-override.webp",
-        "status": "pass",
-        "id": "spacing-override",
-        "notes": "Increased line, letter, word and paragraph spacing leaves the actions clear."
-      },
-      {
-        "width": 320,
-        "path": "qa/r54/320-desain-long-content.webp",
-        "status": "pass",
-        "id": "long-content",
-        "notes": "Pencil Sketch Loader and 06 / 07 fit above the architecture use case."
-      },
-      {
-        "width": 320,
-        "path": "qa/r54/320-hero-normal-scroll.webp",
-        "status": "pass",
+        "width": 390,
         "id": "normal-scroll",
-        "notes": "Normal motion opens with two clear actions and a single logo in the portal."
+        "path": "qa/covers/390-opening.jpg",
+        "status": "pass",
+        "notes": "Catalogue and comparison links are distinct below both prices."
+      },
+      {
+        "width": 390,
+        "id": "motion-stability",
+        "path": "qa/covers/390-transition.jpg",
+        "status": "pass",
+        "notes": "Pale labels and orange active underline remain visible over dark paper."
+      },
+      {
+        "width": 390,
+        "id": "navigation-touch",
+        "path": "qa/covers/390-menu.jpg",
+        "status": "pass",
+        "notes": "Open menu pushes heading down. Escape collapses it."
+      },
+      {
+        "width": 390,
+        "id": "long-content",
+        "path": "qa/covers/390-long.jpg",
+        "status": "pass",
+        "notes": "Long unbroken strings wrap within both covers, with vertical scrolling."
+      },
+      {
+        "width": 390,
+        "id": "reduced-motion",
+        "path": "qa/covers/390-reduced.jpg",
+        "status": "pass",
+        "notes": "Static display keeps comparison reachable."
+      },
+      {
+        "width": 390,
+        "id": "text-resize",
+        "path": "qa/covers/390-resize.jpg",
+        "status": "pass",
+        "notes": "200% root font size stacks prices without horizontal overflow."
+      },
+      {
+        "width": 390,
+        "id": "spacing-override",
+        "path": "qa/covers/390-spacing.jpg",
+        "status": "pass",
+        "notes": "Heading stays on one line with .12em tracking and .16em word spacing."
       },
       {
         "width": 320,
-        "path": "qa/r54/320-transformasi-motion-stability.webp",
-        "status": "pass",
-        "id": "motion-stability",
-        "notes": "Step 02 and its assembly remain distinct. Rotating twice did not introduce a second canvas or horizontal overflow."
-      },
-      {
-        "width": 390,
-        "path": "qa/r54/390-hero-reduced-motion.webp",
-        "status": "pass",
-        "id": "reduced-motion",
-        "notes": "The stationary entry preserves the full offer. Static workshop and print states remain available below."
-      },
-      {
-        "width": 390,
-        "path": "qa/r54/390-mast-navigation-touch.webp",
-        "status": "pass",
-        "id": "navigation-touch",
-        "notes": "Opening the menu moves the headline down. Escape returns focus to the toggle."
-      },
-      {
-        "width": 390,
-        "path": "qa/r54/390-hero-text-resize.webp",
-        "status": "pass",
-        "id": "text-resize",
-        "notes": "At 200% root size, actions stack and the text grows down without horizontal scrolling."
-      },
-      {
-        "width": 390,
-        "path": "qa/r54/390-hero-spacing-override.webp",
-        "status": "pass",
-        "id": "spacing-override",
-        "notes": "Increased line, letter, word and paragraph spacing leaves the actions clear."
-      },
-      {
-        "width": 390,
-        "path": "qa/r54/390-desain-long-content.webp",
-        "status": "pass",
-        "id": "long-content",
-        "notes": "Pencil Sketch Loader and 06 / 07 fit above the architecture use case."
-      },
-      {
-        "width": 390,
-        "path": "qa/r54/390-hero-normal-scroll.webp",
-        "status": "pass",
         "id": "normal-scroll",
-        "notes": "Normal motion opens with two clear actions and a single logo in the portal."
+        "path": "qa/covers/320-opening.jpg",
+        "status": "pass",
+        "notes": "Catalogue and comparison links are distinct below both prices."
       },
       {
-        "width": 390,
-        "path": "qa/r54/390-transformasi-motion-stability.webp",
-        "status": "pass",
+        "width": 320,
         "id": "motion-stability",
-        "notes": "Step 02 and its assembly remain distinct. Rotating twice did not introduce a second canvas or horizontal overflow."
+        "path": "qa/covers/320-transition.jpg",
+        "status": "pass",
+        "notes": "Pale labels and orange active underline remain visible over dark paper."
       },
       {
-        "width": 844,
-        "path": "qa/r54/844-hero-landscape.webp",
+        "width": 320,
+        "id": "navigation-touch",
+        "path": "qa/covers/320-menu.jpg",
         "status": "pass",
+        "notes": "Open menu pushes heading down. Escape collapses it."
+      },
+      {
+        "width": 320,
+        "id": "long-content",
+        "path": "qa/covers/320-long.jpg",
+        "status": "pass",
+        "notes": "Long unbroken strings wrap within both covers, with vertical scrolling."
+      },
+      {
+        "width": 320,
+        "id": "reduced-motion",
+        "path": "qa/covers/320-reduced.jpg",
+        "status": "pass",
+        "notes": "Static display keeps comparison reachable."
+      },
+      {
+        "width": 320,
+        "id": "text-resize",
+        "path": "qa/covers/320-resize.jpg",
+        "status": "pass",
+        "notes": "200% root font size stacks prices without horizontal overflow."
+      },
+      {
+        "width": 320,
+        "id": "spacing-override",
+        "path": "qa/covers/320-spacing.jpg",
+        "status": "pass",
+        "notes": "Heading stays on one line with .12em tracking and .16em word spacing."
+      },
+      {
+        "width": 640,
         "id": "landscape",
-        "notes": "The actions sit left of the arch on a short viewport. The menu stays visible at the top."
+        "path": "qa/covers/640-reduced.jpg",
+        "status": "pass",
+        "notes": "Short viewport flows vertically with no pinned tour."
       }
     ]
   }
