@@ -6,7 +6,6 @@
   const file = by('visitor-photo'), portrait = by('cover-image'), status = by('photo-status');
   const cover = by('cover'), official = by('official-cover');
   const tiles = Array.from(gallery.querySelectorAll('.design-entry'));
-  const share = by('share-design'), feedback = by('share-feedback'), fallback = by('share-fallback');
   let imageUrl = '', revision = 0;
 
   function update() {
@@ -78,36 +77,72 @@
     }
   });
   by('clear-cover').onclick = reset;
-  by('try-name').addEventListener('click',update);
-  for (const field of [name,role]) field.addEventListener('input',update);
-  direction.addEventListener('change',update);
-  lab.addEventListener('close',reset);
-  window.addEventListener('pagehide',reset);
-  by('try-name').hidden = false;
 
-  // Social crawlers get a static HTML page. No input values or query strings are copied.
-  share.hidden = false;
-  const active = () => gallery.querySelector('[data-slot="0"]');
-  const clearShare = () => { feedback.textContent = ''; fallback.hidden = true; };
-  new MutationObserver(clearShare).observe(gallery.parentElement,{attributes:true,attributeFilter:['data-exhibit']});
-  share.onclick = async () => {
-    const tile = active();
-    const url = new URL('./bagikan/'+tile.dataset.direction+'/',location.href).href;
-    const title = tile.querySelector('h3').textContent+' · Lazarus Dev';
-    clearShare();
-    if (navigator.share) {
-      try { await navigator.share({url,title}); return; }
-      catch (error) { if (error.name === 'AbortError') return; }
-    }
-    try {
-      await navigator.clipboard.writeText(url);
-      if (tile === active()) feedback.textContent = 'Tautan '+title+' disalin.';
-    } catch {
-      if (tile !== active()) return;
-      feedback.textContent = 'Salin tautan berikut.';
-      fallback.value = url;
-      fallback.hidden = false;
-      fallback.select();
-    }
+  for (const field of [name,role]) field.addEventListener('input',update);
+  lab.addEventListener('close',()=>{ reset(); by('lab-frame-host').replaceChildren(); });
+  window.addEventListener('pagehide',()=>{ lab.close(); reset(); });
+  const find = slug => tiles.find(t=>t.dataset.direction===slug);
+  const feature = by('feature');
+  let current = 'halfmile';
+  for (const button of document.querySelectorAll('[data-slug]')) button.onclick=()=>{
+    current=button.dataset.slug;
+    for(const option of button.parentElement.children) option.setAttribute('aria-pressed',option===button);
+    const tile=find(current), img=feature.querySelector('img');
+    img.hidden=!tile;
+    feature.querySelector('.bread').hidden=!!tile;
+    feature.href=tile ? tile.querySelector('a').href : './roti-sore/';
+    feature.querySelector('b').textContent=tile ? tile.querySelector('h3').textContent : 'Roti Sore · Toko fiktif';
+    if(tile){img.src=tile.querySelector('img').src; img.alt=tile.querySelector('p').textContent;}
   };
+  function render(){
+    const tile=find(direction.value), link=tile.querySelector('a');
+    const personal=lab.dataset.mode==='personal';
+    by('lab-title').textContent=tile.querySelector('h3').textContent;
+    by('lab-standalone').href=link.href;
+    by('personal-view').hidden=!personal;
+    by('lab-viewport').hidden=personal;
+    lab.querySelector('.lab-devices').hidden=personal;
+    by('lab-explain').textContent=personal ? 'Simulasi sampul di perangkatmu.' : 'Demo lokal. Tampilan situs resmi bisa berbeda.';
+    if(personal) return update();
+    const frame=document.createElement('iframe');
+    frame.title=by('lab-title').textContent;
+    frame.src=link.dataset.localPreview;
+    by('lab-loading').hidden=false;
+    frame.onload=()=>{by('lab-loading').hidden=true;};
+    by('lab-frame-host').replaceChildren(frame);
+  }
+  function open(tile,personal=false){
+    lab.dataset.mode=personal?'personal':'preview';
+    direction.value=tile.dataset.direction;
+    render();
+    lab.showModal();
+  }
+  by('lab-close').onclick=()=>lab.close();
+  by('lab-choose').onclick=()=>location.assign('./layanan.html?design='+direction.value+'#pesan');
+  direction.onchange=render;
+  for(const btn of lab.querySelectorAll('[data-lab-device]')) btn.onclick=()=>{
+    by('lab-viewport').dataset.device=btn.dataset.labDevice;
+    for(const b of btn.parentElement.children)b.setAttribute('aria-pressed',b===btn);
+  };
+  function intercept(e,tile){
+    if(!tile||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||!lab.showModal)return;
+    e.preventDefault();open(tile);
+  }
+  feature.onclick=e=>intercept(e,find(current));
+  for(const tile of tiles){
+    tile.querySelector('a').onclick=e=>intercept(e,tile);
+    tile.querySelector('[data-fit]').onclick=()=>open(tile,true);
+    const share=tile.querySelector('[data-share]');
+    share.onclick=async()=>{
+      const url=new URL('./bagikan/'+tile.dataset.direction+'/',location.href).href;
+      try{
+        if(navigator.share)return await navigator.share({url});
+        await navigator.clipboard.writeText(url);
+        share.textContent='Disalin';
+        setTimeout(()=>share.textContent='Bagikan',2500);
+      }catch(e){if(e.name!=='AbortError')window.prompt('Salin tautan desain',url);}
+    };
+  }
+  const shared=find(new URLSearchParams(location.search).get('preview'));
+  if(shared)shared.querySelector('a').focus();
 })();
