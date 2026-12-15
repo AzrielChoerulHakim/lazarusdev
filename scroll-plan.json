@@ -8,26 +8,14 @@
       "navigate-longform",
       "scan-chapters"
     ],
-    "constraints": "Existing event-driven scheduler and native scroll, one shared WebGL renderer for other sections. ACT IV uses a projective 2.5D intro as part of existing sticky evidence exchange, no new scheduler or renderer; short, reduced-motion, no-JS and content-fit fallback.",
+    "constraints": "Native page scroll, one sticky product demonstration and user-controlled overrides. No added scene, renderer or extra scroll distance.",
     "baseline": "semantic-document"
   },
   "evidence": [
     {
-      "id": "sop-v2",
-      "claim": "Seven approved ordering stages with distinct actual inputs and deliverables, from package choice through live URL.",
-      "source": "Lazarus_Dev_Konten_Website_Harga_SOP_ToS-v2.docx, pages 4–5; layanan.html #alur",
-      "status": "verified",
-      "tags": [
-        "verified-evidence",
-        "verified-sections",
-        "verified-process",
-        "verified-chronology"
-      ]
-    },
-    {
       "id": "catalogue-sections",
-      "claim": "Three Workshop chapters and three print cases in the five-scene landing, seven previews and direct links to the separate service route.",
-      "source": "index.html and layanan.html at 703572a5009a66d9ce60f63aca737e86443fda91",
+      "claim": "Karya, CV and Usaha link the opening to Halfmile, Orbit Timeline and Roti Sore before the seven-item catalogue.",
+      "source": "index.html and assets/studio/scroll-director.js at 9fc6a49a08fbbcd233714a0cc146eb44c68c55cb",
       "status": "verified",
       "tags": [
         "verified-sections",
@@ -38,12 +26,12 @@
   "selections": [
     {
       "systemId": "sticky-evidence-exchange",
-      "why": "Compare the three actual stages of website assembly and three physical specimens with the website each opens.",
-      "readerBenefit": "Follow one transformation at a time while retaining the visual origin of each piece.",
-      "implementation": "One native sticky evidence exchange with workshop anchors .20, .50, 1 and the existing Desk camera. Keep short, text-stressed and reduced layouts in flow. The gallery changes only on deliberate input. Cloud drift is CSS only and pauses outside the viewport, under a modal and in a hidden document. No extra scroll distance or renderer. Bakery opens only by explicit input and returns to the same print position.",
-      "stateSource": "Native section geometry and one coalesced scheduler for #transformasi and #dari-cetak. CSS time for the decorative cloud layers only.",
+      "why": "Demonstrate how the same shop layout adapts to a phone next to portfolio and CV examples.",
+      "readerBenefit": "Follow the changing layout or deliberately hold one example and examine it before opening.",
+      "implementation": "Keep one sticky stage. A manual selection pauses the exchange until Ikuti guliran is activated. The local bakery frame exists only during its scrolling sample. Cover comparison uses native controls and normal dialog overflow.",
+      "stateSource": "Native #hero progress and explicit manual choice, reconciled by one frame scheduler.",
       "sourceBasis": "docs-reviewed",
-      "sourceDescription": "Design OS f6770271a1a1a0fe3f0209a8faada238331d3a3e and the five-room native flow at 703572a5009a66d9ce60f63aca737e86443fda91",
+      "sourceDescription": "Lazarus Design OS f6770271a1a1a0fe3f0209a8faada238331d3a3e and commercial stage 9fc6a49a08fbbcd233714a0cc146eb44c68c55cb",
       "evidenceIds": [
         "catalogue-sections"
       ],
@@ -53,31 +41,9 @@
       ],
       "rejectionConsidered": "No fabricated work-in-progress screenshot or animated illustration, no SVG path, no artificial scrolling distance.",
       "fallback": {
-        "noJs": "Complete semantic chapters and static inline illustrations.",
-        "reducedMotion": "Static inline figures, no narrative GPU rendering or sticky stage.",
-        "mobile": "At height >=620 and normal font size, a compact sticky stage occupies at most 29vh plus caption and leaves reading space. Short viewport, large text, unavailable WebGL or reduced motion returns to inline specimens; native scroll throughout. ACT IV uses independent portrait source, two-plus-one specimen layout, no pin on short screens."
-      }
-    },
-    {
-      "systemId": "chapter-index-sync",
-      "why": "Five service sections are long enough that desktop readers need a clear indication of their current section.",
-      "readerBenefit": "Find pricing, procedure, legal terms and contact without creating a second navigation branch.",
-      "implementation": "Existing single navigation receives aria-current=location from one active section; desktop sticky header only when sufficient width and height.",
-      "stateSource": "Ordered main section IDs and the same coalesced scroll snapshot; anchors remain native, no hash rewriting.",
-      "sourceBasis": "docs-reviewed",
-      "sourceDescription": "Design OS f6770271a1a1a0fe3f0209a8faada238331d3a3e and the five-room native flow at 703572a5009a66d9ce60f63aca737e86443fda91",
-      "evidenceIds": [
-        "catalogue-sections"
-      ],
-      "nonTransferable": [
-        "Source demo navigation styling",
-        "Floating chapter overlays"
-      ],
-      "rejectionConsidered": "No extra progress rail or duplicate mobile navigation; the current existing menu is sufficient.",
-      "fallback": {
-        "noJs": "Normal header with working native fragment links and no sticky behavior.",
-        "reducedMotion": "Active link updates discretely; no transition or persistent header.",
-        "mobile": "Existing collapsible in-flow menu stays non-sticky; active section appears when opened."
+        "noJs": "Static Halfmile preview, seven catalogue links, direct pricing links and bakery route.",
+        "mobile": "Native flow below 650px in height or when text does not fit. Stacked cover proofs and tap controls.",
+        "reducedMotion": "Static stage with manual product switch, accessible navigation and cover comparison."
       }
     }
   ],
@@ -101,123 +67,8 @@
     }
   ],
   "qa": {
-    "reviewedCommit": "ea328724855164ada3ce1b2fd1e685c3894bdaf8",
-    "environment": "Linux x64, Node 22.24.0, Chrome for Testing 141.0.7390.54 headless shell, SwiftShader, Playwright 1.56.1, Sharp 0.34.3. Local HTTP under /lazarusdev/.",
-    "checks": [
-      {
-        "id": "no-js-content",
-        "status": "pass",
-        "notes": "With JS disabled at 320 and 390, all seven links, three story images and three QR codes remain. The order area provides a contact link.",
-        "evidencePath": "qa/r54/verification.json"
-      },
-      {
-        "id": "reduced-motion",
-        "status": "pass",
-        "notes": "Static Workshop steps, complete paper examples and stationary closing poster are visible under reduced motion.",
-        "evidencePath": "qa/r54/verification.json"
-      },
-      {
-        "id": "mobile-320",
-        "status": "pass",
-        "notes": "320x568 portrait section review plus 320x720 bidirectional scroll. No horizontal overflow.",
-        "evidencePath": "qa/r54/verification.json"
-      },
-      {
-        "id": "mobile-390",
-        "status": "pass",
-        "notes": "390x844 section review, full scroll and ten cloud returns, plus 667 and 731 height repeats.",
-        "evidencePath": "qa/r54/verification.json"
-      },
-      {
-        "id": "short-height",
-        "status": "pass",
-        "notes": "844x390 and 1024x600 use short-screen fallback where the pinned artwork cannot fit. Both passed coverage.",
-        "evidencePath": "qa/r54/verification.json"
-      },
-      {
-        "id": "keyboard",
-        "status": "pass",
-        "notes": "Gallery arrows, wrap, Escape and menu focus return checked. Buttons remain available without swipe.",
-        "evidencePath": "qa/r54/verification.json"
-      },
-      {
-        "id": "reverse-scroll",
-        "status": "pass",
-        "notes": "All four scroll traces traverse the atelier in both directions without width jumps or progress reversals.",
-        "evidencePath": "qa/r54/verification.json"
-      },
-      {
-        "id": "touch",
-        "status": "pass",
-        "notes": "CDP horizontal touch gesture moved Storybook to Halfmile. Tapping through the Lab carried it to the order.",
-        "evidencePath": "qa/r54/verification.json"
-      },
-      {
-        "id": "scroll-escape",
-        "status": "pass",
-        "notes": "Native scrolling reached Closing and returned to the top. Resize races did not trigger script scroll correction.",
-        "evidencePath": "qa/r54/verification.json"
-      },
-      {
-        "id": "semantic-reading-order",
-        "status": "pass",
-        "notes": "Static stages read materials, arrangement and website in sequence. Each printed example is paired with its caption.",
-        "evidencePath": "qa/r54/verification.json"
-      },
-      {
-        "id": "performance",
-        "status": "pass",
-        "notes": "Verified one renderer, gated cloud clocks and lazy Closing media. See the paired synthetic samples and measurement limits.",
-        "evidencePath": "qa/r54/verification.json"
-      },
-      {
-        "id": "source-rights",
-        "status": "pass",
-        "notes": "Existing paintings, licensed Manrope and studio catalogue. Generated food illustrations and original bakery mark for the fictional shop. No client case.",
-        "evidencePath": "qa/r54/verification.json"
-      },
-      {
-        "id": "focus-order",
-        "status": "pass",
-        "notes": "Closing the mobile menu returned focus to its button. The Lab restores focus to its opener.",
-        "evidencePath": "qa/r54/verification.json"
-      },
-      {
-        "id": "reading-order",
-        "status": "pass",
-        "notes": "Five sections remain in source order. The short viewport does not require scrubbing to read the material.",
-        "evidencePath": "qa/r54/verification.json"
-      },
-      {
-        "id": "resize",
-        "status": "pass",
-        "notes": "Normal and rapid resize at the Desk handoff did not introduce programmatic scroll calls. Two rotation cycles per narrow screen.",
-        "evidencePath": "qa/r54/verification.json"
-      },
-      {
-        "id": "anchor-deeplink",
-        "status": "pass",
-        "notes": "Each share link opened the right work and each design parameter arrived at the correct service order. Native #desain and #dari-cetak routes tested.",
-        "evidencePath": "qa/r54/verification.json"
-      },
-      {
-        "id": "hash-history",
-        "status": "pass",
-        "notes": "Back and forward from the Halfmile selection retained the chosen slug and order after forward navigation.",
-        "evidencePath": "qa/r54/verification.json"
-      },
-      {
-        "id": "active-state",
-        "status": "pass",
-        "notes": "One active catalogue slot, correct index and correct link for each selection including wrap. Three Workshop poses verified.",
-        "evidencePath": "qa/r54/verification.json"
-      },
-      {
-        "id": "sticky-header",
-        "status": "pass",
-        "notes": "Short portrait uses the compact menu. Desktop section captures and anchor transitions retain the header offset.",
-        "evidencePath": "qa/r54/verification.json"
-      }
-    ]
+    "reviewedCommit": "",
+    "environment": "",
+    "checks": []
   }
 }

@@ -19,7 +19,7 @@ try {
     page.on('pageerror',e=>errors.push(e.message));
     const shot=async name=>{
       const buffer=await page.screenshot({path:out+'/'+width+'-'+name+'.png',animations:'disabled'});
-      if((width===390||width===1440)&&['compare','opening','transition'].includes(name)){
+      if(([320,390,1440].includes(width)&&['compare','opening','transition'].includes(name))||([320,390,640].includes(width)&&['spacing','resize','menu','reduced','photo','long'].includes(name))){
         const jpg=await sharp(buffer).resize({width:Math.min(width,680)}).jpeg({quality:74}).toBuffer();
         console.log('PROOF-'+width+'-'+name+' '+jpg.toString('base64'));
       }
@@ -31,6 +31,11 @@ try {
     };
     await page.goto(base);await page.evaluate(()=>document.fonts.ready);await page.waitForTimeout(300);
     await shot('opening');await check();
+    await page.click('#try-pair');
+    assert.equal(await page.locator('#other-proof').isVisible(),true);
+    assert.notEqual(await page.inputValue('#other-direction'),await page.inputValue('#lab-direction'));
+    await page.keyboard.press('Escape');await page.waitForTimeout(100);
+    assert.equal(await page.evaluate(()=>document.activeElement.id),'try-pair');
     if(await page.locator('#hero.moving').count()){
       await step(.18);await shot('transition');
       await step(.33);
@@ -64,11 +69,19 @@ try {
     await page.setInputFiles('#visitor-photo','roti-sore/susu.webp');
     await page.waitForSelector('#other-cover .cover-art img:not([hidden])');
     assert.equal(await page.getAttribute('#cover-image','src'),await page.getAttribute('#other-cover .cover-art img','src'));
+    await page.locator('dialog').evaluate(d=>d.scrollTop=0);await shot('photo');
+    for(const value of ['foreshore','ninth-meridian','mode','orbit-timeline','pencil-sketch','halfmile','cullet']){
+      await page.selectOption('#lab-direction',value);
+      assert.notEqual(await page.inputValue('#other-direction'),value);
+      assert.equal(await page.getAttribute('#cover','data-look'),value);
+      await check();
+    }
     await page.fill('#visitor-name','W'.repeat(48));await page.fill('#visitor-role','P'.repeat(72));
-    await check();await shot('long');
+    await page.locator('dialog').evaluate(d=>d.scrollTop=0);await check();await shot('long');
     await page.click('#clear-cover');assert.equal(await page.locator('#personal-view img[src^="blob:"]').count(),0);
     await page.keyboard.press('Escape');await page.waitForTimeout(100);
     assert.equal(await page.inputValue('#visitor-name'),'');
+    assert.equal(await page.locator('#other-cover .cover-text').textContent(),'');
     await page.emulateMedia({reducedMotion:'reduce'});
     await page.waitForSelector('#hero:not(.moving)');await page.evaluate(()=>scrollTo(0,0));await shot('reduced');
     for(const [id,css] of [['resize','html{font-size:200%}'],['spacing','*{letter-spacing:.12em!important;word-spacing:.16em!important;line-height:1.5!important}']]){
@@ -79,7 +92,9 @@ try {
     }
     await page.locator('[data-fit]').first().click();
     await page.click('#compare-toggle');await page.selectOption('#other-direction','mode');await page.click('#use-other');
-    await page.click('#lab-choose');await page.waitForURL(base+'layanan.html?design=mode#pesan');
+    const destination=page.waitForRequest(r=>r.isNavigationRequest()&&r.url().split('#')[0]===base+'layanan.html?design=mode');
+    await Promise.all([destination,page.click('#lab-choose')]);
+    await page.waitForURL(base+'layanan.html#pesan');
     assert.equal(await page.inputValue('#order-design'),'mode');
     assert.deepEqual(errors,[]);
     console.log('COVERS PASS',width,height);await page.close();

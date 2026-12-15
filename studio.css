@@ -211,7 +211,7 @@
 [data-look=halfmile]{--stock:#f2eee1;--type:#171714;--spot:#aa261a}
 [data-look=halfmile] .cover-text{text-transform:uppercase;font-weight:800}
 [data-look=halfmile] .cover-text span{padding-top:2cqw;border-top:1px solid;letter-spacing:.04em}
-[data-look=halfmile] .cover-art{background-position:95% 100%;aspect-ratio:1;filter:grayscale(1)}
+[data-look=halfmile] .cover-art{background-position:95% 100%;background-size:116cqw auto;aspect-ratio:1;filter:grayscale(1)}
 [data-look=foreshore]{--stock:#f7efdd;--type:#38382b;--spot:#305e42}
 [data-look=foreshore]:is(#cover,#other-cover)>div{padding-bottom:17cqw}
 [data-look=foreshore]:is(#cover,#other-cover)>div:after{content:'';position:absolute;inset:auto 0 0;height:15cqw;background:var(--work) bottom center/100% auto}
@@ -371,7 +371,7 @@ body .mast .nav .buy,body .mast .nav .nav-contact,.edition .buy{border-radius:0 
 #hero{display:block;padding:0}
 .stage{--t:0;--exit:0;position:relative;isolation:isolate;overflow:clip;padding:2vw 5vw 5vw;display:grid;grid-template-columns:38% 58%;gap:3vw 4%;align-items:center}
 .stage:before{content:"";position:absolute;inset:0;background:var(--ink);clip-path:inset(0 0 0 max(0%,calc(100% - var(--t)*154%)));z-index:-1}
-.stage h1{grid-column:1/-1;display:flex;align-items:center;gap:4vw;line-height:.9;margin:0;letter-spacing:-.068em;font-weight:800;font-size:min(15.7vw,24svh);transform:translateY(calc(-115% * var(--t)));opacity:calc(1 - var(--t)*1.45)}
+.stage h1{grid-column:1/-1;display:flex;align-items:center;gap:4vw;line-height:.9;margin:0;letter-spacing:-.055em;font-weight:800;font-size:min(15.7vw,24svh);transform:translateY(calc(-115% * var(--t)));opacity:calc(1 - var(--t)*1.45)}
 .stage h1 em{font:italic 400 .42em/.84 Georgia,serif;letter-spacing:-.04em}
 .stage .lead{opacity:calc(1 - var(--t)*1.6);transform:translateX(calc(-40% * var(--t)));align-self:center}
 .lead p{margin:0 0 1.2em;font-size:clamp(18px,1.7vw,34px);letter-spacing:-.035em;max-width:26ch}
@@ -543,4 +543,13 @@ body .mast .nav .buy,body .mast .nav .nav-contact,.edition .buy{border-radius:0 
   #design-lab .lab-controls select{flex:1 1 135px}
   #design-lab .lab-header{gap:8px}
   .proof p{font-size:clamp(21px,6vw,28px)}
+}
+
+#design-lab[data-mode=personal] .lab-header{position:sticky;top:0;z-index:3}
+#design-lab[data-mode=personal]{scroll-padding-top:92px}
+#personal-view .cover-text{hyphens:auto}
+#personal-view .cover-text strong,#personal-view .cover-text em{line-height:1.04}
+@media(max-width:480px){
+  #design-lab .lab-controls #compare-toggle{max-width:100%}
+  #personal-view .cover-text{font-size:7.35cqw}
 }

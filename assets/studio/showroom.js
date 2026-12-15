@@ -69,7 +69,8 @@
     direction.value=other.value;
     other.value=previous;
     render();
-    by('primary-caption').scrollIntoView({block:'nearest'});
+    direction.focus({preventScroll:true});
+    lab.scrollTop=0;
   };
 
   function discard() {
