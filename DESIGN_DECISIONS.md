@@ -48,3 +48,13 @@ On phones keep the short photographic introduction before three menu rows and a 
 ### Local measurement
 
 Add ?ukur=1 to a studio link to start an explicit diagnostic session in that tab. Open window.lazarusReport() in the browser console to inspect the latest visits. ?ukur=0 clears it. The tool keeps page categories, aggregate button clicks and supported browser timing observations in session storage only. No names, files, order contents, query values or analytics endpoint. A contact click is not a sale. Maximum interaction duration and accumulated layout shifts are diagnostic observations, not field INP or a formal CLS window.
+
+## Storefront palette, December 2026
+
+The storefront must hold seven different portfolio palettes, from Halfmile photography to the violet Cullet sample. We compared the same opening and photograph in [three studies](https://github.com/AzrielChoerulHakim/lazarusdev/actions/runs/49500116279).
+
+- Yellow #ffca15 and green-black ink keep the documentary print distinct and the prices easy to read. The yellow returns in the cover selector and the closing action. Keep extended reading on silver or neutral stock.
+- The cyan #92c9ec study keeps the original pastel value range. The orange backing competes with the title and the cool sheet comes too close to MØDE.
+- The vermilion #f84b27 field competes with the red Halfmile title and leaves less contrast for small type. Reserve it for the edge behind the print and the threshold mark.
+
+The photograph, food illustration, seven cover stocks and customer photos keep their own colours. A single ink replaces the violet checkout gradient and the previous mulberry stage. Use a dark oxide for links on light surfaces and yellow on the dark tour. Two contrasting edges mark keyboard focus.
