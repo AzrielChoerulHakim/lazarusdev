@@ -66,3 +66,11 @@ assert.ok(gzipSync(readFileSync('studio.css')).length<35000);
  assert.equal(cases,7834368);
  console.log('PRICING_MATRIX_PASS',cases);
 }
+
+const director = readFileSync('assets/studio/scroll-director.js','utf8');
+new vm.Script(director);
+assert.ok(html.includes('assets/studio/scroll-director.js'));
+assert.equal((html.match(/<details class="tariff">/g)||[]).length,3);
+assert.ok(director.includes('prefers-reduced-motion') && director.includes('removeFrame()'));
+assert.ok(!director.includes('preventDefault('),'native scrolling must remain available');
+assert.ok(gzipSync(director+showroom+scripts).length<15000);

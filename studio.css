@@ -276,10 +276,6 @@ body .mast .nav a:hover,.edition a:hover{color:var(--accent)}
 .edition .buy,body .mast .nav .buy,.services .mast .nav .nav-contact{display:inline-block;padding:12px 22px;background:var(--ink);color:white;text-decoration:none;font-weight:700}
 .edition .buy:hover,body .mast .nav .buy:hover{background:var(--accent);color:white}
 .edition main{width:90%;max-width:1560px;margin:auto}
-#hero{display:grid;grid-template-columns:40fr 56fr;gap:4%;align-items:center;padding:clamp(44px,6vw,106px) 0}
-#hero>*{min-width:0}
-.lead h1,.spread h2,#closing h2{font:750 clamp(3rem,6.65vw,7.3rem)/.99 Manrope,Arial,sans-serif;letter-spacing:-.077em;color:inherit}
-.lead h1 span{color:#d93624}
 .lead p{max-width:33ch;font-size:clamp(1.04rem,1.38vw,1.45rem);line-height:1.45;margin:1.45em 0}
 .starting{display:flex;gap:1.6em;flex-wrap:wrap;margin-bottom:1.65em}
 .starting a{font-size:.94rem;text-decoration:none}
@@ -365,3 +361,110 @@ a.line{gap:8px}
 .design-frame img{transition:transform .3s}
 .design-preview:hover img{transform:scale(1.025)}
 }
+
+/* Mulberry / celadon. A single sticky stage owns all scroll interpolation. */
+body.edition,body.services{--paper:#d0e4d5;--ink:#35172e;--midnight:#35172e;--accent:#742951;--mint:#f5a879;--lavender:#d0e4d5;--line:#35172e52;--white:#f5f8e8;--muted:#533c50}
+body .brand-symbol{background:var(--ink)}
+body .mast{border:0}
+body .mast .nav .buy,body .mast .nav .nav-contact,.edition .buy{border-radius:0 22px 0 22px}
+.edition main{width:100%;max-width:none}
+#hero{display:block;padding:0}
+.stage{--t:0;--exit:0;position:relative;isolation:isolate;overflow:clip;padding:2vw 5vw 5vw;display:grid;grid-template-columns:38% 58%;gap:3vw 4%;align-items:center}
+.stage:before{content:"";position:absolute;inset:0;background:var(--ink);clip-path:inset(calc(100% - var(--t)*100%) 0 0);z-index:-1}
+.stage h1{grid-column:1/-1;display:flex;align-items:center;gap:4vw;line-height:.9;margin:0;letter-spacing:-.095em;font-weight:800;font-size:min(16.4vw,25svh);transform:translateY(calc(-115% * var(--t)));opacity:calc(1 - var(--t)*1.45)}
+.stage h1 em{font:italic 400 .42em/.84 Georgia,serif;letter-spacing:-.065em}
+.stage .lead{opacity:calc(1 - var(--t)*1.5);transform:translateX(calc(-40% * var(--t)));align-self:center}
+.lead p{margin:0 0 1.2em;font-size:clamp(18px,1.7vw,34px);letter-spacing:-.035em;max-width:26ch}
+.stage .starting{gap:1.6vw}
+.stage .starting b{font-size:clamp(18px,2vw,40px)}
+.show{position:relative;min-width:0;color:var(--ink)}
+.show .print{padding:0;background:transparent;position:relative;isolation:isolate}
+.print>img,.bread{aspect-ratio:1.6;object-fit:cover}
+#feature{position:relative}
+#feature:before{content:"";position:absolute;inset:0 0 12%;background:var(--mint);transform:rotate(calc(4deg - var(--t)*4deg)) translate(1.3%,2%);z-index:-1;opacity:calc(1 - var(--t))}
+.show .switch{margin:0 0 8px}
+.show .switch button{min-height:44px}
+.show .caption{padding-top:10px}
+.show .proof{display:none}
+.moving{height:350svh}
+.moving .stage{position:sticky;top:0;height:100svh;grid-template-rows:auto 1fr;gap:0 4%;padding-block:2svh 3svh}
+.moving .show{position:absolute;width:min(51vw,72svh);right:5vw;bottom:calc(12svh + var(--t)*37svh);transform:translateY(calc(var(--t)*50%)) scale(calc(1 + .12*var(--t) - .18*var(--exit)));transform-origin:right center}
+.moving .lead{padding-bottom:10svh}
+.taken .show,.taken #feature:hover,.taken .switch button[aria-pressed=true]{color:var(--white)}
+.taken .switch button[aria-pressed=true]{color:var(--mint)}
+.taken .proof{display:block;position:absolute;right:108%;width:30vw;top:22%;font-size:.9rem}
+.proof p{font:italic 400 clamp(28px,min(3.45vw,6svh),68px)/1 Georgia,serif;letter-spacing:-.045em;margin-bottom:1.5rem}
+#resize-demo{position:absolute;inset:0;z-index:2;background:var(--ink);overflow:hidden}
+#resize-demo iframe{position:absolute;left:50%;top:0;transform-origin:top center;border:0;pointer-events:none}
+.spread{padding-inline:5%;border:0;background:var(--white)}
+#desain h2,#cara h2,#closing h2,.services .service-intro h1{font:italic 400 clamp(3rem,7.5vw,9rem)/.98 Georgia,serif;letter-spacing:-.06em}
+#harga{background:var(--mint)}
+.tariff{border-top:1px solid var(--line)}
+.tariff summary{list-style:none;display:grid;grid-template-columns:1.1fr .9fr auto 28px;align-items:center;padding:2vw 0;gap:18px}
+.tariff summary::-webkit-details-marker{display:none}
+.tariff summary:after{content:'+';font-size:2rem}
+.tariff[open] summary:after{content:'−'}
+.tariff strong,.tariff b{font-size:clamp(1.35rem,2.65vw,4rem);letter-spacing:-.06em;line-height:1.15}
+.tariff>div{max-width:62ch;padding:0 0 2em}
+.tariff a{display:inline-block;padding-top:12px;font-weight:700}
+#cara{background:var(--paper)}
+#closing{position:relative;overflow:hidden;background:var(--ink);color:var(--white)}
+#closing .buy{background:var(--mint);color:var(--ink)}
+.threshold{position:absolute;right:6%;top:10%;height:80%;width:32%;pointer-events:none}
+.threshold:before,.threshold:after{content:"";position:absolute;inset:0;mask:url('./assets/brand/threshold.svg') center/contain no-repeat;background:var(--mint);clip-path:polygon(0 0,100% 0,100% 26%,0 74%)}
+.threshold:after{clip-path:polygon(0 74%,100% 26%,100% 100%,0 100%);background:var(--paper)}
+.services .service-intro,.services .order{background:var(--ink)}
+.services .business,.services .terms-section{background:var(--white)}
+.services .service-intro strong,.services .service-intro .text-link{color:var(--mint)}
+.services .service-intro h1{max-width:none}
+@media(min-width:901px) and (hover:hover){
+.collection.ready{display:grid;grid-template-columns:39% 55%;gap:6%;align-items:start}
+.ready #exhibition-track{display:block}
+.ready .design-entry{padding:15px 0;border-top:1px solid var(--line)}
+.ready .design-entry .design-frame{display:none}
+.ready .design-entry h3{margin:0 0 4px;font-size:clamp(26px,2.9vw,58px)}
+.ready .chosen h3{color:var(--accent);font-family:Georgia,serif;font-style:italic;font-weight:400}
+.ready #enlargement{display:block;position:sticky;top:10svh;text-underline-offset:6px}
+#enlargement img{width:100%;margin-bottom:16px}
+}
+#enlargement{display:none}
+@media(max-width:800px){
+.stage,.moving .stage{display:block;padding:12px 5vw 42px}
+.stage h1{display:block;font-size:23vw;line-height:.92}
+.stage h1 em{display:block;font-size:.415em;line-height:1.06}
+.stage h1 br{display:none}
+.stage .lead{padding:0;margin-top:22px}
+.stage .lead p{font-size:1rem;max-width:37ch;margin:0 0 12px}
+.stage .starting{gap:7vw}
+.moving{height:235svh}
+.moving .show,.stage .show{position:relative;inset:auto;width:100%;margin-top:12px;transform:translateY(calc(var(--t)*var(--shift,0px)))}
+.moving .taken .show{transform:translateY(var(--shift,0px))}
+.taken .proof{top:auto;bottom:100%;right:auto;width:100%;padding-bottom:10px}
+.proof p{font-size:clamp(24px,6.5vw,34px);margin-bottom:6px}
+.tariff summary{grid-template-columns:1fr auto;gap:6px;padding:22px 0}
+.tariff summary:after{grid-area:1/2}
+.tariff summary span,.tariff summary b{grid-column:1/-1}
+.threshold{display:none}
+.spread{padding-block:50px}
+}
+@media(prefers-reduced-motion:no-preference){
+@keyframes typeset{from{transform:translateY(30px);opacity:.25}}
+@keyframes unmask{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
+.stage h1 span{animation:typeset .55s ease-out}
+.stage h1 em{animation:typeset .72s ease-out}
+.print{animation:unmask .84s cubic-bezier(.22,.68,.24,1)}
+.threshold:before,.threshold:after{transition:transform .85s cubic-bezier(.19,.75,.18,1)}
+#closing:not(.joined) .threshold:before{transform:translateY(-28%)}
+#closing:not(.joined) .threshold:after{transform:translateY(28%)}
+.tariff[open]>div{animation:typeset .23s ease-out}
+}
+
+.stage h1 span,.stage h1 em{white-space:nowrap;display:block}
+.stage h1 em{flex-shrink:0}
+#closing h2{max-width:63%}
+#closing .threshold{isolation:isolate}
+.stage .lead .buy{position:relative}
+#feature:focus-visible,.switch button:focus-visible{outline:3px solid currentColor;outline-offset:4px}
+@media(max-width:800px){#closing h2{max-width:none}.stage h1 em{white-space:normal}}
+@media(min-width:801px) and (max-width:1100px){.stage .starting a{font-size:.84rem}}
+@media(prefers-reduced-motion:reduce){.stage *,.collection *{animation:none!important;transition:none!important}}

@@ -94,6 +94,27 @@
     feature.querySelector('b').textContent=tile ? tile.querySelector('h3').textContent : 'Roti Sore · Toko fiktif';
     if(tile){img.src=tile.querySelector('img').src; img.alt=tile.querySelector('p').textContent;}
   };
+  const enlargement=by('enlargement'), big=enlargement.querySelector('img');
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+  let selected;
+  function enlarge(tile){
+    if(tile===selected)return;
+    selected=tile;
+    for(const t of tiles)t.classList.toggle('chosen',t===tile);
+    big.src=tile.querySelector('img').src;
+    const title=tile.querySelector('h3').textContent;
+    enlargement.href=tile.querySelector('a').href;
+    enlargement.querySelector('span').textContent='Coba '+title;
+    if(!reduce.matches)big.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:390,easing:'ease-out'});
+  }
+  for(const tile of tiles){
+    tile.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')enlarge(tile)});
+    tile.addEventListener('focusin',()=>enlarge(tile));
+  }
+  enlargement.onclick=e=>intercept(e,selected);
+  enlarge(tiles[0]);
+  enlargement.hidden=false;
+  gallery.parentElement.classList.add('ready');
   function render(){
     const tile=find(direction.value), link=tile.querySelector('a');
     const personal=lab.dataset.mode==='personal';
@@ -104,6 +125,7 @@
     lab.querySelector('.lab-devices').hidden=personal;
     by('lab-explain').textContent=personal ? 'Simulasi sampul di perangkatmu.' : 'Demo lokal. Tampilan situs resmi bisa berbeda.';
     if(personal) return update();
+    document.dispatchEvent(new Event("stop-proof"));
     const frame=document.createElement('iframe');
     frame.title=by('lab-title').textContent;
     frame.src=link.dataset.localPreview;
