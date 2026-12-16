@@ -1,0 +1,56 @@
+name: Fuchsia Noir scoped responsive QA
+on:
+  push:
+    branches: ['qa/fuchsia-noir-responsive-3d12f46']
+permissions:
+  contents: read
+jobs:
+  responsive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: '3d12f46614d7f541e18122c91ebc331084f448f4'
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --no-save --no-audit --no-fund playwright@1.56.1
+      - run: |
+          python3 -m http.server 4186 --bind 127.0.0.1 >/tmp/fuchsia-server.log 2>&1 &
+          for i in {1..15}; do curl -fsS http://127.0.0.1:4186/ >/dev/null && break; sleep 1; done
+          mkdir -p /tmp/fuchsia-proof
+          node --input-type=module <<'NODE'
+          import {chromium} from 'playwright';
+          import fs from 'node:fs';
+          const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+          const result=[];
+          for(const [width,height] of [[320,720],[390,844],[844,390],[1440,900]]){
+            const page=await browser.newPage({viewport:{width,height},isMobile:width<500,hasTouch:width<500});
+            const errors=[];page.on('pageerror',e=>errors.push(e.message));
+            const read=async(label)=>{
+              await page.waitForTimeout(500);
+              const record=await page.evaluate(()=>({viewport:[innerWidth,innerHeight],overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,body:getComputedStyle(document.body).backgroundColor,theme:document.querySelector('meta[name=theme-color]')?.content,brand:[...document.querySelectorAll('.brand-symbol')].map(e=>getComputedStyle(e).backgroundColor),headings:[...document.querySelectorAll('h1,h2')].length}));
+              result.push({width,height,label,...record,errors:[...errors]});console.log('QA '+JSON.stringify(result.at(-1)));
+              const filename='/tmp/fuchsia-proof/'+width+'-'+label+'.jpg';
+              await page.screenshot({path:filename,type:'jpeg',quality:65});
+              if(width<=390&&['hero','gallery','lab','order'].includes(label)){const b=fs.readFileSync(filename).toString('base64');for(let i=0;i<b.length;i+=25000)console.log('SHOT '+width+'-'+label+' '+i+' '+b.slice(i,i+25000));}
+            };
+            const home='http://127.0.0.1:4186/';
+            await page.goto(home);await page.evaluate(()=>document.fonts.ready);await read('hero');
+            if(width<500){const menu=page.locator('#menu-toggle');if(await menu.isVisible()){await menu.click();await read('menu');await menu.click();}}
+            await page.goto(home+'#desain');await read('gallery');
+            const button=page.getByRole('button',{name:'Coba sampul',exact:true}).first();
+            if(await button.count()){await button.click({timeout:8000});await read('lab');await page.keyboard.press('Escape');}
+            await page.goto(home+'#harga');await read('prices');
+            await page.goto(home+'#closing');await read('closing');
+            await page.goto(home+'layanan.html#pesan');await read('order');
+            await page.close();
+          }
+          await browser.close();fs.writeFileSync('/tmp/fuchsia-proof/results.json',JSON.stringify(result,null,2));
+          NODE
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: fuchsia-responsive-proof
+          path: /tmp/fuchsia-proof
