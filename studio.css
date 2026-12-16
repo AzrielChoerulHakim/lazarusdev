@@ -164,7 +164,6 @@
 }
 .services .terms summary{grid-template-columns:max-content minmax(0,1fr) max-content}
 .services .terms summary span:first-child{font-variant-numeric:tabular-nums}
-.services .brand-symbol{--mint:#c8f6e1}
 .mast .brand-name>span{display:inline-block}
 @media(max-width:950px){
  .mast .wordmark{flex:1 0 max-content}
@@ -645,3 +644,9 @@ body:is(.edition,.services) ::selection{background:var(--mint);color:var(--on-ac
 .services .configuration-readout>div{border-top-color:var(--line)}
 .services .order-form .output{background:var(--paper);color:var(--ink)}
 .services :is(input,textarea)::placeholder,#personal-view input::placeholder{color:var(--muted)}
+
+/* Fuchsia Noir corrective QA: studio label + flexible empty preview. */
+.services .continuity-label::before{background:var(--mint)}
+.services #configuration-stage:has(.config-placeholder){aspect-ratio:auto;min-block-size:clamp(140px,24vw,220px)}
+.services .config-placeholder{max-inline-size:100%;padding:clamp(12px,3vw,16px);gap:12px}
+.services .config-placeholder p{overflow-wrap:anywhere}

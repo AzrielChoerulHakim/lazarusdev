@@ -1,12 +1,13 @@
 name: Continuous scroll regression
 on:
   push:
-    branches: ['fix/r35-r39-stability', 'main']
+    branches: ['fix/r35-r39-stability', 'main', 'fix/fuchsia-noir-qa']
     paths:
       - 'index.html'
       - 'studio.css'
       - 'assets/world/**'
       - 'assets/ascension.js'
+      - 'assets/studio/**'
       - 'scripts/commercial-*.mjs'
       - '.github/workflows/qa-scroll-integrity.yml'
   workflow_dispatch:

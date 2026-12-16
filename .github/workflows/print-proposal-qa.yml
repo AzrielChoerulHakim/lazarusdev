@@ -1,150 +1,35 @@
 name: Print artwork proposal QA
 on:
   push:
-    branches: [main, enhance/print-material-artwork, 'fix/r35-r39-stability']
+    branches: [main, enhance/print-material-artwork, 'fix/r35-r39-stability', 'fix/fuchsia-noir-qa']
   workflow_dispatch:
 permissions:
   contents: read
 jobs:
   scoped-print:
-    runs-on: ubuntu-24.04
-    timeout-minutes: 15
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
         with:
           node-version: '22'
       - name: Source and production payload
-        id: source
         run: |
           npm run check
           npm run build
-      - name: Deterministic Closing loop verification (actual decoded first and last frames)
+      - name: Browser dependencies
+        run: npm install --no-save --no-audit --no-fund playwright@1.56.1
+      - name: Current print-to-web offer, service branding, preview and share routes
         run: |
-          if ! command -v ffprobe >/dev/null || ! command -v ffmpeg >/dev/null; then
-            sudo apt-get update -qq
-            sudo apt-get install -y --no-install-recommends ffmpeg
-          fi
-          node scripts/commercial-closing-media.mjs
-      - name: Install isolated browser tools
-        id: browser-tools
-        if: ${{ !cancelled() && steps.source.outcome == 'success' }}
-        run: |
-          npm install --prefix /tmp/print-qa --no-audit --no-fund playwright@1.56.1
-          /tmp/print-qa/node_modules/.bin/playwright install chromium
-      - name: Check actual artwork and QR on desktop and mobile
-        if: ${{ !cancelled() && steps.browser-tools.outcome == 'success' }}
-        run: |
-          python3 -m http.server 4186 --bind 127.0.0.1 > /tmp/print-server.log 2>&1 &
-          for i in {1..10}; do if curl -fsS http://127.0.0.1:4186/index.html >/dev/null; then break; fi; sleep 1; done
-          mkdir -p artifacts/print
-          node <<'NODE'
-          const {chromium}=require('/tmp/print-qa/node_modules/playwright');
-          const assert=require('node:assert/strict');
-          (async()=>{const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
-          try{
-            for(const [width,height] of [[320,720],[390,844],[1440,900],[844,390]]){
-              for(const mode of ['reduce','no-preference']){
-                const page=await browser.newPage({viewport:{width,height},reducedMotion:mode,hasTouch:width<900});
-                const errors=[];page.on('pageerror',e=>errors.push(e.message));
-                await page.goto('http://127.0.0.1:4186/index.html#transformasi',{waitUntil:'domcontentloaded'});
-                await page.waitForFunction(()=>window.lazarusPrintAtlas?.naturalWidth===1536,null,{timeout:10000});
-                const atlas=await page.evaluate(()=>{const c=document.createElement('canvas');c.width=1536;c.height=680;const g=c.getContext('2d');g.drawImage(window.lazarusPrintAtlas,0,0);return [g.getImageData(36,100,1,1).data[3],g.getImageData(700,300,1,1).data[3]]});
-                assert.deepEqual(atlas,[255,255]);
-                const specimen=await page.locator('.story-stage').isVisible()?page.locator('.story-stage'):page.locator('.story-input');await specimen.scrollIntoViewIfNeeded();
-                await page.waitForTimeout(200);
-                if(mode==='no-preference'){const wide=await page.locator('.story-stage').isVisible();for(const i of [0,1,2]){const target=wide?page.locator('.story-beat').nth(i):page.locator('.story-visual').nth(i);await target.evaluate(el=>{const r=el.getBoundingClientRect(),h=document.documentElement.classList.contains('birth-pinned')?Math.min(document.querySelector('.story-stage').offsetHeight,innerHeight*.45):document.documentElement.classList.contains('scroll-enhanced')?document.querySelector('.mast').getBoundingClientRect().height:0;window.scrollTo({top:scrollY+r.top+r.height/2-(h+(innerHeight-h)*.46),behavior:'instant'})});const stage=wide?page.locator('.story-screen'):page.locator('.story-visual').nth(i);await page.waitForFunction(({wide,i})=>{const stage=wide?document.querySelector('.story-screen'):document.querySelectorAll('.story-visual')[i],c=stage?.querySelector('.ascension-render');return c?.dataset.scene==='story'&&Math.abs(Number(c.dataset.progress)-[.2,.5,1][i])<.04},{wide,i},{timeout:20000});assert.equal(await page.locator('.ascension-render').count(),1);await stage.screenshot({path:'artifacts/print/'+width+'-'+height+'-birth-'+i+'.png'});console.log('BIRTH FRAME PASS',width,height,i,await stage.locator('canvas').getAttribute('data-progress'));}}
-                await page.locator('#transformasi').screenshot({path:'artifacts/print/'+width+'-'+height+'-'+mode+'-story.png'});for(const id of ['hero','desain','closing']){await page.locator('#'+id).scrollIntoViewIfNeeded();await page.locator('#'+id).screenshot({path:'artifacts/print/'+width+'-'+height+'-'+mode+'-'+id+'.png'});}
-                assert.ok(await page.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1),'horizontal overflow');
-                for(const key of ['cv','kartu','brosur']){
-                  const item=page.locator('[data-print-case="'+key+'"]'), qr=item.locator('.print-qr');
-                  assert.equal(await qr.evaluate(el=>el.tagName),'SPAN');assert.equal(await item.locator('a').count(),0);
-                  await qr.locator('img').evaluate(img=>{img.loading='eager';return img.decode()});
-                  assert.ok(await qr.locator('img').evaluate(img=>img.naturalWidth>0));
-                  const enhanced=await page.locator('.desk-run').getAttribute('data-desk')==='on';
-                  if(enhanced){
-                    await page.evaluate(key=>{const run=document.querySelector('.desk-run'),pin=run.querySelector('.desk-pin'),travel=(run.offsetHeight-pin.offsetHeight)/3.8,top=parseFloat(getComputedStyle(pin).top)||0;scrollTo({top:Math.round(scrollY+run.getBoundingClientRect().top-top+(.8+['cv','kartu','brosur'].indexOf(key)+.34)*travel),behavior:'instant'})},key);
-                    await page.waitForFunction(key=>document.querySelector('[data-desk-active]')?.dataset.printCase===key&&document.querySelector('[data-desk-active]')?.dataset.printPhase==='1',key);
-                    await page.screenshot({path:'artifacts/print/'+width+'-'+height+'-'+mode+'-'+key+'.png'});
-                  }else{await item.locator('.print-scene').screenshot({path:'artifacts/print/'+width+'-'+height+'-'+mode+'-'+key+'.png'});}
-
-                }
-                const deskState=()=>page.evaluate(()=>{const run=document.querySelector('.desk-run'),pin=run.querySelector('.desk-pin'),cloud=pin.querySelector('.desk-atmosphere'),plane=pin.querySelector('.desk-plane'),section=document.querySelector('#dari-cetak'),closing=document.querySelector('#closing'),active=run.querySelector('[data-desk-active]'),b=e=>e.getBoundingClientRect(),rect=e=>e?[b(e).x,b(e).y,b(e).width,b(e).height]:null;return{mode:run.dataset.desk||'static',offset:run.dataset.deskOffset,scroll:scrollY,y:b(cloud).top-b(pin).top,planeBottom:b(plane).bottom-b(pin).top,h:b(pin).height,gap:b(closing).top-b(section).bottom,progress:active?.style.getPropertyValue('--print-progress'),scene:rect(active?.querySelector('.print-scene')),copy:rect(active?.querySelector('.print-copy')),cloudVisible:!!cloud.getClientRects().length,motion:['::before','::after'].map(p=>{const s=getComputedStyle(cloud,p);return {transform:s.transform,play:s.animationPlayState,name:s.animationName,source:s.backgroundImage}})};});
-                const state=await deskState();assert.ok(Math.abs(state.gap)<=2,'no structural gap before Closing');
-                if(state.mode==='on'){
-                  const end=await page.evaluate(()=>{const run=document.querySelector('.desk-run'),pin=run.querySelector('.desk-pin');return scrollY+run.getBoundingClientRect().top-(parseFloat(getComputedStyle(pin).top)||0)+run.offsetHeight-pin.offsetHeight;});
-                  const seek=async y=>page.evaluate(y=>scrollTo({top:Math.round(y),behavior:'instant'}),y);
-                  await seek(end);await page.waitForFunction(()=>Number(document.querySelector('.desk-run').dataset.deskOffset)>3.795&&document.querySelector('.desk-run').hasAttribute('data-cloud-live'));
-                  const before=await deskState();assert.ok(Math.abs(before.y-Math.max(0,Math.min(before.planeBottom,before.h-Math.min(96,before.h*.12))))<=2,'painted apron anchor');
-                  await page.waitForTimeout(850);const after=await deskState();
-                  assert.equal(after.scroll,before.scroll);assert.equal(after.offset,before.offset);assert.equal(after.progress,before.progress);assert.deepEqual(after.scene,before.scene);assert.deepEqual(after.copy,before.copy);
-                  assert.ok(before.motion.every((x,i)=>x.play==='running'&&x.transform!==after.motion[i].transform&&/desk-cloud-bank\.webp/.test(x.source)),'Desk-sourced clouds move without scroll');await page.screenshot({path:'artifacts/print/'+width+'-'+height+'-idle-cloud.png'});
-                  if(width===390){
-                    await seek(0);await page.waitForFunction(()=>!document.querySelector('.desk-run').hasAttribute('data-cloud-live'));const paused=await deskState();await page.waitForTimeout(250);const still=await deskState();assert.ok(paused.motion.every((x,i)=>x.play==='paused'&&x.transform===still.motion[i].transform),'offscreen pause');
-                    await seek(end);await page.waitForFunction(()=>document.querySelector('.desk-run').hasAttribute('data-cloud-live')&&Number(document.querySelector('.desk-run').dataset.deskOffset)>3.795);const resumed=await deskState();await page.waitForTimeout(500);const later=await deskState();assert.ok(resumed.motion.every((x,i)=>x.play==='running'&&x.transform!==later.motion[i].transform),'resume');assert.ok(Math.abs(resumed.y-before.y)<=2,'reverse restores anchor');
-                  }
-                  console.log('IDLE CLOUD PASS',width,height);
-                }else{assert.equal(state.cloudVisible,true,'static cloud bank');assert.ok(state.motion.every(x=>mode==='reduce'?x.name==='none':x.play==='paused'),'static fallback no animation');}
-                // Match cuts remain reversible, decorative, and absent in reduced motion.
-                if(mode==='no-preference'&&(width===390||width===1440)){
-                  const seekCut=async(id,delta=0)=>page.evaluate(({id,delta})=>{const root=document.documentElement,head=root.classList.contains('scroll-enhanced')?document.querySelector('.mast').getBoundingClientRect().height:0,line=head+(innerHeight-head)*.54;const y=document.getElementById(id).getBoundingClientRect().top;scrollTo({top:Math.round(scrollY+y-line+delta),behavior:'instant'});},{id,delta});
-                  for(const [id,kind] of [['transformasi','lantern']]){
-                    await seekCut(id);await page.waitForFunction(kind=>document.getElementById('act-seam').dataset.actCut===kind&&!document.getElementById('act-seam').hidden,kind);
-                    const pose=()=>page.evaluate(()=>{const e=document.getElementById('act-seam');return{cut:e.dataset.actCut,y:parseFloat(e.style.getPropertyValue('--cut-y')),alpha:parseFloat(e.style.getPropertyValue('--cut-alpha')),x:parseFloat(e.style.getPropertyValue('--cut-x')),pointer:getComputedStyle(e).pointerEvents};});
-                    const first=await pose();assert.equal(first.pointer,'none');assert.ok(first.alpha>.22&&first.alpha<=.281,JSON.stringify(first));
-                    await seekCut(id,40);await page.waitForFunction(x=>Math.abs(parseFloat(document.getElementById('act-seam').style.getPropertyValue('--cut-x'))-x)>1,first.x);
-                    await seekCut(id);await page.waitForFunction(x=>Math.abs(parseFloat(document.getElementById('act-seam').style.getPropertyValue('--cut-x'))-x)<.4,first.x);
-                    const reverse=await pose();assert.ok(Math.abs(reverse.y-first.y)<=2&&Math.abs(reverse.alpha-first.alpha)<=.01,'reverse restores seam');
-                    await page.screenshot({path:'artifacts/print/'+width+'-cut-'+kind+'.png'});
-                  }
-                  for(const id of ['desain','dari-cetak','closing']){for(const delta of [-80,-40,0,40,80]){await seekCut(id,delta);await page.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))));assert.equal(await page.locator('#act-seam').isVisible(),false,'Gallery seam must not show a fixed wash '+id+' '+delta);}}
-                  console.log('MATCH CUT PASS',width,height);
-                }else if(mode==='reduce'){assert.equal(await page.locator('#act-seam').isVisible(),false);}
-                await page.locator('.closing-actions').scrollIntoViewIfNeeded();
-                const endState=await page.evaluate(()=>{const e=document.querySelector('#closing'),f=e.querySelector('.closing-field'),actions=e.querySelector('.closing-actions'),b=x=>x.getBoundingClientRect(),r=b(actions),p=b(f);return {noCore:!e.querySelector('canvas,h2,p'),noFooter:!document.querySelector('body>.footer'),last:e===document.querySelector('main').lastElementChild,links:[...actions.querySelectorAll('a')].map(a=>a.getAttribute('href')),within:r.top>=p.top-1&&r.bottom<=p.bottom+1&&r.left>=p.left-1&&r.right<=p.right+1,height:p.height,viewport:innerHeight,fieldWidth:p.width,viewportWidth:innerWidth,noMotionControl:!e.querySelector('button'),remaining:document.documentElement.scrollHeight-(scrollY+b(e).bottom),overflow:document.documentElement.scrollWidth>innerWidth+1};});
-                assert.ok(endState.noCore&&endState.noFooter&&endState.last&&endState.within&&!endState.overflow&&Math.abs(endState.remaining)<=2,JSON.stringify(endState));
-                assert.deepEqual(endState.links,['./layanan.html#pesan','./layanan.html#kontak','https://www.instagram.com/lazarus_dev/','https://www.tiktok.com/@lazarus.dev']);
-                assert.ok(endState.noMotionControl&&endState.fieldWidth<=endState.viewportWidth+1,JSON.stringify(endState));assert.ok(endState.height>=endState.viewport-1,'Closing fills viewport on every tested ratio');
-                if(width<=950&&height>width){
-                  await page.waitForFunction(()=>{const f=document.querySelector('#closing .closing-field'),im=f.querySelector('.closing-poster img');return im.complete&&im.naturalWidth>0&&im.currentSrc.includes('closing-mobile.webp?v=r30')&&!!f.style.getPropertyValue('--closing-focus-x')});
-                  const framing=await page.evaluate(()=>{const f=document.querySelector('#closing .closing-field'),im=f.querySelector('.closing-poster img'),v=f.querySelector('video'),r=f.getBoundingClientRect(),art=Math.max(r.width,r.height*9/16),p=parseFloat(getComputedStyle(im).objectPosition)/100;return{error:Math.abs(art*.475-p*(art-r.width)-r.width/2),width:r.width,source:im.currentSrc,same:getComputedStyle(im).objectPosition===getComputedStyle(v).objectPosition};});
-                  assert.ok(framing.same&&framing.error<=framing.width*.026+1&&framing.source.includes('closing-mobile.webp?v=r30'),JSON.stringify(framing));
-                }
-                if(mode==='no-preference'){
-                  await page.waitForFunction(()=>{const v=document.querySelector('#closing-video');return v.readyState>=2&&!v.paused},null,{timeout:20000}).catch(async error=>{console.error('CLOSING MEDIA DIAGNOSTIC',await page.evaluate(()=>{const v=document.querySelector('#closing-video');return{src:v.currentSrc,ready:v.readyState,network:v.networkState,paused:v.paused,muted:v.muted,error:v.error?.message||document.querySelector('#closing').dataset.mediaError,codec:v.canPlayType('video/mp4; codecs="avc1.64001f"')}}));throw error});
-                  const mobile=width<=950&&height>width;assert.equal(await page.locator('#closing-video').evaluate(v=>v.getAttribute('src')),'./assets/world/closing/closing-'+(mobile?'mobile':'desktop')+'.mp4?v=r30');
-                  const before=await page.evaluate(()=>({y:scrollY,t:document.querySelector('#closing-video').currentTime}));await page.waitForFunction(t=>Math.abs(document.querySelector('#closing-video').currentTime-t)>.15,before.t);assert.equal(await page.evaluate(()=>scrollY),before.y);
-                  // Fixed-camera sampling verifies actual decoded local motion.
-                  const organic=await page.evaluate(async mobile=>{
-                    const actual=document.querySelector('#closing-video'),world=document.querySelector('#closing .closing-world');
-                    world.style.animation='none';const fixed=getComputedStyle(world).transform==='none';
-                    const probe=document.createElement('video');probe.muted=true;probe.preload='auto';probe.playsInline=true;
-                    const loaded=new Promise((resolve,reject)=>{probe.addEventListener('loadeddata',resolve,{once:true});probe.addEventListener('error',reject,{once:true});});
-                    probe.src=actual.currentSrc;probe.load();await loaded;
-                    const canvas=document.createElement('canvas');canvas.width=probe.videoWidth;canvas.height=probe.videoHeight;
-                    const ctx=canvas.getContext('2d',{willReadFrequently:true}),w=canvas.width,h=canvas.height;
-                    const read=async t=>{if(Math.abs(probe.currentTime-t)>.0001){const seek=new Promise(resolve=>probe.addEventListener('seeked',resolve,{once:true}));probe.currentTime=t;await seek;}ctx.drawImage(probe,0,0,w,h);return ctx.getImageData(0,0,w,h).data;};
-                    const first=await read(0),samples=[];for(const t of [2.5,5,7.5])samples.push(await read(t));
-                    const regs=mobile?{cape:[.34,.50,.51,.59],cloud:[.02,.67,.94,.91],stone:[.15,.35,.28,.52]}:{cape:[.39,.58,.52,.75],cloud:[.02,.80,.94,.97],stone:[.24,.20,.32,.62]};
-                    function diff(a,b,r){let sum=0,n=0,changed=0;for(let y=Math.floor(r[1]*h);y<Math.floor(r[3]*h);y+=2)for(let x=Math.floor(r[0]*w);x<Math.floor(r[2]*w);x+=2){const i=(y*w+x)*4,k=(Math.abs(a[i]-b[i])+Math.abs(a[i+1]-b[i+1])+Math.abs(a[i+2]-b[i+2]))/3;sum+=k;changed+=k>8?1:0;n++;}return {mad:sum/n,changed:changed/n};}
-                    const result={fixed};for(const [name,region] of Object.entries(regs)){const v=samples.map(f=>diff(first,f,region));result[name]={mad:Math.max(...v.map(x=>x.mad)),changed:Math.max(...v.map(x=>x.changed))};}
-                    probe.removeAttribute('src');probe.load();world.style.removeProperty('animation');return result;
-                  },mobile);
-                  console.log('ORGANIC MOTION',width,height,JSON.stringify(organic));
-                  assert.ok(organic.fixed&&organic.cape.changed>.35&&organic.cloud.changed>(mobile?.09:.28)&&organic.stone.mad<3,JSON.stringify(organic));
-                  await page.screenshot({path:'artifacts/print/'+width+'-unified-world.png'});
-                  await page.evaluate(()=>scrollTo({top:0,behavior:'instant'}));await page.waitForFunction(()=>document.querySelector('#closing-video').paused);
-                }else{assert.ok(await page.locator('#closing-video').evaluate(v=>v.paused&&!v.getAttribute('src')));assert.equal(await page.locator('#closing button').count(),0);}
-                assert.deepEqual(errors,[]);
-                console.log('PRINT PASS',width,height,mode);
-                await page.close();
-              }
-            }
-          }finally{await browser.close()}})().catch(e=>{console.error(e);process.exitCode=1});
-          NODE
+          mkdir -p /tmp/lazarus-site
+          ln -s "$GITHUB_WORKSPACE/dist" /tmp/lazarus-site/lazarusdev
+          python3 -m http.server 4186 --bind 127.0.0.1 --directory /tmp/lazarus-site >/tmp/fuchsia-server.log 2>&1 &
+          for i in {1..20}; do curl -fsS http://127.0.0.1:4186/lazarusdev/ >/dev/null && break; sleep 1; done
+          node scripts/commercial-fuchsia.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: print-artwork-evidence
-          path: artifacts/print
+          path: artifacts/fuchsia
           if-no-files-found: warn

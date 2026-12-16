@@ -1,0 +1,309 @@
+{
+  "schemaVersion": 1,
+  "orchestrationVersion": 1,
+  "project": {
+    "repository": "AzrielChoerulHakim/lazarusdev",
+    "baseCommit": "c5baedf49832318c4d35ce49f1a0db2e28586f31",
+    "osRevision": "f6770271a1a1a0fe3f0209a8faada238331d3a3e"
+  },
+  "task": {
+    "type": "visual-revision",
+    "objective": "Owner selected Black × Fuchsia, including original symbol and favicon recolor; only studio surface/foreground/state colors, browser chrome metadata and brand asset change.",
+    "surfaces": [
+      "ui"
+    ],
+    "paths": [
+      "studio.css",
+      "index.html",
+      "layanan.html",
+      "assets/brand/favicon.svg",
+      "DESIGN_DECISIONS.md",
+      "design-contract.json",
+      "execution-plan.json",
+      "docs/atelier/execution-plan-before-fuchsia-noir.json",
+      "qa/fuchsia-noir/verification.json"
+    ],
+    "preserve": [
+      "Existing layout, Manrope/Georgia typography, scroll and animation JS, all commercial copy, prices and seven independent demos, logo path geometry, private photo handling."
+    ],
+    "acceptance": [
+      "Consistent Black × Fuchsia on studio homepage, service, modal and brand.",
+      "Preserve geometry, existing interactions and independent specimen colors.",
+      "Review AA contrast and desktop/mobile states before release."
+    ]
+  },
+  "visual": {
+    "directionId": "existing",
+    "existingIdentity": "Existing Lazarus print edition with owner-selected Fuchsia Noir palette",
+    "priorDirectionId": "existing",
+    "rationale": "Dark neutral exhibition keeps seven distinct products visually dominant; pink signals brand, selected state and action. No new motion or layout.",
+    "changeAuthorization": "Owner approved Black × Fuchsia and requested direct main commit, including recoloring logo/favicon.",
+    "designContract": "",
+    "conceptMap": []
+  },
+  "skills": [
+    {
+      "name": "lazarus-execution",
+      "role": "orchestration",
+      "status": "manual",
+      "reason": "Scoped Fuchsia Noir chromatic revision.",
+      "basis": "Pinned Lazarus Design OS instructions, approved user plan, GitHub source inspection and local static source verification; no independent worker.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "engineering-suite-build",
+      "role": "engineering",
+      "status": "manual",
+      "reason": "Scoped Fuchsia Noir chromatic revision.",
+      "basis": "Pinned Lazarus Design OS instructions, approved user plan, GitHub source inspection and local static source verification; no independent worker.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        },
+        {
+          "kind": "local-write",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "verification-before-completion",
+      "role": "verification",
+      "status": "manual",
+      "reason": "Scoped Fuchsia Noir chromatic revision.",
+      "basis": "Pinned Lazarus Design OS instructions, approved user plan, GitHub source inspection and local static source verification; no independent worker.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "github",
+      "role": "repository",
+      "status": "loaded",
+      "reason": "Scoped Fuchsia Noir chromatic revision.",
+      "basis": "Pinned Lazarus Design OS instructions, approved user plan, GitHub source inspection and local static source verification; no independent worker.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        },
+        {
+          "kind": "repo-write",
+          "target": "AzrielChoerulHakim/lazarusdev",
+          "authorization": "Direct main explicitly requested."
+        }
+      ]
+    },
+    {
+      "name": "lazarus-anti-generic",
+      "role": "visual-review",
+      "status": "manual",
+      "reason": "Scoped Fuchsia Noir chromatic revision.",
+      "basis": "Pinned Lazarus Design OS instructions, approved user plan, GitHub source inspection and local static source verification; no independent worker.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-mobile-integrity",
+      "role": "mobile",
+      "status": "manual",
+      "reason": "Scoped Fuchsia Noir chromatic revision.",
+      "basis": "Pinned Lazarus Design OS instructions, approved user plan, GitHub source inspection and local static source verification; no independent worker.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-type-director",
+      "role": "typography",
+      "status": "manual",
+      "reason": "Scoped Fuchsia Noir chromatic revision.",
+      "basis": "Pinned Lazarus Design OS instructions, approved user plan, GitHub source inspection and local static source verification; no independent worker.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "skillquiver-writing-plans",
+      "role": "planning",
+      "status": "manual",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ],
+      "reason": "Scoped Fuchsia Noir chromatic revision.",
+      "basis": "Pinned Lazarus Design OS instructions, approved user plan, GitHub source inspection and local static source verification; no independent worker."
+    },
+    {
+      "name": "product-design",
+      "role": "ux",
+      "status": "manual",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ],
+      "reason": "Scoped Fuchsia Noir chromatic revision.",
+      "basis": "Pinned Lazarus Design OS instructions, approved user plan, GitHub source inspection and local static source verification; no independent worker."
+    },
+    {
+      "name": "engineering-suite-taste",
+      "role": "visual-consult",
+      "status": "manual",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ],
+      "reason": "Scoped Fuchsia Noir chromatic revision.",
+      "basis": "Pinned Lazarus Design OS instructions, approved user plan, GitHub source inspection and local static source verification; no independent worker."
+    }
+  ],
+  "delivery": {
+    "mode": "direct-main",
+    "authorization": "User: eksekusi langsung di commit main"
+  },
+  "qa": {
+    "commit": "",
+    "environment": "Local Node 24; GitHub connector source retrieval.",
+    "limitations": [
+      "Local Git checkout could not authenticate. Git-source execution gate not run.",
+      "Chromium unavailable (launcher exists but binary missing). Desktop/mobile, actual focus/scroll, full anti-generic review and production verification not completed.",
+      "Single-agent self-review; no independent validation."
+    ],
+    "checks": []
+  },
+  "engineering": {
+    "version": 1,
+    "risks": [
+      {
+        "risk": "Legacy color roles mixed with light/dark backgrounds",
+        "mitigation": "Scoped semantic color overrides on studio surfaces; preserve individual specimen rules."
+      }
+    ],
+    "rollback": {
+      "sourceCommit": "c5baedf49832318c4d35ce49f1a0db2e28586f31",
+      "procedure": "Revert chromatic commit with git revert and retest. Never rewrite main.",
+      "trigger": "Unreadable controls, commercial or visual regression.",
+      "dataRecovery": "No user data or backend changes."
+    },
+    "regression": {
+      "mode": "existing-regression",
+      "reason": "Catalogue and price matrix; browser regression pending missing executable.",
+      "evidence": "qa/fuchsia-noir/verification.json"
+    },
+    "commands": [],
+    "security": {
+      "notes": "No runtime JavaScript, data handling, dependencies, or external destinations changed.",
+      "evidence": "qa/fuchsia-noir/verification.json"
+    },
+    "deployment": null
+  },
+  "agency": {
+    "version": 1,
+    "mode": "single-agent",
+    "assignments": [
+      {
+        "role": "orchestration",
+        "agent": "agency-orchestrator",
+        "provider": "lazarus-execution",
+        "worker": "codex-main",
+        "basis": "Single-worker scoped chromatic revision; no independent review."
+      },
+      {
+        "role": "engineering",
+        "agent": "frontend-developer",
+        "provider": "engineering-suite-build",
+        "worker": "codex-main",
+        "basis": "Single-worker scoped chromatic revision; no independent review."
+      },
+      {
+        "role": "verification",
+        "agent": "reality-checker",
+        "provider": "verification-before-completion",
+        "worker": "codex-main",
+        "basis": "Single-worker scoped chromatic revision; no independent review."
+      },
+      {
+        "role": "repository",
+        "agent": "agency-orchestrator",
+        "provider": "github",
+        "worker": "codex-main",
+        "basis": "Single-worker scoped chromatic revision; no independent review."
+      },
+      {
+        "role": "visual-review",
+        "agent": "anti-generic-reviewer",
+        "provider": "lazarus-anti-generic",
+        "worker": "codex-main",
+        "basis": "Single-worker scoped chromatic revision; no independent review."
+      },
+      {
+        "role": "mobile",
+        "agent": "mobile-integrity-auditor",
+        "provider": "lazarus-mobile-integrity",
+        "worker": "codex-main",
+        "basis": "Single-worker scoped chromatic revision; no independent review."
+      },
+      {
+        "role": "typography",
+        "agent": "typography-director",
+        "provider": "lazarus-type-director",
+        "worker": "codex-main",
+        "basis": "Single-worker scoped chromatic revision; no independent review."
+      },
+      {
+        "role": "planning",
+        "agent": "project-shepherd",
+        "provider": "skillquiver-writing-plans",
+        "worker": "codex-main",
+        "basis": "Single-worker scoped chromatic revision; no independent review."
+      },
+      {
+        "role": "ux",
+        "agent": "ux-architect",
+        "provider": "product-design",
+        "worker": "codex-main",
+        "basis": "Single-worker scoped chromatic revision; no independent review."
+      },
+      {
+        "role": "visual-consult",
+        "agent": "creative-director",
+        "provider": "engineering-suite-taste",
+        "worker": "codex-main",
+        "basis": "Single-worker scoped chromatic revision; no independent review."
+      }
+    ],
+    "handoffs": [],
+    "review": {
+      "status": "hold",
+      "commit": "",
+      "independence": "self",
+      "notes": "Chromium executable missing; no rendered review yet.",
+      "checkIds": []
+    }
+  }
+}

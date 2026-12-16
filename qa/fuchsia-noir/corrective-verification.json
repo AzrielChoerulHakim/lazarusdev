@@ -1,0 +1,8 @@
+{
+  "parent": "3d12f46614d7f541e18122c91ebc331084f448f4",
+  "priorBrowserRun": "https://github.com/AzrielChoerulHakim/lazarusdev/actions/runs/49742932581",
+  "observedFailure": ["Service brand inherited rgb(200, 246, 225) on all four sizes.", "320px empty order preview clipped its message."],
+  "localChecks": ["npm run check: CATALOGUE_SYNC_PASS 7; PRICING_MATRIX_PASS 7834368", "npm run build: Static production 69 files, exit 0"],
+  "ciMigration": "Preserve prior workflows and scripts at parent SHA. Current release no longer has a 3D renderer, physical print atlas or closing video (the static build has zero world bytes). Replace obsolete selectors with actual current scroll, cover, print offer and order tests, not assertions that accept a missing active feature.",
+  "status": "Browser and release verification pending; not release-approved."
+}

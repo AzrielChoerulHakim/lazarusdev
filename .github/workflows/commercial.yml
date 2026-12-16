@@ -1,7 +1,7 @@
 name: Lazarus Commercial - source and responsive browser QA
 on:
   push:
-    branches: [main, 'codex/marketplace-refinement', 'codex/r34-coverage', 'fix/r35-r39-stability']
+    branches: [main, 'codex/marketplace-refinement', 'codex/r34-coverage', 'fix/r35-r39-stability', 'fix/fuchsia-noir-qa']
     paths:
       - 'index.html'
       - 'layanan.html'
@@ -55,71 +55,17 @@ jobs:
           if [ -n "$(node -p 'require("./execution-plan.json").qa.commit')" ]; then
             node "$OS/scripts/execution-gate.mjs" check execution-plan.json --stage release
           fi
-      - run: node scripts/commercial-smoke.mjs
-      - name: Desk motion model and failure injection
-        run: node scripts/commercial-motion-model.mjs
-      - name: Verify production-only static build
-        run: node scripts/build-static.mjs
+      - run: npm run check
+      - run: npm run build
       - name: Install isolated browser QA dependencies
         run: |
-          mkdir -p /tmp/lazarus-qa
-          npm install --prefix /tmp/lazarus-qa --no-audit --no-fund playwright@1.56.1 sharp@0.34.3
-          ln -s /tmp/lazarus-qa/node_modules "$GITHUB_WORKSPACE/node_modules"
-      - name: Serve actual GitHub Pages source
-        id: serve
-        run: |
-          mkdir -p /tmp/lazarus-commercial
-          ln -s "$GITHUB_WORKSPACE" /tmp/lazarus-commercial/lazarusdev
-          python3 -m http.server 4186 --bind 127.0.0.1 --directory /tmp/lazarus-commercial >/tmp/lazarus-commercial.log 2>&1 &
-          for i in {1..20}; do
-            if curl -fsS http://127.0.0.1:4186/lazarusdev/ >/dev/null; then exit 0; fi
-            sleep 1
-          done
-          exit 1
-      - name: Capture real catalogue posters and section evidence
-        if: github.ref == 'refs/heads/codex/marketplace-refinement'
-        run: node scripts/commercial-capture.mjs
-      - name: Cold-start hero before window load (no scroll)
-        if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
-        run: node scripts/commercial-hero-startup.mjs
-      - name: Responsive environment coverage (short desktop and ultrawide)
-        if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
-        run: node scripts/commercial-coverage.mjs
-      - name: Responsive Gallery fitting and catalogue interactions
-        if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
-        run: node scripts/commercial-gallery.mjs
-      - name: Verify private covers, share pages and bakery cart
-        if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
-        run: node scripts/commercial-showroom.mjs
-      - name: Desk composition and motion regression
-        if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
-        run: SITE_ORIGIN=http://127.0.0.1:4186/lazarusdev/ node scripts/commercial-desk.mjs
-      - name: Rapid scroll and resize race
-        if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
-        run: node scripts/commercial-desk-handoff.mjs
-      - name: Full responsive and cross-route regression
-        if: ${{ !cancelled() && steps.serve.outcome == 'success' }}
-        run: node scripts/commercial-browser.mjs
-      - name: Produce inspectable rendered proof
-        if: always() && hashFiles('node_modules/sharp/package.json') != ''
-        run: |
-          node --input-type=module <<'NODE'
-          import sharp from 'sharp';
-          import {existsSync,writeFileSync} from 'node:fs';
-          const dir='artifacts/commercial/';
-          const names=['1440-hero.png','390-hero.png','390-desain.png','1440-pricing.png','transform-0.png','transform-1.png','transform-2.png','390-contact.png','hero-motion.png','exhibition-motion.png','390-config.png','1440-config.png','390-story-0.png','390-story-1.png','390-story-2.png','390-story-full.png','390-material-end-0.png','390-material-end-1.png','390-material-end-2.png','390-hero-webgl.png','390-hero-scroll.png','signature-exhibition.png','390-signature.png','lab-desktop.png','390-lab.png','preview-foreshore-1440.png','preview-halfmile-390.png','preview-ninth-meridian-1440.png','preview-cullet-1440.png','preview-mode-390.png','preview-pencil-sketch-1440.png','preview-orbit-timeline-390.png','closing-desktop.png','material-desktop.png','material-jade.png','390-material.png','390-prism.png'];
-          for(const width of [320,390]){for(const slug of ['foreshore','halfmile','ninth-meridian','cullet','mode','pencil-sketch','orbit-timeline']){const n='preview-'+slug+'-'+width+'.png';if(!names.includes(n))names.push(n)}for(const section of ['hero','transformasi','desain','personal','business','alur','ketentuan','kontak','closing'])names.push('atelier-'+width+'-'+section+'.png')}
-          for(const name of names){
-            if(!existsSync(dir+name))continue;
-            const buf=await sharp(dir+name).resize({width:name.startsWith('390')?390:900,height:1000,fit:'inside',withoutEnlargement:true}).jpeg({quality:68}).toBuffer();
-            writeFileSync(dir+'inspect-'+name.replace('.png','.jpg'),buf);
-            const encoded=buf.toString('base64');
-            for(let i=0;i<encoded.length;i+=3000)console.log('VISUAL_PROOF '+name+' '+encoded.slice(i,i+3000));
-          }
-          NODE
+          npm install --prefix "$RUNNER_TEMP/proof" --no-audit --no-fund playwright@1.56.1 sharp@0.34.3
+          ln -s "$RUNNER_TEMP/proof/node_modules" node_modules
+      - name: Current catalogue, cover comparison, mobile, keyboard and order handoff
+        run: node scripts/commercial-covers.mjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: commercial-browser-evidence
-          path: artifacts/commercial
+          path: artifacts/covers
           if-no-files-found: warn
