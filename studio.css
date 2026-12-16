@@ -692,3 +692,39 @@ body:is(.edition,.services) ::selection{background:var(--mint);color:var(--on-ac
 @media(prefers-reduced-motion:reduce){
  .edition .stage h1,.edition .stage .lead,.edition .stage .proof{opacity:1;transform:none}
 }
+
+/* Mobile exhibition polish: preserve the complete specimen and its native link. */
+@media(max-width:800px){
+ .edition #exhibition-track{gap:clamp(30px,9vw,62px)}
+ .edition #desain .design-entry{padding-block:0 clamp(16px,4vw,26px);min-width:0}
+ .edition #desain .design-entry :is(.design-preview,.actions){min-width:0}
+ .edition #desain .design-entry .design-preview{display:block}
+ .edition #desain .design-entry .design-frame{margin-inline:0}
+ /* Book, graphic and hand-drawn work read like mounted plates; photography
+    and fashion retain the full-width canvas. The accessible order is unchanged. */
+ .edition #desain .design-entry:is([data-direction=foreshore],[data-direction=cullet],[data-direction=pencil-sketch]) .design-frame{
+   margin-inline-start:clamp(5px,3vw,22px);margin-inline-end:clamp(5px,3vw,22px);
+   outline:1px solid var(--dark-rule);outline-offset:4px
+ }
+ .edition #desain .design-entry h3{margin-block:15px 3px;font-size:clamp(1.42rem,5.5vw,2.25rem);line-height:1.16}
+ .edition #desain .design-entry p{line-height:1.5}
+ .edition #desain .design-entry .actions{margin-top:8px;gap:0 clamp(10px,3.2vw,20px);flex-wrap:wrap}
+ .edition #desain .design-entry .actions>*{min-height:44px;max-width:100%;overflow-wrap:anywhere}
+ .edition #desain .design-preview:focus-visible{outline-color:var(--accent);outline-offset:5px}
+ .edition #desain .design-preview:active h3,.edition #desain .design-entry .actions>*:active{color:var(--accent)}
+ .edition #desain .design-preview:active .design-frame{outline:2px solid var(--mint);outline-offset:2px}
+}
+@media(max-width:800px) and (prefers-reduced-motion:no-preference){
+ @supports(animation-timeline:view()){
+  .edition #desain .design-preview .design-frame{
+    animation:mobile-plate-emphasis linear both;
+    animation-timeline:view(block);animation-range:entry 0% exit 100%;
+  }
+  .edition #desain .design-preview:is(:focus-visible,:active) .design-frame{animation:none}
+ }
+ .edition #desain .design-preview:active .design-frame{transform:scale(.99)}
+}
+@keyframes mobile-plate-emphasis{
+ 0%,100%{scale:.985}
+ 30%,70%{scale:1}
+}

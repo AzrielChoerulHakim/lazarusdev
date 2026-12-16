@@ -1,7 +1,7 @@
 name: Lazarus Commercial - source and responsive browser QA
 on:
   push:
-    branches: [main, 'codex/marketplace-refinement', 'codex/r34-coverage', 'fix/r35-r39-stability', 'fix/fuchsia-noir-qa', 'enhance/chromatic-choreography']
+    branches: [main, 'codex/marketplace-refinement', 'codex/r34-coverage', 'fix/r35-r39-stability', 'fix/fuchsia-noir-qa', 'enhance/chromatic-choreography', 'enhance/mobile-polish']
     paths:
       - 'index.html'
       - 'layanan.html'
@@ -79,4 +79,5 @@ jobs:
             artifacts/covers
             artifacts/choreography
           if-no-files-found: warn
+
 

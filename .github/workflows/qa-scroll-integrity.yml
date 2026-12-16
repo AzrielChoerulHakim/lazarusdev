@@ -1,7 +1,7 @@
 name: Continuous scroll regression
 on:
   push:
-    branches: ['fix/r35-r39-stability', 'main', 'fix/fuchsia-noir-qa', 'enhance/chromatic-choreography']
+    branches: ['fix/r35-r39-stability', 'main', 'fix/fuchsia-noir-qa', 'enhance/chromatic-choreography', 'enhance/mobile-polish']
     paths:
       - 'index.html'
       - 'studio.css'
@@ -45,4 +45,5 @@ jobs:
           name: scroll-${{ matrix.viewport }}
           path: artifacts/scroll
           if-no-files-found: warn
+
 

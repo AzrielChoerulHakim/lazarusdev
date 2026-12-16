@@ -7,7 +7,7 @@
       "compare-artifacts",
       "understand-process"
     ],
-    "constraints": "One sticky scene, native scroll, no new assets; preserve pricing and controls",
+    "constraints": "Retain the one existing sticky hero; mobile gallery uses native scroll with optional small passive plate scale, no extra pin or progress controller.",
     "baseline": "semantic-document"
   },
   "evidence": [
@@ -40,7 +40,7 @@
       "fallback": {
         "noJs": "Plain hero and seven native product links in ordinary document order.",
         "reducedMotion": "Remove sticky hero and all clip animations; keep manual product choice and static poster.",
-        "mobile": "Use existing vertical layout; disable pin when content cannot fit or viewport is short."
+        "mobile": "Existing vertical layout and fit guard; gallery remains visible in normal, reduced-motion and unsupported browsers; a bounded CSS view-timeline only changes poster presentation."
       },
       "rejectionConsidered": "Horizontal gallery pin would block access to native links and duplicate hero narrative."
     }

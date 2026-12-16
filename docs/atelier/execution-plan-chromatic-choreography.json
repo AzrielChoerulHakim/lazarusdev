@@ -1,0 +1,339 @@
+{
+  "schemaVersion": 1,
+  "orchestrationVersion": 1,
+  "project": {
+    "repository": "AzrielChoerulHakim/lazarusdev",
+    "baseCommit": "3261e200c0534704f46b10df53ddd56f79000010",
+    "osRevision": "f6770271a1a1a0fe3f0209a8faada238331d3a3e"
+  },
+  "task": {
+    "type": "visual-revision",
+    "objective": "Execute approved Chromatic Choreography R49-R52: restrained color hierarchy, continuous hero handoff, gallery plate, integrated source-bound QA.",
+    "surfaces": [
+      "ui",
+      "motion"
+    ],
+    "paths": [
+      "studio.css",
+      "index.html",
+      "layanan.html",
+      "assets/studio/scroll-director.js",
+      "assets/studio/showroom.js",
+      "execution-plan.json",
+      "scroll-plan.json",
+      "reference-engineering-plan.json",
+      "DESIGN_DECISIONS.md",
+      "docs/atelier/execution-plan-fuchsia-noir-corrective.json",
+      "scripts/commercial-scroll-integrity.mjs",
+      "scripts/choreography-browser.mjs",
+      ".github/workflows/commercial.yml",
+      ".github/workflows/qa-scroll-integrity.yml",
+      ".github/workflows/print-proposal-qa.yml",
+      "qa/choreography/",
+      "qa/anti-generic.json"
+    ],
+    "preserve": [
+      "Approved Fuchsia Noir, original logo/favicon geometry, Manrope and Georgia, all commercial copy, prices, seven independent catalogue works and order links, local private cover draft.",
+      "No new section, external dependency, new scroll controller, new WebGL or third-party transmission."
+    ],
+    "acceptance": [
+      "CTAs and typography retain contrast and remain available before handoff.",
+      "One continuous scroll state derives restrained motion and cancels interrupted animation.",
+      "Gallery keeps correct poster/link pairing; all seven works and mobile flow remain available.",
+      "Current commercial, scroll and preview tests pass; release limitations explicitly documented."
+    ]
+  },
+  "visual": {
+    "directionId": "existing",
+    "existingIdentity": "Existing Lazarus print edition with owner-selected Fuchsia Noir palette",
+    "priorDirectionId": "existing",
+    "rationale": "Living exhibition: large proof plate becomes the most prominent object; fuchsia signals action and active selection, not decorative competing regions. Existing edition identity retained.",
+    "changeAuthorization": "Owner approved Black \u00d7 Fuchsia and requested direct main commit, including recoloring logo/favicon.",
+    "designContract": "",
+    "conceptMap": []
+  },
+  "skills": [
+    {
+      "name": "lazarus-execution",
+      "role": "orchestration",
+      "status": "manual",
+      "reason": "Approved Chromatic Choreography visual/motion revision.",
+      "basis": "Pinned current Design OS and repository; actual GitHub connector; single worker.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "skillquiver-tdd",
+      "role": "engineering",
+      "status": "loaded",
+      "reason": "Approved Chromatic Choreography visual/motion revision.",
+      "basis": "Skillquiver TDD read; existing brownfield tests and targeted new assertions.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        },
+        {
+          "kind": "local-write",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "verification-before-completion",
+      "role": "verification",
+      "status": "loaded",
+      "reason": "Approved Chromatic Choreography visual/motion revision.",
+      "basis": "Verification-before-completion read. Local static checks and remote actual Chrome CI.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "github",
+      "role": "repository",
+      "status": "loaded",
+      "reason": "Approved Chromatic Choreography visual/motion revision.",
+      "basis": "Pinned current Design OS and repository; actual GitHub connector; single worker.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        },
+        {
+          "kind": "repo-write",
+          "target": "AzrielChoerulHakim/lazarusdev",
+          "authorization": "Direct main explicitly requested."
+        }
+      ]
+    },
+    {
+      "name": "lazarus-anti-generic",
+      "role": "visual-review",
+      "status": "manual",
+      "reason": "Approved Chromatic Choreography visual/motion revision.",
+      "basis": "Pinned current Design OS and repository; actual GitHub connector; single worker.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-mobile-integrity",
+      "role": "mobile",
+      "status": "manual",
+      "reason": "Approved Chromatic Choreography visual/motion revision.",
+      "basis": "Pinned current Design OS and repository; actual GitHub connector; single worker.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-type-director",
+      "role": "typography",
+      "status": "manual",
+      "reason": "Approved Chromatic Choreography visual/motion revision.",
+      "basis": "Pinned current Design OS and repository; actual GitHub connector; single worker.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "skillquiver-writing-plans",
+      "role": "planning",
+      "status": "loaded",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ],
+      "reason": "Approved Chromatic Choreography visual/motion revision.",
+      "basis": "Approved prior writing-plans artifact is implementation contract; current execution follows it."
+    },
+    {
+      "name": "lazarus-scroll-director",
+      "role": "scroll",
+      "status": "manual",
+      "reason": "Refine current evidence exchange, no competing motion mechanism.",
+      "basis": "Read pinned specialist skill from canonical OS; no third-party source imported.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-reference-atlas",
+      "role": "reference",
+      "status": "manual",
+      "reason": "Refine current evidence exchange, no competing motion mechanism.",
+      "basis": "Read pinned specialist skill from canonical OS; no third-party source imported.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-apple-craft",
+      "role": "interaction-craft",
+      "status": "manual",
+      "reason": "Refine current evidence exchange, no competing motion mechanism.",
+      "basis": "Read pinned specialist skill from canonical OS; no third-party source imported.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    }
+  ],
+  "delivery": {
+    "mode": "direct-main",
+    "authorization": "Owner requested execution of entire approved plan without additional confirmation; continue established direct-main workflow only after candidate QA. No separate manual deployment."
+  },
+  "qa": {
+    "commit": "",
+    "environment": "Node static build; Chromium GitHub Actions.",
+    "checks": [],
+    "limitations": [
+      "Local Chromium binary and authenticated Git checkout unavailable; actual GitHub Actions used.",
+      "No physical-device or independent visual review."
+    ]
+  },
+  "engineering": {
+    "version": 1,
+    "risks": [
+      {
+        "risk": "Legacy color roles mixed with light/dark backgrounds",
+        "mitigation": "Scoped semantic color overrides on studio surfaces; preserve individual specimen rules."
+      }
+    ],
+    "rollback": {
+      "sourceCommit": "3261e200c0534704f46b10df53ddd56f79000010",
+      "procedure": "Revert enhancement commit without rewriting main; rerun all scoped checks.",
+      "trigger": "Unreadable controls, commercial or visual regression.",
+      "dataRecovery": "No user data or backend changes."
+    },
+    "regression": {
+      "mode": "existing-regression",
+      "reason": "Retain existing scroll and cover tests; add source-bound visual state, gallery and typography stress tests.",
+      "evidence": "qa/choreography/verification.json"
+    },
+    "commands": [],
+    "security": {
+      "notes": "No new dependencies or personal data transfer; gallery uses existing first-party poster URLs and local draft.",
+      "evidence": "qa/choreography/verification.json"
+    },
+    "deployment": null
+  },
+  "agency": {
+    "version": 1,
+    "mode": "single-agent",
+    "assignments": [
+      {
+        "role": "orchestration",
+        "agent": "agency-orchestrator",
+        "provider": "lazarus-execution",
+        "worker": "codex-main",
+        "basis": "Single-worker corrective scope; no independent review."
+      },
+      {
+        "role": "engineering",
+        "agent": "frontend-developer",
+        "provider": "skillquiver-tdd",
+        "worker": "codex-main",
+        "basis": "Single-worker corrective scope; no independent review."
+      },
+      {
+        "role": "verification",
+        "agent": "reality-checker",
+        "provider": "verification-before-completion",
+        "worker": "codex-main",
+        "basis": "Single-worker corrective scope; no independent review."
+      },
+      {
+        "role": "repository",
+        "agent": "agency-orchestrator",
+        "provider": "github",
+        "worker": "codex-main",
+        "basis": "Single-worker corrective scope; no independent review."
+      },
+      {
+        "role": "visual-review",
+        "agent": "anti-generic-reviewer",
+        "provider": "lazarus-anti-generic",
+        "worker": "codex-main",
+        "basis": "Single-worker corrective scope; no independent review."
+      },
+      {
+        "role": "mobile",
+        "agent": "mobile-integrity-auditor",
+        "provider": "lazarus-mobile-integrity",
+        "worker": "codex-main",
+        "basis": "Single-worker corrective scope; no independent review."
+      },
+      {
+        "role": "typography",
+        "agent": "typography-director",
+        "provider": "lazarus-type-director",
+        "worker": "codex-main",
+        "basis": "Single-worker corrective scope; no independent review."
+      },
+      {
+        "role": "planning",
+        "agent": "project-shepherd",
+        "provider": "skillquiver-writing-plans",
+        "worker": "codex-main",
+        "basis": "Single-worker corrective scope; no independent review."
+      },
+      {
+        "role": "scroll",
+        "agent": "motion-director",
+        "provider": "lazarus-scroll-director",
+        "worker": "codex-main",
+        "basis": "One actual worker; not independent review."
+      },
+      {
+        "role": "reference",
+        "agent": "motion-director",
+        "provider": "lazarus-reference-atlas",
+        "worker": "codex-main",
+        "basis": "One actual worker; not independent review."
+      },
+      {
+        "role": "interaction-craft",
+        "agent": "motion-director",
+        "provider": "lazarus-apple-craft",
+        "worker": "codex-main",
+        "basis": "One actual worker; not independent review."
+      }
+    ],
+    "handoffs": [],
+    "review": {
+      "status": "hold",
+      "commit": "",
+      "independence": "self",
+      "notes": "Pending source-bound rendered QA.",
+      "checkIds": []
+    }
+  }
+}

@@ -18,7 +18,7 @@ try {
   await page.goto(root);await page.evaluate(()=>document.fonts.ready);
   const snap=async label=>{
    const filename=out+'/'+width+'-'+label+'.png';await page.screenshot({path:filename,animations:'disabled'});
-   if([320,390,1440].includes(width)&&['hero','desain'].includes(label)){
+   if([320,390,1440].includes(width)&&['hero','desain','polish-mid'].includes(label)){
     const buf=await sharp(filename).resize({width:width===1440?900:width}).jpeg({quality:65}).toBuffer();
     const data=buf.toString('base64');for(let i=0;i<data.length;i+=10000)console.log('CHOREO_SHOT '+width+'-'+label+' '+i+' '+data.slice(i,i+10000));
    }
@@ -49,6 +49,27 @@ try {
    }
   }
   if(width<=390){
+   const mounted=tiles.filter({has:page.locator('img[src*="foreshore"]')}).locator('.design-frame');
+   const full=tiles.filter({has:page.locator('img[src*="halfmile"]')}).locator('.design-frame');
+   const m=await mounted.boundingBox(),f=await full.boundingBox();
+   assert.ok(m.width<f.width&&m.width>=f.width*.9,'curated inset remains legible');
+   assert.ok(Math.abs(m.width/m.height-1.6)<.03&&Math.abs(f.width/f.height-1.6)<.03,'poster aspect preserved');
+   assert.ok(await tiles.locator('.actions > *').evaluateAll(es=>es.every(e=>e.getBoundingClientRect().height>=44)),'44px gallery actions');
+   assert.equal(await full.evaluate(e=>getComputedStyle(e).animationName),'none','reduced motion static');
+   await page.emulateMedia({reducedMotion:'no-preference'});
+   await page.evaluate(()=>document.activeElement.blur());
+   await tiles.nth(3).scrollIntoViewIfNeeded();
+   const plate=tiles.nth(3).locator('.design-frame');
+   await plate.evaluate(e=>e.scrollIntoView({block:'center',behavior:'instant'}));
+   await page.waitForTimeout(80);
+   const style=await plate.evaluate(e=>({supported:CSS.supports('animation-timeline:view()'),name:getComputedStyle(e).animationName,scale:getComputedStyle(e).scale}));
+   if(style.supported){assert.equal(style.name,'mobile-plate-emphasis');assert.ok(Number(style.scale)>=.984&&Number(style.scale)<=1.001)}
+   await snap('polish-mid');
+   await tiles.nth(3).locator('.design-preview').tap();
+   await page.locator('#design-lab[open]').waitFor();
+   await page.locator('#lab-close').tap();
+   await page.locator('#design-lab:not([open])').waitFor({state:'attached'});
+   await page.emulateMedia({reducedMotion:'reduce'});
    await page.evaluate(()=>scrollTo(0,0));
    for(const [id,css] of [['text200','html{font-size:200%}'],['spacing','*{letter-spacing:.12em!important;word-spacing:.16em!important;line-height:1.5!important}'],['fontfallback','*{font-family:Arial,sans-serif!important}']]){
     const style=await page.addStyleTag({content:css});assert.ok(await overflow()<=1,id);assert.ok(await page.locator('.lead .buy').isVisible());await snap(id);await style.evaluate(el=>el.remove());
@@ -56,6 +77,11 @@ try {
   }
   assert.deepEqual(errors,[]);records.push({width,height,colors,contrast:{cta:contrast(colors.cta,colors.ctaBg),price:contrast(colors.price,colors.body),headline:contrast(colors.headline,colors.body)},overflow:await overflow()});console.log('CHOREO_PASS '+JSON.stringify(records.at(-1)));await page.close();
  }
+ const staticPage=await browser.newPage({viewport:{width:390,height:844},isMobile:true,hasTouch:true,javaScriptEnabled:false,reducedMotion:'reduce'});
+ await staticPage.goto(root);
+ assert.equal(await staticPage.locator('.design-entry .design-preview').count(),7);
+ assert.ok(await staticPage.locator('.design-entry .design-preview').first().isVisible());
+ await staticPage.close();
  const css=readFileSync('studio.css'),js=readFileSync('assets/studio/scroll-director.js'),show=readFileSync('assets/studio/showroom.js');
  console.log('CHOREO_GZIP '+JSON.stringify({css:gzipSync(css).length,scroll:gzipSync(js).length,showroom:gzipSync(show).length}));
 }finally{writeFileSync(out+'/results.json',JSON.stringify(records,null,2));await browser.close();}

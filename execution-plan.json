@@ -3,12 +3,12 @@
   "orchestrationVersion": 1,
   "project": {
     "repository": "AzrielChoerulHakim/lazarusdev",
-    "baseCommit": "3261e200c0534704f46b10df53ddd56f79000010",
+    "baseCommit": "7fa8a64f48ea6d18367ebe80dc48e9786edb8ed1",
     "osRevision": "f6770271a1a1a0fe3f0209a8faada238331d3a3e"
   },
   "task": {
     "type": "visual-revision",
-    "objective": "Execute approved Chromatic Choreography R49-R52: restrained color hierarchy, continuous hero handoff, gallery plate, integrated source-bound QA.",
+    "objective": "Mobile art direction and interaction polish: refine the seven-poster editorial rhythm and native touch feedback without restructuring the commercial site.",
     "surfaces": [
       "ui",
       "motion"
@@ -16,38 +16,32 @@
     "paths": [
       "studio.css",
       "index.html",
-      "layanan.html",
-      "assets/studio/scroll-director.js",
-      "assets/studio/showroom.js",
       "execution-plan.json",
       "scroll-plan.json",
       "reference-engineering-plan.json",
       "DESIGN_DECISIONS.md",
-      "docs/atelier/execution-plan-fuchsia-noir-corrective.json",
-      "scripts/commercial-scroll-integrity.mjs",
+      "docs/atelier/execution-plan-chromatic-choreography.json",
       "scripts/choreography-browser.mjs",
       ".github/workflows/commercial.yml",
       ".github/workflows/qa-scroll-integrity.yml",
       ".github/workflows/print-proposal-qa.yml",
-      "qa/choreography/",
-      "qa/anti-generic.json"
+      "qa/mobile-polish/"
     ],
     "preserve": [
       "Approved Fuchsia Noir, original logo/favicon geometry, Manrope and Georgia, all commercial copy, prices, seven independent catalogue works and order links, local private cover draft.",
       "No new section, external dependency, new scroll controller, new WebGL or third-party transmission."
     ],
     "acceptance": [
-      "CTAs and typography retain contrast and remain available before handoff.",
-      "One continuous scroll state derives restrained motion and cancels interrupted animation.",
-      "Gallery keeps correct poster/link pairing; all seven works and mobile flow remain available.",
-      "Current commercial, scroll and preview tests pass; release limitations explicitly documented."
+      "At 320 and 390px all seven posters stay uncropped, native vertical flow, readable captions and 44px actions remain reachable; no horizontal overflow.",
+      "Deliberate full-width and inset plate rhythm, touch feedback on actual links, bounded native view-timeline only when supported; static reduced-motion and no-JS fallback.",
+      "Desktop gallery and hero unchanged; existing commercial/scroll/offer suites and new mobile interaction assertions pass."
     ]
   },
   "visual": {
     "directionId": "existing",
     "existingIdentity": "Existing Lazarus print edition with owner-selected Fuchsia Noir palette",
     "priorDirectionId": "existing",
-    "rationale": "Living exhibition: large proof plate becomes the most prominent object; fuchsia signals action and active selection, not decorative competing regions. Existing edition identity retained.",
+    "rationale": "Mobile gallery resembles a curated print exhibition: expansive travel/fashion plates contrast with inset book and graphic works; existing hero/desktop are untouched.",
     "changeAuthorization": "Owner approved Black \u00d7 Fuchsia and requested direct main commit, including recoloring logo/favicon.",
     "designContract": "",
     "conceptMap": []
@@ -208,7 +202,7 @@
   ],
   "delivery": {
     "mode": "direct-main",
-    "authorization": "Owner requested execution of entire approved plan without additional confirmation; continue established direct-main workflow only after candidate QA. No separate manual deployment."
+    "authorization": "Continuation of owner-directed direct-main enhancements, now mobile polishing only; no manual deployment."
   },
   "qa": {
     "commit": "",
@@ -332,7 +326,7 @@
       "status": "hold",
       "commit": "",
       "independence": "self",
-      "notes": "Pending source-bound rendered QA.",
+      "notes": "Pending mobile-polish source-bound review.",
       "checkIds": []
     }
   }

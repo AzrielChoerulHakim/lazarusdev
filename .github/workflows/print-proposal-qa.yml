@@ -1,7 +1,7 @@
 name: Print artwork proposal QA
 on:
   push:
-    branches: [main, enhance/print-material-artwork, 'fix/r35-r39-stability', 'fix/fuchsia-noir-qa', 'enhance/chromatic-choreography']
+    branches: [main, enhance/print-material-artwork, 'fix/r35-r39-stability', 'fix/fuchsia-noir-qa', 'enhance/chromatic-choreography', 'enhance/mobile-polish']
   workflow_dispatch:
 permissions:
   contents: read
@@ -33,4 +33,5 @@ jobs:
           name: print-artwork-evidence
           path: artifacts/fuchsia
           if-no-files-found: warn
+
 
