@@ -65,3 +65,7 @@ Compared alternatives during planning: Lithographic Blue (printed modernist
 pigment), Petroleum Archive (industrial material) and Oxblood & Ice (dramatic
 surrealism). Owner selected Fuchsia Noir for a neutral exhibition backdrop and
 a distinctive single accent. Not a new catalogue family.
+
+## R49–R52: Chromatic Choreography (16 December 2026)
+
+Retain Fuchsia Noir, the seven authentic catalogue images, logo geometry, commercial text and price matrix. Fuchsia is reserved for action and selected evidence; opening prices and inactive catalogue typography are neutral. One existing sticky evidence exchange drives the typography and proof plate, with cancellable low-displacement poster feedback (no new scroll listener or library). The active proof link remains opaque at the handoff. On touch/narrow layouts the gallery retains native vertical reading order; desktop poster and selected link are committed atomically after decode, with latest-selection-wins semantics. The source QA now checks responsive contrast, gallery consistency and reverse-scroll determinism. Browser artifacts are published by Actions; separate full OS release certification is not implied by source tests. Rollback base: 3261e200c0534704f46b10df53ddd56f79000010.

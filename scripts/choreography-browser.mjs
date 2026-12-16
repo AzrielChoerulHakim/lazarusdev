@@ -1,0 +1,59 @@
+import {chromium} from 'playwright';
+import assert from 'node:assert/strict';
+import {mkdirSync,writeFileSync,readFileSync} from 'node:fs';
+import {gzipSync} from 'node:zlib';
+import sharp from 'sharp';
+const root=process.env.SITE_ORIGIN||'http://127.0.0.1:4186/lazarusdev/';
+const out='artifacts/choreography';mkdirSync(out,{recursive:true});
+const browser=await chromium.launch({channel:'chrome',headless:true,args:['--no-sandbox']});
+const sizes=[[320,720],[390,844],[640,360],[768,1024],[1024,768],[1440,900],[844,390]];
+const records=[];
+const rgb=s=>s.match(/[\d.]+/g).slice(0,3).map(Number);
+const lum=a=>a.map(x=>x/255).map(x=>x<=.04045?x/12.92:((x+.055)/1.055)**2.4).reduce((s,x,i)=>s+x*[.2126,.7152,.0722][i],0);
+const contrast=(a,b)=>(Math.max(lum(rgb(a)),lum(rgb(b)))+.05)/(Math.min(lum(rgb(a)),lum(rgb(b)))+.05);
+try {
+ for(const [width,height] of sizes){
+  const page=await browser.newPage({viewport:{width,height},hasTouch:width<500,isMobile:width<500,reducedMotion:'reduce'});
+  const errors=[];page.on('pageerror',e=>errors.push(e.message));
+  await page.goto(root);await page.evaluate(()=>document.fonts.ready);
+  const snap=async label=>{
+   const filename=out+'/'+width+'-'+label+'.png';await page.screenshot({path:filename,animations:'disabled'});
+   if([320,390,1440].includes(width)&&['hero','desain'].includes(label)){
+    const buf=await sharp(filename).resize({width:width===1440?900:width}).jpeg({quality:65}).toBuffer();
+    const data=buf.toString('base64');for(let i=0;i<data.length;i+=10000)console.log('CHOREO_SHOT '+width+'-'+label+' '+i+' '+data.slice(i,i+10000));
+   }
+  };
+  const overflow=()=>page.evaluate(()=>document.documentElement.scrollWidth-document.documentElement.clientWidth);
+  assert.ok(await overflow()<=1);
+  const colors=await page.evaluate(()=>{
+   const s=q=>getComputedStyle(document.querySelector(q));
+   return {cta:s('.lead .buy').color,ctaBg:s('.lead .buy').backgroundColor,price:s('.starting b').color,body:s('body').backgroundColor,headline:s('.stage h1 em').color};
+  });
+  assert.ok(contrast(colors.cta,colors.ctaBg)>=4.5,'primary CTA contrast');assert.ok(contrast(colors.price,colors.body)>=4.5,'opening price contrast');assert.ok(contrast(colors.headline,colors.body)>=4.5,'brand headline contrast');
+  assert.equal(colors.price,'rgb(242, 239, 241)','opening price remains neutral, reserving fuchsia for action');
+  await snap('hero');
+  for(const id of ['desain','harga','cara','closing']){
+   await page.locator('#'+id).evaluate(el=>el.scrollIntoView({behavior:'instant'}));assert.ok(await overflow()<=1);await snap(id);
+  }
+  const tiles=page.locator('.design-entry');assert.equal(await tiles.count(),7);
+  for(let i=0;i<7;i++){
+   const tile=tiles.nth(i),link=tile.locator('.design-preview'),poster=tile.locator('img');
+   assert.ok(await poster.evaluate(async e=>{await e.decode();return e.naturalWidth/e.naturalHeight>1.5}));
+   await link.focus();
+   if(await page.locator('#enlargement').isVisible()){
+    await page.waitForFunction(src=>document.querySelector('#enlargement img').src===src,await poster.evaluate(e=>e.src));
+    assert.equal(await page.locator('#enlargement').getAttribute('href'),await link.evaluate(e=>e.href));
+    assert.equal(await page.locator('.design-entry.chosen').count(),1);
+   }
+  }
+  if(width<=390){
+   await page.evaluate(()=>scrollTo(0,0));
+   for(const [id,css] of [['text200','html{font-size:200%}'],['spacing','*{letter-spacing:.12em!important;word-spacing:.16em!important;line-height:1.5!important}'],['fontfallback','*{font-family:Arial,sans-serif!important}']]){
+    const style=await page.addStyleTag({content:css});assert.ok(await overflow()<=1,id);assert.ok(await page.locator('.lead .buy').isVisible());await snap(id);await style.evaluate(el=>el.remove());
+   }
+  }
+  assert.deepEqual(errors,[]);records.push({width,height,colors,contrast:{cta:contrast(colors.cta,colors.ctaBg),price:contrast(colors.price,colors.body),headline:contrast(colors.headline,colors.body)},overflow:await overflow()});console.log('CHOREO_PASS '+JSON.stringify(records.at(-1)));await page.close();
+ }
+ const css=readFileSync('studio.css'),js=readFileSync('assets/studio/scroll-director.js'),show=readFileSync('assets/studio/showroom.js');
+ console.log('CHOREO_GZIP '+JSON.stringify({css:gzipSync(css).length,scroll:gzipSync(js).length,showroom:gzipSync(show).length}));
+}finally{writeFileSync(out+'/results.json',JSON.stringify(records,null,2));await browser.close();}

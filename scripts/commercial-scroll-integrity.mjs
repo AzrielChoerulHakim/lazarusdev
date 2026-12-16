@@ -19,15 +19,15 @@ try{
   await page.waitForTimeout(100);
   const state=await page.evaluate(()=>{
    const h=document.querySelector('#hero'),s=h.querySelector('.stage'),f=document.querySelector('#feature'),b=f.getBoundingClientRect();
-   return {moving:h.classList.contains('moving'),slug:h.querySelector('[data-slug][aria-pressed=true]')?.dataset.slug,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,rect:[b.width,b.height],leadInert:h.querySelector('.lead').inert,proofInert:h.querySelector('.proof').inert,t:Number(s.style.getPropertyValue('--t')),iframes:document.querySelectorAll('#resize-demo iframe').length};
-  });trace.push({p,direction,...state});assert.ok(state.overflow<=1);assert.ok(state.rect.every(x=>Number.isFinite(x)&&x>0));assert.ok(state.iframes<=1);
+   return {moving:h.classList.contains('moving'),slug:h.querySelector('[data-slug][aria-pressed=true]')?.dataset.slug,overflow:document.documentElement.scrollWidth-document.documentElement.clientWidth,rect:[b.width,b.height],leadInert:h.querySelector('.lead').inert,proofInert:h.querySelector('.proof').inert,t:Number(s.style.getPropertyValue('--t')),type:Number(s.style.getPropertyValue('--type-out')),lead:Number(s.style.getPropertyValue('--lead-out')),proof:Number(s.style.getPropertyValue('--proof-in')),leadOpacity:Number(getComputedStyle(h.querySelector('.lead')).opacity),proofOpacity:Number(getComputedStyle(h.querySelector('.proof')).opacity),iframes:document.querySelectorAll('#resize-demo iframe').length};
+  });trace.push({p,direction,...state});assert.ok(state.overflow<=1);assert.ok(state.rect.every(x=>Number.isFinite(x)&&x>0));assert.ok(state.iframes<=1);if(state.moving)assert.ok((state.leadInert?state.proofOpacity:state.leadOpacity)>=.99,'active copy stays visible');
   return state;
  };
  if(moving){
   const expected=p=>p<.28?'halfmile':p<.46?'orbit-timeline':p<.62?'halfmile':'shop';
   for(const p of samples){const s=await read(p,'forward');assert.equal(s.slug,expected(p),'forward '+p);assert.equal(s.leadInert,p>=.125);assert.equal(s.proofInert,p<.125);if([0,.30,.73,.95].includes(p))await page.screenshot({path:out+'/beat-'+p+'.png'});}
   assert.equal(trace.at(-1).iframes,0,'resize iframe removed after beat');
-  for(const p of [...samples].reverse()){const s=await read(p,'reverse');assert.equal(s.slug,expected(p),'reverse '+p);}
+  for(const p of [...samples].reverse()){const s=await read(p,'reverse');assert.equal(s.slug,expected(p),'reverse '+p);const f=trace.find(x=>x.p===p&&x.direction==='forward');for(const k of ['t','type','lead','proof'])assert.ok(Math.abs(s[k]-f[k])<.01,'deterministic '+k+' '+p);for(let i=0;i<2;i++)assert.ok(Math.abs(s.rect[i]-f.rect[i])<2,'geometry '+p);}
   // Manual selection survives reverse/forward until explicit resume.
   await read(.33,'manual');await page.locator('[data-slug=shop]').click();await read(.53,'manual');await read(.87,'manual');const s=await read(.32,'manual');assert.equal(s.slug,'shop');
   await page.locator('#resume-tour').click();await page.waitForSelector('[data-slug=orbit-timeline][aria-pressed=true]');

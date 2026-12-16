@@ -2,81 +2,26 @@
   "schemaVersion": 1,
   "project": {
     "name": "Lazarus Dev",
-    "audience": "Mahasiswa, profesional muda dan UMKM",
-    "goal": "Compare seven website designs and understand how supplied materials become a website",
+    "audience": "Portfolio and business buyers",
+    "goal": "Compare seven existing demo products and select a service without stage interruption",
     "readerJobs": [
-      "show-process",
-      "review-portfolio"
+      "review-portfolio",
+      "compare-states"
     ],
-    "constraints": "Preserve existing marketplace identity and all existing routes. No additional reference mechanism."
+    "constraints": "Only existing native evidence exchange; no reference artwork or additional mechanism."
   },
   "evidence": [],
   "selections": [],
-  "noMechanismReason": "The existing product demonstration remains the only scroll system. Two concurrent native cover previews need no second animation system.",
+  "noMechanismReason": "No independent Atlas mechanism is needed: user-approved existing sticky evidence exchange is recorded only in scroll-plan and gallery uses ordinary feedback.",
   "rejectedAlternatives": [
     {
-      "mechanismId": "progressive-chapter",
-      "reason": "Already provided by existing scroll choreography; no second implementation."
+      "mechanismId": "meaningful-media-reveal",
+      "reason": "Additional cinematic reveal would compete with the existing sticky evidence and actual product posters."
     }
   ],
   "qa": {
-    "reviewedCommit": "2f4d61746c687a29e1ff5b531a15074806cd14fb",
-    "environment": "Ubuntu GitHub Actions, Node 22, Playwright 1.56.1, headless Chrome, static dist served on loopback",
-    "checks": [
-      {
-        "id": "data-authenticity",
-        "status": "pass",
-        "notes": "Only a fictional visitor name and a repository pastry photo were used as fixtures. Seven designs are read from the existing catalogue.",
-        "evidencePath": "qa/covers/verification.json"
-      },
-      {
-        "id": "source-rights",
-        "status": "pass",
-        "notes": "No new third-party assets. The artwork and test image are local project files.",
-        "evidencePath": "qa/covers/verification.json"
-      },
-      {
-        "id": "non-imitation",
-        "status": "pass",
-        "notes": "Reused the existing Lazarus poster compositions and marketplace typography. No reference layouts were imported.",
-        "evidencePath": "qa/covers/verification.json"
-      },
-      {
-        "id": "keyboard",
-        "status": "pass",
-        "notes": "Tested Tab, Enter, Escape, focus return, reduced motion, enlarged root text and wider spacing.",
-        "evidencePath": "qa/covers/verification.json"
-      },
-      {
-        "id": "reduced-motion",
-        "status": "pass",
-        "notes": "Disabling motion removes the pinned sequence. Catalogue and comparison remain available.",
-        "evidencePath": "qa/covers/verification.json"
-      },
-      {
-        "id": "no-js-content",
-        "status": "pass",
-        "notes": "At both phone sizes with scripting disabled the seven previews and catalogue link remain visible. The comparison launcher is hidden.",
-        "evidencePath": "qa/covers/verification.json"
-      },
-      {
-        "id": "mobile-320",
-        "status": "pass",
-        "notes": "320×720 checked with touch, long names, menu, wide spacing, 200% root font and stacked covers.",
-        "evidencePath": "qa/covers/verification.json"
-      },
-      {
-        "id": "mobile-390",
-        "status": "pass",
-        "notes": "390×844 checked with touch, dark transition, local photo, menu, zoom stress and comparison.",
-        "evidencePath": "qa/covers/verification.json"
-      },
-      {
-        "id": "short-height",
-        "status": "pass",
-        "notes": "640×360 and 1366×650 completed order preselection with no page errors.",
-        "evidencePath": "qa/covers/verification.json"
-      }
-    ]
+    "reviewedCommit": "",
+    "environment": "",
+    "checks": []
   }
 }

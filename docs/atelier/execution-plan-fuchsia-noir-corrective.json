@@ -1,0 +1,274 @@
+{
+  "schemaVersion": 1,
+  "orchestrationVersion": 1,
+  "project": {
+    "repository": "AzrielChoerulHakim/lazarusdev",
+    "baseCommit": "3d12f46614d7f541e18122c91ebc331084f448f4",
+    "osRevision": "f6770271a1a1a0fe3f0209a8faada238331d3a3e"
+  },
+  "task": {
+    "type": "bugfix",
+    "objective": "Correct legacy mint service symbols and clipped empty preview; reconcile obsolete CI contracts with current product-led site, and document next enhancement without implementing it.",
+    "surfaces": [
+      "ui",
+      "tooling"
+    ],
+    "paths": [
+      "studio.css",
+      "index.html",
+      "layanan.html",
+      "execution-plan.json",
+      "docs/atelier/execution-plan-fuchsia-noir-initial.json",
+      "docs/plans/2026-12-16-chromatic-choreography.md",
+      "scripts/commercial-fuchsia.mjs",
+      "scripts/commercial-scroll-integrity.mjs",
+      ".github/workflows/commercial.yml",
+      ".github/workflows/qa-scroll-integrity.yml",
+      ".github/workflows/print-proposal-qa.yml",
+      "qa/fuchsia-noir/corrective-verification.json"
+    ],
+    "preserve": [
+      "Approved Black \u00d7 Fuchsia brand, logo geometry, all prices, product copy, seven official demos, gallery/cover controls, scroll behavior and local-only images.",
+      "Retain all original historical test source in Git history; CI tests current runtime architecture."
+    ],
+    "acceptance": [
+      "All service symbols use Fuchsia Noir; preview message fully fits at 320/390.",
+      "Current CI tests actual hero, catalogue, order, print-to-web offer and scroll, with failures surfaced.",
+      "Enhancement plan only."
+    ]
+  },
+  "visual": {
+    "directionId": "existing",
+    "existingIdentity": "Existing Lazarus print edition with owner-selected Fuchsia Noir palette",
+    "priorDirectionId": "existing",
+    "rationale": "Preserve existing Fuchsia Noir identity; fix verified stale mint inheritance and empty preview clipping only.",
+    "changeAuthorization": "Owner approved Black \u00d7 Fuchsia and requested direct main commit, including recoloring logo/favicon.",
+    "designContract": "",
+    "conceptMap": []
+  },
+  "skills": [
+    {
+      "name": "lazarus-execution",
+      "role": "orchestration",
+      "status": "manual",
+      "reason": "Scoped corrective Fuchsia Noir QA and plan.",
+      "basis": "Pinned OS instructions / actual GitHub connector and previous rendered reproduction; same single worker.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "skillquiver-tdd",
+      "role": "engineering",
+      "status": "loaded",
+      "reason": "Scoped corrective Fuchsia Noir QA and plan.",
+      "basis": "TDD skill read in this corrective task; prior actual browser reproduction and focused browser regression. Local Chromium absent.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        },
+        {
+          "kind": "local-write",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "verification-before-completion",
+      "role": "verification",
+      "status": "loaded",
+      "reason": "Scoped corrective Fuchsia Noir QA and plan.",
+      "basis": "Read respective cloud skill in current task; fresh verification and repository-grounded plan.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "github",
+      "role": "repository",
+      "status": "loaded",
+      "reason": "Scoped corrective Fuchsia Noir QA and plan.",
+      "basis": "Pinned OS instructions / actual GitHub connector and previous rendered reproduction; same single worker.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        },
+        {
+          "kind": "repo-write",
+          "target": "AzrielChoerulHakim/lazarusdev",
+          "authorization": "Direct main explicitly requested."
+        }
+      ]
+    },
+    {
+      "name": "lazarus-anti-generic",
+      "role": "visual-review",
+      "status": "manual",
+      "reason": "Scoped corrective Fuchsia Noir QA and plan.",
+      "basis": "Pinned OS instructions / actual GitHub connector and previous rendered reproduction; same single worker.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-mobile-integrity",
+      "role": "mobile",
+      "status": "manual",
+      "reason": "Scoped corrective Fuchsia Noir QA and plan.",
+      "basis": "Pinned OS instructions / actual GitHub connector and previous rendered reproduction; same single worker.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-type-director",
+      "role": "typography",
+      "status": "manual",
+      "reason": "Scoped corrective Fuchsia Noir QA and plan.",
+      "basis": "Pinned OS instructions / actual GitHub connector and previous rendered reproduction; same single worker.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "skillquiver-writing-plans",
+      "role": "planning",
+      "status": "loaded",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ],
+      "reason": "Scoped corrective Fuchsia Noir QA and plan.",
+      "basis": "Read respective cloud skill in current task; fresh verification and repository-grounded plan."
+    }
+  ],
+  "delivery": {
+    "mode": "direct-main",
+    "authorization": "Owner authorized direct main for Fuchsia Noir and requested correction of the defects found in its verification. Validate on scoped branch before updating main, no manual deployment."
+  },
+  "qa": {
+    "commit": "",
+    "environment": "Local Node static checks; GitHub Actions Chrome for source-bound browser proof.",
+    "checks": [],
+    "limitations": [
+      "Official full visual release gate not certified; local Git clone not available.",
+      "Legacy WebGL/print checks targeted removed UI, historical source remains in Git history.",
+      "No independent review or manual deployment; no live order submitted."
+    ]
+  },
+  "engineering": {
+    "version": 1,
+    "risks": [
+      {
+        "risk": "Legacy color roles mixed with light/dark backgrounds",
+        "mitigation": "Scoped semantic color overrides on studio surfaces; preserve individual specimen rules."
+      }
+    ],
+    "rollback": {
+      "sourceCommit": "3d12f46614d7f541e18122c91ebc331084f448f4",
+      "procedure": "Revert corrective commit, never rewrite main; rerun current regression tests.",
+      "trigger": "Unreadable controls, commercial or visual regression.",
+      "dataRecovery": "No user data or backend changes."
+    },
+    "regression": {
+      "mode": "manual-observation",
+      "reason": "Prior source-bound Chrome run 49742932581 rendered stale mint and clipped placeholder. New assertions check actual computed colors and element bounds; current scroll script tests existing stage.",
+      "evidence": "qa/fuchsia-noir/corrective-verification.json"
+    },
+    "commands": [],
+    "security": {
+      "notes": "No runtime JS or data handling changes; workflows use read-only contents permission and test local routes, no live transactions.",
+      "evidence": "qa/fuchsia-noir/corrective-verification.json"
+    },
+    "deployment": null
+  },
+  "agency": {
+    "version": 1,
+    "mode": "single-agent",
+    "assignments": [
+      {
+        "role": "orchestration",
+        "agent": "agency-orchestrator",
+        "provider": "lazarus-execution",
+        "worker": "codex-main",
+        "basis": "Single-worker corrective scope; no independent review."
+      },
+      {
+        "role": "engineering",
+        "agent": "frontend-developer",
+        "provider": "skillquiver-tdd",
+        "worker": "codex-main",
+        "basis": "Single-worker corrective scope; no independent review."
+      },
+      {
+        "role": "verification",
+        "agent": "reality-checker",
+        "provider": "verification-before-completion",
+        "worker": "codex-main",
+        "basis": "Single-worker corrective scope; no independent review."
+      },
+      {
+        "role": "repository",
+        "agent": "agency-orchestrator",
+        "provider": "github",
+        "worker": "codex-main",
+        "basis": "Single-worker corrective scope; no independent review."
+      },
+      {
+        "role": "visual-review",
+        "agent": "anti-generic-reviewer",
+        "provider": "lazarus-anti-generic",
+        "worker": "codex-main",
+        "basis": "Single-worker corrective scope; no independent review."
+      },
+      {
+        "role": "mobile",
+        "agent": "mobile-integrity-auditor",
+        "provider": "lazarus-mobile-integrity",
+        "worker": "codex-main",
+        "basis": "Single-worker corrective scope; no independent review."
+      },
+      {
+        "role": "typography",
+        "agent": "typography-director",
+        "provider": "lazarus-type-director",
+        "worker": "codex-main",
+        "basis": "Single-worker corrective scope; no independent review."
+      },
+      {
+        "role": "planning",
+        "agent": "project-shepherd",
+        "provider": "skillquiver-writing-plans",
+        "worker": "codex-main",
+        "basis": "Single-worker corrective scope; no independent review."
+      }
+    ],
+    "handoffs": [],
+    "review": {
+      "status": "hold",
+      "commit": "",
+      "independence": "self",
+      "notes": "Release audit incomplete; prior exact SHA responsive screenshots documented observed defects; corrective runtime validation on scoped branch.",
+      "checkIds": []
+    }
+  }
+}

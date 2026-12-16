@@ -1,7 +1,7 @@
 name: Continuous scroll regression
 on:
   push:
-    branches: ['fix/r35-r39-stability', 'main', 'fix/fuchsia-noir-qa']
+    branches: ['fix/r35-r39-stability', 'main', 'fix/fuchsia-noir-qa', 'enhance/chromatic-choreography']
     paths:
       - 'index.html'
       - 'studio.css'
@@ -20,7 +20,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        viewport: ['320x720','390x844','1440x900','2560x1080']
+        viewport: ['320x720','390x844','1440x900','2560x1080','844x390']
     env:
       VIEWPORT: ${{ matrix.viewport }}
     steps:
@@ -45,3 +45,4 @@ jobs:
           name: scroll-${{ matrix.viewport }}
           path: artifacts/scroll
           if-no-files-found: warn
+

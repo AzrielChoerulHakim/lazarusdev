@@ -139,17 +139,25 @@
   };
   const enlargement=by('enlargement'), big=enlargement.querySelector('img');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
-  let selected;
-  function enlarge(tile){
-    if(tile===selected)return;
+  let selected,requested,plateRevision=0,plateAnimation;
+  function commitPlate(tile,src,animate){
     selected=tile;
     for(const t of tiles)t.classList.toggle('chosen',t===tile);
-    big.src=tile.querySelector('img').src;
+    big.src=src;
     const title=tile.querySelector('h3').textContent;
     enlargement.href=tile.querySelector('a').href;
     enlargement.querySelector('span').textContent='Coba '+title;
-    if(!reduce.matches)big.animate([{clipPath:'inset(0 100% 0 0)'},{clipPath:'inset(0 0 0 0)'}],{duration:390,easing:'ease-out'});
+    plateAnimation?.cancel();
+    if(animate&&!reduce.matches)plateAnimation=big.animate([{opacity:.82,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:210,easing:'cubic-bezier(.2,.7,.2,1)'});
   }
+  function enlarge(tile){
+    if(tile===requested)return;
+    requested=tile;const token=++plateRevision,src=tile.querySelector('img').src;
+    if(!selected){commitPlate(tile,src,false);return}
+    const candidate=new Image();candidate.src=src;
+    candidate.decode().then(()=>{if(token===plateRevision)commitPlate(tile,src,true)}).catch(()=>{if(token===plateRevision)commitPlate(tile,src,false)});
+  }
+  reduce.addEventListener('change',()=>plateAnimation?.cancel());
   for(const tile of tiles){
     tile.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')enlarge(tile)});
     tile.addEventListener('focusin',()=>enlarge(tile));

@@ -7,7 +7,8 @@
 
   const clamp=x=>Math.max(0,Math.min(x,1));
   const ease=x=>clamp(x)**2*(3-2*clamp(x));
-  let raf=0,active=-1,manual=false,frame,enabled=false;
+  let raf=0,active=-1,manual=false,frame,enabled=false,plateAnimation;
+  function cancelPlate(){plateAnimation?.cancel();plateAnimation=null}
   function removeFrame(){frame?.remove();frame=null;viewport.hidden=true}
   document.addEventListener('stop-proof',removeFrame);
   const steps=[
@@ -28,6 +29,7 @@
     manual=false;
     resume.hidden=true;
     active=-1;
+    cancelPlate();
     if(raf)cancelAnimationFrame(raf);
     draw();
     buttons.find(b=>b.getAttribute('aria-pressed')==='true')?.focus({preventScroll:true});
@@ -35,6 +37,7 @@
   for(const b of buttons)b.addEventListener('click',e=>{
     if(!e.isTrusted)return;
     manual=true;
+    cancelPlate();
     resume.hidden=!enabled;
     removeFrame();
     proof.textContent=steps.find(([slug,label])=>slug===b.dataset.slug&&label&&slug!=='shop')?.[1]||steps[4][1];
@@ -42,17 +45,21 @@
   });
   function draw(){
     raf=0;
-    if(!enabled||document.hidden||dialog.open)return;
+    if(!enabled||document.hidden||dialog.open){cancelPlate();return;}
     const rect=hero.getBoundingClientRect();
-    if(rect.bottom<0||rect.top>innerHeight){removeFrame();return}
+    if(rect.bottom<0||rect.top>innerHeight){cancelPlate();removeFrame();return}
     const p=clamp(-rect.top/Math.max(1,rect.height-stage.offsetHeight));
     const i=p<.28?0:p<.46?1:p<.62?2:p<.86?3:4;
     if(!manual&&active!==i){
       active=i; manual=false; choose(i);
-      if(i)feature.querySelector('.print').animate?.([{clipPath:'inset(0 0 0 85%)'},{clipPath:'inset(0)'}],{duration:360,easing:'ease-out'});
+      cancelPlate();
+      if(i)plateAnimation=feature.querySelector('.print').animate?.([{opacity:.74,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:260,easing:'cubic-bezier(.2,.7,.2,1)'});
     }
     const take=ease(p/.21);
     stage.style.setProperty('--t',take);
+    stage.style.setProperty('--type-out',ease(p/.145));
+    stage.style.setProperty('--lead-out',ease(p/.125));
+    stage.style.setProperty('--proof-in',ease((p-.125)/.065));
     stage.style.setProperty('--exit',ease((p-.9)/.1));
     stage.classList.toggle('taken',p>=.125);
     hero.querySelector('.lead').inert=p>=.125;
@@ -89,7 +96,7 @@
     }
     resume.hidden=!manual||!enabled;
     if(!enabled){
-      removeFrame();stage.removeAttribute('style');stage.classList.remove('taken');
+      cancelPlate();removeFrame();stage.removeAttribute('style');stage.classList.remove('taken');
       hero.querySelector('.lead').inert=false;
       stage.querySelector('.proof').inert=false;
       active=-1;
@@ -100,10 +107,11 @@
   addEventListener('scroll',schedule,{passive:true});
   addEventListener('resize',setup);
   addEventListener('pageshow',setup);
-  addEventListener('pagehide',removeFrame);
-  document.addEventListener('visibilitychange',schedule);
+  addEventListener('pagehide',()=>{cancelPlate();removeFrame()});
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelPlate();removeFrame()}else schedule()});
   motion.addEventListener('change',setup);
   dialog.addEventListener('close',schedule);
+  document.addEventListener('stop-proof',cancelPlate);
   document.fonts.ready.then(setup);
   setup();
   const end=document.querySelector('#closing');

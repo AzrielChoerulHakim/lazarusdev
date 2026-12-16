@@ -1,0 +1,7 @@
+{
+  "baseline": "3261e200c0534704f46b10df53ddd56f79000010",
+  "scope": "R49-R52; self-review, not independent release certification",
+  "evidence": "Exact-commit Actions artifacts commercial-browser-evidence and scroll matrix; inspect the corresponding job result before asserting success.",
+  "releaseGate": "hold until source-bound visual review and complete OS release evidence",
+  "privateData": "No new transmission or live order submission introduced"
+}

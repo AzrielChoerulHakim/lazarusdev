@@ -3,45 +3,51 @@
   "orchestrationVersion": 1,
   "project": {
     "repository": "AzrielChoerulHakim/lazarusdev",
-    "baseCommit": "3d12f46614d7f541e18122c91ebc331084f448f4",
+    "baseCommit": "3261e200c0534704f46b10df53ddd56f79000010",
     "osRevision": "f6770271a1a1a0fe3f0209a8faada238331d3a3e"
   },
   "task": {
-    "type": "bugfix",
-    "objective": "Correct legacy mint service symbols and clipped empty preview; reconcile obsolete CI contracts with current product-led site, and document next enhancement without implementing it.",
+    "type": "visual-revision",
+    "objective": "Execute approved Chromatic Choreography R49-R52: restrained color hierarchy, continuous hero handoff, gallery plate, integrated source-bound QA.",
     "surfaces": [
       "ui",
-      "tooling"
+      "motion"
     ],
     "paths": [
       "studio.css",
       "index.html",
       "layanan.html",
+      "assets/studio/scroll-director.js",
+      "assets/studio/showroom.js",
       "execution-plan.json",
-      "docs/atelier/execution-plan-fuchsia-noir-initial.json",
-      "docs/plans/2026-12-16-chromatic-choreography.md",
-      "scripts/commercial-fuchsia.mjs",
+      "scroll-plan.json",
+      "reference-engineering-plan.json",
+      "DESIGN_DECISIONS.md",
+      "docs/atelier/execution-plan-fuchsia-noir-corrective.json",
       "scripts/commercial-scroll-integrity.mjs",
+      "scripts/choreography-browser.mjs",
       ".github/workflows/commercial.yml",
       ".github/workflows/qa-scroll-integrity.yml",
       ".github/workflows/print-proposal-qa.yml",
-      "qa/fuchsia-noir/corrective-verification.json"
+      "qa/choreography/",
+      "qa/anti-generic.json"
     ],
     "preserve": [
-      "Approved Black \u00d7 Fuchsia brand, logo geometry, all prices, product copy, seven official demos, gallery/cover controls, scroll behavior and local-only images.",
-      "Retain all original historical test source in Git history; CI tests current runtime architecture."
+      "Approved Fuchsia Noir, original logo/favicon geometry, Manrope and Georgia, all commercial copy, prices, seven independent catalogue works and order links, local private cover draft.",
+      "No new section, external dependency, new scroll controller, new WebGL or third-party transmission."
     ],
     "acceptance": [
-      "All service symbols use Fuchsia Noir; preview message fully fits at 320/390.",
-      "Current CI tests actual hero, catalogue, order, print-to-web offer and scroll, with failures surfaced.",
-      "Enhancement plan only."
+      "CTAs and typography retain contrast and remain available before handoff.",
+      "One continuous scroll state derives restrained motion and cancels interrupted animation.",
+      "Gallery keeps correct poster/link pairing; all seven works and mobile flow remain available.",
+      "Current commercial, scroll and preview tests pass; release limitations explicitly documented."
     ]
   },
   "visual": {
     "directionId": "existing",
     "existingIdentity": "Existing Lazarus print edition with owner-selected Fuchsia Noir palette",
     "priorDirectionId": "existing",
-    "rationale": "Preserve existing Fuchsia Noir identity; fix verified stale mint inheritance and empty preview clipping only.",
+    "rationale": "Living exhibition: large proof plate becomes the most prominent object; fuchsia signals action and active selection, not decorative competing regions. Existing edition identity retained.",
     "changeAuthorization": "Owner approved Black \u00d7 Fuchsia and requested direct main commit, including recoloring logo/favicon.",
     "designContract": "",
     "conceptMap": []
@@ -51,8 +57,8 @@
       "name": "lazarus-execution",
       "role": "orchestration",
       "status": "manual",
-      "reason": "Scoped corrective Fuchsia Noir QA and plan.",
-      "basis": "Pinned OS instructions / actual GitHub connector and previous rendered reproduction; same single worker.",
+      "reason": "Approved Chromatic Choreography visual/motion revision.",
+      "basis": "Pinned current Design OS and repository; actual GitHub connector; single worker.",
       "actions": [
         {
           "kind": "read",
@@ -64,8 +70,8 @@
       "name": "skillquiver-tdd",
       "role": "engineering",
       "status": "loaded",
-      "reason": "Scoped corrective Fuchsia Noir QA and plan.",
-      "basis": "TDD skill read in this corrective task; prior actual browser reproduction and focused browser regression. Local Chromium absent.",
+      "reason": "Approved Chromatic Choreography visual/motion revision.",
+      "basis": "Skillquiver TDD read; existing brownfield tests and targeted new assertions.",
       "actions": [
         {
           "kind": "read",
@@ -81,8 +87,8 @@
       "name": "verification-before-completion",
       "role": "verification",
       "status": "loaded",
-      "reason": "Scoped corrective Fuchsia Noir QA and plan.",
-      "basis": "Read respective cloud skill in current task; fresh verification and repository-grounded plan.",
+      "reason": "Approved Chromatic Choreography visual/motion revision.",
+      "basis": "Verification-before-completion read. Local static checks and remote actual Chrome CI.",
       "actions": [
         {
           "kind": "read",
@@ -94,8 +100,8 @@
       "name": "github",
       "role": "repository",
       "status": "loaded",
-      "reason": "Scoped corrective Fuchsia Noir QA and plan.",
-      "basis": "Pinned OS instructions / actual GitHub connector and previous rendered reproduction; same single worker.",
+      "reason": "Approved Chromatic Choreography visual/motion revision.",
+      "basis": "Pinned current Design OS and repository; actual GitHub connector; single worker.",
       "actions": [
         {
           "kind": "read",
@@ -112,8 +118,8 @@
       "name": "lazarus-anti-generic",
       "role": "visual-review",
       "status": "manual",
-      "reason": "Scoped corrective Fuchsia Noir QA and plan.",
-      "basis": "Pinned OS instructions / actual GitHub connector and previous rendered reproduction; same single worker.",
+      "reason": "Approved Chromatic Choreography visual/motion revision.",
+      "basis": "Pinned current Design OS and repository; actual GitHub connector; single worker.",
       "actions": [
         {
           "kind": "read",
@@ -125,8 +131,8 @@
       "name": "lazarus-mobile-integrity",
       "role": "mobile",
       "status": "manual",
-      "reason": "Scoped corrective Fuchsia Noir QA and plan.",
-      "basis": "Pinned OS instructions / actual GitHub connector and previous rendered reproduction; same single worker.",
+      "reason": "Approved Chromatic Choreography visual/motion revision.",
+      "basis": "Pinned current Design OS and repository; actual GitHub connector; single worker.",
       "actions": [
         {
           "kind": "read",
@@ -138,8 +144,8 @@
       "name": "lazarus-type-director",
       "role": "typography",
       "status": "manual",
-      "reason": "Scoped corrective Fuchsia Noir QA and plan.",
-      "basis": "Pinned OS instructions / actual GitHub connector and previous rendered reproduction; same single worker.",
+      "reason": "Approved Chromatic Choreography visual/motion revision.",
+      "basis": "Pinned current Design OS and repository; actual GitHub connector; single worker.",
       "actions": [
         {
           "kind": "read",
@@ -157,22 +163,60 @@
           "target": "AzrielChoerulHakim/lazarusdev"
         }
       ],
-      "reason": "Scoped corrective Fuchsia Noir QA and plan.",
-      "basis": "Read respective cloud skill in current task; fresh verification and repository-grounded plan."
+      "reason": "Approved Chromatic Choreography visual/motion revision.",
+      "basis": "Approved prior writing-plans artifact is implementation contract; current execution follows it."
+    },
+    {
+      "name": "lazarus-scroll-director",
+      "role": "scroll",
+      "status": "manual",
+      "reason": "Refine current evidence exchange, no competing motion mechanism.",
+      "basis": "Read pinned specialist skill from canonical OS; no third-party source imported.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-reference-atlas",
+      "role": "reference",
+      "status": "manual",
+      "reason": "Refine current evidence exchange, no competing motion mechanism.",
+      "basis": "Read pinned specialist skill from canonical OS; no third-party source imported.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
+    },
+    {
+      "name": "lazarus-apple-craft",
+      "role": "interaction-craft",
+      "status": "manual",
+      "reason": "Refine current evidence exchange, no competing motion mechanism.",
+      "basis": "Read pinned specialist skill from canonical OS; no third-party source imported.",
+      "actions": [
+        {
+          "kind": "read",
+          "target": "AzrielChoerulHakim/lazarusdev"
+        }
+      ]
     }
   ],
   "delivery": {
     "mode": "direct-main",
-    "authorization": "Owner authorized direct main for Fuchsia Noir and requested correction of the defects found in its verification. Validate on scoped branch before updating main, no manual deployment."
+    "authorization": "Owner requested execution of entire approved plan without additional confirmation; continue established direct-main workflow only after candidate QA. No separate manual deployment."
   },
   "qa": {
     "commit": "",
-    "environment": "Local Node static checks; GitHub Actions Chrome for source-bound browser proof.",
+    "environment": "Node static build; Chromium GitHub Actions.",
     "checks": [],
     "limitations": [
-      "Official full visual release gate not certified; local Git clone not available.",
-      "Legacy WebGL/print checks targeted removed UI, historical source remains in Git history.",
-      "No independent review or manual deployment; no live order submitted."
+      "Local Chromium binary and authenticated Git checkout unavailable; actual GitHub Actions used.",
+      "No physical-device or independent visual review."
     ]
   },
   "engineering": {
@@ -184,20 +228,20 @@
       }
     ],
     "rollback": {
-      "sourceCommit": "3d12f46614d7f541e18122c91ebc331084f448f4",
-      "procedure": "Revert corrective commit, never rewrite main; rerun current regression tests.",
+      "sourceCommit": "3261e200c0534704f46b10df53ddd56f79000010",
+      "procedure": "Revert enhancement commit without rewriting main; rerun all scoped checks.",
       "trigger": "Unreadable controls, commercial or visual regression.",
       "dataRecovery": "No user data or backend changes."
     },
     "regression": {
-      "mode": "manual-observation",
-      "reason": "Prior source-bound Chrome run 49742932581 rendered stale mint and clipped placeholder. New assertions check actual computed colors and element bounds; current scroll script tests existing stage.",
-      "evidence": "qa/fuchsia-noir/corrective-verification.json"
+      "mode": "existing-regression",
+      "reason": "Retain existing scroll and cover tests; add source-bound visual state, gallery and typography stress tests.",
+      "evidence": "qa/choreography/verification.json"
     },
     "commands": [],
     "security": {
-      "notes": "No runtime JS or data handling changes; workflows use read-only contents permission and test local routes, no live transactions.",
-      "evidence": "qa/fuchsia-noir/corrective-verification.json"
+      "notes": "No new dependencies or personal data transfer; gallery uses existing first-party poster URLs and local draft.",
+      "evidence": "qa/choreography/verification.json"
     },
     "deployment": null
   },
@@ -260,6 +304,27 @@
         "provider": "skillquiver-writing-plans",
         "worker": "codex-main",
         "basis": "Single-worker corrective scope; no independent review."
+      },
+      {
+        "role": "scroll",
+        "agent": "motion-director",
+        "provider": "lazarus-scroll-director",
+        "worker": "codex-main",
+        "basis": "One actual worker; not independent review."
+      },
+      {
+        "role": "reference",
+        "agent": "motion-director",
+        "provider": "lazarus-reference-atlas",
+        "worker": "codex-main",
+        "basis": "One actual worker; not independent review."
+      },
+      {
+        "role": "interaction-craft",
+        "agent": "motion-director",
+        "provider": "lazarus-apple-craft",
+        "worker": "codex-main",
+        "basis": "One actual worker; not independent review."
       }
     ],
     "handoffs": [],
@@ -267,7 +332,7 @@
       "status": "hold",
       "commit": "",
       "independence": "self",
-      "notes": "Release audit incomplete; prior exact SHA responsive screenshots documented observed defects; corrective runtime validation on scoped branch.",
+      "notes": "Pending source-bound rendered QA.",
       "checkIds": []
     }
   }
