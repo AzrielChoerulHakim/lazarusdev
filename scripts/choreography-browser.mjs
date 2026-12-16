@@ -36,9 +36,11 @@ try {
    await page.locator('#'+id).evaluate(el=>el.scrollIntoView({behavior:'instant'}));assert.ok(await overflow()<=1);await snap(id);
   }
   const tiles=page.locator('.design-entry');assert.equal(await tiles.count(),7);
+  // Decode is explicit: hidden/lazy images otherwise wait for an intersection that never occurs.
+  await tiles.locator('img').evaluateAll(images=>images.forEach(e=>e.loading='eager'));
   for(let i=0;i<7;i++){
    const tile=tiles.nth(i),link=tile.locator('.design-preview'),poster=tile.locator('img');
-   assert.ok(await poster.evaluate(async e=>{await e.decode();return e.naturalWidth/e.naturalHeight>1.5}));
+   assert.ok(await poster.evaluate(async e=>{await Promise.race([e.decode(),new Promise((_,reject)=>setTimeout(()=>reject(new Error('poster decode timed out')),10000))]);return e.naturalWidth/e.naturalHeight>1.5}));
    await link.focus();
    if(await page.locator('#enlargement').isVisible()){
     await page.waitForFunction(src=>document.querySelector('#enlargement img').src===src,await poster.evaluate(e=>e.src));
