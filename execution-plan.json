@@ -217,12 +217,12 @@
     "version": 1,
     "risks": [
       {
-        "risk": "Legacy color roles mixed with light/dark backgrounds",
-        "mitigation": "Scoped semantic color overrides on studio surfaces; preserve individual specimen rules."
+        "risk": "Mobile poster motion or inset causes clipping, shrinks tap targets or interferes with native scroll.",
+        "mitigation": "CSS-only small scale, static fallback, stable aspect ratio, 44px actions, existing flow and browser regression."
       }
     ],
     "rollback": {
-      "sourceCommit": "3261e200c0534704f46b10df53ddd56f79000010",
+      "sourceCommit": "7fa8a64f48ea6d18367ebe80dc48e9786edb8ed1",
       "procedure": "Revert enhancement commit without rewriting main; rerun all scoped checks.",
       "trigger": "Unreadable controls, commercial or visual regression.",
       "dataRecovery": "No user data or backend changes."
@@ -230,12 +230,12 @@
     "regression": {
       "mode": "existing-regression",
       "reason": "Retain existing scroll and cover tests; add source-bound visual state, gallery and typography stress tests.",
-      "evidence": "qa/choreography/verification.json"
+      "evidence": "qa/mobile-polish/verification.json"
     },
     "commands": [],
     "security": {
       "notes": "No new dependencies or personal data transfer; gallery uses existing first-party poster URLs and local draft.",
-      "evidence": "qa/choreography/verification.json"
+      "evidence": "qa/mobile-polish/verification.json"
     },
     "deployment": null
   },
