@@ -48,3 +48,20 @@ On phones keep the short photographic introduction before three menu rows and a 
 ### Local measurement
 
 Add ?ukur=1 to a studio link to start an explicit diagnostic session in that tab. Open window.lazarusReport() in the browser console to inspect the latest visits. ?ukur=0 clears it. The tool keeps page categories, aggregate button clicks and supported browser timing observations in session storage only. No names, files, order contents, query values or analytics endpoint. A contact click is not a sale. Maximum interaction duration and accumulated layout shifts are diagnostic observations, not field INP or a formal CLS window.
+
+## Fuchsia Noir — 16 December 2026
+
+Owner-selected Black × Fuchsia, scoped chromatic reconstruction. Keep layout,
+Manrope/Georgia typography, commercial copy, prices, motion and seven distinct
+catalogue interiors. Obsidian #191419 is the main studio surface, Carbon Plum
+#251E25 the supporting surface, Deep Mulberry #342534 the scroll reveal,
+Fuchsia #D84991 the mark/actions, Light Fuchsia #F18AB8 text/focus accents,
+Porcelain #F2EFF1 and Silver Ash #BEB4BD text. No new gradients or glow.
+Fuchsia text on secondary surfaces uses the lighter variant. The favicon
+retains identical path geometry; Threshold stays a white alpha mask and
+is colored through the studio CSS. Demo artwork and QR codes stay unchanged.
+
+Compared alternatives during planning: Lithographic Blue (printed modernist
+pigment), Petroleum Archive (industrial material) and Oxblood & Ice (dramatic
+surrealism). Owner selected Fuchsia Noir for a neutral exhibition backdrop and
+a distinctive single accent. Not a new catalogue family.

@@ -1,0 +1,36 @@
+{
+  "baseCommit": "c5baedf49832318c4d35ce49f1a0db2e28586f31",
+  "scope": "Local static validation of Fuchsia Noir source snapshot, not release certification",
+  "sourceSha256": {
+    "studio.css": "7c7fd17eaeef59a2443d9aa725eb91e1d44280ac785c8e50829cf9a7ceece6a1",
+    "index.html": "503e5c5024b0829fab382ac0650f2efca1414c73080d54c9c48be0ade56ae983",
+    "layanan.html": "f291dad85cb9f3bf754782ba7ee6c59eef1536adb1737a74786c0bced06587d0",
+    "assets/brand/favicon.svg": "d9cc1dc627b6ff3b74fc6489cefe59649a68499feb54273fbe1a7f4a3a3fc522"
+  },
+  "checks": [
+    {
+      "command": "npm run check",
+      "status": "pass",
+      "output": [
+        "CATALOGUE_SYNC_PASS 7",
+        "PRICING_MATRIX_PASS 7834368"
+      ]
+    },
+    {
+      "command": "npm run build",
+      "status": "pass",
+      "output": "Static production: 69 files / 1308954 bytes"
+    },
+    {
+      "check": "Browser desktop/mobile rendered QA",
+      "status": "not-tested",
+      "reason": "Installed Chromium wrapper has no executable binary."
+    },
+    {
+      "check": "Canonical git-bound release gate",
+      "status": "not-tested",
+      "reason": "Local checkout authentication unavailable; source fetched and committed via GitHub connector."
+    }
+  ],
+  "releaseReady": false
+}

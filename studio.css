@@ -362,8 +362,8 @@ a.line{gap:8px}
 .design-preview:hover img{transform:scale(1.025)}
 }
 
-/* Mulberry / celadon. A single sticky stage owns all scroll interpolation. */
-body.edition,body.services{--paper:#d0e4d5;--ink:#35172e;--midnight:#35172e;--accent:#742951;--mint:#f5a879;--lavender:#d0e4d5;--line:#35172e52;--white:#f5f8e8;--muted:#533c50}
+/* Fuchsia Noir. A single sticky stage owns all scroll interpolation. */
+body.edition,body.services{--paper:#191419;--ink:#f2eff1;--midnight:#342534;--accent:#f18ab8;--mint:#d84991;--lavender:#beb4bd;--line:#897986;--white:#f2eff1;--muted:#beb4bd;--surface:#251e25;--on-accent:#191419;--color-error:#ff9d9d;--dark-rule:#4b3a49;color-scheme:dark}
 body .brand-symbol{background:var(--ink)}
 body .mast{border:0}
 body .mast .nav .buy,body .mast .nav .nav-contact,.edition .buy{border-radius:0 22px 0 22px}
@@ -490,7 +490,7 @@ body .mast .nav .buy,body .mast .nav .nav-contact,.edition .buy{border-radius:0 
 #try-pair{display:block;margin:6px 0 0;font-size:.94rem}
 #try-pair:hover,#use-other:hover,#compare-toggle:hover{color:var(--accent)}
 .edition :focus-visible{outline:3px solid currentColor;outline-offset:3px}
-#design-lab .lab-shell{--midnight:#35172e;--accent:#742951}
+#design-lab .lab-shell{--midnight:var(--surface);--accent:#f18ab8}
 #design-lab[data-mode=personal],#design-lab[data-mode=personal] .lab-footer{background:var(--white);color:var(--ink)}
 #design-lab[data-mode=personal] .lab-controls{background:var(--paper);border:0}
 #design-lab[data-mode=personal] .lab-header h2{font:italic 400 clamp(1.55rem,3vw,2.65rem)/1.1 Georgia,serif;letter-spacing:-.035em}
@@ -554,3 +554,94 @@ body .mast .nav .buy,body .mast .nav .nav-contact,.edition .buy{border-radius:0 
   #design-lab .lab-controls #compare-toggle{max-width:100%}
   #personal-view .cover-text{font-size:7.35cqw}
 }
+
+/* Fuchsia Noir — semantic studio colors. No geometry, motion or specimen changes.
+   Keep the legacy print rules for independent studies; map the commercial shell
+   explicitly so light foreground and dark surfaces are never interchangeable. */
+body:is(.edition,.services){background:var(--paper);color:var(--ink)}
+body:is(.edition,.services) .mast{background:var(--paper);color:var(--ink)}
+body:is(.edition,.services) :is(.mast,.footer) .brand-symbol{background:var(--mint)}
+body:is(.edition,.services) .brand-name>span{color:var(--accent)}
+body:is(.edition,.services) .mast .nav a:not(.buy):not(.nav-contact):hover{color:var(--accent)}
+body:is(.edition,.services) .mast .nav :is(.buy,.nav-contact),
+.edition .buy,.services .btn:not(.outline),#design-lab #lab-choose{
+  background:var(--mint);color:var(--on-accent);border-color:var(--mint)
+}
+body:is(.edition,.services) .mast .nav :is(.buy,.nav-contact):hover,
+.edition .buy:hover,.services .btn:not(.outline):hover,#design-lab #lab-choose:hover{
+  background:var(--accent);color:var(--on-accent);border-color:var(--accent)
+}
+.edition .stage:before{background:var(--midnight)}
+.edition .stage .show{--sheet:var(--paper);color:var(--ink)}
+.edition .stage.taken .show{--sheet:var(--midnight);color:var(--ink)}
+.edition .stage.taken .switch button[aria-pressed=true],
+.edition .stage .switch button[aria-pressed=true]{color:var(--accent)}
+.edition .stage.taken .proof a:hover,.edition #feature:hover{color:var(--accent)}
+.edition #resize-demo{background:var(--midnight)}
+.edition .spread{background:var(--paper)}
+.edition #harga{background:var(--surface)}
+.edition #harga .tariff b,.edition .starting b{color:var(--accent)}
+.edition #cara{background:var(--paper)}
+.edition #closing{background:var(--paper);color:var(--ink)}
+.edition #closing .buy{background:var(--mint);color:var(--on-accent)}
+.edition #closing .buy:hover{background:var(--accent);color:var(--on-accent)}
+.edition #closing a:not(.buy):hover{color:var(--accent)}
+.edition #closing .threshold:after{background:var(--accent)}
+.edition #desain .design-entry{color:var(--ink)}
+.edition #desain .design-frame{background:var(--surface)}
+.services :is(.service-intro,.order){background:var(--paper);color:var(--ink);--muted:#beb4bd;--line:#897986}
+.services .service-intro p,.services .service-main .service-finder .finder-note{color:var(--muted)}
+.services :is(.service-intro strong,.service-intro .text-link,.service-jump a){color:var(--accent)}
+.services .service-jump a:hover{color:var(--ink)}
+.services :is(.business,.terms-section){background:var(--surface);color:var(--ink)}
+.services :is(.business-price,.process-evidence){background:var(--midnight);color:var(--ink)}
+.services :is(.business-price .price,.process-count){color:var(--accent)}
+.services .process-evidence:after{background:linear-gradient(90deg,var(--mint) calc(var(--stage)*100%),var(--dark-rule) 0)}
+.services :is(.estimate,.order-form){background:var(--surface);color:var(--ink);--muted:#beb4bd;--line:#897986;border-color:var(--line);border-top-color:var(--mint)}
+.services :is(.rate-row dd:last-child,.rate-row dt,.rate-label,.rate-label p){color:var(--ink)}
+.services .rate-row:focus-within{background:var(--midnight)}
+.services :is(.business-spec,.business-spec>div,.addons,.addon,.terms,.terms details,.service-finder){border-color:var(--line)}
+.services :is(.finder-controls select,.order-form select,.order-form textarea,.addon input[type=number]){
+  background:var(--paper);color:var(--ink);border-color:var(--line)
+}
+.services .service-main .service-finder select{background:var(--surface);color:var(--ink)}
+.services .addon input[type=checkbox]{accent-color:var(--mint)}
+.services :is(.configuration-visual,.configuration-stage){background:var(--midnight);color:var(--ink);border-color:var(--line)}
+.services :is(.config-placeholder,.configuration-readout span,.config-caption){color:var(--muted)}
+.services .configuration-readout strong{color:var(--ink)}
+.services .configuration-readout>div:last-child strong{color:var(--accent)}
+.services .configuration-readout>div:last-child{border-top-color:var(--mint)}
+.services .config-placeholder .brand-symbol{background:var(--mint)}
+.services .bakery-link{border-color:var(--line)}
+.services .bakery-link strong{color:var(--accent)}
+.services :is(.footer,.footer p){background:var(--paper);color:var(--muted)}
+.services .footer .footer-mark{color:var(--ink)}
+.services #design-finder :is(.finder-result p,.finder-note){color:var(--muted)}
+.services #design-finder .finder-result strong{color:var(--ink)}
+.services #design-finder .finder-result .btn{background:var(--mint);color:var(--on-accent);border-color:var(--mint)}
+.services #design-finder .finder-result .btn:hover{background:var(--accent);color:var(--on-accent)}
+.services :is(.btn.outline,.utility){background:transparent;color:var(--ink);border-color:var(--line)}
+.services :is(.btn.outline,.utility):hover{background:var(--midnight);color:var(--accent);border-color:var(--accent)}
+#design-lab,#design-lab[data-mode=personal],#design-lab[data-mode=personal] .lab-footer{background:var(--surface);color:var(--ink)}
+#design-lab::backdrop{background:#191419cc}
+#design-lab :is(.lab-header,.lab-viewport,.lab-loading){background:var(--midnight);color:var(--ink)}
+#design-lab :is(.lab-controls,.lab-footer){border-color:var(--line)}
+#design-lab .lab-controls select,#design-lab #other-direction,#personal-view input:not([type=file]){
+  background:var(--paper);color:var(--ink);border-color:var(--line)
+}
+#design-lab .lab-devices button{border-color:var(--line);color:var(--ink)}
+#design-lab .lab-devices button[aria-pressed=true]{background:var(--mint);color:var(--on-accent);border-color:var(--mint)}
+#personal-view .fields p{color:var(--muted)}
+#personal-view #photo-status{color:var(--color-error)}
+#personal-view .photo-control{border-color:var(--line)}
+#personal-view .photo-control:focus-within{outline-color:var(--accent)}
+#personal-view input::file-selector-button{background:var(--mint);color:var(--on-accent)}
+#clear-cover{color:var(--accent)}
+#personal-view .proof-sheet :is(#cover,#other-cover){outline-color:var(--line);box-shadow:0 6px 16px #0005}
+body:is(.edition,.services) :focus-visible{outline-color:var(--accent)}
+.edition #feature:focus-visible,.edition .switch button:focus-visible{outline-color:var(--accent)}
+body:is(.edition,.services) ::selection{background:var(--mint);color:var(--on-accent)}
+.edition .stage h1 em{color:var(--mint)}
+.services .configuration-readout>div{border-top-color:var(--line)}
+.services .order-form .output{background:var(--paper);color:var(--ink)}
+.services :is(input,textarea)::placeholder,#personal-view input::placeholder{color:var(--muted)}

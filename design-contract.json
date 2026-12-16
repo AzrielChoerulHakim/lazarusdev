@@ -209,6 +209,16 @@
         "F1",
         "F3"
       ]
+    },
+    {
+      "choice": "Fuchsia Noir: black studio environment, fuchsia identity and action, light text; preserve independently colored catalogue studies and original geometry.",
+      "benefit": "Studio brand is recognizable without competing with the seven product previews.",
+      "tradeoff": "Requires contrast review across old light/dark token roles and scroll transitions.",
+      "evidenceIds": [
+        "F1",
+        "F2",
+        "F3"
+      ]
     }
   ],
   "avoid": [
