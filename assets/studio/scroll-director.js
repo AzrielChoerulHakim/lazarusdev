@@ -53,7 +53,7 @@
     if(!manual&&active!==i){
       active=i; manual=false; choose(i);
       cancelPlate();
-      if(i)plateAnimation=feature.querySelector('.print').animate?.([{opacity:.74,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:260,easing:'cubic-bezier(.2,.7,.2,1)'});
+      if(i)plateAnimation=feature.querySelector('.print').animate?.([{opacity:.74,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:520,easing:'cubic-bezier(.2,.7,.2,1)'});
     }
     const take=ease(p/.21);
     stage.style.setProperty('--t',take);
