@@ -385,9 +385,9 @@ body .mast .nav .buy,body .mast .nav .nav-contact,.edition .buy{border-radius:0 
 .show .switch button{min-height:44px}
 .show .caption{padding-top:10px}
 .show .proof{display:none}
-.moving{height:500svh}
+.moving{height:440svh}
 .moving .stage{position:sticky;top:0;height:100svh;grid-template-rows:auto 1fr;gap:0 4%;padding-block:2svh 3svh}
-.moving .show{position:absolute;width:min(51vw,72svh);right:5vw;bottom:calc(12svh + var(--t)*37svh);transform:translateY(calc(var(--t)*50%)) scale(calc(1 + .12*var(--t) - .18*var(--exit)));transform-origin:right center}
+.moving .show{position:absolute;width:min(51vw,72svh);right:5vw;bottom:calc(12svh + var(--t)*38svh);transform:translateY(calc(var(--t)*50%));transform-origin:right center}
 .moving .lead{padding-bottom:10svh}
 .taken .show,.taken #feature:hover,.taken .switch button[aria-pressed=true]{color:var(--white)}
 .taken .switch button[aria-pressed=true]{color:var(--mint)}
@@ -435,9 +435,9 @@ body .mast .nav .buy,body .mast .nav .nav-contact,.edition .buy{border-radius:0 
 .stage .lead{padding:0;margin-top:22px}
 .stage .lead p{font-size:1rem;max-width:37ch;margin:0 0 12px}
 .stage .starting{gap:7vw}
-.moving{height:360svh}
+.moving{height:320svh}
 .moving .show,.stage .show{position:relative;inset:auto;width:100%;margin-top:12px;transform:translateY(calc(var(--t)*var(--shift,0px)))}
-.moving .taken .show{transform:translateY(var(--shift,0px))}
+
 .taken .proof{top:auto;bottom:100%;right:auto;width:100%;padding-bottom:10px}
 .proof p{font-size:clamp(24px,6.5vw,34px);margin-bottom:6px}
 .tariff summary{grid-template-columns:1fr auto;gap:6px;padding:22px 0}
@@ -659,9 +659,9 @@ body:is(.edition,.services) ::selection{background:var(--mint);color:var(--on-ac
 .edition .starting a:hover b{color:var(--accent)}
 .edition .stage h1 em{color:var(--accent)}
 .edition .stage h1{transform:translateY(calc(-110% * var(--type-out)));opacity:calc(1 - var(--type-out))}
-.edition .stage .lead{opacity:1;transform:translateX(calc(-12% * var(--lead-out)))}
-.edition .stage.taken .lead{opacity:0}
-.edition .stage.taken .proof{opacity:1;transform:translateY(calc(14px * (1 - var(--proof-in))))}
+.edition .stage .lead{opacity:calc(1 - var(--lead-out));transform:translateX(calc(-12% * var(--lead-out)))}
+
+.edition .stage.taken .proof{opacity:var(--proof-in);transform:translateY(calc(14px * (1 - var(--proof-in))))}
 .edition .stage:before{background:var(--surface)}
 .edition .stage.taken .show{--sheet:var(--surface)}
 .edition #feature:before{background:var(--mint);transform:rotate(calc(2.5deg - 2.5deg * var(--t))) translate(1%,1.4%)}

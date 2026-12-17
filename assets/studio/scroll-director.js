@@ -14,8 +14,6 @@
   const steps=[
     ['halfmile','Dari satu foto ke cerita perjalananmu.'],
     ['orbit-timeline','Dari CV ke riwayat kerja yang bisa dijelajahi.'],
-    ['halfmile','Biarkan foto membuka cerita perjalananmu.'],
-    ['shop','Satu toko, dari layar lebar ke ponsel.'],
     ['shop','Dari katalog ke pesanan. Formulir pesanan termasuk fitur tambahan.']
   ];
   function choose(i){
@@ -40,7 +38,7 @@
     cancelPlate();
     resume.hidden=!enabled;
     removeFrame();
-    proof.textContent=steps.find(([slug,label])=>slug===b.dataset.slug&&label&&slug!=='shop')?.[1]||steps[4][1];
+    proof.textContent=steps.find(([slug,label])=>slug===b.dataset.slug&&label&&slug!=='shop')?.[1]||steps[2][1];
     schedule();
   });
   function draw(){
@@ -49,32 +47,34 @@
     const rect=hero.getBoundingClientRect();
     if(rect.bottom<0||rect.top>innerHeight){cancelPlate();removeFrame();return}
     const p=clamp(-rect.top/Math.max(1,rect.height-stage.offsetHeight));
-    const i=p<.28?0:p<.46?1:p<.62?2:p<.86?3:4;
+    const i=p<.4?0:p<.65?1:2;
     if(!manual&&active!==i){
       active=i; manual=false; choose(i);
       cancelPlate();
-      if(i)plateAnimation=feature.querySelector('.print').animate?.([{opacity:.74,transform:'translateY(7px)'},{opacity:1,transform:'translateY(0)'}],{duration:520,easing:'cubic-bezier(.2,.7,.2,1)'});
+      if(i || p>.15)plateAnimation=feature.querySelector('.print').animate?.([{opacity:.35,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:700,easing:'cubic-bezier(.2,.7,.2,1)'});
     }
-    const take=ease(p/.21);
+    const take=ease(p/.15);
     stage.style.setProperty('--t',take);
-    stage.style.setProperty('--type-out',ease(p/.145));
-    stage.style.setProperty('--lead-out',ease(p/.125));
-    stage.style.setProperty('--proof-in',ease((p-.125)/.065));
+    stage.style.setProperty('--type-out',ease(p/.15));
+    stage.style.setProperty('--lead-out',ease(p/.15));
+    stage.style.setProperty('--proof-in',ease((p-.075)/.075));
     stage.style.setProperty('--exit',ease((p-.9)/.1));
-    stage.classList.toggle('taken',p>=.125);
-    hero.querySelector('.lead').inert=p>=.125;
-    stage.querySelector('.proof').inert=p<.125;
-    if(i===3&&!manual){
+    stage.classList.toggle('taken',p>=.075);
+    hero.querySelector('.lead').inert=p>=.075;
+    stage.querySelector('.proof').inert=p<.075;
+    if(i===2&&!manual){
       if(!frame){
         frame=document.createElement('iframe');
         frame.inert=true;frame.tabIndex=-1;frame.title='Contoh tata letak Roti Sore';
-        frame.onload=()=>{if(frame?.isConnected){viewport.hidden=false;schedule()}};
+        const pending=frame;
+        frame.onload=()=>{if(frame===pending&&pending.isConnected){viewport.hidden=false;schedule()}};
         frame.src='./roti-sore/index.html';
         viewport.append(frame);
       }
-      const width=Math.round(1140-750*ease((p-.655)/.16));
+      const width=Math.round(1140-750*ease((p-.69)/.13));
       const box=feature.querySelector('.print');
       const scale=Math.min(box.clientWidth/width,box.clientHeight/650);
+      if(!Number.isFinite(scale)||scale<=0)return;
       frame.style.width=width+'px';
       frame.style.height=Math.ceil(box.clientHeight/scale)+'px';
       frame.style.transform='translateX(-50%) scale('+scale+')';
@@ -88,7 +88,7 @@
     if(enabled){
       stage.classList.remove('taken');
       stage.style.setProperty('--t',0);
-      stage.style.setProperty('--shift',(stage.clientHeight*.5-show.offsetTop-show.offsetHeight*.34)+'px');
+      stage.style.setProperty('--shift',(stage.clientHeight*.57-show.offsetTop-show.offsetHeight*.5)+'px');
     }
     const heading=stage.querySelector('h1');
     if(enabled&&(heading.scrollWidth>stage.clientWidth*.94||stage.scrollHeight>stage.clientHeight+4||stage.scrollWidth>stage.clientWidth+4)){

@@ -27,7 +27,7 @@
       "systemId": "sticky-evidence-exchange",
       "why": "The existing stage exchanges real products to explain the three buyer use cases.",
       "readerBenefit": "Compare photography, CV and shop without losing catalogue navigation.",
-      "implementation": "Native CSS sticky and existing coalesced RAF; cancel prior plate feedback, one normalized progress state.",
+      "implementation": "Native sticky, three ordered product states, stable product scale, 15% entry, 25% per product, 10% exit; manual override and coalesced RAF retained. Browser QA pending.",
       "stateSource": "Existing hero bounding rect progress p, active step and explicit manual override.",
       "sourceBasis": "docs-reviewed",
       "evidenceIds": [
@@ -54,7 +54,7 @@
   ],
   "qa": {
     "reviewedCommit": "",
-    "environment": "",
+    "environment": "Source-only verification; browser QA pending",
     "checks": []
   }
 }

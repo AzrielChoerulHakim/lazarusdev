@@ -74,3 +74,7 @@ assert.equal((html.match(/<details class="tariff">/g)||[]).length,3);
 assert.ok(director.includes('prefers-reduced-motion') && director.includes('removeFrame()'));
 assert.ok(!director.includes('preventDefault('),'native scrolling must remain available');
 assert.ok(gzipSync(director+showroom+scripts).length<15000);
+
+// Product tour must not revisit Karya or duplicate Usaha.
+assert.deepEqual([...director.matchAll(/\['(halfmile|orbit-timeline|shop)','/g)].map(m=>m[1]),['halfmile','orbit-timeline','shop']);
+assert.ok(director.includes('p<.4?0:p<.65?1:2'));
