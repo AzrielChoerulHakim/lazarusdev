@@ -385,7 +385,7 @@ body .mast .nav .buy,body .mast .nav .nav-contact,.edition .buy{border-radius:0 
 .show .switch button{min-height:44px}
 .show .caption{padding-top:10px}
 .show .proof{display:none}
-.moving{height:350svh}
+.moving{height:500svh}
 .moving .stage{position:sticky;top:0;height:100svh;grid-template-rows:auto 1fr;gap:0 4%;padding-block:2svh 3svh}
 .moving .show{position:absolute;width:min(51vw,72svh);right:5vw;bottom:calc(12svh + var(--t)*37svh);transform:translateY(calc(var(--t)*50%)) scale(calc(1 + .12*var(--t) - .18*var(--exit)));transform-origin:right center}
 .moving .lead{padding-bottom:10svh}
@@ -435,7 +435,7 @@ body .mast .nav .buy,body .mast .nav .nav-contact,.edition .buy{border-radius:0 
 .stage .lead{padding:0;margin-top:22px}
 .stage .lead p{font-size:1rem;max-width:37ch;margin:0 0 12px}
 .stage .starting{gap:7vw}
-.moving{height:235svh}
+.moving{height:360svh}
 .moving .show,.stage .show{position:relative;inset:auto;width:100%;margin-top:12px;transform:translateY(calc(var(--t)*var(--shift,0px)))}
 .moving .taken .show{transform:translateY(var(--shift,0px))}
 .taken .proof{top:auto;bottom:100%;right:auto;width:100%;padding-bottom:10px}
