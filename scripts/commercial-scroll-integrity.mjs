@@ -13,7 +13,7 @@ try{
  const moving=await page.locator('#hero.moving').count()>0;
  assert.ok(await page.locator('.lead .buy').isVisible());
  assert.ok(await noOverflow());
- const samples=[0,.10,.18,.30,.40,.49,.57,.65,.73,.80,.89,.95,.99];
+ const samples=[0,.10,.18,.30,.39,.41,.49,.57,.64,.66,.73,.80,.89,.95,.99];
  const read=async (p,direction)=>{
   await page.evaluate(p=>{const h=document.querySelector('#hero'),s=h.querySelector('.stage');scrollTo({top:h.offsetTop+p*Math.max(1,h.offsetHeight-s.offsetHeight),behavior:'instant'})},p);
   await page.waitForTimeout(100);
@@ -24,19 +24,19 @@ try{
   return state;
  };
  if(moving){
-  const expected=p=>p<.28?'halfmile':p<.46?'orbit-timeline':p<.62?'halfmile':'shop';
+  const expected=p=>p<.4?'halfmile':p<.65?'orbit-timeline':'shop';
   for(const p of samples){const s=await read(p,'forward');assert.equal(s.slug,expected(p),'forward '+p);assert.equal(s.leadInert,p>=.125);assert.equal(s.proofInert,p<.125);if([0,.30,.73,.95].includes(p))await page.screenshot({path:out+'/beat-'+p+'.png'});}
   assert.equal(trace.at(-1).iframes,0,'resize iframe removed after beat');
   for(const p of [...samples].reverse()){const s=await read(p,'reverse');assert.equal(s.slug,expected(p),'reverse '+p);const f=trace.find(x=>x.p===p&&x.direction==='forward');for(const k of ['t','type','lead','proof'])assert.ok(Math.abs(s[k]-f[k])<.01,'deterministic '+k+' '+p);for(let i=0;i<2;i++)assert.ok(Math.abs(s.rect[i]-f.rect[i])<2,'geometry '+p);}
   // Manual selection survives reverse/forward until explicit resume.
-  await read(.33,'manual');await page.locator('[data-slug=shop]').click();await read(.53,'manual');await read(.87,'manual');const s=await read(.32,'manual');assert.equal(s.slug,'shop');
+  await read(.33,'manual');await page.locator('[data-slug=shop]').click();await read(.53,'manual');await read(.87,'manual');const s=await read(.52,'manual');assert.equal(s.slug,'shop');
   await page.locator('#resume-tour').click();await page.waitForSelector('[data-slug=orbit-timeline][aria-pressed=true]');
  }else{
   assert.equal(await page.locator('#resize-demo iframe').count(),0);
   assert.equal(await page.locator('.lead').evaluate(e=>e.inert),false);
   assert.ok(await page.locator('[data-slug=shop]').isVisible());
  }
- for(const id of ['desain','harga','cara','closing']){
+ for(const id of ['live-projects','desain','harga','cara','closing']){
   await page.locator('#'+id).evaluate(el=>el.scrollIntoView({behavior:'instant'}));await page.waitForTimeout(150);
   assert.ok(await noOverflow(),id);assert.ok(await page.locator('#'+id).isVisible());
   await page.screenshot({path:out+'/'+id+'.png'});

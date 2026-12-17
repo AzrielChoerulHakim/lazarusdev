@@ -8,9 +8,10 @@
   },
   "task": {
     "type": "visual-revision",
-    "objective": "Present Nalar Hakim, Assyabab and Lazarus Ethereal Scent before the seven design directions.",
+    "objective": "Present Nalar Hakim, Assyabab and Lazarus Ethereal Scent before the seven design directions. Repair hero copy handoff and align tests to three beats.",
     "surfaces": [
-      "ui"
+      "ui",
+      "motion"
     ],
     "paths": [
       "index.html",
@@ -18,7 +19,9 @@
       "assets/studio/live/",
       "execution-plan.json",
       "qa/live/",
-      "qa/anti-generic.json"
+      "qa/anti-generic.json",
+      "assets/studio/scroll-director.js",
+      "scripts/commercial-scroll-integrity.mjs"
     ],
     "preserve": [
       "Approved Fuchsia Noir, original logo/favicon geometry, Manrope and Georgia, all commercial copy, prices, seven independent catalogue works and order links, local private cover draft.",
@@ -34,7 +37,7 @@
     "existingIdentity": "Existing Lazarus print edition with owner-selected Fuchsia Noir palette",
     "priorDirectionId": "existing",
     "rationale": "Show authentic published pages at readable scale with their own identity alongside existing fuchsia typography.",
-    "changeAuthorization": "Implement on feature/live-projects for review without production changes.",
+    "changeAuthorization": "Owner requested commit to main and debugging of Live Projects.",
     "designContract": "",
     "conceptMap": []
   },
@@ -193,11 +196,11 @@
     }
   ],
   "delivery": {
-    "mode": "branch",
-    "authorization": "Implement on feature/live-projects for review without production changes."
+    "mode": "direct-main",
+    "authorization": "Owner requested commit to main and debugging of Live Projects."
   },
   "qa": {
-    "commit": null,
+    "commit": "",
     "environment": "Local Linux Chromium",
     "checks": [],
     "limitations": []

@@ -56,13 +56,13 @@
     const take=ease(p/.15);
     stage.style.setProperty('--t',take);
     stage.style.setProperty('--type-out',ease(p/.15));
-    stage.style.setProperty('--lead-out',ease(p/.15));
-    stage.style.setProperty('--proof-in',ease((p-.075)/.075));
+    stage.style.setProperty('--lead-out',p>=.125?1:0);
+    stage.style.setProperty('--proof-in',p>=.125?1:0);
     stage.style.setProperty('--exit',ease((p-.9)/.1));
-    stage.classList.toggle('taken',p>=.075);
-    hero.querySelector('.lead').inert=p>=.075;
-    stage.querySelector('.proof').inert=p<.075;
-    if(i===2&&!manual){
+    stage.classList.toggle('taken',p>=.125);
+    hero.querySelector('.lead').inert=p>=.125;
+    stage.querySelector('.proof').inert=p<.125;
+    if(i===2&&!manual&&p<.94){
       if(!frame){
         frame=document.createElement('iframe');
         frame.inert=true;frame.tabIndex=-1;frame.title='Contoh tata letak Roti Sore';
