@@ -56,7 +56,7 @@ try {
       if(mobile)await shop.tap();else await shop.click();
       await step(.53);
       assert.equal(await shop.getAttribute('aria-pressed'),'true','manual choice is stable');
-      await step(.87);await step(.32);
+      await step(.87);await step(.52);
       assert.ok((await page.locator('#feature').getAttribute('href')).includes('roti-sore'));
       await page.locator('#resume-tour').click();
       await page.waitForSelector('[data-slug=orbit-timeline][aria-pressed=true]');

@@ -21,6 +21,7 @@
       "qa/live/",
       "qa/anti-generic.json",
       "assets/studio/scroll-director.js",
+      "scripts/commercial-covers.mjs",
       "scripts/commercial-scroll-integrity.mjs"
     ],
     "preserve": [
