@@ -150,18 +150,21 @@
     plateAnimation?.cancel();
     if(animate&&!reduce.matches)plateAnimation=big.animate([{opacity:.82,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:210,easing:'cubic-bezier(.2,.7,.2,1)'});
   }
-  function enlarge(tile){
+  function enlarge(tile,animate=true){
     if(tile===requested)return;
     requested=tile;const token=++plateRevision,src=tile.querySelector('img').src;
     if(!selected){commitPlate(tile,src,false);return}
     const candidate=new Image();candidate.src=src;
-    candidate.decode().then(()=>{if(token===plateRevision)commitPlate(tile,src,true)}).catch(()=>{if(token===plateRevision)commitPlate(tile,src,false)});
+    candidate.decode().then(()=>{if(token===plateRevision)commitPlate(tile,src,animate)}).catch(()=>{if(token===plateRevision)commitPlate(tile,src,false)});
   }
   reduce.addEventListener('change',()=>plateAnimation?.cancel());
   for(const tile of tiles){
     tile.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')enlarge(tile)});
     tile.addEventListener('focusin',()=>enlarge(tile));
   }
+  // Scroll changes reuse the existing decode/revision guard, without
+  // a second timed animation or another scroll listener.
+  gallery.addEventListener('scroll-specimen',e=>enlarge(e.detail,false));
   enlargement.onclick=e=>intercept(e,selected);
   enlarge(tiles[0]);
   enlargement.hidden=false;

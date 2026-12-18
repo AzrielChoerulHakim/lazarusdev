@@ -7,14 +7,14 @@
       "compare-artifacts",
       "understand-process"
     ],
-    "constraints": "Retain the one existing sticky hero; mobile gallery uses native scroll with optional small passive plate scale, no extra pin or progress controller.",
+    "constraints": "Retain existing native sticky hero and sticky desktop exhibition, one shared RAF and native mobile gallery; no third-party code.",
     "baseline": "semantic-document"
   },
   "evidence": [
     {
       "id": "hero",
       "claim": "Existing hero presents Halfmile, CV timeline, and responsive Roti Sore with catalog/price/CTA visible before scroll.",
-      "source": "index.html #hero and assets/studio/scroll-director.js at 3261e20",
+      "source": "index.html #hero and assets/studio/scroll-director.js at 37a13977a75149d618dc8014a97b4ad4be265555",
       "status": "verified",
       "tags": [
         "verified-evidence",
@@ -27,8 +27,8 @@
       "systemId": "sticky-evidence-exchange",
       "why": "The existing stage exchanges real products to explain the three buyer use cases.",
       "readerBenefit": "Compare photography, CV and shop without losing catalogue navigation.",
-      "implementation": "Native sticky, three ordered product states, stable product scale, 15% entry, 25% per product, 10% exit; manual override and coalesced RAF retained. Browser QA pending.",
-      "stateSource": "Existing hero bounding rect progress p, active step and explicit manual override.",
+      "implementation": "Tidebreaker research-only principles: hold, read, release. Hero 510svh desktop / 390svh narrow; .4/.65 chapter boundaries, .055 deterministic plate settling, extended responsive proof, existing sticky gallery updates from viewport center. No borrowed implementation.",
+      "stateSource": "One coalesced RAF, hero geometry, viewport center for visible exhibition and explicit manual override.",
       "sourceBasis": "docs-reviewed",
       "evidenceIds": [
         "hero"
@@ -54,7 +54,7 @@
   ],
   "qa": {
     "reviewedCommit": "",
-    "environment": "Source-only verification; browser QA pending",
+    "environment": "Scoped browser checks recorded in qa/cinematic/verification.json; full release QA pending.",
     "checks": []
   }
 }

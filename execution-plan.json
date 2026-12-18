@@ -3,42 +3,43 @@
   "orchestrationVersion": 1,
   "project": {
     "repository": "AzrielChoerulHakim/lazarusdev",
-    "baseCommit": "938330856ec82b76dd72b95245a331d7df2677b5",
-    "osRevision": "f6770271a1a1a0fe3f0209a8faada238331d3a3e"
+    "baseCommit": "37a13977a75149d618dc8014a97b4ad4be265555",
+    "osRevision": "30fb04921bae023bb653688d492e1962c825b381"
   },
   "task": {
     "type": "visual-revision",
-    "objective": "Present Nalar Hakim, Assyabab and Lazarus Ethereal Scent before the seven design directions. Repair hero copy handoff and align tests to three beats.",
+    "objective": "Reconstruct cinematic native scroll: reading holds, deterministic proof exchange, responsive resize and sticky exhibition continuity.",
     "surfaces": [
       "ui",
       "motion"
     ],
     "paths": [
-      "index.html",
       "studio.css",
-      "assets/studio/live/",
-      "execution-plan.json",
-      "qa/live/",
-      "qa/anti-generic.json",
       "assets/studio/scroll-director.js",
-      "scripts/commercial-covers.mjs",
-      "scripts/commercial-scroll-integrity.mjs"
+      "assets/studio/showroom.js",
+      "scripts/commercial-scroll-integrity.mjs",
+      ".github/workflows/commercial.yml",
+      "execution-plan.json",
+      "scroll-plan.json",
+      "reference-engineering-plan.json",
+      "qa/cinematic/"
     ],
     "preserve": [
       "Approved Fuchsia Noir, original logo/favicon geometry, Manrope and Georgia, all commercial copy, prices, seven independent catalogue works and order links, local private cover draft.",
       "No new section, external dependency, new scroll controller, new WebGL or third-party transmission."
     ],
     "acceptance": [
-      "Three public links with authentic responsive images, accessible without JavaScript.",
-      "Preserve seven demos, offers and native scroll on phones."
+      "Slow the three product beats while keeping controls and content available.",
+      "Forward and reverse scroll yield matching plate geometry; native scroll, manual choice, reduced motion and no-JS fallback remain usable.",
+      "Desktop scroll follows the existing sticky exhibition; mobile stays native."
     ]
   },
   "visual": {
     "directionId": "existing",
     "existingIdentity": "Existing Lazarus print edition with owner-selected Fuchsia Noir palette",
     "priorDirectionId": "existing",
-    "rationale": "Show authentic published pages at readable scale with their own identity alongside existing fuchsia typography.",
-    "changeAuthorization": "Owner requested commit to main and debugging of Live Projects.",
+    "rationale": "Existing Black Fuchsia identity and product evidence; restrained spatial choreography rather than reference artwork.",
+    "changeAuthorization": "Owner explicitly requested cinematic scroll reconstruction directly on main.",
     "designContract": "",
     "conceptMap": []
   },
@@ -47,7 +48,7 @@
       "name": "lazarus-execution",
       "role": "orchestration",
       "status": "manual",
-      "reason": "Approved Chromatic Choreography visual/motion revision.",
+      "reason": "Scoped cinematic scroll reconstruction, retaining the existing commercial identity.",
       "basis": "Pinned current Design OS and repository; actual GitHub connector; single worker.",
       "actions": [
         {
@@ -60,7 +61,7 @@
       "name": "skillquiver-tdd",
       "role": "engineering",
       "status": "loaded",
-      "reason": "Approved Chromatic Choreography visual/motion revision.",
+      "reason": "Scoped cinematic scroll reconstruction, retaining the existing commercial identity.",
       "basis": "Skillquiver TDD read; existing brownfield tests and targeted new assertions.",
       "actions": [
         {
@@ -77,7 +78,7 @@
       "name": "verification-before-completion",
       "role": "verification",
       "status": "loaded",
-      "reason": "Approved Chromatic Choreography visual/motion revision.",
+      "reason": "Scoped cinematic scroll reconstruction, retaining the existing commercial identity.",
       "basis": "Verification-before-completion read. Local static checks and remote actual Chrome CI.",
       "actions": [
         {
@@ -90,7 +91,7 @@
       "name": "github",
       "role": "repository",
       "status": "loaded",
-      "reason": "Approved Chromatic Choreography visual/motion revision.",
+      "reason": "Scoped cinematic scroll reconstruction, retaining the existing commercial identity.",
       "basis": "Pinned current Design OS and repository; actual GitHub connector; single worker.",
       "actions": [
         {
@@ -108,7 +109,7 @@
       "name": "lazarus-anti-generic",
       "role": "visual-review",
       "status": "manual",
-      "reason": "Approved Chromatic Choreography visual/motion revision.",
+      "reason": "Scoped cinematic scroll reconstruction, retaining the existing commercial identity.",
       "basis": "Pinned current Design OS and repository; actual GitHub connector; single worker.",
       "actions": [
         {
@@ -121,7 +122,7 @@
       "name": "lazarus-mobile-integrity",
       "role": "mobile",
       "status": "manual",
-      "reason": "Approved Chromatic Choreography visual/motion revision.",
+      "reason": "Scoped cinematic scroll reconstruction, retaining the existing commercial identity.",
       "basis": "Pinned current Design OS and repository; actual GitHub connector; single worker.",
       "actions": [
         {
@@ -134,7 +135,7 @@
       "name": "lazarus-type-director",
       "role": "typography",
       "status": "manual",
-      "reason": "Approved Chromatic Choreography visual/motion revision.",
+      "reason": "Scoped cinematic scroll reconstruction, retaining the existing commercial identity.",
       "basis": "Pinned current Design OS and repository; actual GitHub connector; single worker.",
       "actions": [
         {
@@ -153,7 +154,7 @@
           "target": "AzrielChoerulHakim/lazarusdev"
         }
       ],
-      "reason": "Approved Chromatic Choreography visual/motion revision.",
+      "reason": "Scoped cinematic scroll reconstruction, retaining the existing commercial identity.",
       "basis": "Approved prior writing-plans artifact is implementation contract; current execution follows it."
     },
     {
@@ -173,7 +174,7 @@
       "name": "lazarus-reference-atlas",
       "role": "reference",
       "status": "manual",
-      "reason": "Refine current evidence exchange, no competing motion mechanism.",
+      "reason": "Scoped cinematic scroll reconstruction, retaining the existing commercial identity.",
       "basis": "Read pinned specialist skill from canonical OS; no third-party source imported.",
       "actions": [
         {
@@ -186,7 +187,7 @@
       "name": "lazarus-apple-craft",
       "role": "interaction-craft",
       "status": "manual",
-      "reason": "Refine current evidence exchange, no competing motion mechanism.",
+      "reason": "Scoped cinematic scroll reconstruction, retaining the existing commercial identity.",
       "basis": "Read pinned specialist skill from canonical OS; no third-party source imported.",
       "actions": [
         {
@@ -202,20 +203,26 @@
   },
   "qa": {
     "commit": "",
-    "environment": "Local Linux Chromium",
+    "environment": "Local Linux Playwright Chromium; release certification pending",
     "checks": [],
-    "limitations": []
+    "limitations": [
+      "Scoped local QA, not a full release audit; production deployment not verified."
+    ]
   },
   "engineering": {
     "version": 1,
     "risks": [
       {
-        "risk": "Mobile poster motion or inset causes clipping, shrinks tap targets or interferes with native scroll.",
-        "mitigation": "CSS-only small scale, static fallback, stable aspect ratio, 44px actions, existing flow and browser regression."
+        "risk": "Longer sticky travel may delay discovery or hide copy on short viewports.",
+        "mitigation": "Maintain three navigable product states, manual override and short-height/reduced-motion fallback; test at 320,390,1440 and landscape."
+      },
+      {
+        "risk": "Gallery image requests and iframe resizing may race during reverse scroll.",
+        "mitigation": "One RAF, existing decode revision guard and one disposable iframe; verify forward/reverse state."
       }
     ],
     "rollback": {
-      "sourceCommit": "938330856ec82b76dd72b95245a331d7df2677b5",
+      "sourceCommit": "37a13977a75149d618dc8014a97b4ad4be265555",
       "procedure": "Revert enhancement commit without rewriting main; rerun all scoped checks.",
       "trigger": "Unreadable controls, commercial or visual regression.",
       "dataRecovery": "No user data or backend changes."
@@ -223,12 +230,12 @@
     "regression": {
       "mode": "existing-regression",
       "reason": "Retain existing scroll and cover tests; add source-bound visual state, gallery and typography stress tests.",
-      "evidence": "qa/mobile-polish/verification.json"
+      "evidence": "qa/cinematic/verification.json"
     },
     "commands": [],
     "security": {
       "notes": "No new dependencies or personal data transfer; gallery uses existing first-party poster URLs and local draft.",
-      "evidence": "qa/mobile-polish/verification.json"
+      "evidence": "qa/cinematic/verification.json"
     },
     "deployment": null
   },
@@ -319,7 +326,7 @@
       "status": "hold",
       "commit": "",
       "independence": "self",
-      "notes": "Pending mobile-polish source-bound review.",
+      "notes": "Pending source-bound full release review; local scoped regression only.",
       "checkIds": []
     }
   }

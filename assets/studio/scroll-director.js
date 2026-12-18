@@ -7,8 +7,24 @@
 
   const clamp=x=>Math.max(0,Math.min(x,1));
   const ease=x=>clamp(x)**2*(3-2*clamp(x));
-  let raf=0,active=-1,manual=false,frame,enabled=false,plateAnimation;
-  function cancelPlate(){plateAnimation?.cancel();plateAnimation=null}
+  let raf=0,active=-1,manual=false,frame,enabled=false;
+  const gallery=document.querySelector('#exhibition-track');
+  const tiles=[...gallery.querySelectorAll('.design-entry')];
+  const galleryMotion=matchMedia('(min-width:901px) and (hover:hover) and (prefers-reduced-motion:no-preference) and (min-height:650px)');
+  function galleryBeat(){
+    if(!galleryMotion.matches||navigator.connection?.saveData||gallery.contains(document.activeElement))return;
+    const bounds=gallery.getBoundingClientRect();
+    // Choose the closest visible specimen at the optical center of the viewport.
+    if(bounds.bottom<0||bounds.top>innerHeight)return;
+    const center=innerHeight*.5;
+    let nearest=tiles[0],distance=Infinity;
+    for(const tile of tiles){
+      const r=tile.getBoundingClientRect();
+      const d=Math.abs(r.top+r.height*.5-center);
+      if(d<distance){nearest=tile;distance=d}
+    }
+    gallery.dispatchEvent(new CustomEvent('scroll-specimen',{detail:nearest}));
+  }
   function removeFrame(){frame?.remove();frame=null;viewport.hidden=true}
   document.addEventListener('stop-proof',removeFrame);
   const steps=[
@@ -27,7 +43,6 @@
     manual=false;
     resume.hidden=true;
     active=-1;
-    cancelPlate();
     if(raf)cancelAnimationFrame(raf);
     draw();
     buttons.find(b=>b.getAttribute('aria-pressed')==='true')?.focus({preventScroll:true});
@@ -35,7 +50,6 @@
   for(const b of buttons)b.addEventListener('click',e=>{
     if(!e.isTrusted)return;
     manual=true;
-    cancelPlate();
     resume.hidden=!enabled;
     removeFrame();
     proof.textContent=steps.find(([slug,label])=>slug===b.dataset.slug&&label&&slug!=='shop')?.[1]||steps[2][1];
@@ -43,19 +57,25 @@
   });
   function draw(){
     raf=0;
-    if(!enabled||document.hidden||dialog.open){cancelPlate();return;}
+    if(document.hidden||dialog.open)return;
+    galleryBeat();
+    if(!enabled)return;
     const rect=hero.getBoundingClientRect();
-    if(rect.bottom<0||rect.top>innerHeight){cancelPlate();removeFrame();return}
+    if(rect.bottom<0||rect.top>innerHeight){removeFrame();return}
     const p=clamp(-rect.top/Math.max(1,rect.height-stage.offsetHeight));
     const i=p<.4?0:p<.65?1:2;
     if(!manual&&active!==i){
-      active=i; manual=false; choose(i);
-      cancelPlate();
-      if(i || p>.15)plateAnimation=feature.querySelector('.print').animate?.([{opacity:.35,transform:'translateY(3px)'},{opacity:1,transform:'translateY(0)'}],{duration:700,easing:'cubic-bezier(.2,.7,.2,1)'});
+      active=i; choose(i);
     }
-    const take=ease(p/.15);
+    // Keep a readable opening hold, then a slow spatial handoff. Each
+    // new specimen arrives gently and rests; direction and speed cannot
+    // interrupt a time-based animation because no timer drives the plate.
+    const take=ease((p-.025)/.14);
+    const phase=manual||i===0?1:ease((p-(i===1?.4:.65))/.055);
+    stage.style.setProperty('--plate-phase',phase);
+    stage.style.setProperty('--chapter-progress',manual?0:clamp((p-[0,.4,.65][i])/([.4,.65,1][i]-[0,.4,.65][i])));
     stage.style.setProperty('--t',take);
-    stage.style.setProperty('--type-out',ease(p/.15));
+    stage.style.setProperty('--type-out',take);
     stage.style.setProperty('--lead-out',p>=.125?1:0);
     stage.style.setProperty('--proof-in',p>=.125?1:0);
     stage.style.setProperty('--exit',ease((p-.9)/.1));
@@ -71,7 +91,7 @@
         frame.src='./roti-sore/index.html';
         viewport.append(frame);
       }
-      const width=Math.round(1140-750*ease((p-.69)/.13));
+      const width=Math.round(1140-750*ease((p-.69)/.18));
       const box=feature.querySelector('.print');
       const scale=Math.min(box.clientWidth/width,box.clientHeight/650);
       if(!Number.isFinite(scale)||scale<=0)return;
@@ -96,7 +116,7 @@
     }
     resume.hidden=!manual||!enabled;
     if(!enabled){
-      cancelPlate();removeFrame();stage.removeAttribute('style');stage.classList.remove('taken');
+      removeFrame();stage.removeAttribute('style');stage.classList.remove('taken');
       hero.querySelector('.lead').inert=false;
       stage.querySelector('.proof').inert=false;
       active=-1;
@@ -107,11 +127,10 @@
   addEventListener('scroll',schedule,{passive:true});
   addEventListener('resize',setup);
   addEventListener('pageshow',setup);
-  addEventListener('pagehide',()=>{cancelPlate();removeFrame()});
-  document.addEventListener('visibilitychange',()=>{if(document.hidden){cancelPlate();removeFrame()}else schedule()});
+  addEventListener('pagehide',removeFrame);
+  document.addEventListener('visibilitychange',()=>{if(document.hidden){removeFrame()}else schedule()});
   motion.addEventListener('change',setup);
   dialog.addEventListener('close',schedule);
-  document.addEventListener('stop-proof',cancelPlate);
   document.fonts.ready.then(setup);
   setup();
   const end=document.querySelector('#closing');

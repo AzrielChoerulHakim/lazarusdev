@@ -44,7 +44,7 @@ jobs:
           node-version: '22'
       - name: Verify agency, routing and execution against the recorded Design OS
         env:
-          OS_REVISION: f6770271a1a1a0fe3f0209a8faada238331d3a3e
+          OS_REVISION: 30fb04921bae023bb653688d492e1962c825b381
         run: |
           OS="$RUNNER_TEMP/lazarus-design-os"
           test "$(node -p 'require("./execution-plan.json").project.osRevision')" = "$OS_REVISION"
@@ -71,6 +71,10 @@ jobs:
           python3 -m http.server 4186 --bind 127.0.0.1 --directory /tmp/choreography-site >/tmp/choreography.log 2>&1 &
           for i in {1..20}; do curl -fsS http://127.0.0.1:4186/lazarusdev/ >/dev/null && break; sleep 1; done
           node scripts/choreography-browser.mjs
+          for size in 1440x900 390x844 320x720 844x390; do
+            VIEWPORT="$size" BROWSER_CHANNEL=chrome node scripts/commercial-scroll-integrity.mjs
+            mv artifacts/scroll "artifacts/scroll-$size"
+          done
       - uses: actions/upload-artifact@v4
         if: always()
         with:
@@ -78,6 +82,7 @@ jobs:
           path: |
             artifacts/covers
             artifacts/choreography
+            artifacts/scroll-*
           if-no-files-found: warn
 
 
