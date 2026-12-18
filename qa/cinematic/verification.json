@@ -1,0 +1,63 @@
+{
+  "reviewedCommit": "ea368286100a2f7d0bd65facc9317b5ab111538e",
+  "environment": "Local Linux Playwright 1.56.1 bundled Chromium; emulated viewports, not physical devices",
+  "commands": [
+    "npm run check",
+    "npm run build",
+    "node ../repo/scripts/execution-gate.mjs check \"$PWD/execution-plan.json\" --stage plan",
+    "VIEWPORT=<size> node scripts/commercial-scroll-integrity.mjs (local HTTP server)"
+  ],
+  "results": {
+    "static": "7 catalogue routes; 7,834,368 pricing matrix checks",
+    "build": "75 static files",
+    "planGate": "complete",
+    "browser": [
+      {
+        "viewport": "1440x900",
+        "moving": true,
+        "samples": 34,
+        "errors": [],
+        "maxOverflow": 0,
+        "result": "pass"
+      },
+      {
+        "viewport": "390x844",
+        "moving": true,
+        "samples": 34,
+        "errors": [],
+        "maxOverflow": 0,
+        "result": "pass"
+      },
+      {
+        "viewport": "320x720",
+        "moving": true,
+        "samples": 34,
+        "errors": [],
+        "maxOverflow": 0,
+        "result": "pass"
+      },
+      {
+        "viewport": "844x390",
+        "moving": false,
+        "samples": 0,
+        "errors": [],
+        "maxOverflow": 0,
+        "result": "pass"
+      }
+    ]
+  },
+  "tested": [
+    "Forward/reverse beat selection and deterministic plate geometry, lead/proof visibility, manual override/resume, iframe bound/removal",
+    "Desktop gallery scroll follows specimens in both directions; keyboard priority",
+    "Mobile touch opens and closes preview, no-JS native links and opening CTA, reduced motion fallback; document overflow and page errors checked."
+  ],
+  "visualObservation": "Inspected montage: opening product and commercial CTA remain visible; proof plates retain readable proportion and consistent background; native mobile catalogue and live work are still present. Landscape uses a static flow.",
+  "evidence": [
+    "qa/cinematic/scroll-states.jpg"
+  ],
+  "limitations": [
+    "No physical device or Safari/Firefox testing, no frame-rate benchmark.",
+    "Full 12-dimension anti-generic and all seven mobile states not independently re-audited; prior audit is not reused as certification.",
+    "CI and production deployment not yet observed at report creation."
+  ]
+}
