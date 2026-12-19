@@ -400,8 +400,8 @@ body .mast .nav .buy,body .mast .nav .nav-contact,.edition .buy{border-radius:0 
 .tariff{border-top:1px solid var(--line)}
 .tariff summary{list-style:none;display:grid;grid-template-columns:1.1fr .9fr auto 28px;align-items:center;padding:2vw 0;gap:18px}
 .tariff summary::-webkit-details-marker{display:none}
-.tariff summary:after{content:'+';font-size:2rem}
-.tariff[open] summary:after{content:'−'}
+.tariff summary:after{content:'+';font-size:2rem;width:1em;text-align:center;line-height:1;justify-self:center}
+.tariff[open] summary:after{transform:rotate(45deg);color:var(--accent)}
 .tariff strong,.tariff b{font-size:clamp(1.35rem,2.65vw,4rem);letter-spacing:-.06em;line-height:1.15}
 .tariff>div{max-width:62ch;padding:0 0 2em}
 .tariff a{display:inline-block;padding-top:12px;font-weight:700}
@@ -665,9 +665,9 @@ body:is(.edition,.services) ::selection{background:var(--mint);color:var(--on-ac
 @media(min-width:901px) and (hover:hover){
  .edition .collection.ready{grid-template-columns:minmax(0,34%) minmax(0,62%);gap:4%}
  .edition .ready .design-entry{padding:clamp(16px,1.5vw,25px) 0;border-top:1px solid var(--dark-rule)}
- .edition .ready .design-entry.chosen{border-top-color:var(--mint)}
+ .edition .ready .design-entry.chosen{border-top-color:var(--specimen)}
  .edition .ready .design-entry h3{font-family:var(--font);font-size:clamp(1.45rem,2.65vw,3.4rem);font-weight:750;font-style:normal}
- .edition .ready .design-entry.chosen h3{color:var(--accent)}
+ .edition .ready .design-entry.chosen h3{color:var(--specimen)}
  .edition .ready #enlargement{top:clamp(32px,7svh,92px)}
 }
 @media(max-width:800px){
@@ -761,7 +761,7 @@ body.edition {
 .edition .proof p {text-wrap:balance;line-height:1.06}
 @media(min-width:801px) {
   .edition #hero .stage {grid-template-columns:43% 51%;column-gap:6%;align-content:center;row-gap:4svh;grid-template-rows:auto auto;padding-block:6svh 12svh}
-  .edition .stage h1 {display:block;grid-column:1;font-size:min(10vw,17svh);letter-spacing:-.078em}
+  .edition .stage h1 {display:block;grid-column:1;font-size:min(10vw,17svh);letter-spacing:-.074em}
   .edition .stage h1 em {display:block;font-size:.68em;line-height:.92;letter-spacing:-.055em;margin-top:.14em}
   .edition .stage .lead {grid-column:1;padding:0}
   .edition .stage .lead p {font-size:clamp(17px,min(1.55vw,2.7svh),27px)}
@@ -781,14 +781,15 @@ body.edition {
   .edition .stage .starting {gap:8vw;margin-bottom:14px}
   .edition .stage .show {margin-top:24px}
   .edition .stage .tools {padding-inline:8px}
-  .edition .stage .tools button,.edition .stage #try-pair {font-size:.81rem}
+  .edition .stage .tools button,.edition .stage #try-pair {font-size:.875rem}
   .edition .stage .tools .switch {gap:5px}
   .edition .stage.taken .proof {padding-bottom:15px}
   .edition .stage .show .caption {font-size:.86rem}
 }
 @media(max-width:360px) {
-  .edition .stage .tools .switch button {padding-inline:1px;min-width:38px}
-  .edition .stage #try-pair {font-size:.76rem}
+  .edition .stage .tools .switch button {padding-inline:1px;min-width:40px}
+  .edition .stage .tools {column-gap:4px}
+  .edition .stage .tools .switch {gap:2px}
 }
 
 /* Give the material its own framing before each full-page reveal. */
@@ -807,7 +808,7 @@ body.edition {
 }
 .edition .tools:has([data-slug="shop"][aria-pressed=true]) #try-pair {display:none}
 .edition .show:has([data-slug="shop"][aria-pressed=true]) .caption {flex-wrap:wrap;gap:4px 10px}
-.edition .stage .tools:has(#resume-tour:not([hidden])) #try-pair {display:none}
+.edition .tools:has(#resume-tour:not([hidden])) #try-pair {display:none}
 .edition .spread {padding-block:clamp(64px,8vw,150px)}
 .edition #published-heading,.edition #harga h2 {font-size:clamp(2.6rem,6.6vw,9rem);letter-spacing:-.065em;line-height:1.02}
 .edition #published-heading em {font:italic 400 1.08em/.95 Georgia,serif;color:var(--accent)}
@@ -820,7 +821,7 @@ body.edition {
 .edition .actions :is(a,button) {text-underline-offset:.3em}
 .edition .tariff summary b {font-size:min(12vw,clamp(1.75rem,3.5vw,4rem));letter-spacing:-.055em;white-space:nowrap}
 .edition .tariff[open] {border-color:var(--accent)}
-.edition .tariff[open] summary {padding-bottom:1rem}
+.edition .tariff summary {font-variant-numeric:tabular-nums}
 .edition #cara ol {padding:0;list-style:none}
 .edition #cara li {padding:1.2em 0 1.6em;border-top:1px solid var(--line);margin:0;line-height:1.55;color:var(--muted);text-wrap:pretty}
 .edition #cara li strong {display:block;color:var(--ink);font-size:clamp(1.35rem,2.1vw,2.5rem);letter-spacing:-.04em;margin-bottom:.25em}
@@ -888,12 +889,22 @@ body:is(.edition,.services) {isolation:isolate}
 .edition #harga,.services .service-main > :is(.business,.terms-section) {background:#241e283d}
 .edition #desain {background:linear-gradient(115deg,transparent 40%,color-mix(in srgb,var(--mat) 45%,transparent) 150%)}
 .motion-setting {display:none}
+@keyframes studio-light {0%,100%{opacity:.12} 45%{opacity:.68} 72%{opacity:.24}}
 @keyframes studio-turn {to {rotate:352deg}}
 @media(prefers-reduced-motion:no-preference){
   .fold {animation:studio-turn 48s linear infinite}
   .motion-setting {display:flex;align-items:center;gap:.6em;min-height:44px;width:fit-content;margin-top:1.2rem;color:var(--muted);font-size:.9rem;cursor:pointer}
-  .motion-setting input {width:1rem;height:1rem;accent-color:var(--mint)}
-  body:has(.motion-setting input:checked) .fold {animation-play-state:paused}
+  .motion-setting input {appearance:none;width:2.3rem;height:1.3rem;padding:2px;border:1px solid currentColor;border-radius:1rem;cursor:pointer;display:grid;align-items:center}
+  .motion-setting input:before {content:"";width:.85rem;height:.85rem;border-radius:50%;background:currentColor;transition:transform .18s}
+  .motion-setting input:checked {color:var(--accent)}
+  .motion-setting input:checked:before {transform:translateX(1rem)}
+  .fold:after {
+    content:"";position:absolute;inset:0;pointer-events:none;
+    mask:url('./assets/studio/fold.webp') center/contain no-repeat;
+    background:linear-gradient(115deg,transparent 26%,#ffbbdf55 39%,#fff4fc99 43%,transparent 53%);
+    animation:studio-light 16s ease-in-out infinite;
+  }
+  body:has(.motion-setting input:checked) .fold,body:has(.motion-setting input:checked) .fold:after {animation-play-state:paused}
 }
 @media(prefers-reduced-motion:reduce){.sculpture {transition:none}}
 @media(max-width:800px){
@@ -915,3 +926,49 @@ body:is(.edition,.services) {isolation:isolate}
   .project-strip a {grid-template-columns:min(30vw,150px) minmax(0,1fr);align-items:center;padding:12px 0;border-top:1px solid var(--line)}
   .project-strip span {overflow-wrap:anywhere}
 }
+
+/* Local catalogue cues stay independent of the sticky product tour. */
+#desain {--specimen:#f5d18b}
+#desain:has([data-direction=halfmile].chosen){--specimen:#ffa36d}
+#desain:has([data-direction=ninth-meridian].chosen){--specimen:#a8cbf0}
+#desain:has([data-direction=cullet].chosen){--specimen:#ff8677}
+#desain:has([data-direction=mode].chosen){--specimen:#ffa4c8}
+#desain:has([data-direction=pencil-sketch].chosen){--specimen:#d5d8e2}
+#desain:has([data-direction=orbit-timeline].chosen){--specimen:#b7a9ff}
+.edition #enlargement span {border-color:var(--specimen);text-decoration-color:var(--specimen)}
+.edition #enlargement .previous-cover {position:absolute;inset:0 0 auto;pointer-events:none;box-shadow:none}
+body:is(.edition,.services) :focus-visible {outline:2px solid var(--accent);outline-offset:4px}
+.edition .tools button:focus-visible {outline-offset:-2px}
+.edition .stage .tools button {min-height:44px}
+.edition .switch button[aria-pressed=true] {font-weight:750}
+.edition #cara li strong {line-height:1.24;margin-bottom:.45em}
+.edition #closing h2,.edition .stage .lead p {text-wrap:balance}
+.edition #closing .motion-setting {margin-top:2rem}
+.edition #desain .actions>* {min-height:44px;display:inline-flex;align-items:center}
+.edition #desain .actions a {text-decoration-color:var(--specimen);text-decoration-thickness:2px}
+.edition .project-strip a:active strong {color:var(--accent)}
+@media(prefers-reduced-motion:no-preference){
+  .mast .nav a:not(.buy,.nav-contact) {
+    background:linear-gradient(var(--accent),var(--accent)) left calc(100% - 5px)/0 2px no-repeat;
+    transition:background-size .24s ease,color .18s;
+  }
+  .mast .nav a:not(.buy,.nav-contact):is(:hover,:focus-visible) {background-size:100% 2px}
+  .edition .project-strip img {transition:transform .45s,border-color .24s}
+  .edition .project-strip a:is(:hover,:focus-visible) img {transform:scale(1.018);border-color:var(--accent)}
+  .edition .tariff summary:after,.edition .design-entry,.edition .design-entry h3 {transition:transform .25s,color .25s,border-color .25s}
+  .edition .tools button {transition:color .2s}
+  .edition .tools button:active {transform:translateY(1px)}
+  .edition .stage .lead p {animation:studio-enter .5s .23s backwards}
+  .edition .stage .starting,.edition .lead .buy {animation:studio-enter .45s .37s backwards}
+  .edition .design-lab[open] {animation:studio-enter .28s ease-out}
+  @supports (interpolate-size:allow-keywords) {
+    .edition .tariff {interpolate-size:allow-keywords}
+    .edition .tariff::details-content {block-size:0;overflow:clip;transition:block-size .34s ease,content-visibility .34s allow-discrete}
+    .edition .tariff[open]::details-content {block-size:auto}
+    .edition .tariff[open]>div {animation:none}
+  }
+}
+@media(max-width:950px) and (prefers-reduced-motion:no-preference){
+  .mast .nav:not([hidden]) {animation:studio-enter .27s ease-out}
+}
+@keyframes studio-enter {from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}

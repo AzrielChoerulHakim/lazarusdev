@@ -141,21 +141,30 @@
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');
   let selected,requested,plateRevision=0,plateAnimation;
   function commitPlate(tile,src,animate){
+    plateAnimation?.cancel();
+    if(animate&&!reduce.matches&&big.complete&&big.naturalWidth&&big.offsetWidth){
+      const previous=big.cloneNode(false);
+      previous.alt='';
+      previous.className='previous-cover';
+      previous.setAttribute('aria-hidden','true');
+      big.after(previous);
+      plateAnimation=previous.animate([{opacity:1},{opacity:0}],{duration:360,easing:'ease-out'});
+      plateAnimation.onfinish=plateAnimation.oncancel=()=>previous.remove();
+    }
     selected=tile;
     for(const t of tiles)t.classList.toggle('chosen',t===tile);
     big.src=src;
     const title=tile.querySelector('h3').textContent;
     enlargement.href=tile.querySelector('a').href;
     enlargement.querySelector('span').textContent='Coba '+title;
-    plateAnimation?.cancel();
-    if(animate&&!reduce.matches)plateAnimation=big.animate([{opacity:.82,transform:'translateY(6px)'},{opacity:1,transform:'translateY(0)'}],{duration:210,easing:'cubic-bezier(.2,.7,.2,1)'});
+    big.alt=tile.querySelector("img").alt;
   }
   function enlarge(tile,animate=true){
     if(tile===requested)return;
     requested=tile;const token=++plateRevision,src=tile.querySelector('img').src;
     if(!selected){commitPlate(tile,src,false);return}
     const candidate=new Image();candidate.src=src;
-    candidate.decode().then(()=>{if(token===plateRevision)commitPlate(tile,src,animate)}).catch(()=>{if(token===plateRevision)commitPlate(tile,src,false)});
+    candidate.decode().then(()=>{if(token===plateRevision)commitPlate(tile,src,animate)}).catch(()=>{if(token===plateRevision){requested=selected;enlargement.querySelector("span").textContent="Pratinjau gagal dimuat. Coba "+selected.querySelector("h3").textContent}});
   }
   reduce.addEventListener('change',()=>plateAnimation?.cancel());
   for(const tile of tiles){

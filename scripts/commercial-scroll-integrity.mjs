@@ -34,7 +34,14 @@ try{
   for(const p of [...samples].reverse()){const s=await read(p,'reverse');assert.equal(s.slug,expected(p),'reverse '+p);const f=trace.find(x=>x.p===p&&x.direction==='forward');for(const k of ['t','type','lead','proof','plate'])assert.ok(Math.abs(s[k]-f[k])<.01,'deterministic '+k+' '+p);for(let i=0;i<2;i++)assert.ok(Math.abs(s.rect[i]-f.rect[i])<2,'geometry '+p);}
   // Manual selection survives reverse/forward until explicit resume.
   await read(.33,'manual');await page.locator('[data-slug=shop]').click();await read(.53,'manual');await read(.87,'manual');const s=await read(.52,'manual');assert.equal(s.slug,'shop');
+  assert.equal(await page.locator('#feature').getAttribute('href'),'./roti-sore/');
+  assert.ok(await page.locator('#feature .bread').isVisible());
+  assert.equal(await page.locator('#resize-demo iframe').count(),0,'manual shop has no automatic iframe');
   await page.locator('#resume-tour').click();await page.waitForSelector('[data-slug=orbit-timeline][aria-pressed=true]');
+  assert.ok(await page.locator('#feature .bread').isHidden());
+  assert.equal(await page.locator('#feature').getAttribute('href'),
+    await page.locator('[data-direction="orbit-timeline"] .design-preview').getAttribute('href'));
+  assert.ok(await page.locator('[data-slug=orbit-timeline]').evaluate(el=>document.activeElement===el));
  }else{
   assert.equal(await page.locator('#resize-demo iframe').count(),0);
   assert.equal(await page.locator('.lead').evaluate(e=>e.inert),false);
