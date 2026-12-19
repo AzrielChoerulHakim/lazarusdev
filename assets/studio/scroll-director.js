@@ -133,6 +133,4 @@
   dialog.addEventListener('close',schedule);
   document.fonts.ready.then(setup);
   setup();
-  const end=document.querySelector('#closing');
-  if('IntersectionObserver' in window)new IntersectionObserver(([e])=>end.classList.toggle('joined',e.isIntersecting)).observe(end);
 })();
