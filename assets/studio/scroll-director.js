@@ -70,8 +70,8 @@
     // Keep a readable opening hold, then a slow spatial handoff. Each
     // new specimen arrives gently and rests; direction and speed cannot
     // interrupt a time-based animation because no timer drives the plate.
-    const take=ease((p-.025)/.14);
-    const phase=manual||i===0?1:ease((p-(i===1?.4:.65))/.055);
+    const take=ease((p-.035)/.155);
+    const phase=manual || i===0 ? 1 : ease((p-(i===1?.4:.65))/.075);
     stage.style.setProperty('--plate-phase',phase);
     stage.style.setProperty('--chapter-progress',manual?0:clamp((p-[0,.4,.65][i])/([.4,.65,1][i]-[0,.4,.65][i])));
     stage.style.setProperty('--t',take);
