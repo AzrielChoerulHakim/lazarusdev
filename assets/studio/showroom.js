@@ -130,12 +130,18 @@
   for (const button of document.querySelectorAll('[data-slug]')) button.onclick=()=>{
     current=button.dataset.slug;
     for(const option of button.parentElement.querySelectorAll("[data-slug]")) option.setAttribute('aria-pressed',option===button);
-    const tile=find(current), img=feature.querySelector('img');
-    img.hidden=!tile;
-    feature.querySelector('.bread').hidden=!!tile;
+    const tile=find(current);
+    for(const poster of feature.querySelectorAll('[data-poster]')){
+      const selected=poster.dataset.poster===current;
+      poster.hidden=!selected&&!feature.classList.contains('tour-auto');
+      poster.setAttribute('aria-hidden',String(!selected));
+    }
+    const bread=feature.querySelector('.bread');
+    bread.hidden=!!tile&&!feature.classList.contains('tour-auto');
+    bread.setAttribute('aria-hidden',String(!!tile));
     feature.href=tile ? tile.querySelector('a').href : './roti-sore/';
     feature.querySelector('b').textContent=tile ? tile.querySelector('h3').textContent : 'Roti Sore · Toko fiktif';
-    if(tile){img.src=tile.querySelector('img').src; img.alt=tile.querySelector('p').textContent;}
+
   };
   const enlargement=by('enlargement'), big=enlargement.querySelector('img');
   const reduce=matchMedia('(prefers-reduced-motion: reduce)');

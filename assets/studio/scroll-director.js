@@ -32,6 +32,18 @@
     ['orbit-timeline','Dari CV ke riwayat kerja yang bisa dijelajahi.'],
     ['shop','Dari katalog ke pesanan. Formulir pesanan termasuk fitur tambahan.']
   ];
+  // Layer all three scenes only during the guided tour. A direct choice
+  // immediately restores a single poster, including in reduced motion.
+  function setTour(auto){
+    if(feature.classList.contains('tour-auto')===auto)return;
+    feature.classList.toggle('tour-auto',auto);
+    const slug=buttons.find(b=>b.getAttribute('aria-pressed')==='true').dataset.slug;
+    for(const layer of feature.querySelectorAll('[data-poster],.bread')){
+      const selected=(layer.dataset.poster||'shop')===slug;
+      layer.hidden=!auto&&!selected;
+      layer.setAttribute('aria-hidden',String(!selected));
+    }
+  }
   function choose(i){
     const [slug,label]=steps[i];
     proof.textContent=label;
@@ -49,6 +61,7 @@
   };
   for(const b of buttons)b.addEventListener('click',e=>{
     if(!e.isTrusted)return;
+    setTour(false);
     manual=true;
     resume.hidden=!enabled;
     removeFrame();
@@ -64,12 +77,12 @@
     if(rect.bottom<0||rect.top>innerHeight){removeFrame();return}
     const p=clamp(-rect.top/Math.max(1,rect.height-stage.offsetHeight));
     const i=p<.4?0:p<.65?1:2;
+    setTour(!manual);
     if(!manual&&active!==i){
       active=i; choose(i);
     }
-    // Keep a readable opening hold, then a slow spatial handoff. Each
-    // new specimen arrives gently and rests; direction and speed cannot
-    // interrupt a time-based animation because no timer drives the plate.
+
+    // Scene selection and the responsive store follow native scroll in either direction.
     const take=ease((p-.035)/.155);
     const phase=manual || i===0 ? 1 : ease((p-(i===1?.4:.65))/.075);
     stage.style.setProperty('--plate-phase',phase);
@@ -78,7 +91,7 @@
     stage.style.setProperty('--type-out',take);
     stage.style.setProperty('--lead-out',p>=.125?1:0);
     stage.style.setProperty('--proof-in',p>=.125?1:0);
-    stage.style.setProperty('--exit',ease((p-.9)/.1));
+    stage.style.setProperty('--storefront',ease((p-.68)/.035)*(1-ease((p-.89)/.05)));
     stage.classList.toggle('taken',p>=.125);
     hero.querySelector('.lead').inert=p>=.125;
     stage.querySelector('.proof').inert=p<.125;
@@ -91,7 +104,7 @@
         frame.src='./roti-sore/index.html';
         viewport.append(frame);
       }
-      const width=Math.round(1140-750*ease((p-.69)/.18));
+      const width=Math.round(1140-750*ease((p-.715)/.17));
       const box=feature.querySelector('.print');
       const scale=Math.min(box.clientWidth/width,box.clientHeight/650);
       if(!Number.isFinite(scale)||scale<=0)return;
@@ -116,6 +129,7 @@
     }
     resume.hidden=!manual||!enabled;
     if(!enabled){
+      setTour(false);
       removeFrame();stage.removeAttribute('style');stage.classList.remove('taken');
       hero.querySelector('.lead').inert=false;
       stage.querySelector('.proof').inert=false;

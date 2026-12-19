@@ -376,7 +376,7 @@ body .mast .nav .buy,body .mast .nav .nav-contact,.edition .buy{border-radius:0 
 .stage .starting{gap:1.6vw}
 .stage .starting b{font-size:clamp(18px,2vw,40px)}
 .show{position:relative;min-width:0;color:var(--ink)}
-.show .print{padding:0;background:transparent;position:relative;isolation:isolate}
+.show .print{aspect-ratio:8/5;padding:0;background:transparent;position:relative;isolation:isolate}
 .print>img,.bread{aspect-ratio:1.6;object-fit:cover}
 #feature{position:relative}
 #feature:before{content:"";position:absolute;inset:0 0 12%;background:var(--mint);transform:rotate(calc(4deg - var(--t)*4deg)) translate(1.3%,2%);z-index:-1;opacity:calc(1 - var(--t))}
@@ -384,7 +384,7 @@ body .mast .nav .buy,body .mast .nav .nav-contact,.edition .buy{border-radius:0 
 .show .switch button{min-height:44px}
 .show .caption{padding-top:10px}
 .show .proof{display:none}
-.moving{height:510svh}
+.moving{height:570svh}
 .moving .stage{position:sticky;top:0;height:100svh;grid-template-rows:auto 1fr;gap:0 4%;padding-block:2svh 3svh}
 .moving .show{position:absolute;width:min(51vw,72svh);right:5vw;bottom:calc(12svh + var(--t)*38svh);transform:translateY(calc(var(--t)*50%));transform-origin:right center}
 .moving .lead{padding-bottom:10svh}
@@ -431,7 +431,7 @@ body .mast .nav .buy,body .mast .nav .nav-contact,.edition .buy{border-radius:0 
 .stage .lead{padding:0;margin-top:22px}
 .stage .lead p{font-size:1rem;max-width:37ch;margin:0 0 12px}
 .stage .starting{gap:7vw}
-.moving{height:390svh}
+.moving{height:475svh}
 .moving .show,.stage .show{position:relative;inset:auto;width:100%;margin-top:12px;transform:translateY(calc(var(--t)*var(--shift,0px)))}
 
 .taken .proof{top:auto;bottom:100%;right:auto;width:100%;padding-bottom:10px}
@@ -721,10 +721,18 @@ body:is(.edition,.services) ::selection{background:var(--mint);color:var(--on-ac
 /* Cinematic proof: native distance is the clock, never a wheel interceptor.
    Translation is contained within the plate and text remains at full opacity. */
 @media(prefers-reduced-motion:no-preference){
- .edition .moving #feature .print{
-   transform:translateY(calc(10px * (1 - var(--plate-phase,1)))) scale(calc(.975 + .025 * var(--plate-phase,1)));
-   transform-origin:center bottom;
- }
+ .edition .moving #feature .print {animation:none}
+ .edition .moving .stage.taken h1 {visibility:hidden}
+ .edition .stage.taken #benefit {min-block-size:3.18em}
+ .edition #feature [data-poster] {position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+ .edition #feature [data-poster="halfmile"] {z-index:4}
+ .edition #feature [data-poster="orbit-timeline"] {z-index:3}
+ .edition .tour-auto [data-poster][aria-hidden="true"] {pointer-events:none}
+ .edition .tour-auto [data-poster] {transition:opacity .38s ease-in-out}
+ .edition .tour-auto [data-poster="halfmile"][aria-hidden="true"],
+ .edition .tour-auto:has(.bread[aria-hidden="false"]) [data-poster="orbit-timeline"] {opacity:0}
+ .edition .tour-auto .bread[aria-hidden="true"] {visibility:hidden;transition:visibility 0s .38s}
+ .edition .tour-auto #resize-demo {pointer-events:none;opacity:var(--storefront,0)}
  .edition .moving .switch button[aria-pressed=true]{position:relative}
  .edition .moving .switch button[aria-pressed=true]::after{
    content:"";position:absolute;inset:auto 0 1px;height:2px;background:currentColor;
@@ -795,12 +803,6 @@ body.edition {
 /* Give the material its own framing before each full-page reveal. */
 @media(prefers-reduced-motion:no-preference) {
   .edition .moving .print {overflow:clip}
-  .edition .moving .print>img {
-    transform:scale(calc(1 + .32 * (1 - var(--plate-phase,1))));
-    transform-origin:75% 80%;
-  }
-  .edition .show:has([data-slug="orbit-timeline"][aria-pressed=true]) .print>img {transform-origin:20% 40%}
-  .edition .moving .bread img {transform:scale(calc(1 + .3 * (1 - var(--plate-phase,1))))}
   .edition :is(.buy,.nav a,.actions a,.actions button,.tools button,.tariff summary,.published a) {
     transition:background-color .2s,color .2s,transform .2s;
   }
@@ -888,23 +890,16 @@ body:is(.edition,.services) {isolation:isolate}
 .services .service-main,.services .service-main > :is(.service-intro,.section),.services .footer {background:transparent}
 .edition #harga,.services .service-main > :is(.business,.terms-section) {background:#241e283d}
 .edition #desain {background:linear-gradient(115deg,transparent 40%,color-mix(in srgb,var(--mat) 45%,transparent) 150%)}
-.motion-setting {display:none}
 @keyframes studio-light {0%,100%{opacity:.12} 45%{opacity:.68} 72%{opacity:.24}}
 @keyframes studio-turn {to {rotate:352deg}}
 @media(prefers-reduced-motion:no-preference){
   .fold {animation:studio-turn 48s linear infinite}
-  .motion-setting {display:flex;align-items:center;gap:.6em;min-height:44px;width:fit-content;margin-top:1.2rem;color:var(--muted);font-size:.9rem;cursor:pointer}
-  .motion-setting input {appearance:none;width:2.3rem;height:1.3rem;padding:2px;border:1px solid currentColor;border-radius:1rem;cursor:pointer;display:grid;align-items:center}
-  .motion-setting input:before {content:"";width:.85rem;height:.85rem;border-radius:50%;background:currentColor;transition:transform .18s}
-  .motion-setting input:checked {color:var(--accent)}
-  .motion-setting input:checked:before {transform:translateX(1rem)}
   .fold:after {
     content:"";position:absolute;inset:0;pointer-events:none;
     mask:url('./assets/studio/fold.webp') center/contain no-repeat;
     background:linear-gradient(115deg,transparent 26%,#ffbbdf55 39%,#fff4fc99 43%,transparent 53%);
     animation:studio-light 16s ease-in-out infinite;
   }
-  body:has(.motion-setting input:checked) .fold,body:has(.motion-setting input:checked) .fold:after {animation-play-state:paused}
 }
 @media(prefers-reduced-motion:reduce){.sculpture {transition:none}}
 @media(max-width:800px){
@@ -943,7 +938,6 @@ body:is(.edition,.services) :focus-visible {outline:2px solid var(--accent);outl
 .edition .switch button[aria-pressed=true] {font-weight:750}
 .edition #cara li strong {line-height:1.24;margin-bottom:.45em}
 .edition #closing h2,.edition .stage .lead p {text-wrap:balance}
-.edition #closing .motion-setting {margin-top:2rem}
 .edition #desain .actions>* {min-height:44px;display:inline-flex;align-items:center}
 .edition #desain .actions a {text-decoration-color:var(--specimen);text-decoration-thickness:2px}
 .edition .project-strip a:active strong {color:var(--accent)}
