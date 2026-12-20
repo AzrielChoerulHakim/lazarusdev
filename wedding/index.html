@@ -1,0 +1,60 @@
+<!doctype html><html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Nara &amp; Bima · Contoh undangan Lazarus Dev</title><meta name="robots" content="noindex">
+<link rel="icon" href="../assets/brand/favicon.svg?v=5"><style>
+*{box-sizing:border-box}body{margin:0;background:#f3ede1;color:#541e2b;text-align:center;font:19px/1.6 Georgia,serif}
+header,section{position:relative;display:grid;justify-items:center;align-content:center;padding:68px 7vw;isolation:isolate;overflow:hidden}
+header{min-height:100svh;background:#541e2b;color:#f3ede1}
+header:before,header:after{content:"";position:absolute;inset:18px;border:1px solid #b69a69;pointer-events:none;z-index:-1}
+header:after{inset:28px;border-radius:50% 50% 0 0/32% 32% 0 0}
+h1,h2{font:italic 400 clamp(60px,12vw,170px)/1 Georgia;letter-spacing:-.07em;margin:.25em 0}
+h2{font-size:clamp(42px,7vw,92px)}
+small,button,a,select,time{font:12px/1.6 system-ui;letter-spacing:.14em;text-transform:uppercase}
+a,button,select{display:inline-block;padding:14px 18px;border:1px solid #b69a69;color:inherit;background:transparent;text-decoration:none;cursor:pointer}
+button:hover,a:hover{background:#b69a69;color:#210c11}
+p{max-width:34em;margin:1em 0}#guest{overflow-wrap:anywhere;max-width:75vw;font-style:italic}
+section:nth-child(even){background:#404733;color:#f3ede1}
+footer{padding:36px 5vw;background:#541e2b;color:#f3ede1}
+footer a{margin:8px}#count{font-size:clamp(26px,5vw,68px);font-style:italic}
+[hidden]{display:none}header svg{position:absolute;width:min(39vw,340px);bottom:0;left:0;z-index:-1;color:#c6a77c;opacity:.66}
+header svg+svg{left:auto;right:0;transform:scaleX(-1)}
+@media(prefers-reduced-motion:no-preference){header.open{animation:paper .7s ease both}@keyframes paper{to{clip-path:inset(0 50%)}}}
+</style></head><body>
+<header>
+<svg viewBox="0 0 220 320" fill="none" stroke="currentColor" aria-hidden="true">
+<defs><g id="leaf"><path d="M0 0Q-24 -38 8 -89Q32 -40 0 0ZM0 0L8 -89M2 -20L-8 -44M3 -30L15 -54M4 -47L-3 -65M5 -57L13 -72"/></g>
+<g id="sprig"><path d="M15 330Q110 218 38 78M54 266Q110 248 130 178M64 226Q30 212 14 173"/>
+<use href="#leaf" transform="translate(60 180) rotate(22)"/><use href="#leaf" transform="translate(54 140) rotate(-27)"/>
+<use href="#leaf" transform="translate(77 254) rotate(70)"/><use href="#leaf" transform="translate(112 222) rotate(12)"/>
+<use href="#leaf" transform="translate(43 218) rotate(-28)"/><use href="#leaf" transform="translate(40 282) rotate(-30)"/></g></defs><use href="#sprig"/></svg>
+<svg viewBox="0 0 220 320" aria-hidden="true" fill="none" stroke="currentColor"><use href="#sprig"/></svg>
+<small>Contoh undangan</small><h1>Nara &amp; Bima</h1><time datetime="2027-12-12">12 Desember 2027</time>
+<p>Kepada Yth.<br><span id="guest">Sahabat kami</span></p><button id="open">Buka undangan</button></header>
+<main id="letter">
+<section><small>Yogyakarta · Minggu</small><h2>Hari kita bertemu</h2><p>Kami mengundangmu untuk duduk semeja dengan keluarga kami dan merayakan awal perjalanan kami sebagai suami istri.</p><div id="count"></div></section>
+<section><small>12 Desember 2027</small><h2>Akad &amp; resepsi</h2><p>Akad pukul 09.00 WIB<br>Resepsi pukul 11.00–13.00 WIB</p><p>Yogyakarta, Indonesia · Lokasi contoh</p>
+<a href="https://maps.google.com/?q=Yogyakarta" target="_blank" rel="noreferrer">Peta lokasi</a><a download="Nara-Bima.ics" id="calendar" hidden>Simpan tanggal</a></section>
+<section><small>Sepenggal cerita</small><h2>Di balik sepucuk surat</h2><p>Pada 2021, Bima mengembalikan buku pinjaman dengan satu surat terselip di dalamnya. Nara membalasnya di halaman terakhir. Enam tahun kemudian, kami menulis undangan ini bersama.</p></section>
+<section><h2>Kabari kami</h2><p>Simulasi RSVP ini hanya menampilkan contoh pesan. Jawabanmu tidak dikirim atau disimpan.</p>
+<select id="reply" aria-label="Kehadiran" style="background:#404733"><option>Hadir sendiri</option><option>Hadir berdua</option><option>Belum bisa hadir</option></select><button id="preview">Lihat pesan RSVP</button><p role="status" id="answer"></p></section></main>
+<footer><small>Contoh undangan fiktif · Lazarus Dev</small><br><a href="../layanan.html#wedding">Pesan undangan</a><a href="../">Kembali ke studio</a></footer>
+<script>
+const by=id=>document.getElementById(id);
+const guest=new URLSearchParams(location.search).get('to')?.trim().slice(0,80);
+if(guest)by('guest').textContent=guest;
+by('letter').hidden=true;
+by('open').onclick=()=>{
+ const cover=document.querySelector('header');
+ cover.classList.add('open');
+ setTimeout(()=>{
+ cover.hidden=true;by('letter').hidden=false;by('letter').tabIndex=-1;by('letter').focus();scrollTo(0,0);
+ },matchMedia('(prefers-reduced-motion:reduce)').matches?0:650);
+};
+function tick(){
+ const minutes=Math.floor((Date.parse('2027-12-12T09:00:00+07:00')-Date.now())/60000);
+ by('count').textContent=minutes>0?Math.floor(minutes/1440)+' hari · '+Math.floor(minutes%1440/60)+' jam · '+minutes%60+' menit':'12 Desember 2027';
+}
+tick();setInterval(tick,60000);
+by('calendar').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lazarus Dev//ID','BEGIN:VEVENT','UID:nara-bima-demo@lazarusdev.vercel.app','DTSTAMP:20261220T000000Z','DTSTART:20271212T020000Z','DTEND:20271212T060000Z','SUMMARY:Contoh pernikahan Nara dan Bima','LOCATION:Yogyakarta','END:VEVENT','END:VCALENDAR',''].join('\r\n'));
+by('calendar').hidden=false;
+by('preview').onclick=()=>by('answer').textContent='Untuk Nara dan Bima, terima kasih atas undangannya. '+(guest||'Tamu')+' — '+by('reply').value+'.';
+</script></body></html>

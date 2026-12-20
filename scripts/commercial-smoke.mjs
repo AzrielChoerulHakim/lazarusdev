@@ -17,12 +17,12 @@ assert.ok(!/[↗↓↑→]/.test(html),'no ornamental arrows');
 assert.ok(!/Plate 01|Chapter [IVX]+ \/|Ruang digital untuk cerita Anda|Lebih dari<br>/.test(html),'no retired generic copy');
 assert.ok(service.includes('id="process-evidence" hidden'),'static baseline');
 assert.equal((html.match(/class="design-preview"/g)||[]).length,7);
-for(const m of html.matchAll(/data-local-preview="\.\/(desain\/[^"]+\.html)"/g))assert.ok(existsSync(m[1]),m[1]);
+for(const m of [...html.matchAll(/data-direction="([a-z-]+)"/g)].map(m=>[m[0],'desain/'+m[1]+'.html']))assert.ok(existsSync(m[1]),m[1]);
 assert.equal((html.match(/class="design-frame live-thumb"/g)||[]).length,7,'seven real layout previews');
 assert.ok(!html.includes('class="design-image"'),'no physical mockup gallery');
 assert.ok(existsSync('assets/fonts/Manrope.ttf'));assert.ok(existsSync('assets/fonts/OFL-Manrope.txt'));assert.ok(existsSync('assets/brand/threshold.svg'));
 
-for(const m of html.matchAll(/data-local-preview="\.\/(desain\/[^"]+\.html)"/g)){const preview=readFileSync(m[1],'utf8');assert.ok(!/<iframe\b/i.test(preview));assert.ok(/class="specimen(?:"| )/.test(preview));if(m[1].endsWith('/foreshore.html')){assert.ok(preview.includes('storybook-crayon-world-r8-20261208'));assert.ok(preview.includes('../assets/demos/storybook/app.js'));assert.ok(preview.includes('../layanan.html?design=foreshore#pesan'));new vm.Script(readFileSync('assets/demos/storybook/app.js','utf8'));}else if(/(?:ninth-meridian|cullet|orbit-timeline)\.html$/.test(m[1])){assert.ok(preview.includes('PORTOFOLIO')||preview.includes('Portofolio')||preview.includes('portofolio'));const inline=preview.match(/<script>([\s\S]*?)<\/script>/);assert.ok(inline,m[1]);new vm.Script(inline[1]);}else assert.ok(preview.includes('src="./atlas.js?v=editorial-5"'));assert.ok(preview.includes('href="../#desain"'));assert.ok(!/<img\b[^>]*src="\.\/assets\//i.test(preview),'no physical mockup image in demo');}
+for(const m of [...html.matchAll(/data-direction="([a-z-]+)"/g)].map(m=>[m[0],'desain/'+m[1]+'.html'])){const preview=readFileSync(m[1],'utf8');assert.ok(!/<iframe\b/i.test(preview));assert.ok(/class="specimen(?:"| )/.test(preview));if(m[1].endsWith('/foreshore.html')){assert.ok(preview.includes('storybook-crayon-world-r8-20261208'));assert.ok(preview.includes('../assets/demos/storybook/app.js'));assert.ok(preview.includes('../layanan.html?design=foreshore#pesan'));new vm.Script(readFileSync('assets/demos/storybook/app.js','utf8'));}else if(/(?:ninth-meridian|cullet|orbit-timeline)\.html$/.test(m[1])){assert.ok(preview.includes('PORTOFOLIO')||preview.includes('Portofolio')||preview.includes('portofolio'));const inline=preview.match(/<script>([\s\S]*?)<\/script>/);assert.ok(inline,m[1]);new vm.Script(inline[1]);}else assert.ok(preview.includes('src="./atlas.js?v=editorial-5"'));assert.ok(preview.includes('href="../#desain"'));assert.ok(!/<img\b[^>]*src="\.\/assets\//i.test(preview),'no physical mockup image in demo');}
 assert.ok(!html.includes('class="mini mini-'));
 const scripts=[...html.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(m=>m[1]).join('\n');
 assert.ok(gzipSync(scripts).length<15000,'JS budget');
@@ -30,15 +30,21 @@ assert.equal((service.match(/id="order-design"/g)||[]).length,1);
 assert.equal((service.match(/id="order-plan"/g)||[]).length,1);
 for(const id of ['personal','business','addons','alur','ketentuan','kontak','pesan','design-finder'])assert.ok(!html.includes('id="'+id+'"'),'service content leaked '+id);for(const id of ['hero','transformasi','desain','closing'])assert.ok(!service.includes('id="'+id+'"'),'visual content leaked '+id);assert.equal((service.match(/<template id="sample-/g)||[]).length,7);assert.ok(!service.includes('three.min.js'));assert.ok(html.includes('./layanan.html#pesan'));assert.ok(service.includes('href="./#desain"'));
 assert.ok(service.includes('note:note.value.slice(0,2000)'),'draft survives cross-route selection');
-const worldRoutes={"foreshore":"https://lazarus-foreshore.vercel.app/","halfmile":"https://lazarus-halfmile.vercel.app/","ninth-meridian":"https://lazarus-ninthmeridian.vercel.app/","cullet":"https://lazarus-cullet.vercel.app/","mode":"https://lazarus-mode.vercel.app/","pencil-sketch":"https://lazarus-pencilsketchloader.vercel.app/","orbit-timeline":"https://lazarus-orbittimeline.vercel.app/"};for(const [slug,url] of Object.entries(worldRoutes)){assert.ok(html.includes('class="design-preview" href="'+url+'" data-local-preview="./desain/'+slug+'.html"'),slug+' standalone destination');assert.ok(service.includes('<option value="'+slug+'">'),slug+' order choice');}
+const worldRoutes={"foreshore":"https://lazarus-foreshore.vercel.app/","halfmile":"https://lazarus-halfmile.vercel.app/","ninth-meridian":"https://lazarus-ninthmeridian.vercel.app/","cullet":"https://lazarus-cullet.vercel.app/","mode":"https://lazarus-mode.vercel.app/","pencil-sketch":"https://lazarus-pencilsketchloader.vercel.app/","orbit-timeline":"https://lazarus-orbittimeline.vercel.app/"};for(const [slug,url] of Object.entries(worldRoutes)){assert.ok(html.includes('class="design-preview" href="'+url+'" target="_blank" rel="noopener noreferrer"'),slug+' standalone destination');assert.ok(service.includes('<option value="'+slug+'">'),slug+' order choice');}
 // Product-first homepage contract
 const showroom=readFileSync('assets/studio/showroom.js','utf8');
 new vm.Script(showroom);
 assert.ok(!/three\.min|ascension\.js|assets\/world|<canvas/.test(html));
-for(const id of ['harga','cara','feature','dari-cetak','closing','design-lab','exhibition-track'])assert.ok(html.includes('id="'+id+'"'),id);
+for(const id of ['harga','cara','feature','dari-cetak','closing','reel','exhibition-track'])assert.ok(html.includes('id="'+id+'"'),id);
 for(const slug of Object.keys(worldRoutes))assert.ok(html.includes('./layanan.html?design='+slug+'#pesan'));
 for(const price of ['179.000','249.000','899.000','449.500'])assert.ok(html.includes(price));
-assert.ok(showroom.includes('URL.revokeObjectURL')&&showroom.includes('replaceChildren(frame)'));
+assert.ok(!/design-lab|data-fit|Coba sampul|data-local-preview/.test(html));
+assert.ok(showroom.includes('navigator.share')&&!showroom.includes('preventDefault'));
+assert.equal((html.match(/data-share/g)||[]).length,7);
+assert.ok(service.includes('id="wedding-request"')&&html.includes('./layanan.html#wedding'));
+const wedding=readFileSync('wedding/index.html','utf8');
+new vm.Script(wedding.match(/<script>([\s\S]*?)<\/script>/)[1]);
+assert.ok(wedding.includes("by('guest').textContent=guest"));
 assert.ok(gzipSync(showroom+scripts).length<15000);
 assert.ok(gzipSync(readFileSync('studio.css')).length<35000);
 // Pricing oracle uses the original tariff independently of the order form.
@@ -70,11 +76,12 @@ assert.ok(gzipSync(readFileSync('studio.css')).length<35000);
 const director = readFileSync('assets/studio/scroll-director.js','utf8');
 new vm.Script(director);
 assert.ok(html.includes('assets/studio/scroll-director.js'));
-assert.equal((html.match(/<details class="tariff">/g)||[]).length,3);
-assert.ok(director.includes('prefers-reduced-motion') && director.includes('removeFrame()'));
+assert.equal((html.match(/<details class="tariff">/g)||[]).length,4);
+assert.ok(director.includes('prefers-reduced-motion') && director.includes('panel.hidden=panel.dataset.scene!==slug'));
 assert.ok(!director.includes('preventDefault('),'native scrolling must remain available');
 assert.ok(gzipSync(director+showroom+scripts).length<15000);
 
 // Product tour must not revisit Karya or duplicate Usaha.
-assert.deepEqual([...director.matchAll(/\['(halfmile|orbit-timeline|shop)','/g)].map(m=>m[1]),['halfmile','orbit-timeline','shop']);
-assert.ok(director.includes('p<.4?0:p<.65?1:2'));
+assert.deepEqual([...director.matchAll(/\['(halfmile|orbit-timeline|shop|wedding)','/g)].map(m=>m[1]),['halfmile','orbit-timeline','shop','wedding']);
+assert.deepEqual([...html.matchAll(/data-scene="([^"]+)"/g)].map(m=>m[1]),['halfmile','orbit-timeline','shop','wedding']);
+assert.ok(!director.includes('.click()')&&director.includes('p*steps.length'));
