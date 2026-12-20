@@ -1,0 +1,594 @@
+{
+  "schemaVersion": 1,
+  "project": "AzrielChoerulHakim/lazarusdev",
+  "commit": "60abf37649fa941651fadded926e4112c1101621",
+  "scope": "Studio opening, folded mark, separate four-product stage, project reel, catalogue, rates, process and closing.",
+  "reviewer": "Codex, single-agent self-review",
+  "environment": "Linux, Node 24, Playwright with headless Chromium 158, software graphics, local static files",
+  "comparison": {
+    "status": "observed",
+    "notes": "In 123ba58 Halfmile covered the middle of the ribbon on desktop and the first preview occupied the phone opening. The new intro reserves the silhouette for the mark. A separate section gives the four commissions their own order links."
+  },
+  "screenshots": [
+    {
+      "path": "qa/studio/1024-hero.jpg",
+      "width": 1024,
+      "height": 768,
+      "surface": "hero",
+      "state": "normal-scroll"
+    },
+    {
+      "path": "qa/studio/1440-hero.jpg",
+      "width": 1440,
+      "height": 900,
+      "surface": "hero",
+      "state": "normal-scroll"
+    },
+    {
+      "path": "qa/studio/1440-tour.jpg",
+      "width": 1440,
+      "height": 900,
+      "surface": "tour",
+      "state": "motion-stability"
+    },
+    {
+      "path": "qa/studio/320-cara.jpg",
+      "width": 320,
+      "height": 720,
+      "surface": "cara",
+      "state": "normal-scroll"
+    },
+    {
+      "path": "qa/studio/320-closing.jpg",
+      "width": 320,
+      "height": 720,
+      "surface": "closing",
+      "state": "normal-scroll"
+    },
+    {
+      "path": "qa/studio/320-desain.jpg",
+      "width": 320,
+      "height": 720,
+      "surface": "desain",
+      "state": "normal-scroll"
+    },
+    {
+      "path": "qa/studio/320-harga.jpg",
+      "width": 320,
+      "height": 720,
+      "surface": "harga",
+      "state": "normal-scroll"
+    },
+    {
+      "path": "qa/studio/320-hero.jpg",
+      "width": 320,
+      "height": 720,
+      "surface": "hero",
+      "state": "normal-scroll"
+    },
+    {
+      "path": "qa/studio/320-live-projects.jpg",
+      "width": 320,
+      "height": 720,
+      "surface": "live-projects",
+      "state": "normal-scroll"
+    },
+    {
+      "path": "qa/studio/320-long-content.jpg",
+      "width": 320,
+      "height": 720,
+      "surface": "tour",
+      "state": "long-content"
+    },
+    {
+      "path": "qa/studio/320-navigation-touch.jpg",
+      "width": 320,
+      "height": 720,
+      "surface": "hero",
+      "state": "navigation-touch"
+    },
+    {
+      "path": "qa/studio/320-reduced-motion.jpg",
+      "width": 320,
+      "height": 720,
+      "surface": "tour",
+      "state": "reduced-motion"
+    },
+    {
+      "path": "qa/studio/320-spacing-override.jpg",
+      "width": 320,
+      "height": 720,
+      "surface": "tour",
+      "state": "spacing-override"
+    },
+    {
+      "path": "qa/studio/320-text-resize.jpg",
+      "width": 320,
+      "height": 720,
+      "surface": "hero",
+      "state": "text-resize"
+    },
+    {
+      "path": "qa/studio/320-tour.jpg",
+      "width": 320,
+      "height": 720,
+      "surface": "tour",
+      "state": "motion-stability"
+    },
+    {
+      "path": "qa/studio/390-cara.jpg",
+      "width": 390,
+      "height": 844,
+      "surface": "cara",
+      "state": "normal-scroll"
+    },
+    {
+      "path": "qa/studio/390-closing.jpg",
+      "width": 390,
+      "height": 844,
+      "surface": "closing",
+      "state": "normal-scroll"
+    },
+    {
+      "path": "qa/studio/390-desain.jpg",
+      "width": 390,
+      "height": 844,
+      "surface": "desain",
+      "state": "normal-scroll"
+    },
+    {
+      "path": "qa/studio/390-harga.jpg",
+      "width": 390,
+      "height": 844,
+      "surface": "harga",
+      "state": "normal-scroll"
+    },
+    {
+      "path": "qa/studio/390-hero.jpg",
+      "width": 390,
+      "height": 844,
+      "surface": "hero",
+      "state": "normal-scroll"
+    },
+    {
+      "path": "qa/studio/390-live-projects.jpg",
+      "width": 390,
+      "height": 844,
+      "surface": "live-projects",
+      "state": "normal-scroll"
+    },
+    {
+      "path": "qa/studio/390-long-content.jpg",
+      "width": 390,
+      "height": 844,
+      "surface": "tour",
+      "state": "long-content"
+    },
+    {
+      "path": "qa/studio/390-navigation-touch.jpg",
+      "width": 390,
+      "height": 844,
+      "surface": "hero",
+      "state": "navigation-touch"
+    },
+    {
+      "path": "qa/studio/390-reduced-motion.jpg",
+      "width": 390,
+      "height": 844,
+      "surface": "tour",
+      "state": "reduced-motion"
+    },
+    {
+      "path": "qa/studio/390-spacing-override.jpg",
+      "width": 390,
+      "height": 844,
+      "surface": "tour",
+      "state": "spacing-override"
+    },
+    {
+      "path": "qa/studio/390-text-resize.jpg",
+      "width": 390,
+      "height": 844,
+      "surface": "hero",
+      "state": "text-resize"
+    },
+    {
+      "path": "qa/studio/390-tour.jpg",
+      "width": 390,
+      "height": 844,
+      "surface": "tour",
+      "state": "motion-stability"
+    },
+    {
+      "path": "qa/studio/640-hero.jpg",
+      "width": 640,
+      "height": 870,
+      "surface": "hero",
+      "state": "normal-scroll"
+    },
+    {
+      "path": "qa/studio/768-hero.jpg",
+      "width": 768,
+      "height": 1024,
+      "surface": "hero",
+      "state": "normal-scroll"
+    },
+    {
+      "path": "qa/studio/844-tour.jpg",
+      "width": 844,
+      "height": 390,
+      "surface": "tour",
+      "state": "landscape"
+    }
+  ],
+  "dimensions": [
+    {
+      "id": "identity",
+      "status": "pass",
+      "element": "hero",
+      "observation": "The double turn in the new masthead mark echoes the ribbon.",
+      "rationale": "The studio can be identified before a demo loads.",
+      "action": "Retain the open center.",
+      "screenshots": [
+        "qa/studio/320-hero.jpg",
+        "qa/studio/390-hero.jpg"
+      ]
+    },
+    {
+      "id": "structure",
+      "status": "pass",
+      "element": "tour",
+      "observation": "A dedicated stage follows a single editorial opening.",
+      "rationale": "The product stays readable without covering the brand.",
+      "action": "Keep one native sticky region.",
+      "screenshots": [
+        "qa/studio/320-tour.jpg",
+        "qa/studio/390-tour.jpg"
+      ]
+    },
+    {
+      "id": "palette",
+      "status": "pass",
+      "element": "hero",
+      "observation": "Pink indicates action and italic emphasis against charcoal.",
+      "rationale": "The existing brand palette anchors distinct catalogue styles.",
+      "action": "Reserve bright surfaces for order actions.",
+      "screenshots": [
+        "qa/studio/320-hero.jpg",
+        "qa/studio/390-hero.jpg"
+      ]
+    },
+    {
+      "id": "purpose-noise",
+      "status": "pass",
+      "element": "live-projects",
+      "observation": "Three deployed projects occupy one slot.",
+      "rationale": "The client wants future additions without a longer page.",
+      "action": "Keep the controls on their own line at 320.",
+      "screenshots": [
+        "qa/studio/320-live-projects.jpg",
+        "qa/studio/390-live-projects.jpg"
+      ]
+    },
+    {
+      "id": "typography",
+      "status": "pass",
+      "element": "hero",
+      "observation": "Manrope anchors Website and italic Georgia breaks across two lines.",
+      "rationale": "The two weights separate the offer from its character.",
+      "action": "Preserve the deliberate line break.",
+      "screenshots": [
+        "qa/studio/320-hero.jpg",
+        "qa/studio/390-hero.jpg"
+      ]
+    },
+    {
+      "id": "svg-illustration",
+      "status": "pass",
+      "element": "hero",
+      "observation": "Two original gradient paths leave an open counter at header size.",
+      "rationale": "They reduce the background fold to an identifiable small mark.",
+      "action": "Use the same silhouette for the favicon.",
+      "screenshots": [
+        "qa/studio/320-hero.jpg",
+        "qa/studio/390-hero.jpg"
+      ]
+    },
+    {
+      "id": "asset-rights",
+      "status": "pass",
+      "element": "desain",
+      "observation": "The first poster is the existing Storybook catalogue asset.",
+      "rationale": "The redesign reuses repository media and new in-house geometry.",
+      "action": "No third-party art added.",
+      "screenshots": [
+        "qa/studio/320-desain.jpg",
+        "qa/studio/390-desain.jpg"
+      ]
+    },
+    {
+      "id": "motion",
+      "status": "pass",
+      "element": "tour",
+      "observation": "Moving back through four states restores the corresponding credit.",
+      "rationale": "A buyer can revisit an example before choosing.",
+      "action": "Retain the single-panel assertion.",
+      "screenshots": [
+        "qa/studio/320-tour.jpg",
+        "qa/studio/390-tour.jpg"
+      ]
+    },
+    {
+      "id": "cohesion",
+      "status": "pass",
+      "element": "closing",
+      "observation": "The closing repeats the italic gesture and pink action.",
+      "rationale": "It connects the order step to the opening.",
+      "action": "Keep the closing short.",
+      "screenshots": [
+        "qa/studio/320-closing.jpg",
+        "qa/studio/390-closing.jpg"
+      ]
+    },
+    {
+      "id": "usability",
+      "status": "pass",
+      "element": "desain",
+      "observation": "The direct preview, share and order targets are distinct.",
+      "rationale": "Choosing a package and viewing an example serve different tasks.",
+      "action": "Keep the catalogue free of nested dialogs.",
+      "screenshots": [
+        "qa/studio/320-desain.jpg",
+        "qa/studio/390-desain.jpg"
+      ]
+    },
+    {
+      "id": "voice",
+      "status": "pass",
+      "element": "cara",
+      "observation": "The steps name materials, payment and review.",
+      "rationale": "Concrete terms help a first-time buyer.",
+      "action": "Keep payment terms close to the order link.",
+      "screenshots": [
+        "qa/studio/320-cara.jpg",
+        "qa/studio/390-cara.jpg"
+      ]
+    },
+    {
+      "id": "mobile",
+      "status": "pass",
+      "element": "live-projects",
+      "observation": "The title stays unbroken at 320 and 390.",
+      "rationale": "Narrow control rows previously forced an orphan character.",
+      "action": "Keep the stacked reel.",
+      "screenshots": [
+        "qa/studio/320-live-projects.jpg",
+        "qa/studio/390-live-projects.jpg"
+      ]
+    }
+  ],
+  "mobile": {
+    "schemaVersion": 1,
+    "device": {
+      "mode": "emulated",
+      "details": "Linux, Node 24, Playwright with headless Chromium 158, software graphics, local static files with touch at 320 and 390.",
+      "limitations": "No physical Android, Safari or Firefox test. Root font scaling is a stress probe."
+    },
+    "sections": [
+      "hero",
+      "tour",
+      "live-projects",
+      "desain",
+      "harga",
+      "cara",
+      "closing"
+    ],
+    "inspections": [
+      {
+        "width": 320,
+        "section": "cara",
+        "status": "pass",
+        "path": "qa/studio/320-cara.jpg",
+        "notes": "Sequence numbers and terms remain in vertical reading order."
+      },
+      {
+        "width": 320,
+        "section": "closing",
+        "status": "pass",
+        "path": "qa/studio/320-closing.jpg",
+        "notes": "The italic closer and order action remain on dark ground."
+      },
+      {
+        "width": 320,
+        "section": "desain",
+        "status": "pass",
+        "path": "qa/studio/320-desain.jpg",
+        "notes": "Storybook spans the phone width. Order and share stay below the picture."
+      },
+      {
+        "width": 320,
+        "section": "harga",
+        "status": "pass",
+        "path": "qa/studio/320-harga.jpg",
+        "notes": "The price and currency stay together under each package. Consultation carries no invented price."
+      },
+      {
+        "width": 320,
+        "section": "hero",
+        "status": "pass",
+        "path": "qa/studio/320-hero.jpg",
+        "notes": "The mark and opening verb remain separate from the brightest fold. Prices and both actions fit."
+      },
+      {
+        "width": 320,
+        "section": "live-projects",
+        "status": "pass",
+        "path": "qa/studio/320-live-projects.jpg",
+        "notes": "The heading has its own line. Previous, next and pause no longer squeeze the title."
+      },
+      {
+        "width": 320,
+        "section": "tour",
+        "status": "pass",
+        "path": "qa/studio/320-tour.jpg",
+        "notes": "Wedding label, active tab and Nara & Bima credit agree. The commission link is outside the preview."
+      },
+      {
+        "width": 390,
+        "section": "cara",
+        "status": "pass",
+        "path": "qa/studio/390-cara.jpg",
+        "notes": "Sequence numbers and terms remain in vertical reading order."
+      },
+      {
+        "width": 390,
+        "section": "closing",
+        "status": "pass",
+        "path": "qa/studio/390-closing.jpg",
+        "notes": "The italic closer and order action remain on dark ground."
+      },
+      {
+        "width": 390,
+        "section": "desain",
+        "status": "pass",
+        "path": "qa/studio/390-desain.jpg",
+        "notes": "Storybook spans the phone width. Order and share stay below the picture."
+      },
+      {
+        "width": 390,
+        "section": "harga",
+        "status": "pass",
+        "path": "qa/studio/390-harga.jpg",
+        "notes": "The price and currency stay together under each package. Consultation carries no invented price."
+      },
+      {
+        "width": 390,
+        "section": "hero",
+        "status": "pass",
+        "path": "qa/studio/390-hero.jpg",
+        "notes": "The mark and opening verb remain separate from the brightest fold. Prices and both actions fit."
+      },
+      {
+        "width": 390,
+        "section": "live-projects",
+        "status": "pass",
+        "path": "qa/studio/390-live-projects.jpg",
+        "notes": "The heading has its own line. Previous, next and pause no longer squeeze the title."
+      },
+      {
+        "width": 390,
+        "section": "tour",
+        "status": "pass",
+        "path": "qa/studio/390-tour.jpg",
+        "notes": "Wedding label, active tab and Nara & Bima credit agree. The commission link is outside the preview."
+      }
+    ],
+    "states": [
+      {
+        "width": 320,
+        "id": "normal-scroll",
+        "status": "pass",
+        "path": "qa/studio/320-hero.jpg",
+        "notes": "The mark and opening verb remain separate from the brightest fold. Prices and both actions fit."
+      },
+      {
+        "width": 320,
+        "id": "long-content",
+        "status": "pass",
+        "path": "qa/studio/320-long-content.jpg",
+        "notes": "Expanded example description wraps above the order links."
+      },
+      {
+        "width": 320,
+        "id": "navigation-touch",
+        "status": "pass",
+        "path": "qa/studio/320-navigation-touch.jpg",
+        "notes": "Touch opens the menu with links visible. Escape restores the collapsed menu."
+      },
+      {
+        "width": 320,
+        "id": "reduced-motion",
+        "status": "pass",
+        "path": "qa/studio/320-reduced-motion.jpg",
+        "notes": "Static scene remains selectable and the native page flows without pinning."
+      },
+      {
+        "width": 320,
+        "id": "spacing-override",
+        "status": "pass",
+        "path": "qa/studio/320-spacing-override.jpg",
+        "notes": "Expanded spacing moves the preview down without obscuring the service controls."
+      },
+      {
+        "width": 320,
+        "id": "text-resize",
+        "status": "pass",
+        "path": "qa/studio/320-text-resize.jpg",
+        "notes": "Doubling root size preserves prices and CTA wrapping. Fixed pixel labels are not a full browser zoom test."
+      },
+      {
+        "width": 320,
+        "id": "motion-stability",
+        "status": "pass",
+        "path": "qa/studio/320-tour.jpg",
+        "notes": "Wedding label, active tab and Nara & Bima credit agree. The commission link is outside the preview."
+      },
+      {
+        "width": 390,
+        "id": "normal-scroll",
+        "status": "pass",
+        "path": "qa/studio/390-hero.jpg",
+        "notes": "The mark and opening verb remain separate from the brightest fold. Prices and both actions fit."
+      },
+      {
+        "width": 390,
+        "id": "long-content",
+        "status": "pass",
+        "path": "qa/studio/390-long-content.jpg",
+        "notes": "Expanded example description wraps above the order links."
+      },
+      {
+        "width": 390,
+        "id": "navigation-touch",
+        "status": "pass",
+        "path": "qa/studio/390-navigation-touch.jpg",
+        "notes": "Touch opens the menu with links visible. Escape restores the collapsed menu."
+      },
+      {
+        "width": 390,
+        "id": "reduced-motion",
+        "status": "pass",
+        "path": "qa/studio/390-reduced-motion.jpg",
+        "notes": "Static scene remains selectable and the native page flows without pinning."
+      },
+      {
+        "width": 390,
+        "id": "spacing-override",
+        "status": "pass",
+        "path": "qa/studio/390-spacing-override.jpg",
+        "notes": "Expanded spacing moves the preview down without obscuring the service controls."
+      },
+      {
+        "width": 390,
+        "id": "text-resize",
+        "status": "pass",
+        "path": "qa/studio/390-text-resize.jpg",
+        "notes": "Doubling root size preserves prices and CTA wrapping. Fixed pixel labels are not a full browser zoom test."
+      },
+      {
+        "width": 390,
+        "id": "motion-stability",
+        "status": "pass",
+        "path": "qa/studio/390-tour.jpg",
+        "notes": "Wedding label, active tab and Nara & Bima credit agree. The commission link is outside the preview."
+      },
+      {
+        "width": 844,
+        "id": "landscape",
+        "status": "pass",
+        "path": "qa/studio/844-tour.jpg",
+        "notes": "Short landscape uses manual selection and vertical travel without sticky capture."
+      }
+    ]
+  }
+}

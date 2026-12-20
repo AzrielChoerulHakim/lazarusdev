@@ -203,11 +203,68 @@
     "authorization": "Owner approves experimentation, identity refinement and direct main push."
   },
   "qa": {
-    "commit": "",
-    "environment": "Local Linux Playwright Chromium; release certification pending",
-    "checks": [],
+    "commit": "60abf37649fa941651fadded926e4112c1101621",
+    "environment": "Linux, Node 24, Playwright with headless Chromium 158, software graphics, local static files",
+    "checks": [
+      {
+        "id": "scope-diff",
+        "status": "pass",
+        "notes": "Compared source to 123ba58 and checked whitespace. Changes limited to the studio, shared mark, QA scripts, workflow and records.",
+        "evidence": "qa/studio/verification.json"
+      },
+      {
+        "id": "project-checks",
+        "status": "pass",
+        "notes": "Build emitted 81 files with 922693 core bytes. Pricing matrix passed 7834368 cases.",
+        "evidence": "qa/studio/verification.json"
+      },
+      {
+        "id": "acceptance-review",
+        "status": "pass",
+        "notes": "Inspected the opening and separate sticky stage at desktop and phone widths.",
+        "evidence": "qa/studio/verification.json"
+      },
+      {
+        "id": "focused-regression",
+        "status": "pass",
+        "notes": "The stage assertion failed on baseline. Current version matches panel, credit and bread price in both directions.",
+        "evidence": "qa/studio/verification.json"
+      },
+      {
+        "id": "rendered-desktop-mobile",
+        "status": "pass",
+        "notes": "Reviewed seven viewport sizes including the 844 by 390 manual layout.",
+        "evidence": "qa/studio/verification.json"
+      },
+      {
+        "id": "accessibility",
+        "status": "pass",
+        "notes": "Keyboard navigation, menu dismissal, root size and spacing stress checked. No full accessibility certification.",
+        "evidence": "qa/studio/verification.json"
+      },
+      {
+        "id": "anti-generic",
+        "status": "pass",
+        "notes": "Twelve dimensions manually reviewed against opening, stage, reel, catalogue and closing evidence.",
+        "evidence": "qa/anti-generic.json"
+      },
+      {
+        "id": "core-flow",
+        "status": "pass",
+        "notes": "Premium preselection and the personalized invitation opened in Chromium without sending data.",
+        "evidence": "qa/studio/verification.json"
+      },
+      {
+        "id": "motion-fallback",
+        "status": "pass",
+        "notes": "Reduced motion removes sticky positioning and keeps the manually selected invitation visible.",
+        "evidence": "qa/studio/verification.json"
+      }
+    ],
     "limitations": [
-      "Scoped local QA, not a full release audit; production deployment not verified."
+      "No physical Android, Safari or Firefox test. Root font scaling is a stress probe.",
+      "Single operator self-review. No live form submission, external demo availability or field performance measurement.",
+      "Independent verification unavailable. The implementing worker performed all reviews."
     ]
   },
   "engineering": {
@@ -233,7 +290,40 @@
       "reason": "Maintain price matrix and static build. Replace obsolete dialog assertions with direct link and four-scene interaction tests.",
       "evidence": "qa/studio/verification.json"
     },
-    "commands": [],
+    "commands": [
+      {
+        "command": "npm run check",
+        "environment": "Linux, Node 24, Playwright with headless Chromium 158, software graphics, local static files",
+        "commit": "60abf37649fa941651fadded926e4112c1101621",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/studio/verification.json"
+      },
+      {
+        "command": "npm run build",
+        "environment": "Linux, Node 24, Playwright with headless Chromium 158, software graphics, local static files",
+        "commit": "60abf37649fa941651fadded926e4112c1101621",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/studio/verification.json"
+      },
+      {
+        "command": "git diff --cached --check",
+        "environment": "Linux, Node 24, Playwright with headless Chromium 158, software graphics, local static files",
+        "commit": "60abf37649fa941651fadded926e4112c1101621",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/studio/verification.json"
+      },
+      {
+        "command": "git diff --exit-code 47b78db 60abf37 -- . :(exclude)qa/",
+        "environment": "Linux, Node 24, Playwright with headless Chromium 158, software graphics, local static files",
+        "commit": "60abf37649fa941651fadded926e4112c1101621",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/studio/verification.json"
+      }
+    ],
     "security": {
       "notes": "Local static assets only. No new visitor storage, tracking or external form submission.",
       "evidence": "qa/studio/verification.json"
@@ -322,13 +412,43 @@
         "basis": "One actual worker; not independent review."
       }
     ],
-    "handoffs": [],
+    "handoffs": [
+      {
+        "fromRole": "engineering",
+        "toRole": "verification",
+        "status": "ready",
+        "attempt": 1,
+        "commit": "60abf37649fa941651fadded926e4112c1101621",
+        "notes": "Single worker checked the stage, new mark and routes against browser assertions.",
+        "checkIds": [
+          "scope-diff",
+          "project-checks",
+          "acceptance-review",
+          "focused-regression",
+          "rendered-desktop-mobile",
+          "accessibility",
+          "anti-generic",
+          "core-flow",
+          "motion-fallback"
+        ]
+      }
+    ],
     "review": {
-      "status": "hold",
-      "commit": "",
+      "status": "pass",
+      "commit": "60abf37649fa941651fadded926e4112c1101621",
       "independence": "self",
-      "notes": "Pending source-bound full release review; local scoped regression only.",
-      "checkIds": []
+      "notes": "Self review of scoped evidence. Prior caption mismatch and grid regression resolved.",
+      "checkIds": [
+        "scope-diff",
+        "project-checks",
+        "acceptance-review",
+        "focused-regression",
+        "rendered-desktop-mobile",
+        "accessibility",
+        "anti-generic",
+        "core-flow",
+        "motion-fallback"
+      ]
     }
   }
 }

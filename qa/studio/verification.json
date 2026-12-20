@@ -1,0 +1,73 @@
+{
+  "browser": "158.0.8127.0",
+  "results": [
+    {
+      "width": 320,
+      "height": 720,
+      "sticky": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "sticky": true
+    },
+    {
+      "width": 640,
+      "height": 870,
+      "sticky": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "sticky": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "sticky": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "sticky": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "sticky": false
+    }
+  ],
+  "commit": "60abf37649fa941651fadded926e4112c1101621",
+  "checks": {
+    "scope-diff": "Compared source to 123ba58 and checked whitespace. Changes limited to the studio, shared mark, QA scripts, workflow and records.",
+    "project-checks": "Build emitted 81 files with 922693 core bytes. Pricing matrix passed 7834368 cases.",
+    "acceptance-review": "Inspected the opening and separate sticky stage at desktop and phone widths.",
+    "focused-regression": "The stage assertion failed on baseline. Current version matches panel, credit and bread price in both directions.",
+    "rendered-desktop-mobile": "Reviewed seven viewport sizes including the 844 by 390 manual layout.",
+    "accessibility": "Keyboard navigation, menu dismissal, root size and spacing stress checked. No full accessibility certification.",
+    "anti-generic": "Twelve dimensions manually reviewed against opening, stage, reel, catalogue and closing evidence.",
+    "core-flow": "Premium preselection and the personalized invitation opened in Chromium without sending data.",
+    "motion-fallback": "Reduced motion removes sticky positioning and keeps the manually selected invitation visible.",
+    "no-js-content": "Seven design links and three published site anchors visible with scripting disabled.",
+    "keyboard": "Tab from the product order link reached the catalogue bypass. Enter changed the hash to desain.",
+    "reduced-motion": "Motion preference switched at runtime. The stage returned to normal flow.",
+    "mobile-320": "The heading has its own line. Previous, next and pause no longer squeeze the title.",
+    "mobile-390": "Wedding label, active tab and Nara & Bima credit agree. The commission link is outside the preview.",
+    "short-height": "844 by 390 used manual selection with no sticky lock.",
+    "reverse-scroll": "Scrolled through four chapter interiors and back, matching each title and selected panel.",
+    "touch": "Touch opens the menu with links visible. Escape restores the collapsed menu.",
+    "scroll-escape": "Keyboard activation of the catalogue bypass left the sticky journey.",
+    "semantic-reading-order": "Opening precedes commission examples, published work, catalogue, pricing and order instructions in DOM order.",
+    "performance": "Static build passed core and catalogue budgets. One panel visible. No field speed claims.",
+    "source-rights": "Used original fold geometry and existing site assets. No new stock art or reference code.",
+    "focus-order": "Tab from the order anchor moved to the catalogue bypass before product tabs.",
+    "reading-order": "The description and order action precede the preview in markup and on phones.",
+    "resize": "Resizing to landscape disabled the sticky stage and returning to portrait restored it.",
+    "data-authenticity": "Prices match the existing order form. Wedding uses a clearly identified fictional example.",
+    "non-imitation": "The two-path symbol is drawn for this studio using its own ribbon as the visual source."
+  },
+  "security": "Reviewed scoped diff. No new runtime dependency, tracking, credential or message dispatch. No penetration test.",
+  "deployment": "Vercel reported success for 47b78db, deployment 2yBXu4rF81SzNLuN92zt396jMWdy. Render evidence from local source.",
+  "captureSource": "47b78db0ac534267363259282a003b7a4220ee93",
+  "equivalence": "git diff 47b78db 60abf37 --stat shows only a 100% rename of the historical audit. Application, tests and assets byte-identical. Chromium evidence captured for this same runtime before archiving."
+}
