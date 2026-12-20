@@ -2,7 +2,23 @@
 (()=>{
  const host=document.querySelector('.sculpture'),fold=host.querySelector('.fold');
  const reduce=matchMedia('(prefers-reduced-motion: reduce)');
- if(reduce.matches||navigator.connection?.saveData)return;
+ if(navigator.connection?.saveData)return;
+ // Keep the matching first frame until the visitor engages. Start off the input path.
+ fold.classList.add('ambient');
+ const intent=['pointerdown','keydown','wheel','touchstart','pointermove'];
+ function arm(){
+   for(const type of intent)window[reduce.matches?'removeEventListener':'addEventListener'](type,wake,{passive:true});
+ }
+ function wake(){
+   for(const type of intent)removeEventListener(type,wake);
+   reduce.removeEventListener('change',arm);
+   requestAnimationFrame(()=>setTimeout(start,0));
+ }
+ arm();
+ reduce.addEventListener('change',arm);
+ function start(){
+ if(reduce.matches){reduce.addEventListener('change',arm);arm();return}
+ fold.classList.replace('ambient','passive');
  const canvas=document.createElement('canvas');
  const gl=canvas.getContext('webgl',{alpha:true,antialias:true,powerPreference:'low-power',failIfMajorPerformanceCaveat:true});
  if(!gl)return;
@@ -63,13 +79,14 @@
  fold.append(canvas);
  let quality=1,id=0,last=0,t=0,slow=0;
  function size(){
-   const n=Math.max(1,Math.round(Math.min(innerWidth<800?520:1050,fold.clientWidth*devicePixelRatio)*quality));
+   const n=Math.max(1,Math.round(Math.min(innerWidth<800?480:960,fold.clientWidth*devicePixelRatio)*quality));
+   if(canvas.width===n&&canvas.height===n)return;
    canvas.width=canvas.height=n;gl.viewport(0,0,n,n);
  }
  function loop(now){
    id=requestAnimationFrame(loop);
    const dt=now-last;
-   if(dt<(innerWidth<800?32:16))return;
+   if(dt<(innerWidth<800?32:24))return;
    if(dt>48&&dt<200&&++slow>20&&quality>.6){quality*=.78;size();slow=0}
    last=now;t+=Math.min(dt,60)*.00024;
    gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);
@@ -79,10 +96,12 @@
    cancelAnimationFrame(id);
    const enabled=!reduce.matches&&!gl.isContextLost();
    fold.classList.toggle('metal',enabled);
+   fold.classList.toggle('passive',!enabled);
    if(enabled&&!document.hidden)id=requestAnimationFrame(loop);
  }
  canvas.addEventListener('webglcontextlost',sync);
  addEventListener('resize',size);
  document.addEventListener('visibilitychange',sync);reduce.addEventListener('change',sync);
  size();sync();
+ }
 })();

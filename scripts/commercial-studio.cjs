@@ -17,6 +17,11 @@ fs.mkdirSync(dir,{recursive:true});
  };
  assert.equal(await p.locator('#tour').count(),1,'Separate stage');
  await p.waitForTimeout(850);await shot('hero');
+ assert.equal(await p.locator('.fold canvas').count(),0,'poster before interaction');
+ assert.equal(await p.locator('.project-strip a[aria-label], .wordmark[aria-label]').count(),0);
+ await p.keyboard.press('Tab');
+ await p.waitForFunction(()=>document.querySelector('.fold:is(.metal,.passive)'));
+ assert.ok(await p.locator('.fold canvas').count()<=1);
  if(width<400){
   await p.locator('#menu-toggle').tap();await shot('navigation-touch');await p.keyboard.press('Escape');
   assert.equal(await p.locator('#menu-toggle').getAttribute('aria-expanded'),'false');
@@ -44,7 +49,7 @@ fs.mkdirSync(dir,{recursive:true});
  }
  await p.locator('#reel button').nth(1).click();assert.equal(await p.locator('.project-strip a:visible').count(),1);
  if(width<400){
-  await p.emulateMedia({reducedMotion:'reduce'});await jump('tour');await shot('reduced-motion');
+  await p.emulateMedia({reducedMotion:'reduce'});await p.waitForFunction(()=>!document.querySelector('.fold.metal'));await jump('tour');await shot('reduced-motion');
   await p.locator('#benefit').evaluate(el=>el.textContent+=' Portofolio fotografi perjalanan dan dokumenter keluarga.');await shot('long-content');
   await p.addStyleTag({content:'#tour *{line-height:1.5!important;letter-spacing:.12em!important;word-spacing:.16em!important}'});await shot('spacing-override');
   await p.addStyleTag({content:'html{font-size:200%}'});await jump('hero');await shot('text-resize');
@@ -52,7 +57,9 @@ fs.mkdirSync(dir,{recursive:true});
  await p.goto(new URL('layanan.html?plan=Premium#pesan',url).href);
  assert.equal(await p.locator('#order-plan').inputValue(),'Premium');
  await p.goto(new URL('wedding/index.html?to=Anisa',url).href);
+ assert.equal(await p.locator('main:visible').count(),1);
  assert.equal(await p.locator('#guest').innerText(),'Anisa');await p.locator('#open').click();await p.locator('#letter').waitFor();
+ assert.equal(await p.locator('h1:visible').count(),1);
  assert.deepEqual(errors,[]);results.push({width,height,sticky});console.log(width,sticky);await p.close();
  }
  const url=process.env.SITE||'http://127.0.0.1:4186/lazarusdev/';

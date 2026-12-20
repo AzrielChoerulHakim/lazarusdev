@@ -3,25 +3,24 @@
   "orchestrationVersion": 1,
   "project": {
     "repository": "AzrielChoerulHakim/lazarusdev",
-    "baseCommit": "123ba58c6b9c11d53fbe7f4da34eee3b904412b7",
+    "baseCommit": "dddb476bb68e22e7e4e67d57755176e79577b52d",
     "osRevision": "63a835838d992b2fe6023638d55a13bfc55e169e"
   },
   "task": {
     "type": "visual-revision",
-    "objective": "Unify the studio mark, four-product stage and seven native demo links. Verify responsive layout with rendered evidence.",
+    "objective": "Reduce first paint and rendering cost without losing the existing ribbon. Restore accessible names and the main landmark on the invitation cover.",
     "surfaces": [
       "ui",
       "motion"
     ],
     "paths": [
-      "studio.css",
       "index.html",
       "layanan.html",
+      "wedding/index.html",
       "assets/studio/",
-      "assets/brand/",
+      "assets/fonts/",
+      "studio.css",
       "scripts/",
-      ".github/workflows/commercial.yml",
-      ".github/workflows/qa-scroll-integrity.yml",
       "execution-plan.json",
       "reference-engineering-plan.json",
       "scroll-plan.json",
@@ -31,8 +30,8 @@
       "Black and fuchsia, seven official routes, native share, package and WhatsApp ordering, existing tariffs and wedding demo."
     ],
     "acceptance": [
-      "One legible product at a time. Manual and native navigation agree, including reverse scroll.",
-      "Check mobile, keyboard, reduced motion, overflow and direct demo links."
+      "Compare Lighthouse with and without WebGL, then test the optimized build and live route.",
+      "Check the logo and reel accessible names, invitation cover, motion preferences, four scenes and all seven design routes."
     ]
   },
   "visual": {
@@ -49,7 +48,7 @@
       "name": "lazarus-execution",
       "role": "orchestration",
       "status": "manual",
-      "reason": "Unify the studio mark, four-product stage and seven native demo links. Verify responsive layout with rendered evidence.",
+      "reason": "Reduce first paint and rendering cost without losing the existing ribbon. Restore accessible names and the main landmark on the invitation cover.",
       "basis": "Pinned current Design OS and repository; actual GitHub connector; single worker.",
       "actions": [
         {
@@ -62,7 +61,7 @@
       "name": "skillquiver-tdd",
       "role": "engineering",
       "status": "loaded",
-      "reason": "Unify the studio mark, four-product stage and seven native demo links. Verify responsive layout with rendered evidence.",
+      "reason": "Reduce first paint and rendering cost without losing the existing ribbon. Restore accessible names and the main landmark on the invitation cover.",
       "basis": "Skillquiver guidance read. Single operator using the OS plan, repository tests, and headless Chromium. No separate worker or plugin invocation.",
       "actions": [
         {
@@ -79,7 +78,7 @@
       "name": "verification-before-completion",
       "role": "verification",
       "status": "loaded",
-      "reason": "Unify the studio mark, four-product stage and seven native demo links. Verify responsive layout with rendered evidence.",
+      "reason": "Reduce first paint and rendering cost without losing the existing ribbon. Restore accessible names and the main landmark on the invitation cover.",
       "basis": "Skillquiver guidance read. Single operator using the OS plan, repository tests, and headless Chromium. No separate worker or plugin invocation.",
       "actions": [
         {
@@ -92,7 +91,7 @@
       "name": "github",
       "role": "repository",
       "status": "loaded",
-      "reason": "Unify the studio mark, four-product stage and seven native demo links. Verify responsive layout with rendered evidence.",
+      "reason": "Reduce first paint and rendering cost without losing the existing ribbon. Restore accessible names and the main landmark on the invitation cover.",
       "basis": "Pinned current Design OS and repository; actual GitHub connector; single worker.",
       "actions": [
         {
@@ -110,7 +109,7 @@
       "name": "lazarus-anti-generic",
       "role": "visual-review",
       "status": "manual",
-      "reason": "Unify the studio mark, four-product stage and seven native demo links. Verify responsive layout with rendered evidence.",
+      "reason": "Reduce first paint and rendering cost without losing the existing ribbon. Restore accessible names and the main landmark on the invitation cover.",
       "basis": "Pinned current Design OS and repository; actual GitHub connector; single worker.",
       "actions": [
         {
@@ -123,7 +122,7 @@
       "name": "lazarus-mobile-integrity",
       "role": "mobile",
       "status": "manual",
-      "reason": "Unify the studio mark, four-product stage and seven native demo links. Verify responsive layout with rendered evidence.",
+      "reason": "Reduce first paint and rendering cost without losing the existing ribbon. Restore accessible names and the main landmark on the invitation cover.",
       "basis": "Pinned current Design OS and repository; actual GitHub connector; single worker.",
       "actions": [
         {
@@ -136,7 +135,7 @@
       "name": "lazarus-type-director",
       "role": "typography",
       "status": "manual",
-      "reason": "Unify the studio mark, four-product stage and seven native demo links. Verify responsive layout with rendered evidence.",
+      "reason": "Reduce first paint and rendering cost without losing the existing ribbon. Restore accessible names and the main landmark on the invitation cover.",
       "basis": "Pinned current Design OS and repository; actual GitHub connector; single worker.",
       "actions": [
         {
@@ -155,14 +154,14 @@
           "target": "AzrielChoerulHakim/lazarusdev"
         }
       ],
-      "reason": "Unify the studio mark, four-product stage and seven native demo links. Verify responsive layout with rendered evidence.",
+      "reason": "Reduce first paint and rendering cost without losing the existing ribbon. Restore accessible names and the main landmark on the invitation cover.",
       "basis": "Skillquiver guidance read. Single operator using the OS plan, repository tests, and headless Chromium. No separate worker or plugin invocation."
     },
     {
       "name": "lazarus-scroll-director",
       "role": "scroll",
       "status": "manual",
-      "reason": "Unify the studio mark, four-product stage and seven native demo links. Verify responsive layout with rendered evidence.",
+      "reason": "Reduce first paint and rendering cost without losing the existing ribbon. Restore accessible names and the main landmark on the invitation cover.",
       "basis": "Read pinned specialist skill from canonical OS; no third-party source imported.",
       "actions": [
         {
@@ -175,7 +174,7 @@
       "name": "lazarus-reference-atlas",
       "role": "reference",
       "status": "manual",
-      "reason": "Unify the studio mark, four-product stage and seven native demo links. Verify responsive layout with rendered evidence.",
+      "reason": "Reduce first paint and rendering cost without losing the existing ribbon. Restore accessible names and the main landmark on the invitation cover.",
       "basis": "Read pinned specialist skill from canonical OS; no third-party source imported.",
       "actions": [
         {
@@ -188,7 +187,7 @@
       "name": "lazarus-apple-craft",
       "role": "interaction-craft",
       "status": "manual",
-      "reason": "Unify the studio mark, four-product stage and seven native demo links. Verify responsive layout with rendered evidence.",
+      "reason": "Reduce first paint and rendering cost without losing the existing ribbon. Restore accessible names and the main landmark on the invitation cover.",
       "basis": "Read pinned specialist skill from canonical OS; no third-party source imported.",
       "actions": [
         {
@@ -203,84 +202,23 @@
     "authorization": "Owner approves experimentation, identity refinement and direct main push."
   },
   "qa": {
-    "commit": "60abf37649fa941651fadded926e4112c1101621",
-    "environment": "Linux, Node 24, Playwright with headless Chromium 158, software graphics, local static files",
-    "checks": [
-      {
-        "id": "scope-diff",
-        "status": "pass",
-        "notes": "Compared source to 123ba58 and checked whitespace. Changes limited to the studio, shared mark, QA scripts, workflow and records.",
-        "evidence": "qa/studio/verification.json"
-      },
-      {
-        "id": "project-checks",
-        "status": "pass",
-        "notes": "Build emitted 81 files with 922693 core bytes. Pricing matrix passed 7834368 cases.",
-        "evidence": "qa/studio/verification.json"
-      },
-      {
-        "id": "acceptance-review",
-        "status": "pass",
-        "notes": "Inspected the opening and separate sticky stage at desktop and phone widths.",
-        "evidence": "qa/studio/verification.json"
-      },
-      {
-        "id": "focused-regression",
-        "status": "pass",
-        "notes": "The stage assertion failed on baseline. Current version matches panel, credit and bread price in both directions.",
-        "evidence": "qa/studio/verification.json"
-      },
-      {
-        "id": "rendered-desktop-mobile",
-        "status": "pass",
-        "notes": "Reviewed seven viewport sizes including the 844 by 390 manual layout.",
-        "evidence": "qa/studio/verification.json"
-      },
-      {
-        "id": "accessibility",
-        "status": "pass",
-        "notes": "Keyboard navigation, menu dismissal, root size and spacing stress checked. No full accessibility certification.",
-        "evidence": "qa/studio/verification.json"
-      },
-      {
-        "id": "anti-generic",
-        "status": "pass",
-        "notes": "Twelve dimensions manually reviewed against opening, stage, reel, catalogue and closing evidence.",
-        "evidence": "qa/anti-generic.json"
-      },
-      {
-        "id": "core-flow",
-        "status": "pass",
-        "notes": "Premium preselection and the personalized invitation opened in Chromium without sending data.",
-        "evidence": "qa/studio/verification.json"
-      },
-      {
-        "id": "motion-fallback",
-        "status": "pass",
-        "notes": "Reduced motion removes sticky positioning and keeps the manually selected invitation visible.",
-        "evidence": "qa/studio/verification.json"
-      }
-    ],
+    "commit": "",
+    "checks": [],
+    "environment": "Linux Chromium",
     "limitations": [
-      "No physical Android, Safari or Firefox test. Root font scaling is a stress probe.",
-      "Single operator self-review. No live form submission, external demo availability or field performance measurement.",
-      "Independent verification unavailable. The implementing worker performed all reviews."
+      "Independent review unavailable."
     ]
   },
   "engineering": {
     "version": 1,
     "risks": [
       {
-        "risk": "Longer sticky travel may delay discovery or hide copy on short viewports.",
-        "mitigation": "Test four scenes, reduced motion and the short-height fallback."
-      },
-      {
-        "risk": "Fixed artwork can obscure the product label.",
-        "mitigation": "Limit contrast behind content and inspect every stage."
+        "risk": "The first frame could vanish or jump when the GPU initializes.",
+        "mitigation": "Use the same shader phase and retain the poster if WebGL fails or motion is reduced."
       }
     ],
     "rollback": {
-      "sourceCommit": "123ba58c6b9c11d53fbe7f4da34eee3b904412b7",
+      "sourceCommit": "dddb476bb68e22e7e4e67d57755176e79577b52d",
       "procedure": "Revert enhancement commit without rewriting main; rerun all scoped checks.",
       "trigger": "Unreadable controls, commercial or visual regression.",
       "dataRecovery": "No user data or backend changes."
@@ -288,45 +226,12 @@
     "regression": {
       "mode": "existing-regression",
       "reason": "Maintain price matrix and static build. Replace obsolete dialog assertions with direct link and four-scene interaction tests.",
-      "evidence": "qa/studio/verification.json"
+      "evidence": "qa/perf/verification.json"
     },
-    "commands": [
-      {
-        "command": "npm run check",
-        "environment": "Linux, Node 24, Playwright with headless Chromium 158, software graphics, local static files",
-        "commit": "60abf37649fa941651fadded926e4112c1101621",
-        "exitCode": 0,
-        "outcome": "pass",
-        "evidence": "qa/studio/verification.json"
-      },
-      {
-        "command": "npm run build",
-        "environment": "Linux, Node 24, Playwright with headless Chromium 158, software graphics, local static files",
-        "commit": "60abf37649fa941651fadded926e4112c1101621",
-        "exitCode": 0,
-        "outcome": "pass",
-        "evidence": "qa/studio/verification.json"
-      },
-      {
-        "command": "git diff --cached --check",
-        "environment": "Linux, Node 24, Playwright with headless Chromium 158, software graphics, local static files",
-        "commit": "60abf37649fa941651fadded926e4112c1101621",
-        "exitCode": 0,
-        "outcome": "pass",
-        "evidence": "qa/studio/verification.json"
-      },
-      {
-        "command": "git diff --exit-code 47b78db 60abf37 -- . :(exclude)qa/",
-        "environment": "Linux, Node 24, Playwright with headless Chromium 158, software graphics, local static files",
-        "commit": "60abf37649fa941651fadded926e4112c1101621",
-        "exitCode": 0,
-        "outcome": "pass",
-        "evidence": "qa/studio/verification.json"
-      }
-    ],
+    "commands": [],
     "security": {
       "notes": "Local static assets only. No new visitor storage, tracking or external form submission.",
-      "evidence": "qa/studio/verification.json"
+      "evidence": "qa/perf/verification.json"
     },
     "deployment": null
   },
@@ -412,43 +317,13 @@
         "basis": "One actual worker; not independent review."
       }
     ],
-    "handoffs": [
-      {
-        "fromRole": "engineering",
-        "toRole": "verification",
-        "status": "ready",
-        "attempt": 1,
-        "commit": "60abf37649fa941651fadded926e4112c1101621",
-        "notes": "Single worker checked the stage, new mark and routes against browser assertions.",
-        "checkIds": [
-          "scope-diff",
-          "project-checks",
-          "acceptance-review",
-          "focused-regression",
-          "rendered-desktop-mobile",
-          "accessibility",
-          "anti-generic",
-          "core-flow",
-          "motion-fallback"
-        ]
-      }
-    ],
+    "handoffs": [],
     "review": {
-      "status": "pass",
-      "commit": "60abf37649fa941651fadded926e4112c1101621",
+      "status": "hold",
+      "commit": "",
       "independence": "self",
-      "notes": "Self review of scoped evidence. Prior caption mismatch and grid regression resolved.",
-      "checkIds": [
-        "scope-diff",
-        "project-checks",
-        "acceptance-review",
-        "focused-regression",
-        "rendered-desktop-mobile",
-        "accessibility",
-        "anti-generic",
-        "core-flow",
-        "motion-fallback"
-      ]
+      "notes": "Awaiting fresh evidence.",
+      "checkIds": []
     }
   }
 }

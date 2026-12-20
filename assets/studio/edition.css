@@ -156,9 +156,9 @@
 }
 @media(max-height:600px){.edition .opening{gap:20px}.edition .fold{right:-8vw}.intro{max-width:75%}}
 @media(prefers-reduced-motion:no-preference){
- .opening h1 span,.opening h1 em{display:block;animation:headline .72s ease-out backwards}
+ .opening h1 span,.opening h1 em{display:block;animation:headline .44s ease-out backwards}
  .opening h1 em{animation-delay:.1s}
- .intro{animation:studio-enter .45s .25s backwards}
+ .intro .buy{animation:studio-enter .32s backwards}
 }
 .intro a{text-shadow:none}
 @media(max-width:950px){
@@ -172,4 +172,9 @@
  #live-projects .project-strip a{min-height:106px}
  #reel{justify-content:space-between}
  .intro .buy{font-size:16px}
+}
+
+@keyframes ribbon-drift{to{rotate:4deg}}
+@media(prefers-reduced-motion:no-preference){
+ .fold.ambient{animation:ribbon-drift 6s 1s ease-in-out infinite alternate}
 }

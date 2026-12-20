@@ -7,7 +7,7 @@ header{min-height:100svh;background:#541e2b;color:#f3ede1}
 header:before,header:after{content:"";position:absolute;inset:18px;border:1px solid #b69a69;pointer-events:none;z-index:-1}
 header:after{inset:28px;border-radius:50% 50% 0 0/32% 32% 0 0}
 h1,h2{font:italic 400 clamp(60px,12vw,170px)/1 Georgia;letter-spacing:-.07em;margin:.25em 0}
-h2{font-size:clamp(42px,7vw,92px)}
+h2,#letter h1{font-size:clamp(42px,7vw,92px)}
 small,button,a,select,time{font:12px/1.6 system-ui;letter-spacing:.14em;text-transform:uppercase}
 a,button,select{display:inline-block;padding:14px 18px;border:1px solid #b69a69;color:inherit;background:transparent;text-decoration:none;cursor:pointer}
 button:hover,a:hover{background:#b69a69;color:#210c11}
@@ -41,7 +41,7 @@ main a,main button{margin:8px 0}
  @keyframes rise{from{opacity:0;transform:translateY(20px)}}
 }
 </style></head><body>
-<header>
+<main><header>
 <svg viewBox="0 0 220 320" fill="none" stroke="currentColor" aria-hidden="true">
 <defs><g id="leaf"><path d="M0 0Q-24 -38 8 -89Q32 -40 0 0ZM0 0L8 -89M2 -20L-8 -44M3 -30L15 -54M4 -47L-3 -65M5 -57L13 -72"/></g>
 <g id="sprig"><path d="M15 330Q110 218 38 78M54 266Q110 248 130 178M64 226Q30 212 14 173"/>
@@ -51,14 +51,14 @@ main a,main button{margin:8px 0}
 <svg viewBox="0 0 220 320" aria-hidden="true" fill="none" stroke="currentColor"><use href="#sprig"/></svg>
 <span id="seal">NB</span><small>Contoh undangan</small><h1>Nara &amp; Bima</h1><time datetime="2027-12-12">12 Desember 2027</time>
 <p>Kepada Yth.<br><span id="guest">Sahabat kami</span></p><button id="open">Buka undangan</button></header>
-<main id="letter"><button hidden id="music">Putar musik</button>
+<div id="letter"><button hidden id="music">Putar musik</button>
 <section><small>Yogyakarta · Minggu</small><h2>Hari kita bertemu</h2><p>Kami mengundangmu untuk duduk semeja dengan keluarga kami dan merayakan awal perjalanan kami sebagai suami istri.</p><div id="count"></div></section>
 <section><small>12 Desember 2027</small><h2>Akad &amp; resepsi</h2><p>Akad pukul 09.00 WIB<br>Resepsi pukul 11.00–13.00 WIB</p><p>Yogyakarta, Indonesia · Lokasi contoh</p>
 <a href="https://maps.google.com/?q=Yogyakarta" target="_blank" rel="noreferrer">Peta lokasi</a><a download="Nara-Bima.ics" id="calendar" hidden>Simpan tanggal</a></section>
 <section><small>Sepenggal cerita</small><h2>Di balik sepucuk surat</h2><p>Pada 2021, Bima mengembalikan buku pinjaman dengan satu surat terselip di dalamnya. Nara membalasnya di halaman terakhir. Enam tahun kemudian, kami menulis undangan ini bersama.</p></section>
 <section hidden id="memories"><h2>Kenangan kami</h2><div id="album"></div></section><section><h2>Kabari kami</h2><p>Simulasi RSVP ini hanya menampilkan contoh pesan. Jawabanmu tidak dikirim atau disimpan.</p>
 <select id="reply" aria-label="Kehadiran" style="background:#404733"><option>Hadir sendiri</option><option>Hadir berdua</option><option>Belum bisa hadir</option></select><button id="preview">Lihat pesan RSVP</button><p role="status" id="answer"></p><a hidden id="send" rel="noreferrer">Kirim via WhatsApp</a><p hidden id="gift"></p></section>
-<section><small>Dengan kasih</small><h2 id="sign">Nara &amp; Bima</h2><p>Kami menantikan hari ketika nama-nama di undangan ini menjadi wajah-wajah yang duduk bersama di satu meja.</p></section></main>
+<section><small>Dengan kasih</small><h2 id="sign">Nara &amp; Bima</h2><p>Kami menantikan hari ketika nama-nama di undangan ini menjadi wajah-wajah yang duduk bersama di satu meja.</p></section></div></main>
 <footer><small>Contoh undangan fiktif · Lazarus Dev</small><br><a href="../layanan.html#wedding">Pesan undangan</a><a href="../">Kembali ke studio</a><div id="personalize"><label for="recipient">Coba undangan dengan nama tamu</label><input id="recipient" maxlength="80" placeholder="Nama tamu"><button id="generate">Salin tautan personal</button><small id="copied" role="status"></small></div></footer><script src="./config.js"></script>
 <script>
 const by=id=>document.getElementById(id);
@@ -99,6 +99,9 @@ by('open').onclick=()=>{
  const cover=document.querySelector('header');
  cover.classList.add('open');
  setTimeout(()=>{
+ const heading=document.createElement("h1");
+ const title=sections[0].querySelector("h2");
+ heading.textContent=title.textContent;title.replaceWith(heading);
  cover.hidden=true;by('letter').hidden=false;by('letter').tabIndex=-1;by('letter').focus();scrollTo(0,0);
  },matchMedia('(prefers-reduced-motion:reduce)').matches?0:650);
 };
