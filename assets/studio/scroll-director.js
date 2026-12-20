@@ -1,6 +1,6 @@
 (()=>{
-  const hero=document.querySelector('#hero'), stage=hero.querySelector('.stage');
-  const feature=document.querySelector('#feature'), proof=document.querySelector('.proof');
+  const hero=document.querySelector('#tour'), stage=hero.querySelector('.theatre');
+  const feature=document.querySelector('#feature');
   const buttons=[...hero.querySelectorAll('[data-slug]')];
   const panels=[...feature.querySelectorAll('[data-scene]')];
   const motion=matchMedia('(prefers-reduced-motion:no-preference) and (min-height:650px)');
@@ -19,16 +19,21 @@
   function render(i){
     if(i===active)return;
     active=i;
-    feature.querySelector('.caption span').textContent='0'+(i+1)+' / 04   ·   Buka demo';
+    feature.querySelector('.credit span').textContent='0'+(i+1)+' / 04   ·   Buka demo';
     const [slug,title,url,copy]=steps[i];
     panels.forEach(panel=>panel.hidden=panel.dataset.scene!==slug);
     buttons.forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.slug===slug)));
     feature.href=url;
-    feature.querySelector('b').textContent=title;
+    const [product,path]=[['Portofolio','?design=halfmile#pesan'],['CV','?design=orbit-timeline#pesan'],['Toko online','?plan=Business%20%2F%20UMKM#pesan'],['Undangan','#wedding']][i];
+    document.querySelector('#chapter').textContent='0'+(i+1)+' / 04 · '+product;
+    const order=document.querySelector('#commission');
+    order.textContent='Pesan '+(i===1?'CV':product.toLowerCase());
+    order.href='./layanan.html'+path;
+    feature.querySelector('.credit b').textContent=title;
     document.querySelector('#benefit').textContent=copy;
   }
   const art=document.querySelector('.sculpture');
-  const levels=[['closing',.85],['cara',.2],['harga',.15],['desain',.12],['live-projects',.18]].map(([id,n])=>[document.getElementById(id),n]);
+  const levels=[['closing',.85],['cara',.2],['harga',.15],['desain',.12],['live-projects',.18],['tour',.25]].map(([id,n])=>[document.getElementById(id),n]);
   function draw(){
     raf=0;
     const rect=hero.getBoundingClientRect();
@@ -36,14 +41,7 @@
     const level=levels.find(([el])=>el.getBoundingClientRect().top<=innerHeight*.5);
     art.style.setProperty('--light',level?level[1]:(enabled && p>=.12 ? .35 : .86));
     if(!enabled)return;
-    const take=clamp(p/.12),taken=p>=.12;
-    stage.style.setProperty('--t',take);
-    stage.style.setProperty('--type-out',take);
-    stage.style.setProperty('--lead-out',take);
-    stage.style.setProperty('--proof-in',Number(taken));
-    stage.classList.toggle('taken',taken);
-    hero.querySelector('.lead').inert=taken;
-    proof.inert=!taken;
+
     const cursor=p*steps.length;
     let i=Math.min(steps.length-1,Math.floor(cursor));
     if(active>=0&&Math.abs(cursor-active-.5)<.514)i=active;
@@ -57,19 +55,10 @@
   function setup(){
     target=null;clearTimeout(timeout);
     enabled=motion.matches&&!navigator.connection?.saveData;
-    hero.classList.toggle('moving',enabled);
-    stage.classList.remove('taken');
-    stage.removeAttribute('style');
-    proof.inert=true;
-    hero.querySelector('.lead').inert=false;
-    const show=stage.querySelector('.show');
-    if(enabled){
-      stage.style.setProperty('--shift',(stage.clientHeight*.57-show.offsetTop-show.offsetHeight*.5)+'px');
-      if(stage.scrollWidth>stage.clientWidth+4||stage.scrollHeight>stage.clientHeight+4){
-        enabled=false;
-        hero.classList.remove('moving');
-        stage.removeAttribute('style');
-      }
+    hero.classList.toggle('guided',enabled);
+    if(enabled && stage.scrollHeight>innerHeight+2){
+      enabled=false;
+      hero.classList.remove('guided');
     }
     draw();
   }
@@ -93,6 +82,7 @@
   render(0);
   addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(draw)},{passive:true});
   addEventListener('resize',setup);
+
   addEventListener('pageshow',setup);
   motion.addEventListener('change',setup);
   document.fonts.ready.then(setup);

@@ -9,6 +9,7 @@ on:
       - 'assets/ascension.js'
       - 'assets/studio/**'
       - 'scripts/commercial-*.mjs'
+      - 'scripts/commercial-*.cjs'
       - '.github/workflows/qa-scroll-integrity.yml'
   workflow_dispatch:
 permissions:
@@ -38,12 +39,12 @@ jobs:
           for i in {1..20}; do curl -fsS http://127.0.0.1:4186/lazarusdev/ >/dev/null && exit 0; sleep 1; done
           exit 1
       - name: Continuous forward and reverse scroll; capture actual pixels
-        run: node scripts/commercial-scroll-integrity.mjs
+        run: node scripts/commercial-studio.cjs
       - uses: actions/upload-artifact@v4
         if: always()
         with:
           name: scroll-${{ matrix.viewport }}
-          path: artifacts/scroll
+          path: artifacts/studio
           if-no-files-found: warn
 
 

@@ -7,14 +7,14 @@
       "compare-artifacts",
       "understand-process"
     ],
-    "constraints": "Retain existing native sticky hero and sticky desktop exhibition, one shared RAF and native mobile gallery; no third-party code.",
+    "constraints": "Native sticky stage only. Preserve the vertical catalogue and short screen fallback.",
     "baseline": "semantic-document"
   },
   "evidence": [
     {
       "id": "hero",
-      "claim": "Existing hero presents Halfmile, CV timeline, and responsive Roti Sore with catalog/price/CTA visible before scroll.",
-      "source": "index.html #hero and assets/studio/scroll-director.js at 37a13977a75149d618dc8014a97b4ad4be265555",
+      "claim": "Four service buttons share one product window above the published projects.",
+      "source": "index.html #hero at 123ba58c6b9c11d53fbe7f4da34eee3b904412b7",
       "status": "verified",
       "tags": [
         "verified-evidence",
@@ -25,10 +25,10 @@
   "selections": [
     {
       "systemId": "sticky-evidence-exchange",
-      "why": "The existing stage exchanges real products to explain the three buyer use cases.",
-      "readerBenefit": "Compare photography, CV and shop without losing catalogue navigation.",
-      "implementation": "Tidebreaker research-only principles: hold, read, release. Hero 510svh desktop / 390svh narrow; .4/.65 chapter boundaries, .055 deterministic plate settling, extended responsive proof, existing sticky gallery updates from viewport center. No borrowed implementation.",
-      "stateSource": "One coalesced RAF, hero geometry, viewport center for visible exhibition and explicit manual override.",
+      "why": "Show the four types of commission without four separate sections.",
+      "readerBenefit": "Compare photography, CV, shop and invitation without losing the order path.",
+      "implementation": "One sticky native stage with four equal chapters. Manual selection moves to chapter interior. One active panel.",
+      "stateSource": "Hero geometry in one requestAnimationFrame and explicit manual selection.",
       "sourceBasis": "docs-reviewed",
       "evidenceIds": [
         "hero"
@@ -40,7 +40,7 @@
       "fallback": {
         "noJs": "Plain hero and seven native product links in ordinary document order.",
         "reducedMotion": "Remove sticky hero and all clip animations; keep manual product choice and static poster.",
-        "mobile": "Existing vertical layout and fit guard; gallery remains visible in normal, reduced-motion and unsupported browsers; a bounded CSS view-timeline only changes poster presentation."
+        "mobile": "Native document flow when stage content exceeds viewport. Four manual buttons remain available."
       },
       "rejectionConsidered": "Horizontal gallery pin would block access to native links and duplicate hero narrative."
     }
@@ -54,7 +54,7 @@
   ],
   "qa": {
     "reviewedCommit": "",
-    "environment": "Scoped browser checks recorded in qa/cinematic/verification.json; full release QA pending.",
+    "environment": "Chromium local validation pending.",
     "checks": []
   }
 }

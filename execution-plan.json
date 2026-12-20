@@ -3,35 +3,36 @@
   "orchestrationVersion": 1,
   "project": {
     "repository": "AzrielChoerulHakim/lazarusdev",
-    "baseCommit": "37a13977a75149d618dc8014a97b4ad4be265555",
-    "osRevision": "30fb04921bae023bb653688d492e1962c825b381"
+    "baseCommit": "123ba58c6b9c11d53fbe7f4da34eee3b904412b7",
+    "osRevision": "63a835838d992b2fe6023638d55a13bfc55e169e"
   },
   "task": {
     "type": "visual-revision",
-    "objective": "Reconstruct cinematic native scroll: reading holds, deterministic proof exchange, responsive resize and sticky exhibition continuity.",
+    "objective": "Unify the studio mark, four-product stage and seven native demo links. Verify responsive layout with rendered evidence.",
     "surfaces": [
       "ui",
       "motion"
     ],
     "paths": [
       "studio.css",
-      "assets/studio/scroll-director.js",
-      "assets/studio/showroom.js",
-      "scripts/commercial-scroll-integrity.mjs",
+      "index.html",
+      "layanan.html",
+      "assets/studio/",
+      "assets/brand/",
+      "scripts/",
       ".github/workflows/commercial.yml",
+      ".github/workflows/qa-scroll-integrity.yml",
       "execution-plan.json",
-      "scroll-plan.json",
       "reference-engineering-plan.json",
-      "qa/cinematic/"
+      "scroll-plan.json",
+      "qa/"
     ],
     "preserve": [
-      "Approved Fuchsia Noir, original logo/favicon geometry, Manrope and Georgia, all commercial copy, prices, seven independent catalogue works and order links, local private cover draft.",
-      "No new section, external dependency, new scroll controller, new WebGL or third-party transmission."
+      "Black and fuchsia, seven official routes, native share, package and WhatsApp ordering, existing tariffs and wedding demo."
     ],
     "acceptance": [
-      "Slow the three product beats while keeping controls and content available.",
-      "Forward and reverse scroll yield matching plate geometry; native scroll, manual choice, reduced motion and no-JS fallback remain usable.",
-      "Desktop scroll follows the existing sticky exhibition; mobile stays native."
+      "One legible product at a time. Manual and native navigation agree, including reverse scroll.",
+      "Check mobile, keyboard, reduced motion, overflow and direct demo links."
     ]
   },
   "visual": {
@@ -39,7 +40,7 @@
     "existingIdentity": "Existing Lazarus print edition with owner-selected Fuchsia Noir palette",
     "priorDirectionId": "existing",
     "rationale": "Existing Black Fuchsia identity and product evidence; restrained spatial choreography rather than reference artwork.",
-    "changeAuthorization": "Owner explicitly requested cinematic scroll reconstruction directly on main.",
+    "changeAuthorization": "Owner approves experimentation, identity refinement and direct main push.",
     "designContract": "",
     "conceptMap": []
   },
@@ -48,7 +49,7 @@
       "name": "lazarus-execution",
       "role": "orchestration",
       "status": "manual",
-      "reason": "Scoped cinematic scroll reconstruction, retaining the existing commercial identity.",
+      "reason": "Unify the studio mark, four-product stage and seven native demo links. Verify responsive layout with rendered evidence.",
       "basis": "Pinned current Design OS and repository; actual GitHub connector; single worker.",
       "actions": [
         {
@@ -61,8 +62,8 @@
       "name": "skillquiver-tdd",
       "role": "engineering",
       "status": "loaded",
-      "reason": "Scoped cinematic scroll reconstruction, retaining the existing commercial identity.",
-      "basis": "Skillquiver TDD read; existing brownfield tests and targeted new assertions.",
+      "reason": "Unify the studio mark, four-product stage and seven native demo links. Verify responsive layout with rendered evidence.",
+      "basis": "Skillquiver guidance read. Single operator using the OS plan, repository tests, and headless Chromium. No separate worker or plugin invocation.",
       "actions": [
         {
           "kind": "read",
@@ -78,8 +79,8 @@
       "name": "verification-before-completion",
       "role": "verification",
       "status": "loaded",
-      "reason": "Scoped cinematic scroll reconstruction, retaining the existing commercial identity.",
-      "basis": "Verification-before-completion read. Local static checks and remote actual Chrome CI.",
+      "reason": "Unify the studio mark, four-product stage and seven native demo links. Verify responsive layout with rendered evidence.",
+      "basis": "Skillquiver guidance read. Single operator using the OS plan, repository tests, and headless Chromium. No separate worker or plugin invocation.",
       "actions": [
         {
           "kind": "read",
@@ -91,7 +92,7 @@
       "name": "github",
       "role": "repository",
       "status": "loaded",
-      "reason": "Scoped cinematic scroll reconstruction, retaining the existing commercial identity.",
+      "reason": "Unify the studio mark, four-product stage and seven native demo links. Verify responsive layout with rendered evidence.",
       "basis": "Pinned current Design OS and repository; actual GitHub connector; single worker.",
       "actions": [
         {
@@ -109,7 +110,7 @@
       "name": "lazarus-anti-generic",
       "role": "visual-review",
       "status": "manual",
-      "reason": "Scoped cinematic scroll reconstruction, retaining the existing commercial identity.",
+      "reason": "Unify the studio mark, four-product stage and seven native demo links. Verify responsive layout with rendered evidence.",
       "basis": "Pinned current Design OS and repository; actual GitHub connector; single worker.",
       "actions": [
         {
@@ -122,7 +123,7 @@
       "name": "lazarus-mobile-integrity",
       "role": "mobile",
       "status": "manual",
-      "reason": "Scoped cinematic scroll reconstruction, retaining the existing commercial identity.",
+      "reason": "Unify the studio mark, four-product stage and seven native demo links. Verify responsive layout with rendered evidence.",
       "basis": "Pinned current Design OS and repository; actual GitHub connector; single worker.",
       "actions": [
         {
@@ -135,7 +136,7 @@
       "name": "lazarus-type-director",
       "role": "typography",
       "status": "manual",
-      "reason": "Scoped cinematic scroll reconstruction, retaining the existing commercial identity.",
+      "reason": "Unify the studio mark, four-product stage and seven native demo links. Verify responsive layout with rendered evidence.",
       "basis": "Pinned current Design OS and repository; actual GitHub connector; single worker.",
       "actions": [
         {
@@ -154,14 +155,14 @@
           "target": "AzrielChoerulHakim/lazarusdev"
         }
       ],
-      "reason": "Scoped cinematic scroll reconstruction, retaining the existing commercial identity.",
-      "basis": "Approved prior writing-plans artifact is implementation contract; current execution follows it."
+      "reason": "Unify the studio mark, four-product stage and seven native demo links. Verify responsive layout with rendered evidence.",
+      "basis": "Skillquiver guidance read. Single operator using the OS plan, repository tests, and headless Chromium. No separate worker or plugin invocation."
     },
     {
       "name": "lazarus-scroll-director",
       "role": "scroll",
       "status": "manual",
-      "reason": "Refine current evidence exchange, no competing motion mechanism.",
+      "reason": "Unify the studio mark, four-product stage and seven native demo links. Verify responsive layout with rendered evidence.",
       "basis": "Read pinned specialist skill from canonical OS; no third-party source imported.",
       "actions": [
         {
@@ -174,7 +175,7 @@
       "name": "lazarus-reference-atlas",
       "role": "reference",
       "status": "manual",
-      "reason": "Scoped cinematic scroll reconstruction, retaining the existing commercial identity.",
+      "reason": "Unify the studio mark, four-product stage and seven native demo links. Verify responsive layout with rendered evidence.",
       "basis": "Read pinned specialist skill from canonical OS; no third-party source imported.",
       "actions": [
         {
@@ -187,7 +188,7 @@
       "name": "lazarus-apple-craft",
       "role": "interaction-craft",
       "status": "manual",
-      "reason": "Scoped cinematic scroll reconstruction, retaining the existing commercial identity.",
+      "reason": "Unify the studio mark, four-product stage and seven native demo links. Verify responsive layout with rendered evidence.",
       "basis": "Read pinned specialist skill from canonical OS; no third-party source imported.",
       "actions": [
         {
@@ -199,7 +200,7 @@
   ],
   "delivery": {
     "mode": "direct-main",
-    "authorization": "Owner requested commit to main and debugging of Live Projects."
+    "authorization": "Owner approves experimentation, identity refinement and direct main push."
   },
   "qa": {
     "commit": "",
@@ -214,28 +215,28 @@
     "risks": [
       {
         "risk": "Longer sticky travel may delay discovery or hide copy on short viewports.",
-        "mitigation": "Maintain three navigable product states, manual override and short-height/reduced-motion fallback; test at 320,390,1440 and landscape."
+        "mitigation": "Test four scenes, reduced motion and the short-height fallback."
       },
       {
-        "risk": "Gallery image requests and iframe resizing may race during reverse scroll.",
-        "mitigation": "One RAF, existing decode revision guard and one disposable iframe; verify forward/reverse state."
+        "risk": "Fixed artwork can obscure the product label.",
+        "mitigation": "Limit contrast behind content and inspect every stage."
       }
     ],
     "rollback": {
-      "sourceCommit": "37a13977a75149d618dc8014a97b4ad4be265555",
+      "sourceCommit": "123ba58c6b9c11d53fbe7f4da34eee3b904412b7",
       "procedure": "Revert enhancement commit without rewriting main; rerun all scoped checks.",
       "trigger": "Unreadable controls, commercial or visual regression.",
       "dataRecovery": "No user data or backend changes."
     },
     "regression": {
       "mode": "existing-regression",
-      "reason": "Retain existing scroll and cover tests; add source-bound visual state, gallery and typography stress tests.",
-      "evidence": "qa/cinematic/verification.json"
+      "reason": "Maintain price matrix and static build. Replace obsolete dialog assertions with direct link and four-scene interaction tests.",
+      "evidence": "qa/studio/verification.json"
     },
     "commands": [],
     "security": {
-      "notes": "No new dependencies or personal data transfer; gallery uses existing first-party poster URLs and local draft.",
-      "evidence": "qa/cinematic/verification.json"
+      "notes": "Local static assets only. No new visitor storage, tracking or external form submission.",
+      "evidence": "qa/studio/verification.json"
     },
     "deployment": null
   },

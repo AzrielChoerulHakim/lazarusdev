@@ -1,1 +1,12 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="21" fill="#100b11"/><g transform="rotate(-26 50 50)" fill="#ff459f"><path d="M12.16 43 L12.16 26.35 L27.21 12.16 L68.92 12.16 L87.84 29.36 L87.84 43 L70.21 43 L70.21 37.53 L62.04 29.79 L34.52 29.79 L29.79 34.95 L29.79 43Z"/><path d="M87.84 57 L87.84 73.65 L72.79 87.84 L31.08 87.84 L12.16 70.64 L12.16 57 L29.79 57 L29.79 62.47 L37.96 70.21 L65.48 70.21 L70.21 65.05 L70.21 57Z"/></g></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100">
+ <rect width="100" height="100" rx="22" fill="#09090b"/><defs>
+  <linearGradient id="silk" x2=".85" y2="1">
+   <stop stop-color="#ffd9ed"/><stop offset=".32" stop-color="#ff57a7"/><stop offset=".74" stop-color="#ed006e"/><stop offset="1" stop-color="#88003d"/>
+  </linearGradient>
+  <linearGradient id="turn" x2="1" y2=".1">
+   <stop stop-color="#950041"/><stop offset=".55" stop-color="#ff308e"/><stop offset=".94" stop-color="#ffbbdc"/>
+  </linearGradient>
+ </defs>
+ <path fill="url(#silk)" d="M16 74C-6 42 12 35 29 19Q50 -2 73 15Q88 25 93 43C80 26 72 38 59 33Q45 26 34 40C24 53 18 54 16 74Z"/>
+ <path fill="url(#turn)" d="M93 43C102 65 74 67 66 83Q53 105 27 81L16 74C15 62 21 56 26 51Q48 84 59 60C65 49 78 50 73 33Q86 31 93 43Z"/>
+</svg>
