@@ -1,0 +1,112 @@
+/* Product stage: one visible scene, fixed media geometry. */
+#hero.moving{height:420svh}
+#hero .tools .switch{display:flex;width:100%;justify-content:space-between;gap:0;margin:0;padding:0}
+#hero .switch button{font-size:clamp(12px,1.1vw,16px);padding:0 .35em;min-height:44px}
+#feature .screen{display:grid;aspect-ratio:8/5;overflow:clip;background:#151015;container-type:inline-size}
+#feature [data-scene]{grid-area:1/1;position:relative;display:grid;place-items:center;overflow:hidden}
+#feature [hidden],#live-projects [hidden]{display:none!important}
+#feature .screen img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+#feature .screen strong{position:relative;font:italic 15cqw Georgia;color:#fff9e4;text-shadow:0 3px 22px #281400}
+#feature [data-scene=shop] img{filter:brightness(.67)}
+#feature [data-scene=wedding]{background:#f3ede1;color:#541e2b;align-content:center;gap:4cqw;font:3cqw Georgia;letter-spacing:.15em}
+#feature [data-scene=wedding] i{font:italic 13cqw Georgia;letter-spacing:-.06em}
+#feature [data-scene=wedding]:before{content:"";position:absolute;inset:3cqw;border:1px solid #b69a69;border-radius:50%}
+#live-projects{display:grid;grid-template-columns:1fr 2fr auto;align-items:center;gap:2vw;padding-block:28px}
+#live-projects h2{font-size:clamp(23px,3vw,52px);margin:0}
+#live-projects .project-strip{display:block}
+#live-projects .project-strip a{grid-template-columns:42% 1fr;align-items:center;min-height:116px}
+#live-projects img{max-height:166px;object-position:top}
+#reel{display:flex;align-items:center;font-size:13px;font-variant-numeric:tabular-nums}
+#reel button{color:var(--ink);background:none;border:0;min-width:44px;min-height:44px;font-size:24px;cursor:pointer}
+#reel button:last-child{font-size:13px;color:var(--accent);min-width:58px}
+#desain #exhibition-track{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:36px 2vw}
+#desain .design-entry{display:block;min-width:0}
+#desain .design-frame{display:block;overflow:hidden;aspect-ratio:8/5}
+#desain .catalogue-poster{width:100%;height:100%;object-fit:cover}
+#desain .actions{display:flex;flex-wrap:wrap;gap:16px}
+@media(max-width:950px){
+ #hero.moving{height:340svh}
+ #live-projects{grid-template-columns:1fr auto;gap:8px}
+ #live-projects .project-strip{grid-area:2/1/3/3}
+ #live-projects .project-strip a{min-height:132px}
+ #desain #exhibition-track{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:620px){#desain #exhibition-track{grid-template-columns:1fr}#live-projects h2{font-size:20px}#reel{font-size:11px}}
+@media(prefers-reduced-motion:no-preference){
+ #feature [data-scene]:not([hidden]){animation:unfold .52s cubic-bezier(.2,.7,.2,1)}
+ #feature [data-scene=halfmile] img{transform:scale(calc(1 + .045 * var(--chapter-progress,0)))}
+ #feature [data-scene=orbit-timeline]:after{content:"";position:absolute;bottom:0;left:0;width:100%;height:3px;background:var(--accent);transform:scaleX(var(--chapter-progress,0));transform-origin:left}
+ #feature [data-scene=wedding]:before{animation:seal .9s ease-out}
+ #live-projects .project-strip a:not([hidden]){animation:roll-in .65s ease-out}
+}
+@keyframes unfold{from{clip-path:inset(0 48%);transform:scale(1.045)}to{clip-path:inset(0)}}
+@keyframes seal{from{transform:scaleX(.05)}}
+@keyframes roll-in{from{clip-path:inset(100% 0 0);translate:0 10px}to{clip-path:inset(0)}}
+
+.edition{--paper:#09090b;--midnight:#09090b;--surface:#111114;--ink:#f5f1f3;--muted:#c0b9bf;--mint:#ff3996;--accent:#ff96c4}
+.fold.metal{animation:none;background:none;rotate:0deg}
+.fold canvas{display:block;width:100%;height:100%}
+.fold:not(.metal) canvas{display:none}
+.edition .sculpture{opacity:var(--light,.18)}
+#hero .stage h1 em{font-family:Georgia,serif;font-weight:400;font-style:italic;letter-spacing:-.066em}
+.price-jump{display:inline-flex;align-items:center;min-height:44px;margin-left:14px;font-size:.9rem;text-underline-offset:.35em}
+#hero .show{box-shadow:0 26px 70px #05030857}
+#feature .caption b{margin-right:auto}
+#feature .caption span{font-size:clamp(12px,1.05vw,16px)}
+#feature .screen .ticket{position:absolute;bottom:6%;left:6%;right:6%;background:#fff6dc;color:#472817;font:3cqw/1.5 Manrope,sans-serif;padding:2.2cqw;text-align:left}
+.ticket b{float:right}
+.folio,.photo-cut,.envelope{display:none}
+#live-projects .project-strip a{position:relative;overflow:hidden}
+#reel span{font:italic clamp(16px,1.6vw,30px) Georgia;color:var(--accent);white-space:nowrap}
+#desain{counter-reset:edition}
+#desain .design-entry{counter-increment:edition}
+#desain h3:before{content:counter(edition,decimal-leading-zero);font:italic .58em Georgia;color:var(--accent);vertical-align:top;margin-right:.7em}
+#desain .design-preview:is(:hover,:focus-visible) img{transform:scale(1.03)}
+#desain .actions>*{display:inline-flex;align-items:center;min-height:44px}
+#harga .line b{font-variant-numeric:tabular-nums;white-space:nowrap}
+#closing h2 em{font:italic 1.05em/.98 Georgia;color:var(--accent);letter-spacing:-.065em}
+#closing p{max-width:38ch;color:var(--muted);line-height:1.6;margin:1.6rem 0 2rem}
+@media(min-width:951px){
+ #desain #exhibition-track{grid-template-columns:repeat(6,minmax(0,1fr));row-gap:clamp(54px,6vw,106px)}
+ #desain .design-entry{grid-column:span 2}
+ #desain .design-entry:is(:nth-child(-n+2),:nth-last-child(-n+2)){grid-column:span 3}
+ #hero .stage h1 em{font-size:.65em}
+}
+@media(max-width:950px){
+ #hero .stage h1 em{font-size:.46em}
+ #hero .stage h1 em br{display:none}
+ #hero .stage .lead p{font-size:16px;max-width:36ch}
+ #hero .switch button{min-width:44px;padding:0 3px}
+ #hero .stage.taken #benefit{font-size:clamp(20px,5.5vw,30px);line-height:1.12}
+ #desain .design-entry .actions{gap:12px}
+ #reel span{font-size:14px}
+ .price-jump{margin-left:8px;font-size:13px}
+ #closing p{font-size:16px}
+}
+@media(prefers-reduced-motion:no-preference){
+ #hero .stage h1 span,#hero .stage h1 em{animation:headline .78s cubic-bezier(.2,.8,.25,1) backwards}
+ #hero .stage h1 em{animation-delay:.11s}
+ #feature .screen .photo-cut{display:block;position:absolute;inset:0;background:center/cover url('../brand/catalogue/halfmile.webp');animation:contact-sheet 1.15s ease both}
+ #feature .folio{display:block;position:absolute;padding:6cqw;inset:9% 22%;background:#f3ede1;color:#241821;transform:rotate(-5deg);font:3cqw/2 Manrope,sans-serif;animation:paper-out 1.25s ease both}
+ #feature .folio b{font-size:5cqw;border-bottom:1px solid}
+ #feature .ticket{animation:receipt .65s .38s ease-out backwards}
+ #feature .envelope{display:grid;place-items:center;position:absolute;inset:0;background:linear-gradient(150deg,#541e2b 49.8%,#b69a69 50%,#401425 50.2%);font:italic 7cqw Georgia;color:#f3ede1;transform-origin:top;animation:letter-open 1.25s ease both}
+ #desain .catalogue-poster{transition:transform .55s ease}
+ #live-projects strong{display:block;animation:headline .5s .13s backwards}
+ #live-projects[data-running=true] .project-strip a:not([hidden]):after{content:"";position:absolute;inset:auto 0 0;height:2px;background:var(--mint);transform-origin:left;animation:meter 7s linear both}
+}
+@keyframes meter{from{transform:scaleX(0)}}
+@keyframes headline{from{clip-path:inset(0 0 100%);translate:0 .18em}to{clip-path:inset(-12%)}}
+@keyframes contact-sheet{0%,20%{clip-path:inset(0 45% 0 0);transform:scale(1.5)}100%{clip-path:inset(0 100% 0 0);visibility:hidden}}
+@keyframes paper-out{0%,45%{translate:0 0}100%{translate:0 -130%;visibility:hidden}}
+@keyframes receipt{from{translate:0 135%;opacity:0}}
+@keyframes letter-open{0%,30%{transform:perspective(900px) rotateX(0)}100%{transform:perspective(900px) rotateX(-100deg);visibility:hidden}}
+
+.edition #closing{background:linear-gradient(100deg,var(--paper) 20%,transparent 86%)}
+.edition #closing p,.edition #closing h2{text-shadow:0 2px 12px #09090b}
+#hero .switch[hidden],#desain [data-share][hidden]{display:none}
+@media(max-width:420px){#hero .show .caption{padding-inline:8px;gap:4px}#feature .caption b{font-size:13px}#feature .caption span{font-size:11px}}
+@media(prefers-reduced-motion:reduce){#desain .design-preview:hover img{transform:none}}
+.edition:has(#hero.moving .stage:not(.taken)) .sculpture{opacity:var(--light,.86)}
+@media(max-width:950px){.edition .sculpture,.edition:has(#hero.moving .stage:not(.taken)) .sculpture{opacity:min(.48,var(--light,.32))}}
+.fold.metal:after{display:none}

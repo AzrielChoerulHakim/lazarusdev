@@ -24,8 +24,9 @@
   function schedule(){
     clearTimeout(timer);
     toggle.textContent=paused?'Putar':'Jeda';
-    if(visible&&!paused&&!hover&&!document.hidden&&!strip.matches(':focus-within'))
-      timer=setTimeout(()=>move(1),6000);
+    const running=visible&&!paused&&!hover&&!document.hidden&&!strip.matches(':focus-within');
+    section.dataset.running=String(running);
+    if(running)timer=setTimeout(()=>move(1),7000);
   }
   function move(delta){
     current=(current+delta+links.length)%links.length;

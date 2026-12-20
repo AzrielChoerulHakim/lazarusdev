@@ -46,7 +46,13 @@ const wedding=readFileSync('wedding/index.html','utf8');
 new vm.Script(wedding.match(/<script>([\s\S]*?)<\/script>/)[1]);
 assert.ok(wedding.includes("by('guest').textContent=guest"));
 assert.ok(gzipSync(showroom+scripts).length<15000);
-assert.ok(gzipSync(readFileSync('studio.css')).length<35000);
+const edition=readFileSync('assets/studio/edition.css','utf8');
+assert.ok(gzipSync(readFileSync('studio.css','utf8')+edition).length<35000);
+for(const file of ['assets/studio/ribbon.js','wedding/config.js'])new vm.Script(readFileSync(file,'utf8'));
+assert.ok(html.includes('assets/studio/ribbon.js')&&html.includes('assets/studio/edition.css'));
+assert.ok(wedding.includes('config.js')&&wedding.includes("url.searchParams.set('to',name)"));
+for(const p of ['Standard','Premium','Business%20%2F%20UMKM'])assert.ok(html.includes('?plan='+p+'#pesan'));
+assert.ok(service.includes("url.searchParams.get('plan')"));
 // Pricing oracle uses the original tariff independently of the order form.
 {
  const source=service.match(/function quoteFor\(plan,quantities,prices,base\)\{[\s\S]*?\n\}/)?.[0];

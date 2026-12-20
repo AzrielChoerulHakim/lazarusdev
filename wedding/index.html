@@ -18,6 +18,28 @@ footer a{margin:8px}#count{font-size:clamp(26px,5vw,68px);font-style:italic}
 [hidden]{display:none}header svg{position:absolute;width:min(39vw,340px);bottom:0;left:0;z-index:-1;color:#c6a77c;opacity:.66}
 header svg+svg{left:auto;right:0;transform:scaleX(-1)}
 @media(prefers-reduced-motion:no-preference){header.open{animation:paper .7s ease both}@keyframes paper{to{clip-path:inset(0 50%)}}}
+
+header{background:radial-gradient(ellipse at 50% 45%,#72293b,#401120)}
+header button{border-radius:50%;padding:26px 24px;font-size:11px}
+header h1{font-size:clamp(50px,12vw,170px)}
+main section{min-height:68svh}
+main section:nth-child(odd){background:repeating-linear-gradient(87deg,#7b603407,transparent 2px),#f3ede1}
+main section:before{content:"";width:1px;height:52px;background:#b69a69;margin-bottom:25px}
+main a,main button{margin:8px 0}
+#album{display:flex;width:min(86vw,960px);overflow:auto;scroll-snap-type:x mandatory;gap:16px}
+#album img{flex:none;width:min(75vw,450px);height:56svh;object-fit:cover;scroll-snap-align:center}
+#album[hidden]{display:none}
+#personalize{display:grid;gap:12px;max-width:370px;margin:30px auto}
+#personalize input{background:#fff9ed;color:#541e2b;font:16px Georgia;border:0;padding:14px;width:100%}
+#personalize button{margin:0}
+#answer{overflow-wrap:anywhere;max-width:80vw}
+#seal{display:grid;place-items:center;border:3px double #b69a69;color:#ebcc91;border-radius:50%;width:72px;height:72px;font:italic 25px Georgia;margin-bottom:20px}
+@media(prefers-reduced-motion:no-preference){
+ header.open{transform-origin:top;animation:fly .65s ease both}
+ @keyframes fly{to{transform:perspective(1100px) rotateX(-75deg);opacity:0}}
+ main:not([hidden]) section:first-child{animation:rise .8s ease both}
+ @keyframes rise{from{opacity:0;transform:translateY(20px)}}
+}
 </style></head><body>
 <header>
 <svg viewBox="0 0 220 320" fill="none" stroke="currentColor" aria-hidden="true">
@@ -27,18 +49,49 @@ header svg+svg{left:auto;right:0;transform:scaleX(-1)}
 <use href="#leaf" transform="translate(77 254) rotate(70)"/><use href="#leaf" transform="translate(112 222) rotate(12)"/>
 <use href="#leaf" transform="translate(43 218) rotate(-28)"/><use href="#leaf" transform="translate(40 282) rotate(-30)"/></g></defs><use href="#sprig"/></svg>
 <svg viewBox="0 0 220 320" aria-hidden="true" fill="none" stroke="currentColor"><use href="#sprig"/></svg>
-<small>Contoh undangan</small><h1>Nara &amp; Bima</h1><time datetime="2027-12-12">12 Desember 2027</time>
+<span id="seal">NB</span><small>Contoh undangan</small><h1>Nara &amp; Bima</h1><time datetime="2027-12-12">12 Desember 2027</time>
 <p>Kepada Yth.<br><span id="guest">Sahabat kami</span></p><button id="open">Buka undangan</button></header>
-<main id="letter">
+<main id="letter"><button hidden id="music">Putar musik</button>
 <section><small>Yogyakarta · Minggu</small><h2>Hari kita bertemu</h2><p>Kami mengundangmu untuk duduk semeja dengan keluarga kami dan merayakan awal perjalanan kami sebagai suami istri.</p><div id="count"></div></section>
 <section><small>12 Desember 2027</small><h2>Akad &amp; resepsi</h2><p>Akad pukul 09.00 WIB<br>Resepsi pukul 11.00–13.00 WIB</p><p>Yogyakarta, Indonesia · Lokasi contoh</p>
 <a href="https://maps.google.com/?q=Yogyakarta" target="_blank" rel="noreferrer">Peta lokasi</a><a download="Nara-Bima.ics" id="calendar" hidden>Simpan tanggal</a></section>
 <section><small>Sepenggal cerita</small><h2>Di balik sepucuk surat</h2><p>Pada 2021, Bima mengembalikan buku pinjaman dengan satu surat terselip di dalamnya. Nara membalasnya di halaman terakhir. Enam tahun kemudian, kami menulis undangan ini bersama.</p></section>
-<section><h2>Kabari kami</h2><p>Simulasi RSVP ini hanya menampilkan contoh pesan. Jawabanmu tidak dikirim atau disimpan.</p>
-<select id="reply" aria-label="Kehadiran" style="background:#404733"><option>Hadir sendiri</option><option>Hadir berdua</option><option>Belum bisa hadir</option></select><button id="preview">Lihat pesan RSVP</button><p role="status" id="answer"></p></section></main>
-<footer><small>Contoh undangan fiktif · Lazarus Dev</small><br><a href="../layanan.html#wedding">Pesan undangan</a><a href="../">Kembali ke studio</a></footer>
+<section hidden id="memories"><h2>Kenangan kami</h2><div id="album"></div></section><section><h2>Kabari kami</h2><p>Simulasi RSVP ini hanya menampilkan contoh pesan. Jawabanmu tidak dikirim atau disimpan.</p>
+<select id="reply" aria-label="Kehadiran" style="background:#404733"><option>Hadir sendiri</option><option>Hadir berdua</option><option>Belum bisa hadir</option></select><button id="preview">Lihat pesan RSVP</button><p role="status" id="answer"></p><a hidden id="send" rel="noreferrer">Kirim via WhatsApp</a><p hidden id="gift"></p></section>
+<section><small>Dengan kasih</small><h2 id="sign">Nara &amp; Bima</h2><p>Kami menantikan hari ketika nama-nama di undangan ini menjadi wajah-wajah yang duduk bersama di satu meja.</p></section></main>
+<footer><small>Contoh undangan fiktif · Lazarus Dev</small><br><a href="../layanan.html#wedding">Pesan undangan</a><a href="../">Kembali ke studio</a><div id="personalize"><label for="recipient">Coba undangan dengan nama tamu</label><input id="recipient" maxlength="80" placeholder="Nama tamu"><button id="generate">Salin tautan personal</button><small id="copied" role="status"></small></div></footer><script src="./config.js"></script>
 <script>
 const by=id=>document.getElementById(id);
+const cfg=window.invitation;
+const start=new Date(cfg.start),date=start.toLocaleDateString('id-ID',{timeZone:cfg.timezone,dateStyle:'long'});
+const sections=document.querySelectorAll('main section');
+by('seal').textContent=cfg.couple.split('&').map(s=>s.trim()[0]).join('');
+document.querySelector('h1').textContent=by('sign').textContent=cfg.couple;
+document.title=cfg.couple+' · Undangan';
+document.querySelector('time').textContent=date;
+document.querySelector('time').dateTime=cfg.start;
+sections[0].querySelector('small').textContent=cfg.city+' · '+start.toLocaleDateString('id-ID',{weekday:'long',timeZone:cfg.timezone});
+sections[1].querySelector('small').textContent=date;
+const [timeline,place]=sections[1].querySelectorAll('p');
+timeline.style.whiteSpace='pre-line';timeline.textContent=cfg.events.join('\n');
+place.textContent=cfg.location;
+sections[1].querySelector('a').href=cfg.map;
+sections[2].querySelector('p').textContent=cfg.story;
+for(const {src,alt} of cfg.photos){
+ const img=new Image();img.loading='lazy';img.alt=alt;img.src=src;by('album').append(img);by('memories').hidden=false;
+}
+if(cfg.music){
+ const audio=new Audio(cfg.music);audio.loop=true;by('music').hidden=false;
+ by('music').onclick=async()=>{if(audio.paused)await audio.play();else audio.pause();by('music').textContent=audio.paused?'Putar musik':'Jeda musik'};
+}
+if(cfg.gift){by('gift').hidden=false;by('gift').textContent=cfg.gift}
+by('generate').onclick=async()=>{
+ const url=new URL(location.pathname,location.origin);
+ const name=by('recipient').value.trim();
+ if(!name){by('recipient').focus();return}
+ url.searchParams.set('to',name);
+ try{await navigator.clipboard.writeText(url.href);by('copied').textContent='Tautan disalin'}catch{prompt('Salin tautan',url.href)}
+};
 const guest=new URLSearchParams(location.search).get('to')?.trim().slice(0,80);
 if(guest)by('guest').textContent=guest;
 by('letter').hidden=true;
@@ -50,11 +103,19 @@ by('open').onclick=()=>{
  },matchMedia('(prefers-reduced-motion:reduce)').matches?0:650);
 };
 function tick(){
- const minutes=Math.floor((Date.parse('2027-12-12T09:00:00+07:00')-Date.now())/60000);
- by('count').textContent=minutes>0?Math.floor(minutes/1440)+' hari · '+Math.floor(minutes%1440/60)+' jam · '+minutes%60+' menit':'12 Desember 2027';
+ const minutes=Math.floor((start.getTime()-Date.now())/60000);
+ by('count').textContent=minutes>0?Math.floor(minutes/1440)+' hari · '+Math.floor(minutes%1440/60)+' jam · '+minutes%60+' menit':date;
 }
 tick();setInterval(tick,60000);
-by('calendar').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lazarus Dev//ID','BEGIN:VEVENT','UID:nara-bima-demo@lazarusdev.vercel.app','DTSTAMP:20261220T000000Z','DTSTART:20271212T020000Z','DTEND:20271212T060000Z','SUMMARY:Contoh pernikahan Nara dan Bima','LOCATION:Yogyakarta','END:VEVENT','END:VCALENDAR',''].join('\r\n'));
+const stamp=d=>new Date(d).toISOString().replace(/[-:]/g,'').replace('.000','');
+by('calendar').href='data:text/calendar;charset=utf-8,'+encodeURIComponent(['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Lazarus Dev//ID','BEGIN:VEVENT','UID:nara-bima-demo@lazarusdev.vercel.app','DTSTAMP:20261220T000000Z','DTSTART:'+stamp(start),'DTEND:'+stamp(cfg.end),'SUMMARY:Pernikahan '+cfg.couple,'LOCATION:'+cfg.city,'END:VEVENT','END:VCALENDAR',''].join('\r\n'));
 by('calendar').hidden=false;
-by('preview').onclick=()=>by('answer').textContent='Untuk Nara dan Bima, terima kasih atas undangannya. '+(guest||'Tamu')+' — '+by('reply').value+'.';
+const live=/^[1-9]\d{7,14}$/.test(cfg.whatsapp);
+if(live)by('reply').previousElementSibling.textContent='Konfirmasi kehadiran melalui WhatsApp.';
+by('reply').onchange=()=>{by('answer').textContent='';by('send').hidden=true};
+by('preview').onclick=()=>{
+ const message='Untuk '+cfg.couple+', terima kasih atas undangannya. '+(guest||'Tamu')+' — '+by('reply').value+'.';
+ by('answer').textContent=message;
+ if(live){by('send').href='https://wa.me/'+cfg.whatsapp+'?text='+encodeURIComponent(message);by('send').hidden=false}
+};
 </script></body></html>
