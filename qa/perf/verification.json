@@ -1,0 +1,159 @@
+{
+  "browser": "158.0.8127.0",
+  "results": [
+    {
+      "width": 320,
+      "height": 720,
+      "sticky": true
+    },
+    {
+      "width": 390,
+      "height": 844,
+      "sticky": true
+    },
+    {
+      "width": 640,
+      "height": 870,
+      "sticky": true
+    },
+    {
+      "width": 768,
+      "height": 1024,
+      "sticky": true
+    },
+    {
+      "width": 1024,
+      "height": 768,
+      "sticky": true
+    },
+    {
+      "width": 1440,
+      "height": 900,
+      "sticky": true
+    },
+    {
+      "width": 844,
+      "height": 390,
+      "sticky": false
+    }
+  ],
+  "commit": "c09035e594ca00b2d7e5eab0211d1c1d69260d54",
+  "checks": {
+    "scope-diff": "Inspected staged changes and diff from dddb476. Changed first-paint assets, motion, semantics, tests and records.",
+    "project-checks": "Static build 83 files, 1014870 core bytes. Seven catalogue items and 7834368 price combinations passed.",
+    "acceptance-review": "Reviewed opening and stage captures against the pre-optimization site and tested interaction-driven WebGL.",
+    "focused-regression": "Checked the seven stage layouts and reverse navigation. Repeated at 390 after adding the visible invitation heading assertion.",
+    "rendered-desktop-mobile": "Reviewed seven viewport sizes including the 844 by 390 manual layout.",
+    "accessibility": "axe-core returned zero violations on the opening, service form, invitation cover and open letter in local Chromium. Keyboard and spacing stress checked separately.",
+    "anti-generic": "Twelve dimensions manually reviewed against opening, stage, reel, catalogue and closing evidence.",
+    "core-flow": "Production Premium, Standard and Business totals matched. Wedding form data was intercepted before navigation to WhatsApp.",
+    "motion-fallback": "No initial canvas. Keyboard activates metal mode. Reduced motion restores the poster. No added motion library.",
+    "no-js-content": "Seven design links and three published site anchors visible with scripting disabled.",
+    "keyboard": "Tab from the product order link reached the catalogue bypass. Enter changed the hash to desain.",
+    "reduced-motion": "Motion preference switched at runtime. The stage returned to normal flow.",
+    "mobile-320": "The heading has its own line. Previous, next and pause no longer squeeze the title.",
+    "mobile-390": "Wedding label, active tab and Nara & Bima credit agree. The commission link is outside the preview.",
+    "short-height": "844 by 390 used manual selection with no sticky lock.",
+    "reverse-scroll": "Scrolled through four chapter interiors and back, matching each title and selected panel.",
+    "touch": "Touch opens the menu with links visible. Escape restores the collapsed menu.",
+    "scroll-escape": "Keyboard activation of the catalogue bypass left the sticky journey.",
+    "semantic-reading-order": "Opening precedes commission examples, published work, catalogue, pricing and order instructions in DOM order.",
+    "performance": "See measured local and Vercel Lighthouse runs. Lab results vary with network and host load.",
+    "source-rights": "Poster generated from the existing studio shader. WOFF2 is a lossless re-encoding of the bundled Manrope font with its existing OFL notice.",
+    "focus-order": "Tab from the order anchor moved to the catalogue bypass before product tabs.",
+    "reading-order": "The description and order action precede the preview in markup and on phones.",
+    "resize": "Resizing to landscape disabled the sticky stage and returning to portrait restored it.",
+    "data-authenticity": "Prices match the existing order form. Wedding uses a clearly identified fictional example.",
+    "non-imitation": "The two-path symbol is drawn for this studio using its own ribbon as the visual source."
+  },
+  "local": {
+    "timestamp": "2026-12-20T15:28:27.887Z",
+    "url": "http://127.0.0.1:8388/",
+    "scores": {
+      "performance": 94,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": "1.2 s",
+      "largest-contentful-paint": "3.0 s",
+      "total-blocking-time": "0 ms",
+      "cumulative-layout-shift": "0",
+      "speed-index": "1.2 s"
+    }
+  },
+  "baseline": {
+    "timestamp": "2026-12-20T15:23:43.517Z",
+    "url": "https://lazarusdev.vercel.app/",
+    "scores": {
+      "performance": 78,
+      "accessibility": 100,
+      "best-practices": 100,
+      "seo": 100
+    },
+    "metrics": {
+      "first-contentful-paint": "1.1 s",
+      "largest-contentful-paint": "3.3 s",
+      "total-blocking-time": "410 ms",
+      "cumulative-layout-shift": "0",
+      "speed-index": "5.6 s"
+    }
+  },
+  "production": [
+    {
+      "timestamp": "2026-12-20T15:29:08.370Z",
+      "url": "https://lazarusdev.vercel.app/",
+      "scores": {
+        "performance": 89,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": "1.4 s",
+        "largest-contentful-paint": "2.1 s",
+        "total-blocking-time": "220 ms",
+        "cumulative-layout-shift": "0",
+        "speed-index": "6.1 s"
+      }
+    },
+    {
+      "timestamp": "2026-12-20T15:29:46.627Z",
+      "url": "https://lazarusdev.vercel.app/",
+      "scores": {
+        "performance": 94,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": "1.2 s",
+        "largest-contentful-paint": "2.0 s",
+        "total-blocking-time": "140 ms",
+        "cumulative-layout-shift": "0",
+        "speed-index": "5.3 s"
+      }
+    },
+    {
+      "timestamp": "2026-12-20T15:30:01.432Z",
+      "url": "https://lazarusdev.vercel.app/",
+      "scores": {
+        "performance": 95,
+        "accessibility": 100,
+        "best-practices": 100,
+        "seo": 100
+      },
+      "metrics": {
+        "first-contentful-paint": "1.2 s",
+        "largest-contentful-paint": "1.9 s",
+        "total-blocking-time": "140 ms",
+        "cumulative-layout-shift": "0",
+        "speed-index": "4.7 s"
+      }
+    }
+  ],
+  "deployment": "BRgEPUDR5n69Xv9u2REg2fkcLh1t",
+  "security": "Reviewed guest text, labels and order links. No added network destination. No messages sent. No comprehensive security review.",
+  "limitations": "Single operator. No real phone or field INP. Proxy and software GPU influence lab results. Homepage captures taken before the heading-only adjustment inside the opened wedding route. Rechecked the new invitation heading at 390."
+}

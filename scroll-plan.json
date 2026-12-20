@@ -53,8 +53,99 @@
     }
   ],
   "qa": {
-    "reviewedCommit": "",
-    "environment": "",
-    "checks": []
+    "reviewedCommit": "c09035e594ca00b2d7e5eab0211d1c1d69260d54",
+    "environment": "Node 24, Playwright Chromium 158 on Linux, emulated touch and software GPU",
+    "checks": [
+      {
+        "id": "no-js-content",
+        "status": "pass",
+        "notes": "Seven design links and three published site anchors visible with scripting disabled.",
+        "evidencePath": "qa/perf/verification.json"
+      },
+      {
+        "id": "reduced-motion",
+        "status": "pass",
+        "notes": "Motion preference switched at runtime. The stage returned to normal flow.",
+        "evidencePath": "qa/perf/verification.json"
+      },
+      {
+        "id": "mobile-320",
+        "status": "pass",
+        "notes": "The heading has its own line. Previous, next and pause no longer squeeze the title.",
+        "evidencePath": "qa/perf/verification.json"
+      },
+      {
+        "id": "mobile-390",
+        "status": "pass",
+        "notes": "Wedding label, active tab and Nara & Bima credit agree. The commission link is outside the preview.",
+        "evidencePath": "qa/perf/verification.json"
+      },
+      {
+        "id": "short-height",
+        "status": "pass",
+        "notes": "844 by 390 used manual selection with no sticky lock.",
+        "evidencePath": "qa/perf/verification.json"
+      },
+      {
+        "id": "keyboard",
+        "status": "pass",
+        "notes": "Tab from the product order link reached the catalogue bypass. Enter changed the hash to desain.",
+        "evidencePath": "qa/perf/verification.json"
+      },
+      {
+        "id": "reverse-scroll",
+        "status": "pass",
+        "notes": "Scrolled through four chapter interiors and back, matching each title and selected panel.",
+        "evidencePath": "qa/perf/verification.json"
+      },
+      {
+        "id": "touch",
+        "status": "pass",
+        "notes": "Touch opens the menu with links visible. Escape restores the collapsed menu.",
+        "evidencePath": "qa/perf/verification.json"
+      },
+      {
+        "id": "scroll-escape",
+        "status": "pass",
+        "notes": "Keyboard activation of the catalogue bypass left the sticky journey.",
+        "evidencePath": "qa/perf/verification.json"
+      },
+      {
+        "id": "semantic-reading-order",
+        "status": "pass",
+        "notes": "Opening precedes commission examples, published work, catalogue, pricing and order instructions in DOM order.",
+        "evidencePath": "qa/perf/verification.json"
+      },
+      {
+        "id": "performance",
+        "status": "pass",
+        "notes": "See measured local and Vercel Lighthouse runs. Lab results vary with network and host load.",
+        "evidencePath": "qa/perf/verification.json"
+      },
+      {
+        "id": "source-rights",
+        "status": "pass",
+        "notes": "Poster generated from the existing studio shader. WOFF2 is a lossless re-encoding of the bundled Manrope font with its existing OFL notice.",
+        "evidencePath": "qa/perf/verification.json"
+      },
+      {
+        "id": "focus-order",
+        "status": "pass",
+        "notes": "Tab from the order anchor moved to the catalogue bypass before product tabs.",
+        "evidencePath": "qa/perf/verification.json"
+      },
+      {
+        "id": "reading-order",
+        "status": "pass",
+        "notes": "The description and order action precede the preview in markup and on phones.",
+        "evidencePath": "qa/perf/verification.json"
+      },
+      {
+        "id": "resize",
+        "status": "pass",
+        "notes": "Resizing to landscape disabled the sticky stage and returning to portrait restored it.",
+        "evidencePath": "qa/perf/verification.json"
+      }
+    ]
   }
 }

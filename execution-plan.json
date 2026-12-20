@@ -202,10 +202,66 @@
     "authorization": "Owner approves experimentation, identity refinement and direct main push."
   },
   "qa": {
-    "commit": "",
-    "checks": [],
-    "environment": "Linux Chromium",
+    "commit": "c09035e594ca00b2d7e5eab0211d1c1d69260d54",
+    "environment": "Node 24, Playwright Chromium 158 on Linux, emulated touch and software GPU",
+    "checks": [
+      {
+        "id": "scope-diff",
+        "status": "pass",
+        "notes": "Inspected staged changes and diff from dddb476. Changed first-paint assets, motion, semantics, tests and records.",
+        "evidence": "qa/perf/verification.json"
+      },
+      {
+        "id": "project-checks",
+        "status": "pass",
+        "notes": "Static build 83 files, 1014870 core bytes. Seven catalogue items and 7834368 price combinations passed.",
+        "evidence": "qa/perf/verification.json"
+      },
+      {
+        "id": "acceptance-review",
+        "status": "pass",
+        "notes": "Reviewed opening and stage captures against the pre-optimization site and tested interaction-driven WebGL.",
+        "evidence": "qa/perf/verification.json"
+      },
+      {
+        "id": "focused-regression",
+        "status": "pass",
+        "notes": "Checked the seven stage layouts and reverse navigation. Repeated at 390 after adding the visible invitation heading assertion.",
+        "evidence": "qa/perf/verification.json"
+      },
+      {
+        "id": "rendered-desktop-mobile",
+        "status": "pass",
+        "notes": "Reviewed seven viewport sizes including the 844 by 390 manual layout.",
+        "evidence": "qa/perf/verification.json"
+      },
+      {
+        "id": "accessibility",
+        "status": "pass",
+        "notes": "axe-core returned zero violations on the opening, service form, invitation cover and open letter in local Chromium. Keyboard and spacing stress checked separately.",
+        "evidence": "qa/perf/verification.json"
+      },
+      {
+        "id": "anti-generic",
+        "status": "pass",
+        "notes": "Twelve dimensions manually reviewed against opening, stage, reel, catalogue and closing evidence.",
+        "evidence": "qa/anti-generic.json"
+      },
+      {
+        "id": "core-flow",
+        "status": "pass",
+        "notes": "Production Premium, Standard and Business totals matched. Wedding form data was intercepted before navigation to WhatsApp.",
+        "evidence": "qa/perf/verification.json"
+      },
+      {
+        "id": "motion-fallback",
+        "status": "pass",
+        "notes": "No initial canvas. Keyboard activates metal mode. Reduced motion restores the poster. No added motion library.",
+        "evidence": "qa/perf/verification.json"
+      }
+    ],
     "limitations": [
+      "Single operator. No real phone or field INP. Proxy and software GPU influence lab results. Homepage captures taken before the heading-only adjustment inside the opened wedding route. Rechecked the new invitation heading at 390.",
       "Independent review unavailable."
     ]
   },
@@ -228,7 +284,32 @@
       "reason": "Maintain price matrix and static build. Replace obsolete dialog assertions with direct link and four-scene interaction tests.",
       "evidence": "qa/perf/verification.json"
     },
-    "commands": [],
+    "commands": [
+      {
+        "command": "npm run check",
+        "environment": "Node 24, Playwright Chromium 158 on Linux, emulated touch and software GPU",
+        "commit": "c09035e594ca00b2d7e5eab0211d1c1d69260d54",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/perf/verification.json"
+      },
+      {
+        "command": "npm run build",
+        "environment": "Node 24, Playwright Chromium 158 on Linux, emulated touch and software GPU",
+        "commit": "c09035e594ca00b2d7e5eab0211d1c1d69260d54",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/perf/verification.json"
+      },
+      {
+        "command": "git diff HEAD^ HEAD --check",
+        "environment": "Node 24, Playwright Chromium 158 on Linux, emulated touch and software GPU",
+        "commit": "c09035e594ca00b2d7e5eab0211d1c1d69260d54",
+        "exitCode": 0,
+        "outcome": "pass",
+        "evidence": "qa/perf/verification.json"
+      }
+    ],
     "security": {
       "notes": "Local static assets only. No new visitor storage, tracking or external form submission.",
       "evidence": "qa/perf/verification.json"
@@ -317,13 +398,43 @@
         "basis": "One actual worker; not independent review."
       }
     ],
-    "handoffs": [],
+    "handoffs": [
+      {
+        "fromRole": "engineering",
+        "toRole": "verification",
+        "status": "ready",
+        "attempt": 1,
+        "commit": "c09035e594ca00b2d7e5eab0211d1c1d69260d54",
+        "notes": "Self-review of first paint, activation, navigation and accessible text.",
+        "checkIds": [
+          "scope-diff",
+          "project-checks",
+          "acceptance-review",
+          "focused-regression",
+          "rendered-desktop-mobile",
+          "accessibility",
+          "anti-generic",
+          "core-flow",
+          "motion-fallback"
+        ]
+      }
+    ],
     "review": {
-      "status": "hold",
-      "commit": "",
+      "status": "pass",
+      "commit": "c09035e594ca00b2d7e5eab0211d1c1d69260d54",
       "independence": "self",
-      "notes": "Awaiting fresh evidence.",
-      "checkIds": []
+      "notes": "Single worker verified render behavior, all four service previews and the accessible name changes. Performance measurements are lab samples.",
+      "checkIds": [
+        "scope-diff",
+        "project-checks",
+        "acceptance-review",
+        "focused-regression",
+        "rendered-desktop-mobile",
+        "accessibility",
+        "anti-generic",
+        "core-flow",
+        "motion-fallback"
+      ]
     }
   }
 }
