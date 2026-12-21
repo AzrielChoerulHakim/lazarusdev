@@ -1,7 +1,7 @@
 import './commercial-catalogue.mjs';
 import assert from 'node:assert/strict';import {readFileSync,existsSync} from 'node:fs';import vm from 'node:vm';import {gzipSync} from 'node:zlib';
 const html=readFileSync('index.html','utf8'),service=readFileSync('layanan.html','utf8');
-for(const id of ['personal','desain','business','addons','alur','ketentuan','kontak','pesan','site-nav','menu-toggle','total','dp','balance','order-output','order-design','design-finder','finder-results','order-amount','order-payment'])assert.ok((id==='desain'||id==='site-nav'||id==='menu-toggle'?html:service).includes('id="'+id+'"'),id);
+for(const id of ['personal','desain','business','addons','alur','ketentuan','kontak','pesan','site-nav','total','dp','balance','order-output','order-design','design-finder','finder-results','order-amount','order-payment'])assert.ok((id==='desain'||id==='site-nav'?html:service).includes('id="'+id+'"'),id);
 assert.equal((service.match(/data-addon data-price=/g)||[]).length,10);
 assert.equal((service.match(/<li data-stage-title=/g)||[]).length,7);
 assert.equal((service.match(/<details(?: open)?>/g)||[]).length,12);
@@ -49,7 +49,10 @@ assert.ok(gzipSync(showroom+scripts).length<15000);
 const edition=readFileSync('assets/studio/edition.css','utf8');
 assert.ok(gzipSync(readFileSync('studio.css','utf8')+edition).length<35000);
 for(const file of ['assets/studio/ribbon.js','wedding/config.js'])new vm.Script(readFileSync(file,'utf8'));
-assert.ok(html.includes('assets/studio/ribbon.js')&&html.includes('assets/studio/edition.css'));
+assert.ok(html.includes('assets/studio/cinema/main.js')&&html.includes('assets/studio/cinema/style.css'));
+assert.ok(html.includes('id="site-nav"') && !html.includes('id="site-nav" hidden'));
+for(const anchor of ['tour','desain','harga','cara'])assert.ok(html.includes('href="#'+anchor+'"'));
+assert.ok(gzipSync(readFileSync('assets/studio/cinema/style.css')).length<35000);
 assert.ok(wedding.includes('config.js')&&wedding.includes("url.searchParams.set('to',name)"));
 for(const p of ['Standard','Premium','Business%20%2F%20UMKM'])assert.ok(html.includes('?plan='+p+'#pesan'));
 assert.ok(service.includes("url.searchParams.get('plan')"));
@@ -79,15 +82,14 @@ assert.ok(service.includes("url.searchParams.get('plan')"));
  console.log('PRICING_MATRIX_PASS',cases);
 }
 
-const director = readFileSync('assets/studio/scroll-director.js','utf8');
-new vm.Script(director);
-assert.ok(html.includes('assets/studio/scroll-director.js'));
+const director=readFileSync('assets/studio/cinema/main.js','utf8');
 assert.equal((html.match(/<details class="tariff">/g)||[]).length,4);
-assert.ok(director.includes('prefers-reduced-motion') && director.includes('panel.hidden=panel.dataset.scene!==slug'));
-assert.ok(!director.includes('preventDefault('),'native scrolling must remain available');
+assert.ok(director.includes('prefers-reduced-motion')&&director.includes('useLightView'));
+assert.ok(!/addEventListener\(['"](wheel|touchmove)['"][^;]*preventDefault/.test(director));
 assert.ok(gzipSync(director+showroom+scripts).length<15000);
-
-// Product tour must not revisit Karya or duplicate Usaha.
-assert.deepEqual([...director.matchAll(/\['(halfmile|orbit-timeline|shop|wedding)','/g)].map(m=>m[1]),['halfmile','orbit-timeline','shop','wedding']);
 assert.deepEqual([...html.matchAll(/data-scene="([^"]+)"/g)].map(m=>m[1]),['halfmile','orbit-timeline','shop','wedding']);
-assert.ok(!director.includes('.click()')&&director.includes('p*steps.length'));
+assert.ok(!director.includes('.click()')&&director.includes('works.map('));
+assert.ok(html.includes('id="boot"') && html.includes('Buka versi ringan'));
+for(const name of ['ascent.js','debris.js','planets.js','scene.js']){
+ assert.ok(director.includes('./'+name)&&existsSync('assets/studio/cinema/'+name));
+}
