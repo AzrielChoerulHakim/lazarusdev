@@ -198,7 +198,7 @@ export function planets(canvas){
  for(const axis of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,axis,gl.CLAMP_TO_EDGE);
  gl.texImage2D(gl.TEXTURE_2D,0,gl.RGBA,1,1,0,gl.RGBA,gl.UNSIGNED_BYTE,new Uint8Array(4));
  let uploaded=false;
- return (bodies,w,h,t,{fieldW,fieldH,left,topPad,approach,push,dock,city})=>{
+ return (bodies,w,h,t,{fieldW,fieldH,left,topPad,approach,push,dock,city,solo=false})=>{
   const d=Math.min(devicePixelRatio,1.6);
   if(canvas.width!==Math.round(fieldW*d)||canvas.height!==Math.round(fieldH*d)){
    canvas.width=Math.round(fieldW*d);canvas.height=Math.round(fieldH*d);
@@ -214,7 +214,7 @@ export function planets(canvas){
   gl.disable(gl.DEPTH_TEST);
   gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.uniform1f(time,t);
   gl.uniform1f(visibility,1-.89*push);
-  const origin=bodies.find(b=>b.i===0);
+  const origin=bodies.find(b=>b.i===0)??bodies[0];
   const scale=Math.pow(Math.min(3200/d,Math.max(fieldW,fieldH)*1.9)/origin.size,approach);
   const px=x=>left+x+(scale-1)*(x-origin.x)+approach*(fieldW*.5-left-origin.x);
   const py=y=>topPad+y+(scale-1)*(y-origin.y)+approach*(fieldH*.5-topPad-origin.y+origin.size*scale*.075);
@@ -227,7 +227,7 @@ export function planets(canvas){
    gl.uniform1f(id,i);gl.uniform3fv(tint,color);gl.drawArrays(gl.TRIANGLE_STRIP,0,4);
   }
   const side=Math.min(w*.205,h*.235)*d;
-  if(approach>.48)return;
+  if(solo||approach>.48)return;
   // The same mesh, clock and lighting continue into the service sections.
   const mix=(a,b,t)=>a+(b-a)*t;
   const close=Math.min(fieldW*1.04,fieldH*.96)*d;
