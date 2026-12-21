@@ -190,23 +190,6 @@ nav.className='orbit-nav';
 nav.innerHTML='<button aria-label="Desain sebelumnya">←</button><span></span><button aria-label="Desain berikutnya">→</button>';
 orbit.append(nav);
 const [prev,count,next]=nav.children;
-// Use the same posters, ordering and navigation path as the planet controls.
-const strip=document.createElement('div');
-strip.className='proofs';
-strip.setAttribute('role','group');
-strip.setAttribute('aria-label','Pilih pratinjau desain');
-count.after(strip);
-const proofs=cards.map((card,i)=>{
- const button=document.createElement('button');
- const title=card.querySelector('h3').textContent;
- button.type='button';
- button.title=title;
- button.setAttribute('aria-label','Lihat '+title);
- button.style.setProperty('--print','url("'+card.querySelector('.catalogue-poster').src+'")');
- button.onclick=()=>seekCard(i,'smooth');
- strip.append(button);
- return button;
-});
 const last=cards.length-1;
 const system=document.createElement('div');
 system.className='system';
@@ -335,7 +318,6 @@ function positionRail(){
  if(index===current)return;
  current=index;
  count.textContent=String(index+1).padStart(2,'0')+' / 0'+cards.length;
- proofs.forEach((button,i)=>button.setAttribute('aria-pressed',String(i===index)));
  prev.disabled=index===0;
  next.disabled=index===last;
  bodies.forEach(b=>b.button.setAttribute('aria-pressed',String(b.i===index)));
