@@ -100,10 +100,31 @@ function reveal(){
   performance.mark('lazarus-visible');
  }
 }
+// The browser applies #desain after module execution. Restore the actual
+// shared design once fragment scrolling and initial font layout have settled.
+let previewPending=true;
+function restorePreview(){
+ if(!previewPending||previewIndex<0)return;
+ previewPending=false;
+ const hash=location.hash;
+ if(hash&&hash!=='#desain')return;
+ const apply=()=>requestAnimationFrame(()=>{
+  if(location.hash!==hash)return;
+  if(step)seekCard(previewIndex,'instant');
+  else{
+   const card=cards[previewIndex];
+   // Keep the order and share actions on screen even on a short landscape phone.
+   card.scrollIntoView({block:card.offsetHeight>innerHeight?'end':'center',behavior:'instant'});
+  }
+ });
+ if(document.readyState==='complete')apply();
+ else addEventListener('load',apply,{once:true});
+}
 function useLightView(){
  fallback();
  reveal();
  measureRail();
+ restorePreview();
  if(step&&catalogue.getBoundingClientRect().top<innerHeight*2.8)prepareOrbit();
 }
 addEventListener('lightview',useLightView);
@@ -126,7 +147,7 @@ async function enable(){
   if(!initialFlight)return;
   initialFlight=false;
   if(location.hash==='#tour')go(1);
-  else if(previewIndex>=0&&step)seekCard(previewIndex,'instant');
+  else if(previewIndex>=0&&(!location.hash||location.hash==='#desain'))restorePreview();
   else if(['#desain','#live-projects','#harga','#cara'].includes(location.hash))
    document.querySelector(location.hash).scrollIntoView();
  }catch(e){console.warn(e);useLightView()}
@@ -394,9 +415,4 @@ moving.addEventListener('change',measureRail);
 document.fonts.ready.then(measureRail);
 measureRail();
 
-enable().then(()=>{
- if(previewIndex>=0&&!document.body.classList.contains('flying')){
-  if(step)seekCard(previewIndex,'instant');
-  else cards[previewIndex].scrollIntoView({block:'center'});
- }
-});
+enable();
