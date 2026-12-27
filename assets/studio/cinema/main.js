@@ -1,3 +1,4 @@
+if(window.studioPending) await window.studioPending;
 import {debris} from './debris.js';
 import {mist} from './ascent.js';
 const smooth=x=>clamp(x)**2*(3-2*clamp(x));
@@ -16,7 +17,7 @@ const mode=matchMedia('(min-height:540px) and (prefers-reduced-motion:no-prefere
 const clamp=x=>Math.max(0,Math.min(1,x));
 let initialFlight=true,render,active=-2,anim,handle;
 const controls=works.map((el,i)=>{
- const b=document.createElement('button');b.textContent=['Karya','CV','Usaha','Nikah'][i];
+ const b=document.createElement('button');b.textContent=[studioText('Karya'),'CV',studioText('Usaha'),studioText('Nikah')][i];
  b.setAttribute('aria-label',b.textContent+' — '+el.querySelector('h3').textContent);b.onclick=()=>go(i+1);guide.querySelector('.steps').append(b);return b
 });
 const span=()=>flight.offsetHeight-(step?3*travelHeight:sky.parentElement.offsetHeight);
@@ -69,7 +70,7 @@ function draw(){
   if(i>=0){const el=works[i];caption.querySelector('p').textContent=el.querySelector('p').textContent;
    caption.querySelector('h2').textContent=el.querySelector('h3').textContent;
    caption.querySelector('a').href=el.querySelector('a').href;
-   sky.title='Buka '+caption.querySelector('h2').textContent}
+   sky.title=studioText('Buka ')+caption.querySelector('h2').textContent}
  }
 }
 function request(){if(!handle)handle=requestAnimationFrame(draw)}
@@ -180,14 +181,14 @@ const rail=orbit.querySelector('.gallery');
 const cards=[...rail.children];
 for(const card of cards){
  const name=card.querySelector('h3').textContent;
- card.querySelector('.design-preview').setAttribute('aria-label','Buka demo '+name);
- card.querySelector('.specimen-caption a').setAttribute('aria-label','Pilih desain '+name);
+ card.querySelector('.design-preview').setAttribute('aria-label',studioText('Buka demo ')+name);
+ card.querySelector('.specimen-caption a').setAttribute('aria-label',studioText('Pilih desain ')+name);
 }
 const previewSlug=new URLSearchParams(location.search).get('preview');
 const previewIndex=previewSlug?cards.findIndex(card=>card.dataset.direction===previewSlug):-1;
 const nav=document.createElement('div');
 nav.className='orbit-nav';
-nav.innerHTML='<button aria-label="Desain sebelumnya">←</button><span></span><button aria-label="Desain berikutnya">→</button>';
+nav.innerHTML=document.documentElement.lang==='en'?'<button aria-label="Previous design">←</button><span></span><button aria-label="Next design">→</button>':'<button aria-label="Desain sebelumnya">←</button><span></span><button aria-label="Desain berikutnya">→</button>';
 orbit.append(nav);
 const [prev,count,next]=nav.children;
 const last=cards.length-1;
